@@ -72,6 +72,26 @@ for (layer in listOf(xmlFoundation, xmlReferences)) {
     }
 }
 
+// Keep the namespace grammar independently executable with the Kotlin standard library alone.
+val xmlNamespace = sourceSets.create("xmlNamespace")
+
+kotlin.sourceSets.named(xmlNamespace.name) {
+    kotlin.srcDir(xmlSourceRoot)
+    kotlin.include(
+        "internal/xml/XmlNamespaceUri.kt",
+        "internal/xml/XmlNamespaceAddress.kt",
+        "kotlinxmlsigner/internal/xml/NamespaceUriContract.kt",
+    )
+}
+
+val checkNamespaceUris =
+    tasks.register<JavaExec>("checkNamespaceUris") {
+        group = "verification"
+        description = "Check absolute namespace syntax without the XML parser or Android runtime."
+        classpath = xmlNamespace.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.internal.xml.NamespaceUriContractKt")
+    }
+
 val checkXmlFoundation =
     tasks.register("checkXmlFoundation") {
         group = "verification"
@@ -88,6 +108,8 @@ val checkXmlFoundation =
                     "SecureXmlReader",
                     "XmlIdIndex",
                     "XmlIdRegistry",
+                    "XmlNamespaceAddressKt",
+                    "XmlNamespaceUriKt",
                     "XmlSnapshotNormalization",
                     "XmlSnapshotBuilder",
                     "XmlSnapshotSource",
@@ -129,7 +151,7 @@ val checkXmlReferences =
         }
     }
 
-tasks.named("check") { dependsOn(checkXmlFoundation, checkXmlReferences) }
+tasks.named("check") { dependsOn(checkXmlFoundation, checkXmlReferences, checkNamespaceUris) }
 
 // Development callers consume the actual Android artifact rather than core source copies.
 val exportPackagedInputs = ":core:exportVerificationArtifacts"
@@ -3834,7 +3856,10 @@ val unpackPackagedProduct =
         into(packagedProductClasses)
     }
 
-tasks.withType<JavaExec>().configureEach { dependsOn(compilePackagedCallers) }
+tasks.withType<JavaExec>().configureEach {
+    // The isolated namespace contract has no packaged callers or Android classpath.
+    if (name != checkNamespaceUris.name) dependsOn(compilePackagedCallers)
+}
 
 tasks.named("runtimeCoverageReport") { dependsOn(unpackPackagedProduct) }
 
