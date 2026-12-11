@@ -1,7 +1,7 @@
 package kotlinxmlsigner
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.signature.SignatureTimestampMaterial
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /**
  * Baseline signed prerequisites and implicit archive input observations on one selected snapshot.

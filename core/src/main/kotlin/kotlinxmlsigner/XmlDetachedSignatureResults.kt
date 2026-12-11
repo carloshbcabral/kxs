@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.detached.DetachedCheckedResource
 
 /** Completed standalone XML and the exact raw bytes used again during final self-verification. */
@@ -35,8 +35,7 @@ internal constructor(
     public val assessments: XmlSignatureAssessments,
 ) : XmlSignatureVerification {
     /** Owned unmodifiable Reference states; this profile admits exactly one. */
-    public val references: List<XmlSignatureReferenceResult> =
-        Collections.unmodifiableList(ArrayList(references))
+    public val references: List<XmlSignatureReferenceResult> = snapshotList(references)
 
     /** Admitted declared logical URI, without normalization or implicit base resolution. */
     public val referenceUri: String = resource.referenceUri

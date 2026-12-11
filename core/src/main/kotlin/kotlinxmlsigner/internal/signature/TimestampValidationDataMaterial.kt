@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.signature
 
-import kotlinxmlsigner.internal.xml.snapshotList
+import kotlinxmlsigner.internal.collections.snapshotList
 
 /** Operation-owned bytes from one adjacent XAdES validation-data container. */
 internal class TimestampValidationDataMaterial(

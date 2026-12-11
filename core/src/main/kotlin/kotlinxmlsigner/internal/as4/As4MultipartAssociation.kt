@@ -1,7 +1,6 @@
 package kotlinxmlsigner.internal.as4
 
 import java.security.cert.X509Certificate
-import java.util.Collections
 import kotlinxmlsigner.XmlAs4PayloadRequirementKind
 import kotlinxmlsigner.XmlAs4UserMessageMetadata
 import kotlinxmlsigner.XmlAs4UserMessageVerification
@@ -9,6 +8,7 @@ import kotlinxmlsigner.XmlPayloadReadException
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlProtectedPayload
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.soap.SoapAttachmentContentException
@@ -65,7 +65,7 @@ internal sealed interface As4AssociationResult {
         val metadata: XmlAs4UserMessageMetadata,
         parts: List<As4AssociatedPart>,
     ) : As4AssociationResult {
-        val parts: List<As4AssociatedPart> = Collections.unmodifiableList(ArrayList(parts))
+        val parts: List<As4AssociatedPart> = snapshotList(parts)
     }
 
     data class Rejected(

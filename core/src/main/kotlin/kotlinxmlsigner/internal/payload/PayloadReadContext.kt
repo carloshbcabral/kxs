@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.payload
 
-import java.util.Collections
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -122,12 +121,12 @@ internal class PayloadReadContext(
         work: PayloadQueryBudget,
     ): List<XmlCanonicalNamespace> {
         work.step(values.size.toLong())
-        val result = ArrayList<XmlCanonicalNamespace>(values.size)
-        for ((prefix, uri) in values) {
-            work.step()
-            result.add(namespaceValue(prefix, uri))
+        return buildList(values.size) {
+            for ((prefix, uri) in values) {
+                work.step()
+                add(namespaceValue(prefix, uri))
+            }
         }
-        return Collections.unmodifiableList(result)
     }
 
     internal fun location(key: XmlNodeKey, work: PayloadQueryBudget): XmlElementLocation {

@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotSet
 
 /** Actual canonicalization metadata, without changing signed parameters. */
 public class XmlSignatureCanonicalization
@@ -14,7 +14,7 @@ internal constructor(
      * Exclusive set does not prove whether an empty parameter was lexically present in the source.
      */
     public val inclusiveNamespacePrefixes: Set<String>? = inclusiveNamespacePrefixes?.let {
-        Collections.unmodifiableSet(LinkedHashSet(it))
+        snapshotSet(it)
     }
 }
 

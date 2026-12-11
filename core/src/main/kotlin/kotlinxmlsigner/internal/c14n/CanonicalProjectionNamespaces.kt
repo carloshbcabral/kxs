@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.c14n
 
-import java.util.Collections
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlNamespace
 
@@ -15,20 +14,23 @@ internal class CanonicalProjectionNamespaces(private val budget: CanonicalProjec
         }
         budget.event(parent.size)
         budget.event(added)
-        val result = LinkedHashMap(parent)
-        for (binding in emitted) {
-            budget.step()
-            budget.text(binding.uri.length)
-            result[binding.prefix] = binding.uri
+        return buildMap {
+            putAll(parent)
+            for (binding in emitted) {
+                budget.step()
+                budget.text(binding.uri.length)
+                this[binding.prefix] = binding.uri
+            }
         }
-        return Collections.unmodifiableMap(result)
     }
 
     companion object {
         /**
          * The empty default and reserved xml binding are standards context, not emitted records.
          */
-        val initial: Map<String, String> =
-            Collections.unmodifiableMap(linkedMapOf("" to "", "xml" to SNAPSHOT_XML_URI))
+        val initial: Map<String, String> = buildMap {
+            this[""] = ""
+            this["xml"] = SNAPSHOT_XML_URI
+        }
     }
 }

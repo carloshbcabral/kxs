@@ -1,10 +1,10 @@
 package kotlinxmlsigner.internal.signature
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.transform.Base64ReferenceTransform
 import kotlinxmlsigner.internal.transform.BooleanXPathParameters
 import kotlinxmlsigner.internal.transform.XPathFilter2Parameters
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** Admits one optional selection transform followed by optional terminal canonicalization. */
 internal class SignatureTransformParser(

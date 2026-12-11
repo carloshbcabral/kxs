@@ -1,7 +1,7 @@
 package kotlinxmlsigner.internal.creation
 
-import java.util.Collections
 import kotlinxmlsigner.XmlProcessingException
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlNames
@@ -110,7 +110,7 @@ internal class ManifestCreationGraph(
             }
         }
         if (ordered.size != definitions.size) rejectManifest()
-        return Collections.unmodifiableList(ArrayList(ordered))
+        return snapshotList(ordered)
     }
 
     private fun requireAvailableDepth(id: String, active: Set<String>) {

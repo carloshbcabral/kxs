@@ -2,9 +2,9 @@ package kotlinxmlsigner.internal.signature
 
 import java.security.PublicKey
 import kotlinxmlsigner.XmlSignatureManifestLimits
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** Operation-confined signature-first validation; cancellation never produces a partial result. */
 internal class SignatureVerificationEngine(

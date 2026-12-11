@@ -3,6 +3,7 @@ package kotlinxmlsigner
 import java.math.BigInteger
 import java.time.Instant
 import javax.security.auth.x500.X500Principal
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.signature.CertificateReference
@@ -16,7 +17,6 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.xades.ProfileSemanticFailure
 import kotlinxmlsigner.internal.xades.ProfileSemanticTree
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** Signed prerequisites and a separate unsigned observation from the same selected source. */
 // The verifier issues this result. Generated copy and component methods would widen its API.

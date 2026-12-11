@@ -1,8 +1,8 @@
 package kotlinxmlsigner.internal.c14n
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** Coalesces logical text across omitted source nodes and never exposes CDATA segmentation. */
 internal class CanonicalProjectionBuilder(

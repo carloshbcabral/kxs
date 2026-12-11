@@ -3,7 +3,7 @@ package kotlinxmlsigner
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import kotlinxmlsigner.internal.asic.AsicPackageVerification as RuntimeVerification
-import kotlinxmlsigner.internal.xml.snapshotList
+import kotlinxmlsigner.internal.collections.snapshotList
 
 /** Supported ASiC layout checks. XAdES level and trust assessment remain separate. */
 public enum class AsicVerificationMode {

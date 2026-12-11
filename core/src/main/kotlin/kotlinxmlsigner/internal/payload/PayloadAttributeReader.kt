@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.payload
 
-import java.util.Collections
 import kotlinxmlsigner.XmlCanonicalAttribute
 import kotlinxmlsigner.XmlCanonicalOrigin
 import kotlinxmlsigner.XmlExpandedName
@@ -21,18 +20,18 @@ internal class PayloadAttributeReader(
         isAncestorXmlContext: Boolean,
     ): List<XmlCanonicalAttribute> {
         work.step(values.size.toLong())
-        val result = ArrayList<XmlCanonicalAttribute>(values.size)
-        for (value in values) {
-            work.step()
-            if (isAncestorXmlContext) {
-                if (value.name.namespaceUri != SNAPSHOT_XML_URI) {
-                    rejectPayloadRead(XmlSignatureReceiptRejection.INVALID_TRACE)
+        return buildList(values.size) {
+            for (value in values) {
+                work.step()
+                if (isAncestorXmlContext) {
+                    if (value.name.namespaceUri != SNAPSHOT_XML_URI) {
+                        rejectPayloadRead(XmlSignatureReceiptRejection.INVALID_TRACE)
+                    }
+                    if (value.name.localName == "id") continue
                 }
-                if (value.name.localName == "id") continue
+                add(attribute(value))
             }
-            result.add(attribute(value))
         }
-        return Collections.unmodifiableList(result)
     }
 
     private fun attribute(value: CanonicalProjectedAttribute): XmlCanonicalAttribute {

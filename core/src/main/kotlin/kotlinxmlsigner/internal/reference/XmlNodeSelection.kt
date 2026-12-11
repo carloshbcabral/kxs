@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.reference
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotSet
 import kotlinxmlsigner.internal.xml.XmlAtomKey
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlNodeKey
@@ -63,14 +63,16 @@ private constructor(
             rejectReference(XmlReferenceRejection.SELECTION_LIMIT)
         }
         work.selectionVisits(members.pruned.size)
-        val removed = LinkedHashSet(members.pruned)
-        removed.add(root)
+        val removed = buildSet {
+            addAll(members.pruned)
+            add(root)
+        }
         return XmlNodeSelection(
                 snapshot = snapshot,
                 targetKey = targetKey,
                 referenceForm = referenceForm,
                 areCommentsEligible = areCommentsEligible,
-                members = members.copy(pruned = Collections.unmodifiableSet(removed)),
+                members = members.copy(pruned = removed),
             )
             .also { work.checkpoint() }
     }
@@ -172,9 +174,9 @@ private constructor(
                     areCommentsEligible = areCommentsEligible,
                     members =
                         XmlSelectionMembers(
-                            roots = Collections.unmodifiableSet(LinkedHashSet(roots)),
-                            included = Collections.unmodifiableSet(LinkedHashSet(included)),
-                            excluded = Collections.unmodifiableSet(LinkedHashSet(excluded)),
+                            roots = snapshotSet(roots),
+                            included = snapshotSet(included),
+                            excluded = snapshotSet(excluded),
                             pruned = emptySet(),
                         ),
                 )

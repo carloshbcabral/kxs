@@ -3,6 +3,7 @@ package kotlinxmlsigner.internal.asic
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.xml.XmlComment
@@ -14,7 +15,6 @@ import kotlinxmlsigner.internal.xml.XmlOctetInput
 import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlText
 import kotlinxmlsigner.internal.xml.children
-import kotlinxmlsigner.internal.xml.snapshotList
 
 private const val ASIC_NAMESPACE = "http://uri.etsi.org/02918/v1.2.1#"
 private const val DS_NAMESPACE = "http://www.w3.org/2000/09/xmldsig#"

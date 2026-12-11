@@ -1,7 +1,7 @@
 package kotlinxmlsigner
 
 import java.time.Instant
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotList
 
 /** Selected routing and identity fields read from the verified direct ebMS UserMessage. */
 public class XmlAs4UserMessageMetadata
@@ -37,7 +37,7 @@ internal constructor(
     public val role: String,
 ) {
     /** Ordered party identifiers. The application evaluates their relationship to the signer. */
-    public val partyIds: List<XmlAs4PartyId> = Collections.unmodifiableList(ArrayList(partyIds))
+    public val partyIds: List<XmlAs4PartyId> = snapshotList(partyIds)
 }
 
 /** An authenticated PartyId and optional type. */

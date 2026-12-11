@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotMap
 
 /** Outcome of checking one WS-Security SOAP message and admitting its covered parts. */
 public class XmlSoapSignatureVerification
@@ -12,8 +12,7 @@ internal constructor(
     headers: Map<XmlExpandedName, XmlProtectedPayload> = emptyMap(),
 ) {
     /** Exact protected header blocks keyed by their required expanded names. */
-    public val headers: Map<XmlExpandedName, XmlProtectedPayload> =
-        Collections.unmodifiableMap(LinkedHashMap(headers))
+    public val headers: Map<XmlExpandedName, XmlProtectedPayload> = snapshotMap(headers)
 
     /** Exact protected Body after every required part passed signature and coverage checks. */
     public val body: XmlProtectedPayload?

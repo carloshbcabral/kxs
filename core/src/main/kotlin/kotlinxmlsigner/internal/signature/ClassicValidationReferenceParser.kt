@@ -4,12 +4,12 @@ import java.math.BigInteger
 import java.time.OffsetDateTime
 import java.time.format.DateTimeParseException
 import javax.security.auth.x500.X500Principal
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xml.XmlComment
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlInstruction
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlText
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** Unauthenticated observations from the selected signature's unsigned properties. */
 internal data class ClassicValidationReferences(

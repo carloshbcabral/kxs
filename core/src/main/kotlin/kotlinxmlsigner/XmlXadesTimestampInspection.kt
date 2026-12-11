@@ -1,8 +1,8 @@
 package kotlinxmlsigner
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xades.DirectTimeInput
 import kotlinxmlsigner.internal.xades.XadesProfileInspectionResult
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /**
  * Findings from a single verified XML snapshot. Compare the signed conditions, required payload

@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.signatureinput
 
-import java.util.Collections
-
 /** Validates a bounded caller list before allocating and privately owning its copied storage. */
 internal fun <T> signatureInputCopy(
     values: List<T>,
@@ -20,12 +18,12 @@ internal fun <T> signatureInputCopy(
         validated++
     }
     require(validated == expectedSize) { "$inputName changed during construction." }
-    val result = ArrayList<T>(expectedSize)
-    for (value in values) {
-        require(result.size < maximumEntries) { copyLimitMessage }
-        validate(value)
-        result.add(value)
+    return buildList(expectedSize) {
+        for (value in values) {
+            require(size < maximumEntries) { copyLimitMessage }
+            validate(value)
+            add(value)
+        }
+        require(size == expectedSize) { "$inputName changed during construction." }
     }
-    require(result.size == expectedSize) { "$inputName changed during construction." }
-    return Collections.unmodifiableList(result)
 }

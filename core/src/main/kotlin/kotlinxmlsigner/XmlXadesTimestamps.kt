@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import kotlinxmlsigner.internal.xml.snapshotList
+import kotlinxmlsigner.internal.collections.snapshotList
 
 /** Inspection of all supported direct SignatureTimeStamp properties on one selected signature. */
 public sealed class XmlXadesTimestamps

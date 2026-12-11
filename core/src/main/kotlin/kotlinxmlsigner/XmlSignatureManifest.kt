@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotList
 
 /** Graph budgets in addition to the verifier's existing shared selection and byte budgets. */
 public class XmlSignatureManifestLimits(
@@ -60,7 +60,7 @@ internal constructor(
     public val failure: XmlSignatureFailure?,
 ) {
     /** The direct SignedInfo index followed by zero-based child-reference indices. */
-    public val path: List<Int> = Collections.unmodifiableList(ArrayList(path))
+    public val path: List<Int> = snapshotList(path)
 }
 
 /** A typed failure during declaration admission or child-reference preflight. */
@@ -73,7 +73,7 @@ internal constructor(
     public val failure: XmlSignatureFailure?,
 ) {
     /** The direct SignedInfo index followed by zero-based child-reference indices. */
-    public val path: List<Int> = Collections.unmodifiableList(ArrayList(path))
+    public val path: List<Int> = snapshotList(path)
 }
 
 /** Results of the explicit Manifest policy, distinct from direct signature integrity. */
@@ -86,6 +86,5 @@ internal constructor(
     public val issue: XmlSignatureManifestIssue?,
 ) {
     /** Attempted child digests in depth-first encounter order. */
-    public val references: List<XmlSignatureManifestReferenceResult> =
-        Collections.unmodifiableList(ArrayList(references))
+    public val references: List<XmlSignatureManifestReferenceResult> = snapshotList(references)
 }

@@ -1,11 +1,11 @@
 package kotlinxmlsigner.internal.c14n
 
 import java.util.IdentityHashMap
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshot
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /**
  * Matches actual output object identity, not equal text or a second inheritance/fixup algorithm.

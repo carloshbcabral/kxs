@@ -1,7 +1,7 @@
 package kotlinxmlsigner.internal.signature
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** Strict admitted-method grammar; KeyInfo never supplies a key or trust. */
 internal class SignatureShapeParser(

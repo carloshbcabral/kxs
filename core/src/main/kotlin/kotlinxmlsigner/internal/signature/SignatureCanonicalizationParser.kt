@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.signature
 
-import java.util.Collections
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** Reads only the admitted six algorithms and the Exclusive PrefixList parameter. */
@@ -36,17 +35,17 @@ internal class SignatureCanonicalizationParser(private val tree: SignatureTree) 
     }
 
     private fun prefixes(value: String): Set<String> {
-        val result = LinkedHashSet<String>()
-        var start = 0
-        for (index in value.indices) {
-            tree.work.selectionVisit()
-            if (isSignatureWhitespace(value[index])) {
-                addPrefix(value.substring(startIndex = start, endIndex = index), result)
-                start = index + 1
+        return buildSet {
+            var start = 0
+            for (index in value.indices) {
+                tree.work.selectionVisit()
+                if (isSignatureWhitespace(value[index])) {
+                    addPrefix(value.substring(startIndex = start, endIndex = index), this)
+                    start = index + 1
+                }
             }
+            addPrefix(value.substring(start), this)
         }
-        addPrefix(value.substring(start), result)
-        return Collections.unmodifiableSet(result)
     }
 
     private fun addPrefix(value: String, result: MutableSet<String>): Unit {

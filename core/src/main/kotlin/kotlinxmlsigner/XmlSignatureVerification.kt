@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.signature.SignatureTimestampMaterial
 import kotlinxmlsigner.internal.signature.TimestampValidationDataMaterial
 
@@ -39,8 +39,7 @@ internal constructor(
     public val manifest: XmlSignatureManifestVerification? = details.manifest
 
     /** Owned unmodifiable direct-Reference results, in their original SignedInfo order. */
-    public val references: List<XmlSignatureReferenceResult> =
-        Collections.unmodifiableList(ArrayList(references))
+    public val references: List<XmlSignatureReferenceResult> = snapshotList(references)
 
     init {
         require(payload == null || hasAdmissionStates()) {
@@ -151,10 +150,9 @@ internal constructor(
      * A read-only list in document order. Empty results include documents without timestamps and
      * results where payload admission failed. Check [verification] for the operation outcome.
      */
-    public val timestampInputs: List<XmlSignatureTimestampInput> =
-        Collections.unmodifiableList(ArrayList(timestampInputs))
+    public val timestampInputs: List<XmlSignatureTimestampInput> = snapshotList(timestampInputs)
 
     /** Direct AnyValidationData containers in document order from the opt-in evidence operation. */
     public val signatureValidationData: List<XmlSignatureValidationData> =
-        Collections.unmodifiableList(ArrayList(signatureValidationData))
+        snapshotList(signatureValidationData)
 }

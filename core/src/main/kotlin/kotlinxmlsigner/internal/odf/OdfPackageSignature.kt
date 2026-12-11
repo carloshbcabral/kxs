@@ -2,10 +2,10 @@ package kotlinxmlsigner.internal.odf
 
 import java.security.MessageDigest
 import java.security.PublicKey
-import java.util.Collections
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
@@ -28,7 +28,7 @@ internal sealed interface OdfPackageSignatureResult {
      * Complete required package membership, with the actual authenticated representation per file.
      */
     class Authenticated(covered: List<OdfAuthenticatedMember>) : OdfPackageSignatureResult {
-        val covered: List<OdfAuthenticatedMember> = Collections.unmodifiableList(ArrayList(covered))
+        val covered: List<OdfAuthenticatedMember> = snapshotList(covered)
     }
 
     enum class Rejected : OdfPackageSignatureResult {

@@ -1,6 +1,7 @@
 package kotlinxmlsigner.internal.c14n
 
 import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlComment
@@ -11,7 +12,6 @@ import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNode
 import kotlinxmlsigner.internal.xml.XmlText
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /**
  * Library-owned output observer for one requested payload, with no consumer callback or reparse.

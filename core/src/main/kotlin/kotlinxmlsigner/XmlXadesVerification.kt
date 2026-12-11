@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import kotlinxmlsigner.internal.xml.snapshotList
+import kotlinxmlsigner.internal.collections.snapshotList
 
 /** The profile explicitly selected by the caller. */
 public enum class XmlXadesProfile {

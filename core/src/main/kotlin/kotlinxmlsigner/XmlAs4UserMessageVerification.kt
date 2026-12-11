@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotList
 
 /** Result of verifying an ebMS UserMessage in the bounded SOAP 1.2 envelope profile. */
 public sealed interface XmlAs4UserMessageVerification {
@@ -23,8 +23,7 @@ public sealed interface XmlAs4UserMessageVerification {
         requirements: List<XmlAs4PayloadRequirement>,
     ) : XmlAs4UserMessageVerification {
         /** References in declaration order. The operation has not resolved related resources. */
-        public val requirements: List<XmlAs4PayloadRequirement> =
-            Collections.unmodifiableList(ArrayList(requirements))
+        public val requirements: List<XmlAs4PayloadRequirement> = snapshotList(requirements)
     }
 
     /** Closed failure categories. A rejection carries no payload or metadata. */

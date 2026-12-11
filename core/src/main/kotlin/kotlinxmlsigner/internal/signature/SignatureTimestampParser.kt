@@ -1,8 +1,8 @@
 package kotlinxmlsigner.internal.signature
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 internal const val MAXIMUM_TIMESTAMP_PROPERTIES: Int = 8
 

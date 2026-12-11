@@ -4,6 +4,7 @@ import java.security.PublicKey
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
@@ -19,7 +20,6 @@ import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshot
-import kotlinxmlsigner.internal.xml.snapshotList
 
 internal data class AsicVerificationLimits(
     val maxAuthenticatedBytes: Long = 67_108_864L,

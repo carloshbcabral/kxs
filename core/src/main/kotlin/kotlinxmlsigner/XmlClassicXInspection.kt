@@ -1,7 +1,7 @@
 package kotlinxmlsigner
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.signature.SignatureCanonicalization
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** The implicit, same-parent timestamp input selected on a Classic X signature. */
 @Suppress("LibraryEntitiesShouldNotBePublic")

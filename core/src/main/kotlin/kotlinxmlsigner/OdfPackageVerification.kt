@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.util.Collections
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.odf.OdfPackageSnapshot
 
 /** The outcome of package admission followed by whole-document signature verification. */
@@ -14,7 +14,7 @@ public sealed interface OdfPackageVerification {
             get() = snapshot.mediaType
 
         /** The exact case-sensitive ZIP names and the representation verified for each. */
-        public val members: List<Member> = Collections.unmodifiableList(ArrayList(members))
+        public val members: List<Member> = snapshotList(members)
 
         private val exactNames =
             members.filter { it.canonicalizationUri == null }.map { it.name }.toSet()

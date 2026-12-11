@@ -1,6 +1,7 @@
 package kotlinxmlsigner.internal.asic
 
 import java.security.MessageDigest
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureCrypto
@@ -9,7 +10,6 @@ import kotlinxmlsigner.internal.signature.SignatureReference
 import kotlinxmlsigner.internal.signature.SignatureReferenceValidator
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 internal data class AsicArchivePolicy(val container: AsicPackageSnapshot, val isBaseline: Boolean)
 

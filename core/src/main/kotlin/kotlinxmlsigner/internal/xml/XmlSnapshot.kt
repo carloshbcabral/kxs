@@ -1,14 +1,10 @@
 package kotlinxmlsigner.internal.xml
 
-import java.util.Collections
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.rejectReference
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
-
-internal fun <T> snapshotList(values: Collection<T>): List<T> =
-    Collections.unmodifiableList(ArrayList(values))
 
 /** One immutable normalized source, with identities independent of serialization views. */
 internal class XmlSnapshot

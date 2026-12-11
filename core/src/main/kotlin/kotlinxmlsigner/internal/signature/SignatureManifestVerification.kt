@@ -3,10 +3,10 @@ package kotlinxmlsigner.internal.signature
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlSignatureManifestLimits
 import kotlinxmlsigner.XmlSignatureManifestRejection
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceForm
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.snapshotList
 
 internal data class SignatureManifestReferenceCheck(
     val path: List<Int>,

@@ -3,9 +3,9 @@ package kotlinxmlsigner
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.xades.attachment.ArchiveAppendOperation
-import kotlinxmlsigner.internal.xml.snapshotList
 
 private const val MAXIMUM_ARCHIVE_ID_LENGTH = 64
 private const val MAXIMUM_ARCHIVE_TOKEN_BYTES = 65_536

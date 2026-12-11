@@ -1,7 +1,7 @@
 package kotlinxmlsigner
 
+import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.signature.SignatureTimestampMaterial
-import kotlinxmlsigner.internal.xml.snapshotList
 
 /** Archive and preceding X-L observations on one admitted signature snapshot. */
 @Suppress("LibraryEntitiesShouldNotBePublic", "UseDataClass")
