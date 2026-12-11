@@ -3,7 +3,6 @@ package kotlinxmlsigner.internal.xml
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
-import kotlinxmlsigner.internal.c14n.CanonicalNamespaces
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 
 /**
@@ -166,13 +165,13 @@ internal object XmlSnapshotNormalization {
                     XmlNames.requireNcName(namespace.prefix, work.checkpoint)
                 }
             }
-            val context = CanonicalNamespaces.context(element.namespaces, parent, work.checkpoint)
+            val context = XmlNamespaceBindings.context(element.namespaces, parent, work.checkpoint)
             XmlNames.requireNcName(element.name.localName, work.checkpoint)
             if (element.name.prefix.isNotEmpty()) {
                 XmlNames.requireNcName(element.name.prefix, work.checkpoint)
             }
-            CanonicalNamespaces.validateBinding(element.name, context, isAttribute = false)
-            CanonicalNamespaces.validateAttributes(element.attributes, context, work.checkpoint)
+            XmlNamespaceBindings.validateBinding(element.name, context, isAttribute = false)
+            XmlNamespaceBindings.validateAttributes(element.attributes, context, work.checkpoint)
             for (attribute in element.attributes) {
                 XmlNames.requireNcName(attribute.name.localName, work.checkpoint)
                 if (attribute.name.prefix.isNotEmpty()) {

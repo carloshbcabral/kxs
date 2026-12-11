@@ -1,10 +1,15 @@
-package kotlinxmlsigner.internal.xml
+package kotlinxmlsigner.internal.c14n
 
 import kotlinxmlsigner.CanonicalXmlVersion
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
-import kotlinxmlsigner.internal.c14n.CanonicalNamespaces
-import kotlinxmlsigner.internal.c14n.CanonicalXmlBase
+import kotlinxmlsigner.internal.xml.XmlAttribute
+import kotlinxmlsigner.internal.xml.XmlDocument
+import kotlinxmlsigner.internal.xml.XmlElement
+import kotlinxmlsigner.internal.xml.XmlName
+import kotlinxmlsigner.internal.xml.XmlNamespace
+import kotlinxmlsigner.internal.xml.XmlNamespaceBindings
+import kotlinxmlsigner.internal.xml.XmlNode
 import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
 
 /**
@@ -43,7 +48,7 @@ internal object XmlSubtree {
         val omittedBases = ArrayList<String>()
         for (ordinal in path) {
             checkpoint()
-            namespaces = CanonicalNamespaces.context(element.namespaces, namespaces, checkpoint)
+            namespaces = XmlNamespaceBindings.context(element.namespaces, namespaces, checkpoint)
             inherited = inherit(element.attributes, inherited, checkpoint)
             if (!isExclusive && version == CanonicalXmlVersion.XML_1_1) {
                 element.attributes.forEach { attribute ->
@@ -53,7 +58,7 @@ internal object XmlSubtree {
             }
             element = child(element.children, ordinal, work)
         }
-        val context = CanonicalNamespaces.context(element.namespaces, namespaces, checkpoint)
+        val context = XmlNamespaceBindings.context(element.namespaces, namespaces, checkpoint)
         val attributes =
             if (isExclusive) {
                 element.attributes

@@ -3,7 +3,6 @@ package kotlinxmlsigner.internal.signatureapi
 import java.util.IdentityHashMap
 import kotlinxmlsigner.XmlPayloadCoverageRejection
 import kotlinxmlsigner.XmlProcessingException
-import kotlinxmlsigner.internal.c14n.CanonicalNamespaces
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedComment
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedElement
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedInstruction
@@ -13,6 +12,7 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectedXmlContext
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlName
+import kotlinxmlsigner.internal.xml.XmlNamespaceBindings
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
@@ -86,7 +86,7 @@ internal class AdmissionProjectionGuard(
     private fun name(value: XmlName, namespaces: Map<String, String>, isAttribute: Boolean): Unit {
         work.selectionVisit()
         try {
-            CanonicalNamespaces.validateBinding(value, namespaces, isAttribute)
+            XmlNamespaceBindings.validateBinding(value, namespaces, isAttribute)
         } catch (_: XmlProcessingException) {
             rejectPayloadCoverage(XmlPayloadCoverageRejection.CONTEXT_NOT_PROVEN)
         }

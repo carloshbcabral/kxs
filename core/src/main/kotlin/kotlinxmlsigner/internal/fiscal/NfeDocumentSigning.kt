@@ -8,13 +8,13 @@ import java.security.interfaces.RSAPublicKey
 import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.c14n.CanonicalDocumentWriter
+import kotlinxmlsigner.internal.c14n.XmlSubtree
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.xml.SecureXmlReader
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlSubtree
 
 internal enum class NfeGenerationRejection {
     CERTIFICATE_FORMAT,

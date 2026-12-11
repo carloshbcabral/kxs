@@ -10,10 +10,10 @@ import kotlinxmlsigner.internal.c14n.CanonicalNamespaceOutput
 import kotlinxmlsigner.internal.c14n.CanonicalOutputLimitExceeded
 import kotlinxmlsigner.internal.c14n.InvalidUnicodeSequence
 import kotlinxmlsigner.internal.c14n.InvalidXmlCharacter
+import kotlinxmlsigner.internal.c14n.XmlSubtree
 import kotlinxmlsigner.internal.xml.SecureXmlReader
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlOctetInput
-import kotlinxmlsigner.internal.xml.XmlSubtree
 import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 

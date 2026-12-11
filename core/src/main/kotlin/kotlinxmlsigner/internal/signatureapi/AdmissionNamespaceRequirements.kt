@@ -5,12 +5,12 @@ import kotlinxmlsigner.XmlPayloadRequirement
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRequiredNamespaceBinding
 import kotlinxmlsigner.XmlSignatureReceiptLimits
-import kotlinxmlsigner.internal.c14n.CanonicalNamespaces
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.xml.XmlNames
 import kotlinxmlsigner.internal.xml.XmlNamespace
+import kotlinxmlsigner.internal.xml.XmlNamespaceBindings
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshot
 
@@ -58,7 +58,7 @@ internal class AdmissionNamespaceRequirements(
             }
             // Reuse the existing namespace syntax/reserved-binding validator; no URI is resolved.
             val checked =
-                CanonicalNamespaces.context(
+                XmlNamespaceBindings.context(
                     declarations =
                         listOf(
                             XmlNamespace(

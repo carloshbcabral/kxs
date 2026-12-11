@@ -7,6 +7,7 @@ import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlInstruction
 import kotlinxmlsigner.internal.xml.XmlName
+import kotlinxmlsigner.internal.xml.XmlNamespaceBindings
 import kotlinxmlsigner.internal.xml.XmlNode
 import kotlinxmlsigner.internal.xml.XmlText
 import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
@@ -151,9 +152,9 @@ internal object CanonicalDocumentWriter {
         inclusivePrefixes: Set<String>?,
     ): Frame {
         val namespaces =
-            CanonicalNamespaces.context(element.namespaces, parent.namespaces, checkpoint)
-        CanonicalNamespaces.validateBinding(element.name, namespaces, isAttribute = false)
-        CanonicalNamespaces.validateAttributes(element.attributes, namespaces, checkpoint)
+            XmlNamespaceBindings.context(element.namespaces, parent.namespaces, checkpoint)
+        XmlNamespaceBindings.validateBinding(element.name, namespaces, isAttribute = false)
+        XmlNamespaceBindings.validateAttributes(element.attributes, namespaces, checkpoint)
         val declarations =
             CanonicalNamespaceOutput.select(
                 element = element,
