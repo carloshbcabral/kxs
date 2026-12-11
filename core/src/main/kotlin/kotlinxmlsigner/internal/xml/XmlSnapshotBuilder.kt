@@ -4,7 +4,11 @@ import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
 
 /** Iterative preorder source index; subtree intervals include all retained descendant nodes. */
 internal object XmlSnapshotBuilder {
-    fun index(document: XmlDocument, owner: Any, work: XmlTraversalWork): List<XmlSnapshotNode> {
+    fun index(
+        document: XmlDocument,
+        owner: XmlSnapshotOwner,
+        work: XmlTraversalWork,
+    ): List<XmlSnapshotNode> {
         val checkpoint = work.checkpoint
         val frameBudget = work.frame
         val documentKey = XmlNodeKey.create(owner, ordinal = 0, kind = XmlSnapshotNodeKind.DOCUMENT)

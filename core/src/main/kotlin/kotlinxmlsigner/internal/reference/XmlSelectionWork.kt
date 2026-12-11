@@ -2,6 +2,7 @@ package kotlinxmlsigner.internal.reference
 
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
+import kotlinxmlsigner.internal.xml.XmlNamespaceWork
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshotWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
@@ -11,7 +12,7 @@ internal class XmlSelectionWork(
     override val limits: XmlReferenceLimits,
     override val checkpoint: () -> Unit,
     override val frame: XmlWorkFrame?,
-) : XmlSnapshotWork {
+) : XmlSnapshotWork, XmlNamespaceWork {
     private var namespaceVisits: Int = 0
     private var selectionVisits: Int = 0
     private val contexts: MutableMap<XmlNodeKey, Map<String, String>> = HashMap()
@@ -84,9 +85,9 @@ internal class XmlSelectionWork(
         selectionVisits += count
     }
 
-    fun context(key: XmlNodeKey): Map<String, String>? = contexts[key]
+    override fun context(key: XmlNodeKey): Map<String, String>? = contexts[key]
 
-    fun retainContext(key: XmlNodeKey, value: Map<String, String>) {
+    override fun retainContext(key: XmlNodeKey, value: Map<String, String>) {
         selectionVisit()
         contexts[key] = value
     }

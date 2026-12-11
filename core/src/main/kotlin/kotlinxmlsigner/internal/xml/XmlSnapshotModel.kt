@@ -12,14 +12,17 @@ internal sealed interface XmlAtomKey
 
 private const val SNAPSHOT_KEY_HASH_MULTIPLIER: Int = 31
 
+/** A final identity token with no caller-controlled equality or hashing. */
+internal class XmlSnapshotOwner
+
 /** Opaque ownership is never exported; equal ordinals from different parses are distinct. */
 internal class XmlNodeKey
 private constructor(
-    private val owner: Any,
+    private val owner: XmlSnapshotOwner,
     val ordinal: Int,
     val kind: XmlSnapshotNodeKind,
 ) : XmlAtomKey {
-    fun belongsTo(candidate: Any): Boolean = owner === candidate
+    fun belongsTo(candidate: XmlSnapshotOwner): Boolean = owner === candidate
 
     override fun equals(other: Any?): Boolean =
         other is XmlNodeKey &&
@@ -28,11 +31,11 @@ private constructor(
             kind == other.kind
 
     override fun hashCode(): Int =
-        (System.identityHashCode(owner) * SNAPSHOT_KEY_HASH_MULTIPLIER + ordinal) *
-            SNAPSHOT_KEY_HASH_MULTIPLIER + kind.hashCode()
+        (owner.hashCode() * SNAPSHOT_KEY_HASH_MULTIPLIER + ordinal) * SNAPSHOT_KEY_HASH_MULTIPLIER +
+            kind.hashCode()
 
     companion object {
-        fun create(owner: Any, ordinal: Int, kind: XmlSnapshotNodeKind): XmlNodeKey =
+        fun create(owner: XmlSnapshotOwner, ordinal: Int, kind: XmlSnapshotNodeKind): XmlNodeKey =
             XmlNodeKey(owner, ordinal, kind)
     }
 }

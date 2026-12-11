@@ -7,16 +7,12 @@ import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 
 /** Operation-local counters for snapshot construction. */
-internal interface XmlSnapshotWork {
+internal interface XmlSnapshotWork : XmlVisitWork {
     val limits: XmlIdConstraints
     val checkpoint: () -> Unit
     val frame: XmlWorkFrame?
 
     fun wireCheckpoint()
-
-    fun namespaceVisits(count: Int = 1)
-
-    fun selectionVisit()
 
     fun acceptedIdClaim()
 }
@@ -28,7 +24,7 @@ private constructor(
     work: XmlSnapshotWork,
     registry: XmlIdRegistry,
 ) {
-    private val owner = Any()
+    private val owner = XmlSnapshotOwner()
     private val records =
         XmlSnapshotBuilder.index(
             document,
