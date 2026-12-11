@@ -11,10 +11,13 @@ internal enum class XmlIdValuePolicy {
 internal interface XmlIdConstraints {
     val maxIdValueUtf8Bytes: Int
     val maxIdClaims: Int
+    val maxRegistryEntries: Int
 
     fun rejectIdLimit(): Nothing
 
     fun rejectInvalidId(): Nothing
+
+    fun rejectInvalidIdPolicy(): Nothing
 
     fun rejectDuplicateId(): Nothing
 }
@@ -30,7 +33,7 @@ private constructor(
     companion object {
         fun build(
             records: List<XmlSnapshotNode>,
-            recognizes: (XmlName) -> Boolean,
+            registry: XmlIdRegistry,
             work: XmlSnapshotWork,
         ): XmlIdIndex {
             val limits = work.limits
@@ -45,7 +48,7 @@ private constructor(
                 if (element !is XmlElement) continue
                 for (attribute in element.attributes) {
                     checkpoint()
-                    if (!recognizes(attribute.name)) continue
+                    if (registry.valuePolicy(attribute.name) == null) continue
                     if (claims >= limits.maxIdClaims) {
                         limits.rejectIdLimit()
                     }

@@ -1,5 +1,7 @@
 package kotlinxmlsigner.internal.reference
 
+import kotlinxmlsigner.XmlProcessingException
+import kotlinxmlsigner.XmlRejection
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshotWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
@@ -46,7 +48,21 @@ internal class XmlSelectionWork(
         selectionVisit()
     }
 
-    fun namespaceVisits(count: Int = 1) {
+    override fun wireCheckpoint() {
+        try {
+            checkpoint()
+        } catch (failure: XmlReferenceException) {
+            val reason =
+                if (failure.reason == XmlReferenceRejection.REFERENCE_LIMIT) {
+                    XmlRejection.INPUT_LIMIT
+                } else {
+                    XmlRejection.INVALID_CHARACTER
+                }
+            throw XmlProcessingException(reason)
+        }
+    }
+
+    override fun namespaceVisits(count: Int) {
         checkpoint()
         require(count >= 0) { "Namespace work must be non-negative." }
         if (count > limits.maxNamespaceVisits - namespaceVisits) {

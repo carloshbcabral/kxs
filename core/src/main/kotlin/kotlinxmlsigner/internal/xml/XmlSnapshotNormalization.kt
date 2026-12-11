@@ -3,9 +3,6 @@ package kotlinxmlsigner.internal.xml
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
-import kotlinxmlsigner.internal.reference.XmlReferenceException
-import kotlinxmlsigner.internal.reference.XmlReferenceRejection
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
 
 /**
  * Makes an owned infoset before identities exist; existing String canonicalization is unchanged.
@@ -13,15 +10,15 @@ import kotlinxmlsigner.internal.reference.XmlSelectionWork
 internal object XmlSnapshotNormalization {
     fun copy(
         document: XmlDocument,
-        policy: XmlIdPolicy,
+        registry: XmlIdRegistry,
         limits: XmlLimits,
-        work: XmlSelectionWork,
-    ): XmlDocument = Builder(policy, limits, work).copy(document)
+        work: XmlSnapshotWork,
+    ): XmlDocument = Builder(registry, limits, work).copy(document)
 
     private class Builder(
-        private val policy: XmlIdPolicy,
+        private val registry: XmlIdRegistry,
         private val limits: XmlLimits,
-        private val work: XmlSelectionWork,
+        private val work: XmlSnapshotWork,
     ) {
         private val workFrame = work.frame
         private val frames = ArrayDeque<Frame>()
@@ -53,7 +50,7 @@ internal object XmlSnapshotNormalization {
             val frame = frames.removeLast()
             frame.flush()
             workFrame?.normalizedChildren(frame.children.size)
-            val original = frame.element ?: return XmlDocument(snapshotList(frame.children))
+            val original = frame.element ?: return XmlDocument(frame.ownedChildren())
             frames
                 .last()
                 .children
@@ -62,7 +59,7 @@ internal object XmlSnapshotNormalization {
                         name = original.name,
                         namespaces = original.namespaces,
                         attributes = attributes(original),
-                        children = snapshotList(frame.children),
+                        children = frame.ownedChildren(),
                     ),
                 )
             return null
@@ -132,26 +129,28 @@ internal object XmlSnapshotNormalization {
         }
 
         private fun ownElement(element: XmlElement): XmlElement {
-            val attributes = ArrayList<XmlAttribute>()
-            for (attribute in element.attributes) {
-                work.selectionVisit()
-                if (attributes.size >= limits.maxAttributesPerElement) {
-                    throw XmlProcessingException(XmlRejection.ATTRIBUTE_LIMIT)
+            val attributes = buildList {
+                for (attribute in element.attributes) {
+                    work.selectionVisit()
+                    if (size >= limits.maxAttributesPerElement) {
+                        throw XmlProcessingException(XmlRejection.ATTRIBUTE_LIMIT)
+                    }
+                    add(XmlAttribute(attribute.name, attribute.value))
                 }
-                attributes.add(XmlAttribute(attribute.name, attribute.value))
             }
-            val namespaces = ArrayList<XmlNamespace>()
-            for (namespace in element.namespaces) {
-                work.namespaceVisits()
-                if (namespaces.size >= limits.maxNamespacesPerElement) {
-                    throw XmlProcessingException(XmlRejection.NAMESPACE_LIMIT)
+            val namespaces = buildList {
+                for (namespace in element.namespaces) {
+                    work.namespaceVisits()
+                    if (size >= limits.maxNamespacesPerElement) {
+                        throw XmlProcessingException(XmlRejection.NAMESPACE_LIMIT)
+                    }
+                    add(XmlNamespace(prefix = namespace.prefix, uri = namespace.uri))
                 }
-                namespaces.add(XmlNamespace(prefix = namespace.prefix, uri = namespace.uri))
             }
             return XmlElement(
                 name = element.name,
-                namespaces = snapshotList(namespaces),
-                attributes = snapshotList(attributes),
+                namespaces = namespaces,
+                attributes = attributes,
                 children = element.children,
             )
         }
@@ -184,10 +183,10 @@ internal object XmlSnapshotNormalization {
         }
 
         private fun attributes(element: XmlElement): List<XmlAttribute> =
-            snapshotList(
-                element.attributes.map { attribute ->
+            buildList(element.attributes.size) {
+                for (attribute in element.attributes) {
                     work.checkpoint()
-                    val rule = policy.valuePolicy(attribute.name)
+                    val rule = registry.valuePolicy(attribute.name)
                     val value =
                         if (rule == null) {
                             attribute.value
@@ -199,9 +198,9 @@ internal object XmlSnapshotNormalization {
                                 checkpoint = work.checkpoint,
                             )
                         }
-                    XmlAttribute(attribute.name, value)
-                },
-            )
+                    add(XmlAttribute(attribute.name, value))
+                }
+            }
 
         private fun documentText(value: String) {
             if (!value.all { it in " \t\r\n" }) {
@@ -218,25 +217,13 @@ internal object XmlSnapshotNormalization {
         val children: MutableList<XmlNode> = ArrayList()
         val text: StringBuilder = StringBuilder()
 
+        fun ownedChildren(): List<XmlNode> = buildList(children.size) { addAll(children) }
+
         fun flush() {
             if (text.isNotEmpty()) {
                 children.add(XmlText(text.toString()))
                 text.clear()
             }
         }
-    }
-}
-
-private fun XmlSelectionWork.wireCheckpoint() {
-    try {
-        checkpoint()
-    } catch (failure: XmlReferenceException) {
-        val reason =
-            if (failure.reason == XmlReferenceRejection.REFERENCE_LIMIT) {
-                XmlRejection.INPUT_LIMIT
-            } else {
-                XmlRejection.INVALID_CHARACTER
-            }
-        throw XmlProcessingException(reason)
     }
 }

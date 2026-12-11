@@ -11,7 +11,7 @@ internal data class XmlReferenceLimits(
     val maxSelectionAtoms: Int = 100_000,
     val maxSelectionVisits: Int = 4_000_000,
     val maxNamespaceVisits: Int = 1_000_000,
-    val maxRegistryEntries: Int = 128,
+    override val maxRegistryEntries: Int = 128,
 ) : XmlIdConstraints {
     init {
         require(maxUriUtf8Bytes >= 0) { "maxUriUtf8Bytes must be non-negative." }
@@ -26,6 +26,9 @@ internal data class XmlReferenceLimits(
     override fun rejectIdLimit(): Nothing = rejectReference(XmlReferenceRejection.ID_LIMIT)
 
     override fun rejectInvalidId(): Nothing = rejectReference(XmlReferenceRejection.INVALID_ID)
+
+    override fun rejectInvalidIdPolicy(): Nothing =
+        rejectReference(XmlReferenceRejection.INVALID_ID_POLICY)
 
     override fun rejectDuplicateId(): Nothing = rejectReference(XmlReferenceRejection.DUPLICATE_ID)
 }

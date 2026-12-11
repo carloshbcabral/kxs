@@ -2,8 +2,6 @@ package kotlinxmlsigner.internal.xml
 
 import java.util.Collections
 import kotlinxmlsigner.XmlLimits
-import kotlinxmlsigner.XmlProcessingException
-import kotlinxmlsigner.XmlRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.rejectReference
@@ -181,19 +179,13 @@ private constructor(
             limits: XmlLimits = XmlLimits(),
             work: XmlSelectionWork,
         ): XmlSnapshot {
-            work.checkpoint()
-            val normalized =
-                XmlSnapshotNormalization.copy(
+            val source =
+                XmlSnapshotSource.create(
                     document = document,
-                    policy = idPolicy,
+                    registry = idPolicy.registry,
                     limits = limits,
                     work = work,
                 )
-            if (normalized.children.count { it is XmlElement } != 1) {
-                throw XmlProcessingException(XmlRejection.MALFORMED_XML)
-            }
-            val source =
-                XmlSnapshotSource(normalized, work) { name -> idPolicy.valuePolicy(name) != null }
             return XmlSnapshot(source, work.frame).also {
                 work.checkpoint()
             }
