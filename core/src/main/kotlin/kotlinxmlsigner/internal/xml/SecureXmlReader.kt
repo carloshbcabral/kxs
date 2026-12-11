@@ -49,8 +49,8 @@ internal object SecureXmlReader {
             )
         val builder = XmlDocumentBuilder(limits, checkpoint, frame)
         var hasCheckedEncoding = encodingCheck == null
-        return xmlStreaming.newGenericReader(prepared, expandEntities = false).use { reader ->
-            val cursor = ElementCursor(reader)
+        return ElementCursor(prepared).use { cursor ->
+            val reader = cursor.reader
             while (reader.hasNext()) {
                 checkpoint()
                 val event = next(reader)
@@ -117,7 +117,10 @@ internal object SecureXmlReader {
         }
     }
 
-    private class ElementCursor(private val reader: XmlReader) : XmlElementCursor<Namespace> {
+    // xmlutil's own Closeable does not extend Kotlin AutoCloseable on every target.
+    private class ElementCursor(prepared: String) : XmlElementCursor<Namespace>, AutoCloseable {
+        val reader: XmlReader = xmlStreaming.newGenericReader(prepared, expandEntities = false)
+
         override val namespaceDecls: List<Namespace>
             get() = reader.namespaceDecls
 
@@ -132,6 +135,8 @@ internal object SecureXmlReader {
 
         override val prefix: String
             get() = reader.prefix
+
+        override fun close() = reader.close()
 
         override fun declarationPrefix(source: Namespace): String = source.prefix
 
