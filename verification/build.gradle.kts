@@ -46,13 +46,14 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-// Compile both dependency boundaries without Core, friend paths or signature code.
-// These checks produce no consumer artifacts and never supply classes to behavior tests.
+// Compile the model, parser and references separately from Core and signature code.
+// These checks supply no classes to the packaged Android consumer tests.
+val xmlModel = sourceSets.create("xmlModel")
 val xmlFoundation = sourceSets.create("xmlFoundation")
 val xmlReferences = sourceSets.create("xmlReferences")
 val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
 
-for (layer in listOf(xmlFoundation, xmlReferences)) {
+for (layer in listOf(xmlModel, xmlFoundation, xmlReferences)) {
     kotlin.sourceSets.named(layer.name) {
         kotlin.setSrcDirs(listOf(xmlSourceRoot))
         kotlin.include(
@@ -62,12 +63,19 @@ for (layer in listOf(xmlFoundation, xmlReferences)) {
             "internal/xml/**/*.kt",
             "internal/xmlwork/**/*.kt",
         )
+        if (layer == xmlModel) {
+            kotlin.exclude("internal/xml/SecureXmlReader.kt", "internal/xml/XmlOctetInput.kt")
+            kotlin.srcDir("src/xmlModel/kotlin")
+            kotlin.include("kotlinxmlsigner/internal/xml/XmlDocumentBuilderContract.kt")
+        }
         if (layer == xmlReferences) {
             kotlin.include("internal/collections/**/*.kt", "internal/reference/**/*.kt")
         }
     }
     dependencies {
-        add(layer.implementationConfigurationName, project(":xmlutil-core-jvm"))
+        if (layer != xmlModel) {
+            add(layer.implementationConfigurationName, project(":xmlutil-core-jvm"))
+        }
         add(layer.implementationConfigurationName, libs.coroutines.core)
     }
 }
@@ -92,6 +100,19 @@ val checkNamespaceUris =
         mainClass.set("kotlinxmlsigner.internal.xml.NamespaceUriContractKt")
     }
 
+val checkXmlModel =
+    tasks.register<JavaExec>("checkXmlModel") {
+        group = "verification"
+        description = "Build XML documents from borrowed element data without the parser."
+        classpath = xmlModel.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.internal.xml.XmlDocumentBuilderContractKt")
+        doFirst {
+            check(classpath.files.none { it.name.startsWith("xmlutil-") }) {
+                "The XML model must compile and run without xmlutil."
+            }
+        }
+    }
+
 val checkXmlFoundation =
     tasks.register("checkXmlFoundation") {
         group = "verification"
@@ -106,6 +127,8 @@ val checkXmlFoundation =
             for (name in
                 listOf(
                     "SecureXmlReader",
+                    "XmlDocumentBuilder",
+                    "XmlElementCursor",
                     "XmlIdIndex",
                     "XmlIdRegistry",
                     "XmlNamespaceAddressKt",
@@ -151,7 +174,9 @@ val checkXmlReferences =
         }
     }
 
-tasks.named("check") { dependsOn(checkXmlFoundation, checkXmlReferences, checkNamespaceUris) }
+tasks.named("check") {
+    dependsOn(checkXmlModel, checkXmlFoundation, checkXmlReferences, checkNamespaceUris)
+}
 
 // Development callers consume the actual Android artifact rather than core source copies.
 val exportPackagedInputs = ":core:exportVerificationArtifacts"
@@ -3857,8 +3882,10 @@ val unpackPackagedProduct =
     }
 
 tasks.withType<JavaExec>().configureEach {
-    // The isolated namespace contract has no packaged callers or Android classpath.
-    if (name != checkNamespaceUris.name) dependsOn(compilePackagedCallers)
+    // Neither isolated XML contract uses packaged callers or the Android classpath.
+    if (name != checkNamespaceUris.name && name != checkXmlModel.name) {
+        dependsOn(compilePackagedCallers)
+    }
 }
 
 tasks.named("runtimeCoverageReport") { dependsOn(unpackPackagedProduct) }
