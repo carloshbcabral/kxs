@@ -1,6 +1,5 @@
 package kotlinxmlsigner.verification
 
-import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -9,6 +8,7 @@ import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
 
+private const val ORDERING_CASES = 8
 private const val BMP = "\uF900"
 private const val SUPPLEMENTARY = "\uD800\uDC00"
 
@@ -48,23 +48,20 @@ private suspend fun verifyOutput(
 }
 
 private suspend fun verifyCancellation(render: suspend () -> ByteArray) = coroutineScope {
-    var propagated = false
-    launch {
+    var hasEntered = false
+    val job = launch {
         cancel()
-        try {
-            render()
-            error("A cancelled operation returned a document.")
-        } catch (_: CancellationException) {
-            propagated = true
-        }
+        hasEntered = true
+        render()
+        error("A cancelled operation returned a document.")
     }
-        .join()
-    check(propagated)
+    job.join()
+    check(hasEntered && job.isCancelled)
 }
 
 internal suspend fun checkCanonicalOrdering() {
     val vectors = orderingVectors()
-    check(vectors.size == 8)
+    check(vectors.size == ORDERING_CASES)
     for ((input, output) in vectors) {
         val expected = output.encodeToByteArray()
         val encoded = input.encodeToByteArray()
@@ -77,7 +74,7 @@ internal suspend fun checkCanonicalOrdering() {
     verifyCancellation { canonicalizer.canonicalizeDocument(xml.encodeToByteArray()) }
 }
 
+/** Runs the standalone canonical XML ordering contract. */
 public suspend fun main() {
     checkCanonicalOrdering()
-    println("Canonical XML ordering checks passed.")
 }
