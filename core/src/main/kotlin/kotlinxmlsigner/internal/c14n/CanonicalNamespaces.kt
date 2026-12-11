@@ -2,6 +2,8 @@ package kotlinxmlsigner.internal.c14n
 
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlNamespace
+import kotlinxmlsigner.internal.xml.xmlCodePointAt
+import kotlinxmlsigner.internal.xml.xmlCodePointWidth
 
 /** Canonical XML ordering by Unicode code point. */
 internal object CanonicalNamespaces {
@@ -35,12 +37,12 @@ internal object CanonicalNamespaces {
         var rightIndex = 0
         while (leftIndex < left.length && rightIndex < right.length) {
             checkpoint()
-            val leftPoint = Character.codePointAt(left, leftIndex)
-            val rightPoint = Character.codePointAt(right, rightIndex)
+            val leftPoint = left.xmlCodePointAt(leftIndex)
+            val rightPoint = right.xmlCodePointAt(rightIndex)
             val order = leftPoint.compareTo(rightPoint)
             if (order != 0) return order
-            leftIndex += Character.charCount(leftPoint)
-            rightIndex += Character.charCount(rightPoint)
+            leftIndex += xmlCodePointWidth(leftPoint)
+            rightIndex += xmlCodePointWidth(rightPoint)
         }
         return left.length.compareTo(right.length)
     }

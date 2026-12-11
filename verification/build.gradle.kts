@@ -46,14 +46,16 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-// Compile the model, parser and references separately from Core and signature code.
+// Compile the model, parser, references and canonicalization separately from Core and signature
+// code.
 // These checks supply no classes to the packaged Android consumer tests.
 val xmlModel = sourceSets.create("xmlModel")
 val xmlFoundation = sourceSets.create("xmlFoundation")
 val xmlReferences = sourceSets.create("xmlReferences")
+val xmlCanonicalization = sourceSets.create("xmlCanonicalization")
 val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
 
-for (layer in listOf(xmlModel, xmlFoundation, xmlReferences)) {
+for (layer in listOf(xmlModel, xmlFoundation, xmlReferences, xmlCanonicalization)) {
     kotlin.sourceSets.named(layer.name) {
         kotlin.setSrcDirs(listOf(xmlSourceRoot))
         kotlin.include(
@@ -68,8 +70,13 @@ for (layer in listOf(xmlModel, xmlFoundation, xmlReferences)) {
             kotlin.srcDir("src/xmlModel/kotlin")
             kotlin.include("kotlinxmlsigner/internal/xml/XmlDocumentBuilderContract.kt")
         }
-        if (layer == xmlReferences) {
+        if (layer == xmlReferences || layer == xmlCanonicalization) {
             kotlin.include("internal/collections/**/*.kt", "internal/reference/**/*.kt")
+        }
+        if (layer == xmlCanonicalization) {
+            kotlin.include("CanonicalXmlVersion.kt", "XmlCanonicalizer.kt", "internal/c14n/**/*.kt")
+            kotlin.srcDir("src/xmlCanonicalization/kotlin")
+            kotlin.include("kotlinxmlsigner/verification/CanonicalOrderingContract.kt")
         }
     }
     dependencies {
@@ -174,8 +181,22 @@ val checkXmlReferences =
         }
     }
 
+val checkXmlCanonicalization =
+    tasks.register<JavaExec>("checkXmlCanonicalization") {
+        group = "verification"
+        description = "Verify canonical XML ordering independently of signatures and profiles."
+        classpath = xmlCanonicalization.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.verification.CanonicalOrderingContractKt")
+    }
+
 tasks.named("check") {
-    dependsOn(checkXmlModel, checkXmlFoundation, checkXmlReferences, checkNamespaceUris)
+    dependsOn(
+        checkXmlModel,
+        checkXmlFoundation,
+        checkXmlReferences,
+        checkXmlCanonicalization,
+        checkNamespaceUris,
+    )
 }
 
 // Development callers consume the actual Android artifact rather than core source copies.
@@ -3882,8 +3903,10 @@ val unpackPackagedProduct =
     }
 
 tasks.withType<JavaExec>().configureEach {
-    // Neither isolated XML contract uses packaged callers or the Android classpath.
-    if (name != checkNamespaceUris.name && name != checkXmlModel.name) {
+    // Isolated XML contracts use neither packaged callers nor the Android classpath.
+    if (
+        name !in setOf(checkNamespaceUris.name, checkXmlModel.name, checkXmlCanonicalization.name)
+    ) {
         dependsOn(compilePackagedCallers)
     }
 }
