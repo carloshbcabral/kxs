@@ -5,6 +5,7 @@ import kotlinxmlsigner.XmlAppendedSameDocumentSignature
 import kotlinxmlsigner.XmlPreservedSignatureRequirement
 import kotlinxmlsigner.XmlSameDocumentSignatureOptions
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.reference.rejectReference
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -14,7 +15,6 @@ import kotlinxmlsigner.internal.signatureapi.SignatureLocationLookup
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /**
  * Strict one-to-two append; no existing signature is removed, trusted implicitly or selected back.

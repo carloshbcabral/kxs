@@ -3,6 +3,7 @@ package kotlinxmlsigner.internal.creation
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -10,7 +11,6 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /**
  * Builds and canonicalizes child declarations in their final namespace and XML attribute context.

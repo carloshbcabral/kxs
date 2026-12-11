@@ -4,7 +4,9 @@ import java.security.KeyPair
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlManifestSignatureOptions
 import kotlinxmlsigner.internal.detached.DetachedPrivateKeyPolicy
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -13,8 +15,6 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /**
  * Generates each dependency once, reserves replay, and publishes only a verified final signature.

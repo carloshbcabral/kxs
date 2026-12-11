@@ -9,10 +9,10 @@ import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 internal enum class GapSubject {
     INTERNAL_CONTRACT,

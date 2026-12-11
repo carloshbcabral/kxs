@@ -14,7 +14,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.supervisorScope
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.xml.XmlSnapshot
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 
 private data class XmlReferenceCancellationState(
     val isTriggered: AtomicBoolean = AtomicBoolean(),

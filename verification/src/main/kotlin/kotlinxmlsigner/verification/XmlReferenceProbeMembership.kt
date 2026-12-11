@@ -1,10 +1,10 @@
 package kotlinxmlsigner.verification
 
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlInstruction
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
 
 /** Expected subtree closure is calculated through source parents, not the predicate's intervals. */

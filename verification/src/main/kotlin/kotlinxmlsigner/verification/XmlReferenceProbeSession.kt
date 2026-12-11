@@ -2,13 +2,13 @@ package kotlinxmlsigner.verification
 
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceUri
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
-import kotlinxmlsigner.internal.xml.XmlSnapshot
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.elementAtPath
 
 internal data class XmlReferenceProbeSession(

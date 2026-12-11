@@ -4,8 +4,10 @@ import java.security.KeyPair
 import java.security.PublicKey
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinxmlsigner.XmlLimits
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
@@ -18,8 +20,6 @@ import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
 import kotlinxmlsigner.internal.xml.XmlDocument
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Creates one bounded enveloped signature and verifies the final serialized document. */
 internal class EnvelopedCreationEngine(

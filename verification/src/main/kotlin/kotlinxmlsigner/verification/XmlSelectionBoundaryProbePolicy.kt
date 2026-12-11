@@ -1,8 +1,8 @@
 package kotlinxmlsigner.verification
 
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.xml.XmlIdIndex
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlIdValuePolicy
 import kotlinxmlsigner.internal.xml.XmlName

@@ -20,9 +20,9 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectedElement
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedNode
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedXmlContext
 import kotlinxmlsigner.internal.reference.XmlReferenceException
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
 
 private const val PAYLOAD_PATH_WORK_PER_PART: Long = 3L

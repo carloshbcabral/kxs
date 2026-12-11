@@ -12,6 +12,7 @@ import kotlinxmlsigner.XmlPayloadRequirement
 import kotlinxmlsigner.fiscal.EsocialS1000Exception
 import kotlinxmlsigner.fiscal.EsocialS1000Rejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureBase64
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -26,7 +27,6 @@ import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlInstruction
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlText
 
 private const val NAMESPACE = "http://www.esocial.gov.br/schema/evt/evtInfoEmpregador/v_S_01_03_00"

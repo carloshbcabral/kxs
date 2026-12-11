@@ -14,6 +14,7 @@ import kotlinxmlsigner.XmlProtectedPayload
 import kotlinxmlsigner.XmlSignatureIdPolicy
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
@@ -33,7 +34,6 @@ import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** The MIME receiver owns media admission and supplies stable transfer-decoded bytes. */
 internal data class SoapSwaPart(

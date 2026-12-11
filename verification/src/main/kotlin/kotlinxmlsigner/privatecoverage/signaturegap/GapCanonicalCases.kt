@@ -4,10 +4,12 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinxmlsigner.XmlRejection
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureBase64
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureCanonicalization
@@ -15,9 +17,7 @@ import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureShapeParser
 import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private const val LARGE_CANONICAL_CAP = 1_048_576
 private const val CANCELLED_BASE64_GROUPS = 1_024

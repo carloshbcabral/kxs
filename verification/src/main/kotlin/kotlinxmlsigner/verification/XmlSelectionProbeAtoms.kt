@@ -3,8 +3,8 @@ package kotlinxmlsigner.verification
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlAtomKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlText
 import kotlinxmlsigner.internal.xml.children
 import kotlinxmlsigner.internal.xml.elementAtPath

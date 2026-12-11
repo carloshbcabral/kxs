@@ -6,10 +6,12 @@ import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
 import kotlinxmlsigner.internal.collections.snapshotList
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureOperationException
@@ -18,10 +20,8 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.xml.XmlDocument
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlOctetInput
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 internal sealed interface OdfPackageSignatureResult {
     /**

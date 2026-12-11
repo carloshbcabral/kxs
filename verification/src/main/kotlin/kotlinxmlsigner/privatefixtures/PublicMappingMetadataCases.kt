@@ -17,6 +17,7 @@ import kotlinxmlsigner.internal.signature.SignatureReferenceCheck
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
+import kotlinxmlsigner.internal.xml.XmlSnapshotOwner
 
 private const val MAPPING_PREFIX_VALUE: String = "p"
 private const val MAPPING_DEFAULT_PREFIX: String = "#default"
@@ -39,7 +40,12 @@ internal fun mappingMetadataCases(): List<MappingCase> =
 /** Inactive source descriptor only; mapping must not parse, resolve or inspect this key. */
 private fun syntheticReference(): SignatureReference =
     SignatureReference(
-        element = XmlNodeKey.create(owner = Any(), ordinal = 0, kind = XmlSnapshotNodeKind.ELEMENT),
+        element =
+            XmlNodeKey.create(
+                owner = XmlSnapshotOwner(),
+                ordinal = 0,
+                kind = XmlSnapshotNodeKind.ELEMENT,
+            ),
         uri = "#payload",
         parsed = XmlParsedReference(form = XmlReferenceForm.SHORTHAND, targetId = "payload"),
         type = null,

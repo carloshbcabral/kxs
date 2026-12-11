@@ -8,6 +8,7 @@ import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.creation.CreationDocumentSupport
 import kotlinxmlsigner.internal.creation.CreationJca
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
@@ -16,7 +17,6 @@ import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 
 internal object OdfSignatureCreation {
     internal data class GeneratedSignature(val bytes: ByteArray, val key: PublicKey)

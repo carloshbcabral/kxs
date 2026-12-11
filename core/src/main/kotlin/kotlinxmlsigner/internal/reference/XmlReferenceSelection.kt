@@ -1,7 +1,6 @@
 package kotlinxmlsigner.internal.reference
 
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Same-document resolution never fetches, reparses or rewrites the source URI attribute. */
 internal object XmlReferenceSelection {

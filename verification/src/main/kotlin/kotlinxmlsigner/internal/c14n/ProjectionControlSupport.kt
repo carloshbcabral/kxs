@@ -3,8 +3,8 @@ package kotlinxmlsigner.internal.c14n
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.elementAtPath
 
 internal const val PROJECTION_OUTPUT_LIMIT: Int = 65_536

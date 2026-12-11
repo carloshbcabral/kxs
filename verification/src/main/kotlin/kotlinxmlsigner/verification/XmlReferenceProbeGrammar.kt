@@ -7,13 +7,13 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Classifies twelve unsupported or malformed forms; it is not full XPointer conformance. */
 internal object XmlReferenceProbeGrammar {

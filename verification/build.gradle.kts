@@ -46,42 +46,43 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-// Compile the parser and traversal layer without Core, friend paths or signature code.
-// This check produces no consumer artifact and never supplies classes to the behavior tests.
+// Compile both dependency boundaries without Core, friend paths or signature code.
+// These checks produce no consumer artifacts and never supply classes to behavior tests.
 val xmlFoundation = sourceSets.create("xmlFoundation")
+val xmlReferences = sourceSets.create("xmlReferences")
 val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
 
-kotlin.sourceSets.named(xmlFoundation.name) {
-    kotlin.setSrcDirs(listOf(xmlSourceRoot))
-    kotlin.include(
-        "XmlLimits.kt",
-        "XmlProcessingException.kt",
-        "XmlTimestampBudgetException.kt",
-        "internal/xml/**/*.kt",
-        "internal/xmlwork/**/*.kt",
-    )
-    // Snapshot assembly and the ID policy defaults still depend on reference selection.
-    kotlin.exclude(
-        "internal/xml/XmlSnapshot.kt",
-        "internal/xml/XmlIdPolicy.kt",
-    )
-}
-
-dependencies {
-    add(xmlFoundation.implementationConfigurationName, project(":xmlutil-core-jvm"))
-    add(xmlFoundation.implementationConfigurationName, libs.coroutines.core)
+for (layer in listOf(xmlFoundation, xmlReferences)) {
+    kotlin.sourceSets.named(layer.name) {
+        kotlin.setSrcDirs(listOf(xmlSourceRoot))
+        kotlin.include(
+            "XmlLimits.kt",
+            "XmlProcessingException.kt",
+            "XmlTimestampBudgetException.kt",
+            "internal/xml/**/*.kt",
+            "internal/xmlwork/**/*.kt",
+        )
+        if (layer == xmlReferences) {
+            kotlin.include("internal/collections/**/*.kt", "internal/reference/**/*.kt")
+        }
+    }
+    dependencies {
+        add(layer.implementationConfigurationName, project(":xmlutil-core-jvm"))
+        add(layer.implementationConfigurationName, libs.coroutines.core)
+    }
 }
 
 val checkXmlFoundation =
     tasks.register("checkXmlFoundation") {
         group = "verification"
-        description = "Compile the XML foundation independently of signature and profile code."
+        description = "Compile the XML foundation independently of reference and signature code."
         val compilation = tasks.named<KotlinJvmCompile>(xmlFoundation.getCompileTaskName("kotlin"))
         val classes = compilation.flatMap { it.destinationDirectory }
         dependsOn(compilation)
         inputs.dir(classes)
         doLast {
-            val xml = classes.get().dir("kotlinxmlsigner/internal/xml")
+            val internalRoot = classes.get().dir("kotlinxmlsigner/internal")
+            val xml = internalRoot.dir("xml")
             for (name in
                 listOf(
                     "SecureXmlReader",
@@ -99,13 +100,36 @@ val checkXmlFoundation =
                     "Missing XML foundation class $name."
                 }
             }
-            check(!xml.file("XmlSnapshot.class").asFile.exists()) {
-                "Snapshot assembly must remain outside the XML foundation."
+            check(
+                !internalRoot.dir("reference").asFile.exists() &&
+                    !xml.file("XmlSnapshot.class").asFile.exists() &&
+                    !xml.file("XmlIdPolicy.class").asFile.exists(),
+            ) {
+                "Reference policy and assembly must remain outside the XML foundation."
             }
         }
     }
 
-tasks.named("check") { dependsOn(checkXmlFoundation) }
+val checkXmlReferences =
+    tasks.register("checkXmlReferences") {
+        group = "verification"
+        description = "Compile XML reference selection independently of signature and profile code."
+        val compilation = tasks.named<KotlinJvmCompile>(xmlReferences.getCompileTaskName("kotlin"))
+        val classes = compilation.flatMap { it.destinationDirectory }
+        dependsOn(compilation)
+        inputs.dir(classes)
+        doLast {
+            val reference = classes.get().dir("kotlinxmlsigner/internal/reference")
+            for (name in
+                listOf("XmlSnapshot", "XmlIdPolicy", "XmlReferenceUri", "XmlReferenceSelection")) {
+                check(reference.file("$name.class").asFile.isFile) {
+                    "Missing XML reference class $name."
+                }
+            }
+        }
+    }
+
+tasks.named("check") { dependsOn(checkXmlFoundation, checkXmlReferences) }
 
 // Development callers consume the actual Android artifact rather than core source copies.
 val exportPackagedInputs = ":core:exportVerificationArtifacts"

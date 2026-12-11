@@ -18,10 +18,12 @@ import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionLimits
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionReceipt
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureCrypto
@@ -33,10 +35,8 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.elementAtPath
 
 private const val INTEGRATION_CASE_COUNT: Int = 4

@@ -11,8 +11,10 @@ import kotlinx.coroutines.ensureActive
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionLimits
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
@@ -23,10 +25,8 @@ import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private const val AD_SUPPLEMENT_TSV_FIELDS = 5
 private const val AD_SUPPLEMENT_CASE_COUNT = 4

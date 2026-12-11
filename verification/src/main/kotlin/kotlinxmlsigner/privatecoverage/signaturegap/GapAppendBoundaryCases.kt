@@ -6,12 +6,12 @@ import kotlinxmlsigner.XmlSameDocumentSignatureOptions
 import kotlinxmlsigner.XmlSignatureLimits
 import kotlinxmlsigner.internal.creation.AppendReferencePreparation
 import kotlinxmlsigner.internal.creation.AppendValueReplacement
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureShapeParser
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private const val APPEND_LOCATION_PARTS = 256
 private const val APPEND_REPLACEMENT_LAST_BYTE: Byte = 3

@@ -2,10 +2,10 @@ package kotlinxmlsigner.internal.creation
 
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Places a direct signature in the slot defined by the Response content model. */
 internal class SamlResponseCreation(private val work: XmlSelectionWork) {

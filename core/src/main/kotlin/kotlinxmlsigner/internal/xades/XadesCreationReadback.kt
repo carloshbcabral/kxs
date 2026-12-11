@@ -6,6 +6,7 @@ import kotlinxmlsigner.internal.creation.CreationCanonicalBudget
 import kotlinxmlsigner.internal.creation.CreationDocumentSupport
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureReferenceCheck
@@ -15,7 +16,6 @@ import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignatureLocationLookup
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private const val SIGNATURE_CHILDREN = 4
 private const val KEY_INFO_INDEX = 2

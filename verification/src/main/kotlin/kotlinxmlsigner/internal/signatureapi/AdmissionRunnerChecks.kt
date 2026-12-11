@@ -15,9 +15,9 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.path
 
 internal fun adLocation(snapshot: XmlSnapshot, key: XmlNodeKey): XmlElementLocation {

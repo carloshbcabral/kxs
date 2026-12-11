@@ -5,12 +5,12 @@ import kotlinxmlsigner.XmlAppendedSameDocumentSignature
 import kotlinxmlsigner.XmlPreservedSignatureRequirement
 import kotlinxmlsigner.XmlSameDocumentSignatureOptions
 import kotlinxmlsigner.internal.detached.DetachedPrivateKeyPolicy
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignatureLocationLookup
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Private-key access follows all known byte/output reservations; final failures return no XML. */
 internal class AppendSameDocumentCompletion(private val context: AppendCreationContext) {

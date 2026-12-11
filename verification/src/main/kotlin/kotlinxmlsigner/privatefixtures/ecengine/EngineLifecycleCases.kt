@@ -18,6 +18,7 @@ import kotlinxmlsigner.XmlSignatureCreator
 import kotlinxmlsigner.XmlSignatureLimits
 import kotlinxmlsigner.XmlSignatureVerifier
 import kotlinxmlsigner.internal.creation.EnvelopedCreationEngine
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.signature.EcdsaFormatLimits
@@ -27,7 +28,6 @@ import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 
 internal class EngineLifecycleCases(
     private val key: KeyPair,

@@ -18,6 +18,7 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureFailure
 import kotlinxmlsigner.internal.signature.SignatureOperationException
@@ -28,7 +29,6 @@ import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private val soapIds =
     XmlSignatureIdPolicy(

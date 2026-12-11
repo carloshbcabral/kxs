@@ -8,9 +8,11 @@ import kotlinxmlsigner.XmlSignatureReferenceLimits
 import kotlinxmlsigner.XmlSignatureRsaPolicy
 import kotlinxmlsigner.internal.creation.AppendCreationContext
 import kotlinxmlsigner.internal.creation.AppendSignatureProfile
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
@@ -18,10 +20,8 @@ import kotlinxmlsigner.internal.signature.SignatureShape
 import kotlinxmlsigner.internal.signature.SignatureShapeParser
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private const val APPEND_GAP_XML_LIMIT = 16_384
 

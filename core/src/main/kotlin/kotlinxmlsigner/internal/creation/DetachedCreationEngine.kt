@@ -13,7 +13,9 @@ import kotlinxmlsigner.internal.detached.DetachedResourceWork
 import kotlinxmlsigner.internal.detached.DetachedSignatureEngine
 import kotlinxmlsigner.internal.detached.DetachedSignatureParser
 import kotlinxmlsigner.internal.detached.OpaqueExternalResourceSnapshot
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
@@ -24,8 +26,6 @@ import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlDocument
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Direct bytes are frozen once and reused for serialized self-verification, without a resolver. */
 internal class DetachedCreationEngine(

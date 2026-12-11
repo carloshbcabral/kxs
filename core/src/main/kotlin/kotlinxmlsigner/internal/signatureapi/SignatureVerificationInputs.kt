@@ -8,11 +8,11 @@ import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.XmlSignatureSelection
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionRejection
 import kotlinxmlsigner.internal.c14n.rejectProjection
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceText
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.rejectReference
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 
 /** Rechecks independent DTO construction caps against this operation before copying/using them. */

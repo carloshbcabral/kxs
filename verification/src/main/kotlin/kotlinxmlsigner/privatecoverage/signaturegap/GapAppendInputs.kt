@@ -5,9 +5,11 @@ import java.security.PublicKey
 import java.security.spec.X509EncodedKeySpec
 import java.util.Base64
 import kotlinxmlsigner.internal.creation.AppendSignatureEvaluation
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
@@ -16,9 +18,7 @@ import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureReferenceCheck
 import kotlinxmlsigner.internal.signature.SignatureShapeParser
 import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private const val APPEND_CANONICAL_CAP = 1_048_576
 private const val SIGNATURE_VALUE_OPEN = "<ds:SignatureValue>"

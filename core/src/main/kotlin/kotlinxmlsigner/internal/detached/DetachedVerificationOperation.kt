@@ -14,6 +14,7 @@ import kotlinxmlsigner.XmlSignatureReferenceRejection
 import kotlinxmlsigner.XmlSignatureReferenceResult
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureFailure
@@ -21,7 +22,6 @@ import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /**
  * Suspend materialization is explicit and occurs only after complete SignatureValue authentication.

@@ -17,8 +17,8 @@ import kotlinxmlsigner.internal.c14n.CanonicalSelectionWriter
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.elementAtPath
 
 internal const val OV_XML_URI: String = "http://www.w3.org/XML/1998/namespace"

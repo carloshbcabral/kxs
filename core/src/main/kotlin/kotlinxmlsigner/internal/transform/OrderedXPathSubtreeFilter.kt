@@ -3,12 +3,12 @@ package kotlinxmlsigner.internal.transform
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.reference.rejectReference
 import kotlinxmlsigner.internal.xml.XmlAtomKey
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 internal enum class XPathSubtreeOperation {
     INTERSECT,

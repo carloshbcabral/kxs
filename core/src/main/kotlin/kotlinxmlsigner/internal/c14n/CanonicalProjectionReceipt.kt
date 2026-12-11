@@ -1,7 +1,7 @@
 package kotlinxmlsigner.internal.c14n
 
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Frozen output observation; callers must additionally require the matching reference digest. */
 internal class CanonicalProjectionReceipt(

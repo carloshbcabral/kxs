@@ -6,14 +6,14 @@ import java.security.Signature
 import java.security.interfaces.RSAPublicKey
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlSameDocumentReferenceTarget
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.xml.XmlDocument
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.elementAtPath
 
 internal enum class NfeIntegrityRejection {

@@ -9,11 +9,11 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectedNode
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedText
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedXmlContext
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNamespaceBindings
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
 
 /** Validates committed name meaning over the observed output context, without rendering bytes. */

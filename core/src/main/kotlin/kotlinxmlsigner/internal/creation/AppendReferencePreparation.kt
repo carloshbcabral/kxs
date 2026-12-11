@@ -3,6 +3,7 @@ package kotlinxmlsigner.internal.creation
 import kotlinxmlsigner.XmlSameDocumentSignatureOptions
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureReferenceValidator
@@ -11,7 +12,6 @@ import kotlinxmlsigner.internal.signature.SignatureShapeParser
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Generation and the exact serialized-context replay share one cumulative byte allowance. */
 internal class AppendReferencePreparation(private val context: AppendCreationContext) {

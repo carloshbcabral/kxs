@@ -4,7 +4,7 @@ import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceText
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.xml.XmlSnapshot
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 
 internal object XmlSelectionBoundaryProbeOperations {
     fun execute(vector: XmlSelectionBoundaryVector, checkpoint: () -> Unit): Unit {

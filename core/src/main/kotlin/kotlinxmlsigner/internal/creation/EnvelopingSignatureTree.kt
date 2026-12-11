@@ -1,9 +1,9 @@
 package kotlinxmlsigner.internal.creation
 
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.xml.XmlDocument
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** One root Signature containing the complete logical XML input inside one Object. */
 internal class EnvelopingSignatureTree(

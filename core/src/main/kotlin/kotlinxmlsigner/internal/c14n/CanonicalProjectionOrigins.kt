@@ -1,11 +1,11 @@
 package kotlinxmlsigner.internal.c14n
 
 import kotlinxmlsigner.internal.collections.snapshotList
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /**
  * Matches actual output object identity, not equal text or a second inheritance/fixup algorithm.

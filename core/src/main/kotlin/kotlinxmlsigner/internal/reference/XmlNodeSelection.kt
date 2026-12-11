@@ -4,7 +4,6 @@ import kotlinxmlsigner.internal.collections.snapshotSet
 import kotlinxmlsigner.internal.xml.XmlAtomKey
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
 import kotlinxmlsigner.internal.xml.path
 

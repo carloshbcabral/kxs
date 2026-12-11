@@ -4,13 +4,13 @@ import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNamespace
 import kotlinxmlsigner.internal.xml.XmlNode
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.elementAtPath
 
 internal object XmlReferenceProbeIdentity {

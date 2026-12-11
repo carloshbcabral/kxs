@@ -28,6 +28,7 @@ import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.captureClassicValidationRefs
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
@@ -54,7 +55,6 @@ import kotlinxmlsigner.internal.xades.XadesWorkerResult
 import kotlinxmlsigner.internal.xades.captureClassicXlValues
 import kotlinxmlsigner.internal.xades.isClassicEvidence
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 
 /** One worker-confined source, selection budget, crypto engine and authenticated output receipt. */

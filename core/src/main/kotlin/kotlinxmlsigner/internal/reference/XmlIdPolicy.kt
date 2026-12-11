@@ -1,6 +1,9 @@
-package kotlinxmlsigner.internal.xml
+package kotlinxmlsigner.internal.reference
 
-import kotlinxmlsigner.internal.reference.XmlReferenceLimits
+import kotlinxmlsigner.internal.xml.XmlIdRegistration
+import kotlinxmlsigner.internal.xml.XmlIdRegistry
+import kotlinxmlsigner.internal.xml.XmlIdValuePolicy
+import kotlinxmlsigner.internal.xml.XmlName
 
 /** Binds the reference defaults once. The registry retains only validated XML rules. */
 internal class XmlIdPolicy(

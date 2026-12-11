@@ -1,6 +1,7 @@
 package kotlinxmlsigner.internal.c14n
 
 import kotlinxmlsigner.internal.collections.snapshotList
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlComment
@@ -8,7 +9,6 @@ import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlInstruction
 import kotlinxmlsigner.internal.xml.XmlNamespace
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNode
 import kotlinxmlsigner.internal.xml.XmlText
 

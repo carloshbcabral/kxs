@@ -3,13 +3,13 @@ package kotlinxmlsigner.internal.creation
 import java.security.KeyPair
 import kotlinxmlsigner.internal.detached.DetachedPrivateKeyPolicy
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureCanonicalization
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlDocument
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Reserves complete canonical replay and fixed-width output before private metadata or signing. */
 internal class SameDocumentCreationCompletion(

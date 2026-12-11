@@ -1,9 +1,10 @@
-package kotlinxmlsigner.internal.xml
+package kotlinxmlsigner.internal.reference
 
 import kotlinxmlsigner.XmlLimits
-import kotlinxmlsigner.internal.reference.XmlReferenceRejection
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.reference.rejectReference
+import kotlinxmlsigner.internal.xml.SecureXmlReader
+import kotlinxmlsigner.internal.xml.XmlDocument
+import kotlinxmlsigner.internal.xml.XmlSnapshotSource
+import kotlinxmlsigner.internal.xml.XmlSnapshotView
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 
 /** One immutable normalized source, with identities independent of serialization views. */

@@ -229,7 +229,7 @@
     {
       "pool": "ecdsa-engine-paired",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineLifecycleCases.kt",
-      "sha256": "635ca3ab0eef3d26f2696112ff373c743d99d9efe04f5cf98917a4e18825381c",
+      "sha256": "b695da79083e5fa816e7b0c9dd55dd2465bc84df23066a09e37f73d41cc36fa6",
       "changes": []
     },
     {
@@ -325,13 +325,13 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/c14n/ProjectionControlSupport.kt",
-      "sha256": "e55f59beb1076886b9242f063f4b44c7029602fbf3484635e07d6c9feaabf86f",
+      "sha256": "003ce962ff7e2be432fdfa35d54ba3ae7767213b372985c81cc4c40a7bd0b37a",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/c14n/ProjectionFailureControls.kt",
-      "sha256": "f49040849f3be4676b7f7d08128271198583a1d160f08115b44426ce062abfa2",
+      "sha256": "9a6a2868b7c04fd88af44fd9c3d2bbf8f0a862b0f6516b637062c418c215b9b0",
       "changes": []
     },
     {
@@ -361,7 +361,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewFixtures.kt",
-      "sha256": "0545cd482e84f82198d638c61648375c723ba643865ffb4e25525d5b0ea6e006",
+      "sha256": "fe58611b7f8bcaf33e83eda78a66f619b3cad263f8f8c0d194e933ce6d1fbe07",
       "changes": []
     },
     {
@@ -403,7 +403,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signature/SignatureReviewControlsV4.kt",
-      "sha256": "00ad9d4bda9afcfc2f67104cf04d35ac847627182e58bda55091c260b3856927",
+      "sha256": "d551081c0500b3bfb57ac519d1b15d948b128682f96f73a1b302c69fcf3a881c",
       "changes": []
     },
     {
@@ -469,13 +469,13 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionRunnerChecks.kt",
-      "sha256": "c41c0042ad3bf524b866243fa9179cbddbff4b36ea082d4af9277108d40c8c5d",
+      "sha256": "57e93d127dc7803963ed93efa0688aefe9c8f97f6f65f6e517580f4f1a8502dd",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionRunnerInputs.kt",
-      "sha256": "2d35368401829aab4ca159edde0f9091474eec5378147f3f35cb2a54fbd15d87",
+      "sha256": "50b4e9a223f001f1f8c99660b8ba4a17b154e09c8d28ef3bafcc08040ace1ec2",
       "changes": []
     },
     {
@@ -487,7 +487,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionUnitFixtures.kt",
-      "sha256": "c182535868cc9a4dbb2de37ca6bcd29e4f3ee546f12638dfc59d8b9e4091a305",
+      "sha256": "a8b7dcd43b842a3e48349689078673ecd7da5f60f45574e84be3d46742dfe176",
       "changes": []
     },
     {
@@ -535,13 +535,13 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendBoundaryCases.kt",
-      "sha256": "9b8ef5ee382079c88af0708ffbe366650b17943bc679d7e601cd15c4817f9d9a",
+      "sha256": "639a19503f453d27d40ae2a88adfd391ff69de778667dc8a2e7759474709e2fd",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendInputs.kt",
-      "sha256": "b423a2e0da4eb20724d22e6a72d5a97b41ff976f240717172d55bc1fb6f08425",
+      "sha256": "e3d6d453b0b70e8549dc00ada02e3d942db71db39d219bb06c3cd9e5d77c72cd",
       "changes": []
     },
     {
@@ -565,7 +565,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendProfileInputs.kt",
-      "sha256": "de4772bdf2459c54015a17444730a4137d8ab2be9df3a8da509eca33efa04734",
+      "sha256": "bc4c76f7ffd5e1538d2f480f8041e6251d4256c5dd90df86148f08995284b0bd",
       "changes": []
     },
     {
@@ -577,7 +577,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapCanonicalCases.kt",
-      "sha256": "268e245efa50d53fd238227623d5bf268adc68d46c33655da74f93d99f532e7b",
+      "sha256": "a0f91683c1c9aa39b808d6e7abcb4683973e2422d02252c1ae92aa756b01fd53",
       "changes": []
     },
     {
@@ -601,7 +601,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapSupport.kt",
-      "sha256": "d151b857f7f8afb5f60b29b3282f6a9fb4f0951478a3b5eb0a7a3b26edde5a33",
+      "sha256": "f5857af58725ad5720b9d56094d4cb32734fc305171701767e3928055d3d4ab2",
       "changes": []
     },
     {
@@ -661,7 +661,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/PublicMappingMetadataCases.kt",
-      "sha256": "95a44d6762b0434f0fec0056a851e46b68c42db5a44d3ef74a7e63f4d511beeb",
+      "sha256": "c2b6fd9195191c67e7dcf6344e7103328381211e9b026097713153807cb32e73",
       "changes": []
     },
     {
@@ -679,13 +679,13 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/RsaInternalSmoke.kt",
-      "sha256": "9cd2cc04bc1577973b7c0f503c68a5024d434eb5c88b1fc3bceb3c48c52f7efb",
+      "sha256": "301de3fde72f207cf8ef1e2cf6d8168621ca3d0127e75882531b7548a3ae9559",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/SignatureProjectionIntegrationControls.kt",
-      "sha256": "b80e51acd8e0c8366fbb37c5632a1f19889da41716a5f8727354c6317754e1f9",
+      "sha256": "f882b54df02e11c4b927d45a47497e5bf2aa20a9ee7b5da6cdf24230cd17af50",
       "changes": []
     },
     {
@@ -843,7 +843,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeGrammar.kt",
-      "sha256": "081ee8917b68340afec07d1cfce9b5819c7e116bf1dc94a05a3b500c3790b251",
+      "sha256": "05910a6a195f166cea323f41ad1dcd93e52b17df12698920b3008dcfdb0c3924",
       "changes": []
     },
     {
@@ -855,25 +855,25 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeIdentity.kt",
-      "sha256": "75fac7232c6341598d05dbed98fb52a4935434479586882d28445c13dbda8a9c",
+      "sha256": "1e38df12c45bf6d85368b79e8fe32d3472518894668e73e8e53fd74cc4d0ef64",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeLifecycle.kt",
-      "sha256": "ebd26e6f7887167404affd22a09103695ea40645a02af6d45f7d614600d371ee",
+      "sha256": "8dd8dafce828bc7c132e2d6f94d2c1082ebe5b990270ab1a129bedad3f80fc2e",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeMembership.kt",
-      "sha256": "efb5e412e0a57e4b0be2b53aa1801acfc2d23fddde3ca20a91a7ca0e033ed95e",
+      "sha256": "feedcfaa2c4a7cb949746127098010f08a2286ac81e3c3f384025923dd09191b",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeSession.kt",
-      "sha256": "ade33c1c584435fe9d5a89a4cdd2ad9a127bad4717c4f4066634e46c8d878398",
+      "sha256": "69477f1754e99ecb3d485efcefc9b0e547c68cfd3b7c104034023f25eac51444",
       "changes": []
     },
     {
@@ -945,19 +945,19 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbeDocument.kt",
-      "sha256": "847bf6b99f8d7045e3564aeb55305b9d35ee673e13207b3d57946aa274889670",
+      "sha256": "2a3e4ca6c67769f7edd1884100494e897429cc52108d605a1dfe1b4400f8a6ce",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbeOperations.kt",
-      "sha256": "d3bdd443c66d5435dadc4ede39379cd9f6605984d26bff1e5ae671a1f6ed5b63",
+      "sha256": "f8684d51f557b7153bced404224e116766c011fcdc5b4d5e4bb37a0459bbdd28",
       "changes": []
     },
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbePolicy.kt",
-      "sha256": "7d1e831dcdf8af1983fc283e6311a0925834ce7b49163ba978fcc1ac3ee2c282",
+      "sha256": "ee323bae72058b7e03133b4d27d20a064f8db2f0958b3b5b898adac7a81e9631",
       "changes": []
     },
     {
@@ -1021,7 +1021,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeAtoms.kt",
-      "sha256": "f9ca562512e86773a941763a1f5185a13f231cfe0f73e85a462c8e0300dba532",
+      "sha256": "b50b4e8f1075e44fb98cd68739714ef1f7b1161f812b69a6cfee8f0ab7edba65",
       "changes": []
     },
     {
@@ -1063,7 +1063,7 @@
     {
       "pool": "internal",
       "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeSession.kt",
-      "sha256": "80ab138860bb555f08dde5835bd10ecb03ee3b6578b7fa1d262998af92fb3958",
+      "sha256": "5adb13ed852372cd052ed638ee94024d68daf78de863dfd56ba10bc1ab64d65e",
       "changes": []
     },
     {

@@ -1,6 +1,7 @@
 package kotlinxmlsigner.internal.creation
 
 import kotlin.io.encoding.Base64
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalization
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -9,7 +10,6 @@ import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNamespace
 import kotlinxmlsigner.internal.xml.XmlNode
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlText
 
 /** Shared operation-owned XMLDSig markup; cryptographic operations remain outside this builder. */

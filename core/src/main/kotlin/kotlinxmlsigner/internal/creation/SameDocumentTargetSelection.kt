@@ -6,6 +6,7 @@ import kotlinxmlsigner.internal.reference.XmlReferenceForm
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.reference.rejectReference
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureRejection
@@ -13,7 +14,6 @@ import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignatureLocationLookup
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Resolves every independent descriptor once, before any private-key operation. */
 internal class SameDocumentTargetSelection(

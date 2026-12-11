@@ -5,12 +5,12 @@ import kotlinxmlsigner.XmlManifestSignatureOptions
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.reference.rejectReference
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** The exact independently resolved leaves and ordered new declaration graph. */
 internal data class ManifestCreationPlan(

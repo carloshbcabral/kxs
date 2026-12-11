@@ -17,6 +17,7 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.saml.SamlAssertionTrust
 import kotlinxmlsigner.internal.saml.SamlElementSignature
 import kotlinxmlsigner.internal.saml.SamlSignatureElement
@@ -28,7 +29,6 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.rejectSignature
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 private val samlIdPolicy =
     XmlSignatureIdPolicy(

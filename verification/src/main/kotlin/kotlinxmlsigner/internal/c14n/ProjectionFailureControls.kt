@@ -8,7 +8,7 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.job
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.xml.XmlSnapshot
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 
 private const val PROJECTION_TEXT_XML: String = "<r>x</r>"
 

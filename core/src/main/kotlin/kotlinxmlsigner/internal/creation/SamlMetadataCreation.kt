@@ -2,11 +2,11 @@ package kotlinxmlsigner.internal.creation
 
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.saml.METADATA_NAMESPACE
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Places the signature before Extensions and descriptors in a standalone metadata document. */
 internal class SamlMetadataCreation(private val work: XmlSelectionWork) {

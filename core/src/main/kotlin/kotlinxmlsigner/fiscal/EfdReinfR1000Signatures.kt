@@ -24,6 +24,7 @@ import kotlinxmlsigner.internal.creation.EnvelopedCreationEngine
 import kotlinxmlsigner.internal.fiscal.EfdReinfR1000Document
 import kotlinxmlsigner.internal.fiscal.NfeWireForm
 import kotlinxmlsigner.internal.fiscal.efdReinfR1000Payload
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
@@ -34,7 +35,6 @@ import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 
 private const val DECLARATION = """<?xml version="1.0" encoding="UTF-8"?>"""
 private val operationLimits = SignatureOperationLimits(maxReferences = 1)

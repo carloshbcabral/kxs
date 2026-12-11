@@ -6,13 +6,13 @@ import kotlinxmlsigner.CanonicalXmlVersion
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.c14n.CanonicalSelectionOptions
 import kotlinxmlsigner.internal.c14n.CanonicalSelectionWriter
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.transform.EnvelopedSignatureTransform
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.elementAtPath
 
 private const val SELECTION_URI_LIMIT: Int = 256

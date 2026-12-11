@@ -4,10 +4,10 @@ import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlPayloadComments
 import kotlinxmlsigner.XmlPayloadCoverageRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlSnapshotNode
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
 

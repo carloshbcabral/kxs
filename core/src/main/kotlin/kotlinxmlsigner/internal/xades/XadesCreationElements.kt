@@ -2,6 +2,7 @@ package kotlinxmlsigner.internal.xades
 
 import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlXadesSignatureOptions
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.xades.XadesCreationElements.attribute
@@ -12,7 +13,6 @@ import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNamespace
 import kotlinxmlsigner.internal.xml.XmlNode
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 import kotlinxmlsigner.internal.xml.XmlText
 
 internal const val XADES_NAMESPACE: String = "http://uri.etsi.org/01903/v1.3.2#"

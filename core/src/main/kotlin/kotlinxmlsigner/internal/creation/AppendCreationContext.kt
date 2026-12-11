@@ -6,7 +6,9 @@ import kotlinxmlsigner.XmlPayloadRequirement
 import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionLimits
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureProjectionRequest
@@ -16,9 +18,7 @@ import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signatureapi.SignatureLocationLookup
 import kotlinxmlsigner.internal.signatureapi.SignaturePayloadAdmission
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Every snapshot, engine and coverage witness borrows this single operation's work and ledger. */
 internal class AppendCreationContext(

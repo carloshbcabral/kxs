@@ -2,9 +2,11 @@ package kotlinxmlsigner.internal.creation
 
 import java.security.KeyPair
 import kotlinxmlsigner.XmlLimits
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.reference.rejectReference
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
@@ -15,10 +17,8 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlIdIndex
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlIdValuePolicy
 import kotlinxmlsigner.internal.xml.XmlName
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Bounded XML-only enveloping creation with no resolver, provider or private-key export. */
 internal class EnvelopingCreationEngine(

@@ -7,8 +7,10 @@ import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
 import kotlinxmlsigner.XmlSignatureManifestLimits
 import kotlinxmlsigner.internal.c14n.CanonicalDocumentWriter
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureCanonicalization
@@ -21,9 +23,7 @@ import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlIdPolicy
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Shared final-context signing and serialized self-verification for bounded creation forms. */
 internal class CreationDocumentSupport(

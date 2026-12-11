@@ -6,8 +6,8 @@ import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlSignatureReceiptRejection
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedAttribute
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionOrigin
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Adapts actual emitted values; it never reimplements inheritance or xml:base canonicalization. */
 internal class PayloadAttributeReader(

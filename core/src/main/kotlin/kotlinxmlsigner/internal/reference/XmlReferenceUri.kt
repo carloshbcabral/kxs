@@ -1,10 +1,6 @@
 package kotlinxmlsigner.internal.reference
 
-import java.nio.charset.CharacterCodingException
-
-/**
- * One URI escaping reversal using the platform strict UTF-8 encoder/decoder, never form decoding.
- */
+/** One URI escaping reversal using the strict Kotlin UTF-8 codec, never form decoding. */
 internal object XmlReferenceUri {
     private const val HEX_RADIX: Int = 16
     private const val BYTE_MASK: Int = 0xFF

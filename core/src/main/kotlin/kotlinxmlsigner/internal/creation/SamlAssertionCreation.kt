@@ -2,10 +2,10 @@ package kotlinxmlsigner.internal.creation
 
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlElement
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 /** Binds one standalone Assertion identifier and an issuer-owned insertion slot. */
 internal class SamlAssertionCreation(private val work: XmlSelectionWork) {

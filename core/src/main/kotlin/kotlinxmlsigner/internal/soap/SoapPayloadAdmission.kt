@@ -13,11 +13,11 @@ import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.XmlSoapSignatureVerification
 import kotlinxmlsigner.internal.payload.PayloadReadContext
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signatureapi.SignaturePayloadAdmission
 import kotlinxmlsigner.internal.signatureapi.SignaturePayloadAdmissionResult
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
-import kotlinxmlsigner.internal.xml.XmlSnapshot
 
 internal data class SoapVerificationOutcome(
     val soap: XmlSoapSignatureVerification,
