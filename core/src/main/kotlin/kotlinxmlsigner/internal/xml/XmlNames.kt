@@ -43,11 +43,11 @@ internal object XmlNames {
         var index = 0
         while (index < name.length) {
             checkpoint()
-            val scalar = name.codePointAt(index)
+            val scalar = name.xmlCodePointAt(index)
             if (if (index == 0) !isStart(scalar) else !isContinuation(scalar)) {
                 throw XmlProcessingException(XmlRejection.MALFORMED_XML)
             }
-            index += Character.charCount(scalar)
+            index += xmlCodePointWidth(scalar)
         }
     }
 

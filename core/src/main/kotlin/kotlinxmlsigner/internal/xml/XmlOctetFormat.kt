@@ -1,29 +1,21 @@
 package kotlinxmlsigner.internal.xml
 
-import java.nio.charset.Charset
-import java.nio.charset.CharsetDecoder
-import java.nio.charset.StandardCharsets
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
 
-/**
- * XML Appendix F wire signatures for the three admitted platform charsets. This detects framing
- * only; CharsetDecoder handles every code unit and scalar.
- */
+/** XML Appendix F wire signatures for the three admitted encodings. */
 internal class XmlOctetFormat
 private constructor(
-    private val charset: Charset,
+    val encoding: XmlWireEncoding,
     private val isBomPresent: Boolean,
 ) {
-    fun decoder(): CharsetDecoder = charset.newDecoder()
-
     fun requireDeclaration(declared: String?): Unit {
-        val isMatching = declared?.equals(charset.name(), ignoreCase = true) == true
+        val isMatching = declared?.equals(encoding.declaration, ignoreCase = true) == true
         val isBomUtf16 =
             isBomPresent &&
-                charset != StandardCharsets.UTF_8 &&
+                encoding != XmlWireEncoding.UTF8 &&
                 declared?.equals("UTF-16", ignoreCase = true) == true
-        val isUndeclared = declared == null && (isBomPresent || charset == StandardCharsets.UTF_8)
+        val isUndeclared = declared == null && (isBomPresent || encoding == XmlWireEncoding.UTF8)
         if (!isMatching && !isBomUtf16 && !isUndeclared) malformed()
     }
 
@@ -42,26 +34,26 @@ private constructor(
             if (isUnsupportedSignature(bytes)) malformed()
             return when {
                 starts(bytes, UTF8_BOM_FIRST_OCTET, UTF8_BOM_SECOND_OCTET, UTF8_BOM_THIRD_OCTET) ->
-                    XmlOctetFormat(StandardCharsets.UTF_8, isBomPresent = true)
+                    XmlOctetFormat(XmlWireEncoding.UTF8, isBomPresent = true)
                 starts(bytes, UTF16_BOM_HIGH_OCTET, UTF16_BOM_LOW_OCTET) ->
-                    XmlOctetFormat(StandardCharsets.UTF_16BE, isBomPresent = true)
+                    XmlOctetFormat(XmlWireEncoding.UTF16_BE, isBomPresent = true)
                 starts(bytes, UTF16_BOM_LOW_OCTET, UTF16_BOM_HIGH_OCTET) ->
-                    XmlOctetFormat(StandardCharsets.UTF_16LE, isBomPresent = true)
+                    XmlOctetFormat(XmlWireEncoding.UTF16_LE, isBomPresent = true)
                 starts(
                     bytes,
                     ZERO_OCTET,
                     XML_LESS_THAN_OCTET,
                     ZERO_OCTET,
                     XML_QUESTION_MARK_OCTET,
-                ) -> XmlOctetFormat(StandardCharsets.UTF_16BE, isBomPresent = false)
+                ) -> XmlOctetFormat(XmlWireEncoding.UTF16_BE, isBomPresent = false)
                 starts(
                     bytes,
                     XML_LESS_THAN_OCTET,
                     ZERO_OCTET,
                     XML_QUESTION_MARK_OCTET,
                     ZERO_OCTET,
-                ) -> XmlOctetFormat(StandardCharsets.UTF_16LE, isBomPresent = false)
-                else -> XmlOctetFormat(StandardCharsets.UTF_8, isBomPresent = false)
+                ) -> XmlOctetFormat(XmlWireEncoding.UTF16_LE, isBomPresent = false)
+                else -> XmlOctetFormat(XmlWireEncoding.UTF8, isBomPresent = false)
             }
         }
 

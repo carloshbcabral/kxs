@@ -45,11 +45,11 @@ internal class XmlLexicalCursor(val source: String, val checkpoint: () -> Unit) 
         val start = index
         val first = codePoint()
         if (!XmlNames.isStart(first)) malformed()
-        index += Character.charCount(first)
+        index += xmlCodePointWidth(first)
         while (!isAtEnd) {
             val scalar = codePoint()
             if (!XmlNames.isContinuation(scalar) && scalar != ':'.code) break
-            index += Character.charCount(scalar)
+            index += xmlCodePointWidth(scalar)
             checkpoint()
         }
         val result = source.substring(startIndex = start, endIndex = index)
@@ -65,7 +65,7 @@ internal class XmlLexicalCursor(val source: String, val checkpoint: () -> Unit) 
 
     private fun codePoint(): Int {
         if (isAtEnd) malformed()
-        return source.codePointAt(index)
+        return source.xmlCodePointAt(index)
     }
 
     private companion object {

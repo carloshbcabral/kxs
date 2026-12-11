@@ -54,7 +54,7 @@ internal object XmlInputPreflight {
                 lastCheckpoint = index
             }
             validateSurrogate(xml, index)
-            val scalar = xml.codePointAt(index)
+            val scalar = xml.xmlCodePointAt(index)
             if (!isXmlCharacter(scalar)) {
                 throw XmlProcessingException(XmlRejection.INVALID_CHARACTER)
             }
@@ -62,7 +62,7 @@ internal object XmlInputPreflight {
             if (additional > maximum - bytes) throw XmlProcessingException(XmlRejection.INPUT_LIMIT)
             frame?.input(additional)
             bytes += additional
-            index += Character.charCount(scalar)
+            index += xmlCodePointWidth(scalar)
         }
         checkpoint()
     }

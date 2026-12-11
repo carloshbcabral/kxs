@@ -28,11 +28,11 @@ internal class XmlReadBudget(
         var index = 0
         while (index < value.length) {
             checkpoint()
-            val scalar = value.codePointAt(index)
+            val scalar = value.xmlCodePointAt(index)
             if (!XmlInputPreflight.isXmlCharacter(scalar)) {
                 throw XmlProcessingException(XmlRejection.INVALID_CHARACTER)
             }
-            index += Character.charCount(scalar)
+            index += xmlCodePointWidth(scalar)
         }
     }
 }

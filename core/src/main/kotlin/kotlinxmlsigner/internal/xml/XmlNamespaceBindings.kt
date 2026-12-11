@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.xml
 
-import java.net.URI
-import java.net.URISyntaxException
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
 
@@ -24,7 +22,7 @@ internal object XmlNamespaceBindings {
             if (!declared.add(declaration.prefix)) {
                 throw XmlProcessingException(XmlRejection.INVALID_NAMESPACE)
             }
-            validateNamespace(declaration)
+            validateDeclaration(prefix = declaration.prefix, uri = declaration.uri)
             result[declaration.prefix] = declaration.uri
         }
         return result.toMap()
@@ -63,22 +61,11 @@ internal object XmlNamespaceBindings {
         }
     }
 
-    private fun validateNamespace(declaration: XmlNamespace): Unit {
-        val prefix = declaration.prefix
-        val uri = declaration.uri
+    fun validateDeclaration(prefix: String, uri: String) {
         if (prefix == XMLNS_PREFIX || uri == XMLNS_URI || ((prefix == "xml") != (uri == XML_URI))) {
             throw XmlProcessingException(XmlRejection.INVALID_NAMESPACE)
         }
-        val isValidUri =
-            if (uri.isEmpty()) {
-                prefix.isEmpty()
-            } else {
-                try {
-                    URI(uri).isAbsolute
-                } catch (_: URISyntaxException) {
-                    false
-                }
-            }
+        val isValidUri = if (uri.isEmpty()) prefix.isEmpty() else isAbsoluteNamespaceUri(uri)
         if (!isValidUri) {
             throw XmlProcessingException(XmlRejection.INVALID_NAMESPACE)
         }

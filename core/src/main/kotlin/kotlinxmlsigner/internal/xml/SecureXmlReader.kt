@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.xml
 
-import java.net.URI
-import java.net.URISyntaxException
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
@@ -88,22 +86,7 @@ internal object SecureXmlReader {
 
     private fun validateNamespace(prefix: String, uri: String, checkpoint: () -> Unit) {
         if (prefix.isNotEmpty()) XmlNames.requireNcName(prefix, checkpoint)
-        val isReservedNamespace = prefix == XMLNS_PREFIX || uri == XMLNS_NAMESPACE
-        val isXmlBindingMismatch = (prefix == "xml") != (uri == XML_NAMESPACE)
-        val isEmptyPrefixedNamespace = prefix.isNotEmpty() && uri.isEmpty()
-        if (isReservedNamespace || isXmlBindingMismatch || isEmptyPrefixedNamespace) {
-            throw XmlProcessingException(XmlRejection.INVALID_NAMESPACE)
-        }
-        if (uri.isEmpty()) return
-        val isAbsolute =
-            try {
-                URI(uri).isAbsolute
-            } catch (_: URISyntaxException) {
-                false
-            }
-        if (!isAbsolute) {
-            throw XmlProcessingException(XmlRejection.INVALID_NAMESPACE)
-        }
+        XmlNamespaceBindings.validateDeclaration(prefix, uri)
     }
 
     private fun knownEntityText(reader: XmlReader): String {
