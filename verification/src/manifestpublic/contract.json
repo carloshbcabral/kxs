@@ -1,0 +1,139 @@
+{
+  "matrix": "xml-same-document-manifest-v1",
+  "entrypoint": "kotlinxmlsigner.verification.manifest.PublicManifestProbe",
+  "cases": [
+    {
+      "id": "MNF001",
+      "name": "verify-typed"
+    },
+    {
+      "id": "MNF002",
+      "name": "verify-typed-leaf-changed"
+    },
+    {
+      "id": "MNF003",
+      "name": "verify-untyped"
+    },
+    {
+      "id": "MNF004",
+      "name": "verify-untyped-leaf-changed"
+    },
+    {
+      "id": "MNF005",
+      "name": "verify-nested"
+    },
+    {
+      "id": "MNF006",
+      "name": "verify-nested-leaf-changed"
+    },
+    {
+      "id": "MNF007",
+      "name": "verify-depth-limit"
+    },
+    {
+      "id": "MNF008",
+      "name": "verify-reference-limit"
+    },
+    {
+      "id": "MNF009",
+      "name": "verify-manifest-does-not-issue-transitive-witness"
+    },
+    {
+      "id": "MNF010",
+      "name": "verify-failed-direct-digest-prevents-manifest-traversal"
+    },
+    {
+      "id": "MNF011",
+      "name": "verify-shared-selection-budget"
+    },
+    {
+      "id": "MNF012",
+      "name": "create-direct"
+    },
+    {
+      "id": "MNF013",
+      "name": "create-nested"
+    },
+    {
+      "id": "MNF014",
+      "name": "create-shared"
+    },
+    {
+      "id": "MNF015",
+      "name": "create-ecdsa"
+    },
+    {
+      "id": "MNF016",
+      "name": "create-cycle"
+    },
+    {
+      "id": "MNF017",
+      "name": "create-missing"
+    },
+    {
+      "id": "MNF018",
+      "name": "create-duplicate-definition"
+    },
+    {
+      "id": "MNF019",
+      "name": "create-reserved-id"
+    },
+    {
+      "id": "MNF020",
+      "name": "create-unregistered-generated-id"
+    },
+    {
+      "id": "MNF021",
+      "name": "create-depth"
+    },
+    {
+      "id": "MNF022",
+      "name": "create-edge-count"
+    },
+    {
+      "id": "MNF023",
+      "name": "create-generated-uri-prefix-limit"
+    },
+    {
+      "id": "MNF024",
+      "name": "create-generated-id-value-limit"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "nested-leaf-changed.xml",
+      "bytes": 1838,
+      "sha256": "daf187ceac569ed79cf17af423ac036bb6424e47f03356c2da9f137f34529973"
+    },
+    {
+      "path": "nested.xml",
+      "bytes": 1828,
+      "sha256": "20e8498b747b21dcf2e5cc31aa23d89e4f04633b031dafe98155aed2db941490"
+    },
+    {
+      "path": "signer.spki",
+      "bytes": 294,
+      "sha256": "43c7b6315f985173bb4dac13a16b4b443cb5267d181cc440271ff5dddcd97cd7"
+    },
+    {
+      "path": "typed-leaf-changed.xml",
+      "bytes": 1561,
+      "sha256": "17f9664d1c45002fdb55daf93c338f7842425df16d0977394eeae04a93213411"
+    },
+    {
+      "path": "typed.xml",
+      "bytes": 1551,
+      "sha256": "a57bc909227b8c4a73f4bf3442d8a4f8b83af5c68bc0c247731e85db9ce534e8"
+    },
+    {
+      "path": "untyped-leaf-changed.xml",
+      "bytes": 1511,
+      "sha256": "2ed0e274a26a4298a3c0b9548d4857df1aae93fde642a48581bf96040f84c43d"
+    },
+    {
+      "path": "untyped.xml",
+      "bytes": 1501,
+      "sha256": "af93901a90d08c4ba611d306fd6cadb289e755facd962f082162393925ca744a"
+    }
+  ]
+}

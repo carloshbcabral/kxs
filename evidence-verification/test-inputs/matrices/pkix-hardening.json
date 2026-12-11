@@ -1,0 +1,583 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-hardening",
+  "caseCount": 17,
+  "cases": [
+    {
+      "id": "P073.nameConstraints.absent",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P073.nameConstraints.present",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT_NAME_CONSTRAINTS",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_CONFIGURATION",
+      "status": "NEX"
+    },
+    {
+      "id": "P073.policyMappings.absent",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P073.policyMappings.present",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT_POLICY_MAPPINGS",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_CONFIGURATION",
+      "status": "NEX"
+    },
+    {
+      "id": "P073.policyConstraints.absent",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P073.policyConstraints.present",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT_POLICY_CONSTRAINTS",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_CONFIGURATION",
+      "status": "NEX"
+    },
+    {
+      "id": "P073.inhibitAnyPolicy.absent",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P073.inhibitAnyPolicy.present",
+      "signer": "H_RSA_ROOT_TSA",
+      "path": [
+        "H_RSA_ROOT_TSA"
+      ],
+      "anchor": "H_RSA_ROOT_INHIBIT_ANY_POLICY",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_CONFIGURATION",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P256.valid65",
+      "signer": "H_P256_ROOT_TSA",
+      "path": [
+        "H_P256_ROOT_TSA"
+      ],
+      "anchor": "H_P256_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P256.empty",
+      "signer": "H_P256_ROOT_TSA",
+      "path": [
+        "H_P256_ROOT_TSA"
+      ],
+      "anchor": "H_P256_ROOT_EMPTY",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DISALLOWED_KEY",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P256.over66",
+      "signer": "H_P256_ROOT_TSA",
+      "path": [
+        "H_P256_ROOT_TSA"
+      ],
+      "anchor": "H_P256_ROOT_OVER_CAP",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DISALLOWED_KEY",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P384.valid97",
+      "signer": "H_P384_ROOT_TSA",
+      "path": [
+        "H_P384_ROOT_TSA"
+      ],
+      "anchor": "H_P384_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P384.empty",
+      "signer": "H_P384_ROOT_TSA",
+      "path": [
+        "H_P384_ROOT_TSA"
+      ],
+      "anchor": "H_P384_ROOT_EMPTY",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DISALLOWED_KEY",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P384.over98",
+      "signer": "H_P384_ROOT_TSA",
+      "path": [
+        "H_P384_ROOT_TSA"
+      ],
+      "anchor": "H_P384_ROOT_OVER_CAP",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DISALLOWED_KEY",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P521.valid133",
+      "signer": "H_P521_ROOT_TSA",
+      "path": [
+        "H_P521_ROOT_TSA"
+      ],
+      "anchor": "H_P521_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P521.empty",
+      "signer": "H_P521_ROOT_TSA",
+      "path": [
+        "H_P521_ROOT_TSA"
+      ],
+      "anchor": "H_P521_ROOT_EMPTY",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DISALLOWED_KEY",
+      "status": "NEX"
+    },
+    {
+      "id": "P074.P521.over134",
+      "signer": "H_P521_ROOT_TSA",
+      "path": [
+        "H_P521_ROOT_TSA"
+      ],
+      "anchor": "H_P521_ROOT_OVER_CAP",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DISALLOWED_KEY",
+      "status": "NEX"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "P073.nameConstraints.absent",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P073.nameConstraints.present",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_CONFIGURATION"
+    },
+    {
+      "id": "P073.policyMappings.absent",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P073.policyMappings.present",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_CONFIGURATION"
+    },
+    {
+      "id": "P073.policyConstraints.absent",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P073.policyConstraints.present",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_CONFIGURATION"
+    },
+    {
+      "id": "P073.inhibitAnyPolicy.absent",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P073.inhibitAnyPolicy.present",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_CONFIGURATION"
+    },
+    {
+      "id": "P074.P256.valid65",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P074.P256.empty",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "P074.P256.over66",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "P074.P384.valid97",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P074.P384.empty",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "P074.P384.over98",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "P074.P521.valid133",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P074.P521.empty",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "P074.P521.over134",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    }
+  ],
+  "expectedParents": [
+    {
+      "id": "P001",
+      "status": "NEX"
+    },
+    {
+      "id": "P002",
+      "status": "NEX"
+    },
+    {
+      "id": "P003",
+      "status": "NEX"
+    },
+    {
+      "id": "P004",
+      "status": "NEX"
+    },
+    {
+      "id": "P005",
+      "status": "NEX"
+    },
+    {
+      "id": "P006",
+      "status": "NEX"
+    },
+    {
+      "id": "P007",
+      "status": "NEX"
+    },
+    {
+      "id": "P008",
+      "status": "NEX"
+    },
+    {
+      "id": "P009",
+      "status": "NEX"
+    },
+    {
+      "id": "P010",
+      "status": "NEX"
+    },
+    {
+      "id": "P011",
+      "status": "NEX"
+    },
+    {
+      "id": "P012",
+      "status": "NEX"
+    },
+    {
+      "id": "P013",
+      "status": "NEX"
+    },
+    {
+      "id": "P014",
+      "status": "NEX"
+    },
+    {
+      "id": "P015",
+      "status": "NEX"
+    },
+    {
+      "id": "P016",
+      "status": "NEX"
+    },
+    {
+      "id": "P017",
+      "status": "NEX"
+    },
+    {
+      "id": "P018",
+      "status": "NEX"
+    },
+    {
+      "id": "P019",
+      "status": "NEX"
+    },
+    {
+      "id": "P020",
+      "status": "NEX"
+    },
+    {
+      "id": "P021",
+      "status": "NEX"
+    },
+    {
+      "id": "P022",
+      "status": "NEX"
+    },
+    {
+      "id": "P023",
+      "status": "NEX"
+    },
+    {
+      "id": "P024",
+      "status": "NEX"
+    },
+    {
+      "id": "P025",
+      "status": "NEX"
+    },
+    {
+      "id": "P026",
+      "status": "NEX"
+    },
+    {
+      "id": "P027",
+      "status": "NEX"
+    },
+    {
+      "id": "P028",
+      "status": "NEX"
+    },
+    {
+      "id": "P029",
+      "status": "NEX"
+    },
+    {
+      "id": "P030",
+      "status": "NEX"
+    },
+    {
+      "id": "P031",
+      "status": "NEX"
+    },
+    {
+      "id": "P032",
+      "status": "NEX"
+    },
+    {
+      "id": "P033",
+      "status": "NEX"
+    },
+    {
+      "id": "P034",
+      "status": "NEX"
+    },
+    {
+      "id": "P035",
+      "status": "NEX"
+    },
+    {
+      "id": "P036",
+      "status": "NEX"
+    },
+    {
+      "id": "P037",
+      "status": "NEX"
+    },
+    {
+      "id": "P038",
+      "status": "NEX"
+    },
+    {
+      "id": "P039",
+      "status": "NEX"
+    },
+    {
+      "id": "P040",
+      "status": "NEX"
+    },
+    {
+      "id": "P041",
+      "status": "NEX"
+    },
+    {
+      "id": "P042",
+      "status": "NEX"
+    },
+    {
+      "id": "P043",
+      "status": "NEX"
+    },
+    {
+      "id": "P044",
+      "status": "NEX"
+    },
+    {
+      "id": "P045",
+      "status": "NEX"
+    },
+    {
+      "id": "P046",
+      "status": "NEX"
+    },
+    {
+      "id": "P047",
+      "status": "NEX"
+    },
+    {
+      "id": "P048",
+      "status": "NEX"
+    },
+    {
+      "id": "P049",
+      "status": "NEX"
+    },
+    {
+      "id": "P050",
+      "status": "NEX"
+    },
+    {
+      "id": "P051",
+      "status": "NEX"
+    },
+    {
+      "id": "P052",
+      "status": "NEX"
+    },
+    {
+      "id": "P053",
+      "status": "NEX"
+    },
+    {
+      "id": "P054",
+      "status": "NEX"
+    },
+    {
+      "id": "P055",
+      "status": "NEX"
+    },
+    {
+      "id": "P056",
+      "status": "NEX"
+    },
+    {
+      "id": "P057",
+      "status": "NEX"
+    },
+    {
+      "id": "P058",
+      "status": "NEX"
+    },
+    {
+      "id": "P059",
+      "status": "NEX"
+    },
+    {
+      "id": "P060",
+      "status": "NEX"
+    },
+    {
+      "id": "P061",
+      "status": "NEX"
+    },
+    {
+      "id": "P062",
+      "status": "NEX"
+    },
+    {
+      "id": "P063",
+      "status": "NEX"
+    },
+    {
+      "id": "P064",
+      "status": "NEX"
+    },
+    {
+      "id": "P065",
+      "status": "NEX"
+    },
+    {
+      "id": "P066",
+      "status": "NEX"
+    },
+    {
+      "id": "P067",
+      "status": "NEX"
+    },
+    {
+      "id": "P068",
+      "status": "NEX"
+    },
+    {
+      "id": "P069",
+      "status": "NEX"
+    },
+    {
+      "id": "P070",
+      "status": "NEX"
+    },
+    {
+      "id": "P071",
+      "status": "NEX"
+    },
+    {
+      "id": "P072",
+      "status": "NEX"
+    },
+    {
+      "id": "P073",
+      "status": "PASS"
+    },
+    {
+      "id": "P074",
+      "status": "PASS"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 17,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

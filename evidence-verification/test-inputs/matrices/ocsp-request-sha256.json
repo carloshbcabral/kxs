@@ -1,0 +1,356 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "ocsp-request-sha256",
+  "caseCount": 34,
+  "cases": [
+    {
+      "id": "O001",
+      "status": "NEX",
+      "expectedObservation": "ROOT_INTERMEDIATE_DER_MATCH"
+    },
+    {
+      "id": "O002",
+      "status": "NEX",
+      "expectedObservation": "INTERMEDIATE_TIMESTAMP_DER_MATCH"
+    },
+    {
+      "id": "O003",
+      "status": "NEX",
+      "expectedObservation": "RESULT_OWNERSHIP"
+    },
+    {
+      "id": "O004",
+      "status": "NEX",
+      "expectedObservation": "TARGET_EMPTY"
+    },
+    {
+      "id": "O005",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_EMPTY"
+    },
+    {
+      "id": "O006",
+      "status": "NEX",
+      "expectedObservation": "TARGET_EMPTY_DER_SEQUENCE"
+    },
+    {
+      "id": "O007",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_EMPTY_DER_SEQUENCE"
+    },
+    {
+      "id": "O008",
+      "status": "NEX",
+      "expectedObservation": "TARGET_AT_BYTE_LIMIT"
+    },
+    {
+      "id": "O009",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_AT_BYTE_LIMIT"
+    },
+    {
+      "id": "O010",
+      "status": "NEX",
+      "expectedObservation": "TARGET_OVER_BYTE_LIMIT"
+    },
+    {
+      "id": "O011",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_OVER_BYTE_LIMIT"
+    },
+    {
+      "id": "O012",
+      "status": "NEX",
+      "expectedObservation": "TARGET_AT_DEPTH_LIMIT"
+    },
+    {
+      "id": "O013",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_AT_DEPTH_LIMIT"
+    },
+    {
+      "id": "O014",
+      "status": "NEX",
+      "expectedObservation": "TARGET_OVER_DEPTH_LIMIT"
+    },
+    {
+      "id": "O015",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_OVER_DEPTH_LIMIT"
+    },
+    {
+      "id": "O016",
+      "status": "NEX",
+      "expectedObservation": "TARGET_AT_NODE_LIMIT"
+    },
+    {
+      "id": "O017",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_AT_NODE_LIMIT"
+    },
+    {
+      "id": "O018",
+      "status": "NEX",
+      "expectedObservation": "TARGET_OVER_NODE_LIMIT"
+    },
+    {
+      "id": "O019",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_OVER_NODE_LIMIT"
+    },
+    {
+      "id": "O020",
+      "status": "NEX",
+      "expectedObservation": "OWNED_WORKER_SNAPSHOT"
+    },
+    {
+      "id": "O021",
+      "status": "NEX",
+      "expectedObservation": "CANCELLED_BEFORE_WORKER"
+    },
+    {
+      "id": "O022",
+      "status": "NEX",
+      "expectedObservation": "CANCELLED_AT_ENTRY"
+    },
+    {
+      "id": "O023",
+      "status": "NEX",
+      "expectedObservation": "V1_TARGET_DER_MATCH"
+    },
+    {
+      "id": "O024",
+      "status": "NEX",
+      "expectedObservation": "V1_ISSUER_DER_MATCH"
+    },
+    {
+      "id": "O025",
+      "status": "NEX",
+      "expectedObservation": "TARGET_SERIAL_OVER_WIDTH"
+    },
+    {
+      "id": "O026",
+      "status": "NEX",
+      "expectedObservation": "TARGET_ZERO_SERIAL"
+    },
+    {
+      "id": "O027",
+      "status": "NEX",
+      "expectedObservation": "TARGET_NEGATIVE_SERIAL"
+    },
+    {
+      "id": "O028",
+      "status": "NEX",
+      "expectedObservation": "TARGET_OUTER_SIGNATURE_FIELD_TYPE"
+    },
+    {
+      "id": "O029",
+      "status": "NEX",
+      "expectedObservation": "TARGET_OUTER_ALGORITHM_FIELD_TYPE"
+    },
+    {
+      "id": "O030",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_SPKI_CARDINALITY"
+    },
+    {
+      "id": "O031",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_SPKI_ALGORITHM_FIELD_TYPE"
+    },
+    {
+      "id": "O032",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_KEY_EMPTY_BIT_STRING"
+    },
+    {
+      "id": "O033",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_KEY_NON_BYTE_ALIGNED"
+    },
+    {
+      "id": "O034",
+      "status": "NEX",
+      "expectedObservation": "TARGET_TRAILING_INPUT"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "O001",
+      "status": "PASS",
+      "observation": "ROOT_INTERMEDIATE_DER_MATCH"
+    },
+    {
+      "id": "O002",
+      "status": "PASS",
+      "observation": "INTERMEDIATE_TIMESTAMP_DER_MATCH"
+    },
+    {
+      "id": "O003",
+      "status": "PASS",
+      "observation": "RESULT_OWNERSHIP"
+    },
+    {
+      "id": "O004",
+      "status": "PASS",
+      "observation": "TARGET_EMPTY"
+    },
+    {
+      "id": "O005",
+      "status": "PASS",
+      "observation": "ISSUER_EMPTY"
+    },
+    {
+      "id": "O006",
+      "status": "PASS",
+      "observation": "TARGET_EMPTY_DER_SEQUENCE"
+    },
+    {
+      "id": "O007",
+      "status": "PASS",
+      "observation": "ISSUER_EMPTY_DER_SEQUENCE"
+    },
+    {
+      "id": "O008",
+      "status": "PASS",
+      "observation": "TARGET_AT_BYTE_LIMIT"
+    },
+    {
+      "id": "O009",
+      "status": "PASS",
+      "observation": "ISSUER_AT_BYTE_LIMIT"
+    },
+    {
+      "id": "O010",
+      "status": "PASS",
+      "observation": "TARGET_OVER_BYTE_LIMIT"
+    },
+    {
+      "id": "O011",
+      "status": "PASS",
+      "observation": "ISSUER_OVER_BYTE_LIMIT"
+    },
+    {
+      "id": "O012",
+      "status": "PASS",
+      "observation": "TARGET_AT_DEPTH_LIMIT"
+    },
+    {
+      "id": "O013",
+      "status": "PASS",
+      "observation": "ISSUER_AT_DEPTH_LIMIT"
+    },
+    {
+      "id": "O014",
+      "status": "PASS",
+      "observation": "TARGET_OVER_DEPTH_LIMIT"
+    },
+    {
+      "id": "O015",
+      "status": "PASS",
+      "observation": "ISSUER_OVER_DEPTH_LIMIT"
+    },
+    {
+      "id": "O016",
+      "status": "PASS",
+      "observation": "TARGET_AT_NODE_LIMIT"
+    },
+    {
+      "id": "O017",
+      "status": "PASS",
+      "observation": "ISSUER_AT_NODE_LIMIT"
+    },
+    {
+      "id": "O018",
+      "status": "PASS",
+      "observation": "TARGET_OVER_NODE_LIMIT"
+    },
+    {
+      "id": "O019",
+      "status": "PASS",
+      "observation": "ISSUER_OVER_NODE_LIMIT"
+    },
+    {
+      "id": "O020",
+      "status": "PASS",
+      "observation": "OWNED_WORKER_SNAPSHOT"
+    },
+    {
+      "id": "O021",
+      "status": "PASS",
+      "observation": "CANCELLED_BEFORE_WORKER"
+    },
+    {
+      "id": "O022",
+      "status": "PASS",
+      "observation": "CANCELLED_AT_ENTRY"
+    },
+    {
+      "id": "O023",
+      "status": "PASS",
+      "observation": "V1_TARGET_DER_MATCH"
+    },
+    {
+      "id": "O024",
+      "status": "PASS",
+      "observation": "V1_ISSUER_DER_MATCH"
+    },
+    {
+      "id": "O025",
+      "status": "PASS",
+      "observation": "TARGET_SERIAL_OVER_WIDTH"
+    },
+    {
+      "id": "O026",
+      "status": "PASS",
+      "observation": "TARGET_ZERO_SERIAL"
+    },
+    {
+      "id": "O027",
+      "status": "PASS",
+      "observation": "TARGET_NEGATIVE_SERIAL"
+    },
+    {
+      "id": "O028",
+      "status": "PASS",
+      "observation": "TARGET_OUTER_SIGNATURE_FIELD_TYPE"
+    },
+    {
+      "id": "O029",
+      "status": "PASS",
+      "observation": "TARGET_OUTER_ALGORITHM_FIELD_TYPE"
+    },
+    {
+      "id": "O030",
+      "status": "PASS",
+      "observation": "ISSUER_SPKI_CARDINALITY"
+    },
+    {
+      "id": "O031",
+      "status": "PASS",
+      "observation": "ISSUER_SPKI_ALGORITHM_FIELD_TYPE"
+    },
+    {
+      "id": "O032",
+      "status": "PASS",
+      "observation": "ISSUER_KEY_EMPTY_BIT_STRING"
+    },
+    {
+      "id": "O033",
+      "status": "PASS",
+      "observation": "ISSUER_KEY_NON_BYTE_ALIGNED"
+    },
+    {
+      "id": "O034",
+      "status": "PASS",
+      "observation": "TARGET_TRAILING_INPUT"
+    }
+  ],
+  "publicCorpusManifest": {
+    "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/PUBLIC-CORPUS.tsv",
+    "bytes": 1779,
+    "sha256": "aa733dcd489d819c39f102b79fa6b9cd344735b76f62972f7cd516750395c772"
+  },
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

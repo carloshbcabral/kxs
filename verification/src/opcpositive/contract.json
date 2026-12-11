@@ -1,0 +1,44 @@
+{
+  "matrix": "opc-public-positive-v1",
+  "entrypoint": "kotlinxmlsigner.verification.opc.positive.OpcPositiveProbe",
+  "cases": [
+    {
+      "id": "OPCP001",
+      "name": "create-with-matching-certificate"
+    },
+    {
+      "id": "OPCP002",
+      "name": "reject-unrelated-certificate"
+    },
+    {
+      "id": "OPCP003",
+      "name": "reject-claim-outside-utc-year-field"
+    },
+    {
+      "id": "OPCP004",
+      "name": "verify-independent-canonical-xml-parts"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "independent.opc",
+      "bytes": 2832,
+      "sha256": "c76cd56f6c9ec13f08126f3d7e2f37b656a619bde68b7239ad91abd782e8ffd0"
+    },
+    {
+      "path": "synthetic.p12",
+      "bytes": 2638,
+      "sha256": "21ee21118ee610ac91e31d5b9513447642b76237f3c0b9e50eb891ddc81482cf"
+    },
+    {
+      "path": "unsigned.opc",
+      "bytes": 575,
+      "sha256": "d0454a411e33f44ffbc6a4bebe1c4eee7d75a7b4dd75992ff59bc7eee1cc1d02"
+    },
+    {
+      "path": "unrelated.cer",
+      "bytes": 787,
+      "sha256": "6d348dc0c4641007a6b2a2a5fcaa652a0e56c89f9fa73801ec607dfc78640533"
+    }
+  ]
+}

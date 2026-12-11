@@ -1,0 +1,262 @@
+{
+  "hostAdapterSources": 4,
+  "matrixSha256": "f69ea90c3f4dcbdc7bd675276d8418bed6416e3cb62f99dd89b8159f14802277",
+  "license": "Apache-2.0",
+  "schema": "multireference-public-source-inputs-v1",
+  "sharedKeyLoaderSources": 1,
+  "sourceCount": 34,
+  "friendCoreAllowed": false,
+  "sources": [
+    {
+      "sha256": "5bfc65a2d369ccd9ef0618a2d7d1bd627a6b79a646850877e4c26d03766cf32d",
+      "bytes": 4025,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiAdmissionCases.kt"
+    },
+    {
+      "sha256": "3b84c58c89c1c45add3f137be36794d4a2bead55403aa77ed406d8f4784baf3e",
+      "bytes": 5207,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiAssertions.kt"
+    },
+    {
+      "sha256": "7e192b9f73110f92c9c5a9167e69343ea9aef252ff8047cdb20b26c4e3ec969a",
+      "bytes": 4933,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCancellationCases.kt"
+    },
+    {
+      "sha256": "f14c9d5e15600a00e980a10c68edfe55fc6e54ac734ddb506f8564f4c62feab1",
+      "bytes": 736,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCancellationSupport.kt"
+    },
+    {
+      "sha256": "07f36b895431aa6f70aaa2fe5598ed2c978666e5c1a303b48dba8b5a22b71f07",
+      "bytes": 1141,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCapturePlan.kt"
+    },
+    {
+      "sha256": "058ace0710c6b9399f0dc10cea1998da332764265189cce812d70d99c557a901",
+      "bytes": 4596,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCases.kt"
+    },
+    {
+      "sha256": "5441e2c78a567c688555bfd75f24d932219a3adb1ef59825f380df6d00963160",
+      "bytes": 1794,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiConstants.kt"
+    },
+    {
+      "sha256": "90f15b4eb7daced207eead1a9dd82a6a7caec874f8fd99f85ff1ce0f2d595930",
+      "bytes": 942,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiConstructorCases.kt"
+    },
+    {
+      "sha256": "604093a45b310d2f97db71dc442c12ff620cc5138f5606ce68095f15ff20e37b",
+      "bytes": 3746,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCreationBudgetCases.kt"
+    },
+    {
+      "sha256": "189baf33319089dc248bbee64cecefdbba894af30b4e67edcbb2a5e40066f2ff",
+      "bytes": 4327,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiExactBudgetCases.kt"
+    },
+    {
+      "sha256": "5ae709f698ce68b5aa2efc85e0290540082543a2ac700acdd97f86b88c90c260",
+      "bytes": 4815,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiFixture.kt"
+    },
+    {
+      "sha256": "55a4e13891c08b44376dbc9f66b10dff202562fcf203943c114ace79ff77c3f0",
+      "bytes": 619,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiGoldens.kt"
+    },
+    {
+      "sha256": "6e3899cec5640249a45b2aac5bf41e94ef430ef3980f49f10b7de0c136cd0503",
+      "bytes": 2276,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiGuardRunner.kt"
+    },
+    {
+      "sha256": "88d4aea051b5b27903bd604620a1b35c8216a9dbe4b17a361d74aeb5ce9c4003",
+      "bytes": 2650,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostCapture.kt"
+    },
+    {
+      "sha256": "15e075ed8470eb1c16faacd9ba6d6f97ccdf28146eb48bd46b31255c09f1d219",
+      "bytes": 3089,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostDeclaration.kt"
+    },
+    {
+      "sha256": "c304e452f879f26ace9143fa2bfa0e752af93a2a27ab5b44199600913f8a45ce",
+      "bytes": 5104,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostProbe.kt"
+    },
+    {
+      "sha256": "5dd51f18e7a575c13d7dc88878913be82d489bca5149272d4fb52e27c1819f84",
+      "bytes": 1915,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostRecorder.kt"
+    },
+    {
+      "sha256": "3a52b31b55a828aa67253cd954c7e944951628d0d16061e2667391432f5acde4",
+      "bytes": 3179,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiIdentityGuardCases.kt"
+    },
+    {
+      "sha256": "2acb7cb8e61ddde76c21c9253728817faaffe2aaa6a44e0fae7275998a9a291c",
+      "bytes": 3583,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiIntegrityCases.kt"
+    },
+    {
+      "sha256": "a30b4b660309d4e724a164dc482cbd5dfa47820113da817049c9eeb924042618",
+      "bytes": 2928,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiKeyLifecycleCases.kt"
+    },
+    {
+      "sha256": "a5a11b2cd972216888eac1573d12c3badec78a6ce902b3e851e27295fce972c3",
+      "bytes": 1265,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiKeyObservers.kt"
+    },
+    {
+      "sha256": "c0f7a2f0b5999525fb570f56480dad9b546cdcb4658c49a367e3837f5386d5a0",
+      "bytes": 2363,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiMainCases.kt"
+    },
+    {
+      "sha256": "bb323757f6da4f814f299122d68629ccc4fda7530c34ba567db14486b50890e0",
+      "bytes": 2094,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiModels.kt"
+    },
+    {
+      "sha256": "0464db6ca749ad006ded68d0817b696ad8b06572cd7862098d7ff514cfb77cca",
+      "bytes": 943,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiMutations.kt"
+    },
+    {
+      "sha256": "8a37c8ad5bd9b6716d3009f3313beab37019dac20c10772e537d09c762655c42",
+      "bytes": 3687,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiOwnershipCases.kt"
+    },
+    {
+      "sha256": "e72531377619cb7704a7109b31128b9f5c42f25fd86ee95ccbceaf0ff12a41f4",
+      "bytes": 8668,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiPlan.kt"
+    },
+    {
+      "sha256": "86f2e8681a477bc1d311d47f9bbd1f70b1d82c1b2781e98ebf8195e985dec695",
+      "bytes": 4348,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiPositiveCases.kt"
+    },
+    {
+      "sha256": "0da9ee1ae3d57d6a2ef8c0548f048ac036c4329ad01a22efa4120154493d0064",
+      "bytes": 3615,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiReuseCases.kt"
+    },
+    {
+      "sha256": "f1a9a1f520b3e2667c6f5f4120bc684def20b13809acd56a3f81ca9df6757a96",
+      "bytes": 4452,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiTargets.kt"
+    },
+    {
+      "sha256": "25c37b9be9300f87e583cc47e604cb0b3c75ea9ba5509c17d3dd48da03cba8cf",
+      "bytes": 2336,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiTopologyGuardCases.kt"
+    },
+    {
+      "sha256": "0114a421c9fd263bae66e0040856ad6bb6c8cc07ed9b5f7eea6e44c80d3a8501",
+      "bytes": 1358,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiUriGuardCases.kt"
+    },
+    {
+      "sha256": "1bdc3835d9c651f9048e3baf98d965d07b9145e75f6d1a787ab23dbc60bf63ca",
+      "bytes": 4100,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiVerificationBudgetCases.kt"
+    },
+    {
+      "sha256": "2c358a865bbd277f059bbbd83b926feb9ce4f940e4d9a46d16eaa9b8a03a025e",
+      "bytes": 924,
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiWorkerDispatcher.kt"
+    },
+    {
+      "sha256": "2c62dab79924651bb81cabcd5fdb2a4fd1b8399d95ae10dc576e73a465fc1085",
+      "bytes": 3998,
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/PairedFixtureKeys.kt"
+    }
+  ],
+  "newSharedOrHostSources": 33,
+  "scope": "STANDALONE_PUBLIC_ANDROID_AAR_BEHAVIOR_PROBE",
+  "fullPipelineIntegrated": false,
+  "sharedSources": 29,
+  "inputFiles": [
+    {
+      "sha256": "3fbe69cef14d9b1abd80f0fc38507347c6ff8ec643c09c3a1744667859be62f2",
+      "path": "verification/test-inputs/multireference/assets/concurrent-first.xml",
+      "bytes": 267
+    },
+    {
+      "sha256": "241a10f4a7379b7a692068a3f738babc5a6f3461cc291a586c7dbcabdb49f4d8",
+      "path": "verification/test-inputs/multireference/assets/concurrent-second.xml",
+      "bytes": 268
+    },
+    {
+      "sha256": "11658954ff60d77dac2a48b61402e324f3c31ed7c7e1ccfaf8d7713f97617184",
+      "path": "verification/test-inputs/multireference/assets/default.xml",
+      "bytes": 267
+    },
+    {
+      "sha256": "d4b6f9f0e503a351353f71933d42f5dd8ccda91afd423be9e7fbfbfc443bf3bc",
+      "path": "verification/test-inputs/multireference/assets/duplicate-id.xml",
+      "bytes": 267
+    },
+    {
+      "sha256": "653054d9c12788da1f30c47783a628f5de44fd9b627a0d57fb35a8a3c7b9115f",
+      "path": "verification/test-inputs/multireference/assets/existing-signature.xml",
+      "bytes": 339
+    },
+    {
+      "sha256": "ef836114606c4832f0b6a5a928d2044d381435e0a7fb7d8fafef1dd74621ff5e",
+      "path": "verification/test-inputs/multireference/assets/flat16.xml",
+      "bytes": 766
+    },
+    {
+      "sha256": "666207fb678917408b3e6be95330a340a6bcb1b68be1aaa6c8428a56f08a5143",
+      "path": "verification/test-inputs/multireference/assets/flat17.xml",
+      "bytes": 808
+    },
+    {
+      "sha256": "f0b55b059692370ad96da72a94f36c04763b02caf05edc08eec013cb14550044",
+      "path": "verification/test-inputs/multireference/assets/foreign-prefix.xml",
+      "bytes": 328
+    },
+    {
+      "sha256": "16b070183257f08417db38d9f4b43134202a1538f07398e326bf42cd60719963",
+      "path": "verification/test-inputs/multireference/assets/manifest.xml",
+      "bytes": 310
+    },
+    {
+      "sha256": "2b3cd678a2737e34247a657dd3b0e91dd15cd30253873ee7e49e05971bee6973",
+      "path": "verification/test-inputs/multireference/goldens/manifest.json",
+      "bytes": 1984
+    },
+    {
+      "sha256": "7c3e4880b71650ca1ac12902c25962e023d6fbdd95f646ccbd4f0edfafb9bb49",
+      "path": "verification/test-inputs/multireference/goldens/output-placeholder.xml",
+      "bytes": 1687
+    },
+    {
+      "sha256": "84a2a66a4be8de35d024978b4520e77f33898c6db39af41ee5225b0e6a19b2f3",
+      "path": "verification/test-inputs/multireference/goldens/reference-A.xml",
+      "bytes": 71
+    },
+    {
+      "sha256": "92ca0a540318cbcf172431944a75fa4235c17c087f9d884dabbdc346124b0755",
+      "path": "verification/test-inputs/multireference/goldens/reference-B.xml",
+      "bytes": 63
+    },
+    {
+      "sha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "path": "verification/test-inputs/multireference/goldens/signed-info.xml",
+      "bytes": 996
+    },
+    {
+      "sha256": "f69ea90c3f4dcbdc7bd675276d8418bed6416e3cb62f99dd89b8159f14802277",
+      "path": "verification/test-inputs/multireference/matrix.json",
+      "bytes": 54348
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "quorum": false,
+  "schema": "kxs-independent-append-oracle-matrix-v1",
+  "portable": {
+    "expectedResolverDeliveries": 1089,
+    "preservationFacts": 204,
+    "documents": 17,
+    "cryptographicBooleans": 804,
+    "expectedWarnings": 447,
+    "targetSwapRejections": 17,
+    "references": 66,
+    "rows": 204,
+    "signatures": 34
+  },
+  "signatureMutation": "SIGNED_INFO_ID_ATTRIBUTE_AFTER_SHAPE_GATE_NOT_SIGNATURE_VALUE_OCTETS",
+  "status": "PREDECLARED_SOURCE_IO_ONLY",
+  "captures": [
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P01",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_256_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P02",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_256_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P03",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_256_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P04",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_384_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P05",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_384_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P06",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_384_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P07",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_521_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P08",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_521_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P09",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "EC_521_01",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P10",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "oldRole": "EC_256_01",
+      "goldenId": "A03",
+      "wrongRsa": {
+        "signatureIndex": 1,
+        "spkiSha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+        "elementPath": "2",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_01"
+      },
+      "id": "P11",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "oldRole": "EC_384_01",
+      "goldenId": "A11",
+      "wrongRsa": {
+        "signatureIndex": 1,
+        "spkiSha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+        "elementPath": "2",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_01"
+      },
+      "id": "P12",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "oldRole": "EC_521_01",
+      "goldenId": "A19",
+      "wrongRsa": {
+        "signatureIndex": 1,
+        "spkiSha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+        "elementPath": "2",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_01"
+      },
+      "id": "P13",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A"
+      ],
+      "newTargets": [
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A22",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "P14",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "Q01",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "Q07",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "RSA_2048_02",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "Q08",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "PORTABLE17"
+    },
+    {
+      "oldTargets": [
+        "A",
+        "B"
+      ],
+      "newTargets": [
+        "A",
+        "B"
+      ],
+      "newRole": "ANDROID_KEYSTORE",
+      "oldMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "oldRole": "RSA_2048_01",
+      "goldenId": "A01",
+      "wrongRsa": {
+        "signatureIndex": 0,
+        "spkiSha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+        "elementPath": "1",
+        "nativeKeyFactoryCrossCheck": "NOT_EXECUTED_REQUIRED",
+        "modulusBits": 2048,
+        "role": "RSA_2048_02"
+      },
+      "id": "K01",
+      "newMethod": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "mode": "ANDROID_KEYSTORE1"
+    }
+  ],
+  "opaque": {
+    "expectedResolverDeliveries": 66,
+    "preservationFacts": 12,
+    "documents": 1,
+    "cryptographicBooleans": 48,
+    "expectedWarnings": 27,
+    "targetSwapRejections": 1,
+    "references": 4,
+    "rows": 12,
+    "signatures": 2
+  },
+  "unionPayload": false,
+  "sharedNativeControls": {
+    "closedResolverRejects": 8,
+    "parserRejects": 2
+  },
+  "ecWrongKeyCoverage": "NOT_EXECUTED_NOT_CLAIMED",
+  "trust": false,
+  "scenarios": [
+    "ORIGINAL",
+    "CONTENT_A_TAMPER",
+    "CONTENT_B_TAMPER",
+    "OLD_SIGNATURE_TAMPER",
+    "NEW_SIGNATURE_TAMPER",
+    "WRONG_RSA_SLOT"
+  ],
+  "captureFiles": [
+    "document.xml",
+    "old-public-key.x509",
+    "new-public-key.x509",
+    "signatures.tsv"
+  ],
+  "nativeExecuted": false
+}

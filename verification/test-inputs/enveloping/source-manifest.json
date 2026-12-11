@@ -1,0 +1,51 @@
+{
+  "scope": "STANDALONE_PUBLIC_ANDROID_AAR_BEHAVIOR_PROBE",
+  "sources": [
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingBudgetCases.kt",
+      "sha256": "2245e03ba3788b466b18f6f1a931f72d5f10aaec6b79af79b59c177d04266e96",
+      "bytes": 2995
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingCases.kt",
+      "sha256": "da1ec1d9ede6ce432173ebbb8e9f91f65e4dbe5d018fa0abc94dbdd92d480a35",
+      "bytes": 734
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingFixture.kt",
+      "sha256": "a7dde79db50d9fc0d1faf316cb133a4238323d755a7ff7f89409ccfb2d8642ac",
+      "bytes": 5620
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingHostProbe.kt",
+      "sha256": "b92abb16a455d154c9507680552c55ee2e740d4d2931db1bcefbbfd23438a3c1",
+      "bytes": 3435
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingLifecycleCases.kt",
+      "sha256": "be4ef92e147ede61e3f1620cc1ecfb0bda78680253b8658ea0a8870a8eee82aa",
+      "bytes": 5194
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingPositiveCases.kt",
+      "sha256": "5c2331d1fa3c983d8f551dc74cd4c7b2a0446844ebc8436d04f130d64767f794",
+      "bytes": 3044
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingRejectionCases.kt",
+      "sha256": "dd4dae4fbe20fd71c0a2608a65b48513c95ccfd5a6633a2f841b086785295ac4",
+      "bytes": 4154
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/PairedFixtureKeys.kt",
+      "sha256": "2c62dab79924651bb81cabcd5fdb2a4fd1b8399d95ae10dc576e73a465fc1085",
+      "bytes": 3998
+    }
+  ],
+  "friendCoreAllowed": false,
+  "newSharedOrHostSources": 7,
+  "schema": "enveloping-public-source-inputs-v1",
+  "fullPipelineIntegrated": false,
+  "matrixSha256": "36371feb7391923e53119d5ae938da036eb4b2140b185126838543f289ed23dc",
+  "sourceCount": 8
+}

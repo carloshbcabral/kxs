@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE p [<!ENTITY probe SYSTEM "file:///kxs-detached-never-open">]>
+<?before keep?>
+<p xmlns="urn:detached">payload-value<!--raw-comment-->&probe;</p>
+<?after keep?>

@@ -1,0 +1,1825 @@
+{
+  "matrix": "reference-engine-contract-v1",
+  "status": "PREDECLARED_NOT_EXECUTED",
+  "license": "Apache-2.0 original synthetic fixtures",
+  "defaultRecognizedIds": [
+    {
+      "namespaceUri": "",
+      "localName": "Id",
+      "valuePolicy": "EXACT_NCNAME"
+    }
+  ],
+  "automaticXmlId": true,
+  "testPolicy": {
+    "maxUriUtf8Bytes": 256,
+    "maxIdClaims": 16,
+    "maxIdValueUtf8Bytes": 64,
+    "note": "Fixture policy only; reuse XML limits, no production defaults selected."
+  },
+  "cases": [
+    {
+      "id": "R001",
+      "name": "Registered exact ID",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"a\"/><!--inside--><b Id=\"b\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R002",
+      "name": "Distinct identical sibling nodes",
+      "stage": "identity",
+      "xml": "<r><a/><a/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "IDENTITY_DISTINCT",
+        "paths": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "construction": "Also construct two distinct XmlElement copies sharing the same XmlName/attribute/children objects so data-class equality is true; node keys must remain distinct."
+    },
+    {
+      "id": "R003",
+      "name": "Foreign snapshot key",
+      "stage": "identity",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "FOREIGN_SNAPSHOT"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "construction": "Parse identical XML twice; use the first operation key against the second snapshot."
+    },
+    {
+      "id": "R004",
+      "name": "Builder inputs cannot mutate snapshot",
+      "stage": "ownership",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "construction": "Freeze an owned internal builder fixture; mutate original builder collections afterward; source and selection must be unchanged."
+    },
+    {
+      "id": "R005",
+      "name": "Sibling duplicate ID",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"a\"/><b Id=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "DUPLICATE_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R006",
+      "name": "Duplicate outside selected subtree",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"><a Id=\"a\"/><ds:Object><b Id=\"a\"/></ds:Object></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "DUPLICATE_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R007",
+      "name": "Distinct aliases on same element",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\" xml:id=\"b\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "additionalReferences": [
+        {
+          "reference": {
+            "present": true,
+            "value": "#b"
+          },
+          "expected": {
+            "outcome": "ELEMENT",
+            "targetElementPath": [],
+            "commentsEligible": false
+          }
+        }
+      ],
+      "assertion": "Both references have the identical same-snapshot element key."
+    },
+    {
+      "id": "R008",
+      "name": "Duplicate aliases on same element",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\" xml:id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "DUPLICATE_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R009",
+      "name": "Unregistered duplicates are ordinary data",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a other=\"a\"/><b other=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "DOCUMENT",
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R010",
+      "name": "Same local name in foreign namespace not recognized",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xmlns:x=\"urn:x\"><a x:Id=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNRESOLVED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R011",
+      "name": "Registered expanded name ignores prefix spelling",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xmlns:p=\"urn:ids\"><a p:key=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "urn:ids",
+          "localName": "key",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R012",
+      "name": "Registered empty ID invalid",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "INVALID_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R013",
+      "name": "Missing ID does not select root",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#missing"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNRESOLVED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R014",
+      "name": "Supplementary NCName raw fragment",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"𐀀\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#𐀀"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R015",
+      "name": "Supplementary NCName percent UTF8",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"𐀀\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%F0%90%80%80"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R016",
+      "name": "Colon invalid under exact NCName policy",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a:b\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "INVALID_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R017",
+      "name": "xml:id U+0020 collapse updates source infoset",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:id=\"  a  \"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false,
+        "normalizedXmlId": "a",
+        "genericCanonicalizerMustRemainUnchanged": true,
+        "normalizedSnapshotCanonicalXml": "<r xml:id=\"a\"></r>",
+        "genericCanonicalizerXml": "<r xml:id=\"  a  \"></r>"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R018",
+      "name": "Normalized xml:id collision",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a xml:id=\" a \"/><b xml:id=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "DUPLICATE_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R019",
+      "name": "Whitespace-only xml:id invalid",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:id=\" &#x9; \"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "INVALID_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R020",
+      "name": "xml:id colon invalid",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:id=\"a:b\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "INVALID_ID"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R021",
+      "name": "Empty URI strips comments",
+      "stage": "snapshot-and-reference",
+      "xml": "<?before p?><!--before--><r><a Id=\"a\"><!--inside-->v</a></r><!--after--><?after p?>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "DOCUMENT",
+        "commentsEligible": false,
+        "documentPisIncluded": true,
+        "inclusive10CanonicalWithCommentsRequested": "<?before p?>\n<r><a Id=\"a\">v</a></r>\n<?after p?>",
+        "inclusive10CanonicalWithoutComments": "<?before p?>\n<r><a Id=\"a\">v</a></r>\n<?after p?>"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R022",
+      "name": "Shortname strips source comments",
+      "stage": "snapshot-and-reference",
+      "xml": "<?before p?><!--before--><r><a Id=\"a\"><!--inside-->v</a></r><!--after--><?after p?>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": false,
+        "inclusive10CanonicalWithCommentsRequested": "<a Id=\"a\">v</a>",
+        "inclusive10CanonicalWithoutComments": "<a Id=\"a\">v</a>"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R023",
+      "name": "xpointer root retains comment eligibility",
+      "stage": "snapshot-and-reference",
+      "xml": "<?before p?><!--before--><r><a Id=\"a\"><!--inside-->v</a></r><!--after--><?after p?>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(/)"
+      },
+      "expected": {
+        "outcome": "DOCUMENT",
+        "commentsEligible": true,
+        "documentPisIncluded": true,
+        "inclusive10CanonicalWithCommentsRequested": "<?before p?>\n<!--before-->\n<r><a Id=\"a\"><!--inside-->v</a></r>\n<!--after-->\n<?after p?>",
+        "inclusive10CanonicalWithoutComments": "<?before p?>\n<r><a Id=\"a\">v</a></r>\n<?after p?>"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R024",
+      "name": "xpointer id single quote",
+      "stage": "snapshot-and-reference",
+      "xml": "<?before p?><!--before--><r><a Id=\"a\"><!--inside-->v</a></r><!--after--><?after p?>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(id('a'))"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": true,
+        "inclusive10CanonicalWithCommentsRequested": "<a Id=\"a\"><!--inside-->v</a>",
+        "inclusive10CanonicalWithoutComments": "<a Id=\"a\">v</a>"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R025",
+      "name": "xpointer id XML-escaped double quote",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"a\"/><Ref URI=\"#xpointer(id(&quot;a&quot;))\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(id(\"a\"))"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": true
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "referenceAttributeSource": {
+        "elementPath": [
+          1
+        ],
+        "namespaceUri": "",
+        "localName": "URI"
+      },
+      "assertion": "The XML parser removes &quot; exactly once before URI processing."
+    },
+    {
+      "id": "R026",
+      "name": "Percent encoded unreserved letter",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%61"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R027",
+      "name": "Double percent encoding not decoded twice",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%2561"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R028",
+      "name": "Literal plus not form space",
+      "stage": "fragment-decoder",
+      "xml": "<r/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "DECODED_FRAGMENT",
+        "value": "a+b"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "fragment": "a+b"
+    },
+    {
+      "id": "R029",
+      "name": "Encoded plus not form space",
+      "stage": "fragment-decoder",
+      "xml": "<r/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "DECODED_FRAGMENT",
+        "value": "a+b"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "fragment": "a%2Bb"
+    },
+    {
+      "id": "R030",
+      "name": "Truncated percent escape",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a%"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R031",
+      "name": "Non-hex percent escape",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a%G1"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R032",
+      "name": "Overlong UTF8 rejected",
+      "stage": "snapshot-and-reference",
+      "xml": "<r/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%C0%AF"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R033",
+      "name": "UTF8 surrogate rejected",
+      "stage": "snapshot-and-reference",
+      "xml": "<r/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%ED%A0%80"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R034",
+      "name": "UTF8 value above U10FFFF rejected",
+      "stage": "snapshot-and-reference",
+      "xml": "<r/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%F4%90%80%80"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R035",
+      "name": "Truncated UTF8 rejected",
+      "stage": "snapshot-and-reference",
+      "xml": "<r/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%E2%82"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R036",
+      "name": "NFC is not ID normalization",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"é\"/><a Id=\"é\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%C3%A9"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "additionalReferences": [
+        {
+          "reference": {
+            "present": true,
+            "value": "#e%CC%81"
+          },
+          "expected": {
+            "outcome": "ELEMENT",
+            "targetElementPath": [
+              1
+            ],
+            "commentsEligible": false
+          }
+        }
+      ],
+      "assertion": "Both exact Unicode values remain distinct index keys."
+    },
+    {
+      "id": "R037",
+      "name": "anyURI XML whitespace collapse",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"><ref URI=\" &#x9;#a&#xD;&#xA; \"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": " \t#a\r\n "
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false,
+        "mappedUri": "#a",
+        "sourceUriAttributeMustRemainLexical": true,
+        "parsedSourceUriAttribute": " \t#a\r\n "
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "referenceSourceElementPath": [
+        0
+      ]
+    },
+    {
+      "id": "R038",
+      "name": "Present whitespace-only URI maps to empty",
+      "stage": "snapshot-and-reference",
+      "xml": "<?before p?><!--before--><r><a Id=\"a\"><!--inside-->v</a></r><!--after--><?after p?>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": " \t\r\n "
+      },
+      "expected": {
+        "outcome": "DOCUMENT",
+        "commentsEligible": false,
+        "mappedUri": ""
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R039",
+      "name": "Percent whitespace is not trimmed again",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%20a%20"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R040",
+      "name": "Hash alone is not empty URI",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R041",
+      "name": "Missing URI requires application context",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": false
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MISSING_REFERENCE_CONTEXT"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R042",
+      "name": "Arbitrary XPath not supported",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(//a)"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R043",
+      "name": "Other XPointer scheme not supported",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#element(a)"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R044",
+      "name": "Multiple pointer parts not supported",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(id('a')) xpointer(/)"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R045",
+      "name": "Unmatched XPointer quote malformed",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(id('a))"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R046",
+      "name": "Allowed XML whitespace within XPath tokens",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer( id ( 'a' ) )"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": true
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R047",
+      "name": "HTTP never resolved implicitly",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:base=\"https://example.invalid/base/\" Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "https://example.invalid/data#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE",
+        "resolverCalls": 0
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R048",
+      "name": "Relative resource never resolved implicitly",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:base=\"https://example.invalid/base/\" Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "data.xml#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE",
+        "resolverCalls": 0
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R049",
+      "name": "File resource never resolved implicitly",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "file:///untrusted.xml#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE",
+        "resolverCalls": 0
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R050",
+      "name": "Content resource never resolved implicitly",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "content://untrusted/item"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE",
+        "resolverCalls": 0
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R051",
+      "name": "Data resource never resolved implicitly",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "data:application/xml,%3Cr/%3E"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE",
+        "resolverCalls": 0
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R052",
+      "name": "Same-name decoy fails expected element binding",
+      "stage": "binding-precondition",
+      "xml": "<r><a Id=\"a\"/><a Id=\"b\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#b"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "LOCATION_MISMATCH"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "expectedElementPath": [
+        0
+      ],
+      "resolvedElementPath": [
+        1
+      ],
+      "assertion": "This is a selection/binding precondition, not signature or transform coverage."
+    },
+    {
+      "id": "R053",
+      "name": "Moved element fails expected ancestry",
+      "stage": "binding-precondition",
+      "xml": "<r><Body/><Wrap><a Id=\"a\"/></Wrap></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "LOCATION_MISMATCH"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "expectedElementPath": [
+        0,
+        0
+      ],
+      "resolvedElementPath": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "R054",
+      "name": "C14N inherited xml:id is never reindexed",
+      "stage": "serialization-boundary",
+      "xml": "<r xml:id=\"a\"><b Id=\"b\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#b"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": false,
+        "indexMappings": {
+          "a": [],
+          "b": [
+            0
+          ]
+        },
+        "indexMustRemainSourceOnly": true
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "assertion": "Inclusive1.0 serialization apex may inherit xml:id=a; it must never create a source-ID claim for b."
+    },
+    {
+      "id": "R055",
+      "name": "Selected target retains ancestor namespace context",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xmlns:p=\"urn:p\"><p:a Id=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": false,
+        "expandedElement": {
+          "namespaceUri": "urn:p",
+          "localName": "a"
+        },
+        "inScopeNamespaces": {
+          "p": "urn:p"
+        }
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R056",
+      "name": "Exact raw URI UTF8 budget32",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "limits": {
+        "maxUriUtf8Bytes": 32
+      }
+    },
+    {
+      "id": "R057",
+      "name": "Raw URI UTF8 budget33 rejected before mapping",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "REFERENCE_LIMIT"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "limits": {
+        "maxUriUtf8Bytes": 32
+      }
+    },
+    {
+      "id": "R058",
+      "name": "Exact normalized ID UTF8 budget16",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"𐀀𐀀𐀀𐀀\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%F0%90%80%80%F0%90%80%80%F0%90%80%80%F0%90%80%80"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "limits": {
+        "maxIdValueUtf8Bytes": 16
+      }
+    },
+    {
+      "id": "R059",
+      "name": "Normalized ID UTF8 budget17 rejected",
+      "stage": "snapshot-and-reference",
+      "xml": "<r Id=\"𐀀𐀀𐀀𐀀a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": ""
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "ID_LIMIT"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "limits": {
+        "maxIdValueUtf8Bytes": 16
+      }
+    },
+    {
+      "id": "R060",
+      "name": "Whole-document claim count limit",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"a\"/><b Id=\"b\"/><c Id=\"c\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "ID_LIMIT"
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "limits": {
+        "maxIdClaims": 2
+      }
+    },
+    {
+      "id": "R061",
+      "name": "Cancellation during real whole-document indexing",
+      "stage": "cancellation",
+      "xml": "<r><a Id=\"a\"/><b Id=\"b\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "CANCELLED",
+        "noPartialSnapshot": true
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "trigger": "Cancel operation Job from checkpoint during indexing, after one recognized claim has been processed; prove callback executed."
+    },
+    {
+      "id": "R062",
+      "name": "Concurrent operations keep owner identities distinct",
+      "stage": "concurrency",
+      "xml": "<r Id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ISOLATED_CONCURRENT_SELECTIONS",
+        "noCrossOperationKeys": true
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "operations": 2
+    },
+    {
+      "id": "R063",
+      "name": "Cancellation during actual percent decoding",
+      "stage": "cancellation",
+      "xml": "<r Id=\"aaaaaaaaaa\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#%61%61%61%61%61%61%61%61%61%61"
+      },
+      "expected": {
+        "outcome": "CANCELLED",
+        "noPartialSelection": true
+      },
+      "status": "PLANNED_NOT_EXECUTED",
+      "trigger": "Cancel operation Job from percent-decoder checkpoint after at least one triplet was consumed."
+    },
+    {
+      "id": "R064",
+      "name": "Rejection redacts supplied URI/XML and native causes",
+      "stage": "diagnostics",
+      "xml": "<r secret=\"DO_NOT_ECHO_XML\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#DO_NOT_ECHO_URI%G1"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "MALFORMED_REFERENCE",
+        "noLeakedValues": [
+          "DO_NOT_ECHO_XML",
+          "DO_NOT_ECHO_URI"
+        ],
+        "noCauseOrSuppressedPayload": true
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R065",
+      "name": "Multiple id() arguments via space-separated ID list unsupported",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"a\"/><b Id=\"b\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(id('a b'))"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "UNSUPPORTED_REFERENCE"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R066",
+      "name": "xml:base never changes a fragment-only target",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:base=\"https://example.invalid/elsewhere\"><a Id=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": false,
+        "resolverCalls": 0
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R067",
+      "name": "Character-reference TAB/LF remain invalid in xml:id",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:id=\" &#x9;a&#xA; \"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "REJECT",
+        "reason": "INVALID_ID",
+        "parsedXmlId": " \ta\n ",
+        "afterAdditionalIdNormalization": "\ta\n"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R068",
+      "name": "Literal TAB and LF normalize through XML parser before xml:id",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:id=\" \ta\n \"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false,
+        "normalizedXmlId": "a",
+        "normalizedSnapshotCanonicalXml": "<r xml:id=\"a\"></r>"
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R069",
+      "name": "Automatic and explicit xml:id registration produce one physical claim",
+      "stage": "snapshot-and-reference",
+      "xml": "<r xml:id=\"a\"/>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "http://www.w3.org/XML/1998/namespace",
+          "localName": "id",
+          "valuePolicy": "XML_ID"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#a"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [],
+        "commentsEligible": false,
+        "idClaims": 1
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    },
+    {
+      "id": "R070",
+      "name": "Percent-encoded double quote delimiter accepted once",
+      "stage": "snapshot-and-reference",
+      "xml": "<r><a Id=\"a\"/></r>",
+      "recognizedIds": [
+        {
+          "namespaceUri": "",
+          "localName": "Id",
+          "valuePolicy": "EXACT_NCNAME"
+        }
+      ],
+      "xmlIdProcessing": true,
+      "reference": {
+        "present": true,
+        "value": "#xpointer(id(%22a%22))"
+      },
+      "expected": {
+        "outcome": "ELEMENT",
+        "targetElementPath": [
+          0
+        ],
+        "commentsEligible": true
+      },
+      "status": "PLANNED_NOT_EXECUTED"
+    }
+  ],
+  "deferred": [
+    {
+      "originalRequirement": "S27",
+      "scenario": "A transform excludes the expected element",
+      "status": "NOT_EXECUTED_TRANSFORM_ENGINE_ABSENT",
+      "requiredFutureOutcome": "Coverage mismatch despite successful URI selection",
+      "notCountedAsExecutedOrReadySelectionCase": true
+    },
+    {
+      "scenario": "More than one omitted URI in SignedInfo/Manifest",
+      "status": "NOT_EXECUTED_SIGNATURE_STRUCTURE_READER_ABSENT",
+      "requiredFutureOutcome": "Reject syntax/context violation when signature structures are implemented"
+    }
+  ],
+  "normalizationNotes": {
+    "xmlId": "Secure XML parser performs the first XML attribute-value normalization pass. The additional ID pass collapses U+0020 only; referenced TAB/LF/CR survive and fail NCName.",
+    "uri": "xs:anyURI XML S collapse then mapping, delimiter classification, and one strict UTF-8 percent decode of fragment; no second trim/decode or form plus."
+  }
+}

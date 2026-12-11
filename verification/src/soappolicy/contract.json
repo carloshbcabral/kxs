@@ -1,0 +1,69 @@
+{
+  "schema": "soap-public-policy-contract-v1",
+  "matrix": "soap-public-policy-v1",
+  "source": {
+    "path": "verification/src/soappolicy/kotlin/kotlinxmlsigner/qualification/soap/policy/SoapPolicyConsumer.kt",
+    "bytes": 9434,
+    "sha256": "88ba903ae918f637227caf6069f8c86489123dc8d1f09126017ba46ea00f16c1"
+  },
+  "fixtureManifestSha256": "42099201ae70e610485e623a1f3d3639760848982f48c2c7f0d53e28e767d3a3",
+  "arguments": [
+    {
+      "name": "signer.spki",
+      "bytes": 294,
+      "sha256": "6fe8ea7d1cb69158b5595e76b2a04841b95608d70b7d10949d9f6a6937117f53"
+    },
+    {
+      "name": "current.pk8",
+      "bytes": 1217,
+      "sha256": "c30a4e457ac3c6bf2538358e73de085b6855a8792dda12bcf7069421326c8a4e"
+    }
+  ],
+  "cases": [
+    {
+      "id": "SPOL001",
+      "status": "PASS",
+      "observation": "Default creation and verification protect the SOAP Body alone."
+    },
+    {
+      "id": "SPOL002",
+      "status": "PASS",
+      "observation": "Optional expiration admits a signed Created-only Timestamp."
+    },
+    {
+      "id": "SPOL003",
+      "status": "PASS",
+      "observation": "Required expiration rejects the same authenticated Timestamp without an expiration."
+    },
+    {
+      "id": "SPOL004",
+      "status": "PASS",
+      "observation": "An authenticated Expires-only Timestamp does not satisfy the creation-time policy."
+    },
+    {
+      "id": "SPOL005",
+      "status": "PASS",
+      "observation": "Fractional seconds, zero UTC offset and XML whitespace retain exact instants."
+    },
+    {
+      "id": "SPOL006",
+      "status": "PASS",
+      "observation": "The policy constructor rejects zero and negative maximum age."
+    },
+    {
+      "id": "SPOL007",
+      "status": "PASS",
+      "observation": "The policy constructor rejects negative clock skew."
+    },
+    {
+      "id": "SPOL008",
+      "status": "PASS",
+      "observation": "An application header consumes the only configured reference before the Body."
+    },
+    {
+      "id": "SPOL009",
+      "status": "PASS",
+      "observation": "Blank and over-limit caller targets return typed selection rejections."
+    }
+  ]
+}

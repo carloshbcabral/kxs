@@ -1,0 +1,33 @@
+{
+  "schema": "coverage-native-integrity-controls-v1",
+  "engines": ["INTELLIJ", "JACOCO"],
+  "caseCountPerEngine": 16,
+  "sourceFiles": 1,
+  "compiledClassFiles": 2,
+  "controlIds": [
+    "missing-identity",
+    "wrong-owned-module-scope",
+    "duplicate-identity-key",
+    "duplicate-receipt",
+    "wrong-identity-binding",
+    "empty-data",
+    "wrong-data-hash",
+    "missing-data",
+    "warning-with-native-success",
+    "corrupt-native-data",
+    "wrong-class-bytes",
+    "wrong-source-bytes",
+    "wrong-vendor-class-payload",
+    "missing-xml",
+    "duplicate-native-counter",
+    "empty-native-counter"
+  ],
+  "positivePrerequisites": [
+    "Both current module identities validate their exact class and source trees.",
+    "Both current receipts validate and load nonempty native data through the selected engine API.",
+    "Current native core XML supplies one nonempty LINE and BRANCH root counter."
+  ],
+  "expectedControlOutcome": "REJECTED",
+  "normalization": false,
+  "nativeExecutionBySourcePreparation": false
+}

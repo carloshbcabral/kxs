@@ -1,0 +1,31 @@
+{
+  "schema": "kxs-android-source-selection-v1",
+  "profile": "Enveloping",
+  "expectedCount": 13,
+  "compileNoFriend": true,
+  "sharedSources": [
+    "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingBudgetCases.kt",
+    "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingCases.kt",
+    "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingFixture.kt",
+    "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingLifecycleCases.kt",
+    "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingPositiveCases.kt",
+    "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingRejectionCases.kt"
+  ],
+  "consumerSources": [
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/creationandroid/AndroidFixtureDispatchers.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/envelopingandroid/AndroidEnvelopingAssets.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/envelopingandroid/AndroidEnvelopingCaptures.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/envelopingandroid/AndroidEnvelopingKey.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/envelopingandroid/AndroidEnvelopingKeys.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/envelopingandroid/AndroidEnvelopingReports.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/envelopingandroid/EnvelopingInstrumentation.kt"
+  ],
+  "excludedHostEntryPoints": ["EnvelopingHostProbe.kt", "PairedFixtureKeys.kt"],
+  "platformAdapters": [
+    {
+      "source": "development/android-verification/src/main/kotlin/kotlinxmlsigner/envelopingandroid/AndroidEnvelopingKeys.kt",
+      "replaces": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/PairedFixtureKeys.kt",
+      "reason": "Bound AssetManager bytes replace host-only file paths while retaining the exact seven synthetic key pairs."
+    }
+  ]
+}

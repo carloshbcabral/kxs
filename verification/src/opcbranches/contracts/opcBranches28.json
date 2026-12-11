@@ -1,0 +1,266 @@
+{
+  "cases": [
+    {
+      "id": "OPCB001",
+      "nativeLabel": "RELATIONSHIP_GROUP"
+    },
+    {
+      "id": "OPCB002",
+      "nativeLabel": "EMPTY_SELECTION"
+    },
+    {
+      "id": "OPCB003",
+      "nativeLabel": "DIGEST_COMMENTS"
+    },
+    {
+      "id": "OPCB004",
+      "nativeLabel": "MANIFEST_ATTRIBUTE"
+    },
+    {
+      "id": "OPCB005",
+      "nativeLabel": "EMPTY_MANIFEST"
+    },
+    {
+      "id": "OPCB006",
+      "nativeLabel": "REFERENCE_ELEMENT"
+    },
+    {
+      "id": "OPCB007",
+      "nativeLabel": "REFERENCE_ATTRIBUTE"
+    },
+    {
+      "id": "OPCB008",
+      "nativeLabel": "MISSING_URI"
+    },
+    {
+      "id": "OPCB009",
+      "nativeLabel": "MISSING_MEDIA_QUERY"
+    },
+    {
+      "id": "OPCB010",
+      "nativeLabel": "RELATIVE_URI"
+    },
+    {
+      "id": "OPCB011",
+      "nativeLabel": "OTHER_MEDIA_QUERY"
+    },
+    {
+      "id": "OPCB012",
+      "nativeLabel": "DIGEST_FIELD_COUNT"
+    },
+    {
+      "id": "OPCB013",
+      "nativeLabel": "DIGEST_FIELD_ORDER"
+    },
+    {
+      "id": "OPCB014",
+      "nativeLabel": "DIGEST_METHOD_ATTRIBUTE"
+    },
+    {
+      "id": "OPCB015",
+      "nativeLabel": "DIGEST_VALUE_ATTRIBUTE"
+    },
+    {
+      "id": "OPCB016",
+      "nativeLabel": "DIGEST_VALUE_CHILD"
+    },
+    {
+      "id": "OPCB017",
+      "nativeLabel": "EMPTY_CHAIN"
+    },
+    {
+      "id": "OPCB018",
+      "nativeLabel": "CHAIN_ATTRIBUTE"
+    },
+    {
+      "id": "OPCB019",
+      "nativeLabel": "CANONICAL_PARAMETERS"
+    },
+    {
+      "id": "OPCB020",
+      "nativeLabel": "CANONICAL_ALGORITHM"
+    },
+    {
+      "id": "OPCB021",
+      "nativeLabel": "SELECTOR_ELEMENT"
+    },
+    {
+      "id": "OPCB022",
+      "nativeLabel": "EMPTY_SELECTORS"
+    },
+    {
+      "id": "OPCB023",
+      "nativeLabel": "SELECTOR_ATTRIBUTE"
+    },
+    {
+      "id": "OPCB024",
+      "nativeLabel": "SELECTOR_NAME"
+    },
+    {
+      "id": "OPCB025",
+      "nativeLabel": "RELATIONSHIP_EXTRA_ATTRIBUTE"
+    },
+    {
+      "id": "OPCB026",
+      "nativeLabel": "RELATIONSHIP_INCOMPLETE"
+    },
+    {
+      "id": "OPCB027",
+      "nativeLabel": "RELATIONSHIP_UNSUPPORTED_MODE"
+    },
+    {
+      "id": "OPCB028",
+      "nativeLabel": "RELATIONSHIP_EMPTY_TYPE"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "corpus/signer.spki",
+      "bytes": 294,
+      "sha256": "04cea0cbd1782c32601c67a8751276772bfc877dd55dfbc4cbd38683fc426f2e"
+    },
+    {
+      "path": "corpus/relationship-group.package",
+      "bytes": 3846,
+      "sha256": "0a638a022ae003b624a8659d03dc07c2007dc0e052ec84a2ac444173eb9e3d13"
+    },
+    {
+      "path": "corpus/empty-selection.package",
+      "bytes": 3836,
+      "sha256": "8bc12d1eaef64b053a1265fb13dbca3199373df65075682799a438d8d34e9fe6"
+    },
+    {
+      "path": "corpus/digest-comments.package",
+      "bytes": 3862,
+      "sha256": "aa8ab3086c134b6135f6aadf6c1181f0eed2f2f01672e5d4881a05ae91f25ed2"
+    },
+    {
+      "path": "corpus/manifest-attribute.package",
+      "bytes": 3868,
+      "sha256": "6d9349d43b8dd8d236c82b4fc02fe361c666bd424caeacb34ce773ed7f8077bc"
+    },
+    {
+      "path": "corpus/empty-manifest.package",
+      "bytes": 3396,
+      "sha256": "c5c47b9186a07391f51a2a7006329e0a8c7540ad2be8942eeef0acb22fb689f8"
+    },
+    {
+      "path": "corpus/reference-element.package",
+      "bytes": 3856,
+      "sha256": "515b76466ae9aa29a8d206675664d4a1c566417946783cfa0ae9fe93fd602922"
+    },
+    {
+      "path": "corpus/reference-attribute.package",
+      "bytes": 3868,
+      "sha256": "ad42e70ceb7e6d2664e1dfaba0b13a293c134e5b41707437eb7a538e42fe709f"
+    },
+    {
+      "path": "corpus/missing-uri.package",
+      "bytes": 3846,
+      "sha256": "dfb263a17e4068a443ab2bf702a8eaa7bceddbe60e336e75c417c68486cea7f8"
+    },
+    {
+      "path": "corpus/missing-media-query.package",
+      "bytes": 3846,
+      "sha256": "a2f1a70476a5fd34b48047045e776c08b1ab78b6fe6d53183ec457dfcd050d3d"
+    },
+    {
+      "path": "corpus/relative-uri.package",
+      "bytes": 3848,
+      "sha256": "3a859990660d07723794243aff510c286848b6974cc95a8e6da59815b0c43085"
+    },
+    {
+      "path": "corpus/other-media-query.package",
+      "bytes": 3852,
+      "sha256": "26ab0ad7e3bd76c41ea1d9f80ba90d47343f7da783e694b14833e798785695a5"
+    },
+    {
+      "path": "corpus/digest-field-count.package",
+      "bytes": 3814,
+      "sha256": "06312eeade7ec5bbab36b56d1559ca915ad87e5ace4c337361480e1bcee90e8f"
+    },
+    {
+      "path": "corpus/digest-field-order.package",
+      "bytes": 3856,
+      "sha256": "d3ecca5b4bd49662a9d374f6abc23919eeadd5d079ff9d8e67739674370cf3d3"
+    },
+    {
+      "path": "corpus/digest-method-attribute.package",
+      "bytes": 3867,
+      "sha256": "9846ff87b24414ec87472a9a6f2f6234aa4e1b1afce5cc4f751597cf6f036c01"
+    },
+    {
+      "path": "corpus/digest-value-attribute.package",
+      "bytes": 3869,
+      "sha256": "97ab883e6b6c8519033a1830b4098c3da2718e0d8d48184ff167997ae6a07fc5"
+    },
+    {
+      "path": "corpus/digest-value-child.package",
+      "bytes": 3855,
+      "sha256": "0faf05d8085e8c8c22a74994c41d81056c317fbbb35da1d6445d95fb313c8068"
+    },
+    {
+      "path": "corpus/empty-chain.package",
+      "bytes": 3790,
+      "sha256": "e52d0fba5c20a700981155b4f1f24b954dcde7f4c6e8ce71b130ded9d59d2390"
+    },
+    {
+      "path": "corpus/chain-attribute.package",
+      "bytes": 3868,
+      "sha256": "b30b773ddeecd0792e71c7cfba84c38d79d46cbe5309a39ab773592756d9fe11"
+    },
+    {
+      "path": "corpus/canonical-parameters.package",
+      "bytes": 3863,
+      "sha256": "33e454e5f82891f058d9f42178a7940d72213ce448fce85ce975bae8363bf630"
+    },
+    {
+      "path": "corpus/canonical-algorithm.package",
+      "bytes": 3860,
+      "sha256": "625716067eee4ad0d7b7591a9ca275335226caa040ee8372ef1105d721421885"
+    },
+    {
+      "path": "corpus/selector-element.package",
+      "bytes": 3847,
+      "sha256": "5d0676ca1b1202114a5510e7727f56c28fc83c908a1136ce77794db77711f138"
+    },
+    {
+      "path": "corpus/empty-selectors.package",
+      "bytes": 3794,
+      "sha256": "ef2eaab4a2c2a7990a53c8267cc8ad8c27d49c8756a0c7abe713699a734db88a"
+    },
+    {
+      "path": "corpus/selector-attribute.package",
+      "bytes": 3863,
+      "sha256": "17f9c674d18ed823d9031ec10d754682cb1f15cc45ee7ca9db9201ab969e2914"
+    },
+    {
+      "path": "corpus/selector-name.package",
+      "bytes": 3848,
+      "sha256": "98d496829b18977445b85a857a85c77c1326e61373dde67f94281afe2302ecf8"
+    },
+    {
+      "path": "corpus/relationship-extra-attribute.package",
+      "bytes": 3858,
+      "sha256": "8b6467b71ca44227c98030b131363ce348ae5d68337495351218ea69e7e8537d"
+    },
+    {
+      "path": "corpus/relationship-incomplete.package",
+      "bytes": 3842,
+      "sha256": "6457c63523da23c13da41493cc219cbdd67a6c7347056ee1efa2a86512b1ce7a"
+    },
+    {
+      "path": "corpus/relationship-unsupported-mode.package",
+      "bytes": 3851,
+      "sha256": "f4cbd25f47ee9ec869a8b7a6cc60866c819599f5b4bc6921f884a2a35ef34c3f"
+    },
+    {
+      "path": "corpus/relationship-empty-type.package",
+      "bytes": 3840,
+      "sha256": "a242fe8fa2347b58f9e4b0d6329e3bfd07bc527eb1e5a0fe507563f4b68a86ca"
+    }
+  ],
+  "schema": "public-opc-branches-collector-contract-v1",
+  "matrix": "opcBranches28-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.opc.branches.OpcBranchCoverageProbe"
+}

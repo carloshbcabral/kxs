@@ -1,0 +1,396 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "ocsp-response-offline",
+  "caseCount": 38,
+  "cases": [
+    {
+      "id": "C001",
+      "status": "NEX",
+      "expectedObservation": "DIRECT_GOOD"
+    },
+    {
+      "id": "C002",
+      "status": "NEX",
+      "expectedObservation": "KEYED_GOOD"
+    },
+    {
+      "id": "C003",
+      "status": "NEX",
+      "expectedObservation": "DELEGATED_GOOD"
+    },
+    {
+      "id": "C004",
+      "status": "NEX",
+      "expectedObservation": "REVOKED_REVOKED"
+    },
+    {
+      "id": "C005",
+      "status": "NEX",
+      "expectedObservation": "UNKNOWN_UNKNOWN"
+    },
+    {
+      "id": "C006",
+      "status": "NEX",
+      "expectedObservation": "NO_RESPONDER_EVIDENCE_UNAVAILABLE"
+    },
+    {
+      "id": "C007",
+      "status": "NEX",
+      "expectedObservation": "NO_RESPONDER_PURPOSE_REJECTED"
+    },
+    {
+      "id": "C008",
+      "status": "NEX",
+      "expectedObservation": "STALE_REJECTED"
+    },
+    {
+      "id": "C009",
+      "status": "NEX",
+      "expectedObservation": "PROCESSING_STATUS_UNAVAILABLE"
+    },
+    {
+      "id": "C010",
+      "status": "NEX",
+      "expectedObservation": "EXACT_METADATA_GOOD"
+    },
+    {
+      "id": "C011",
+      "status": "NEX",
+      "expectedObservation": "MAXIMUM_AGE_BOUNDARY_APPLICABLE"
+    },
+    {
+      "id": "C012",
+      "status": "NEX",
+      "expectedObservation": "PAST_MAXIMUM_AGE_STALE_EVIDENCE"
+    },
+    {
+      "id": "C013",
+      "status": "NEX",
+      "expectedObservation": "BEFORE_PRODUCTION_FUTURE_EVIDENCE"
+    },
+    {
+      "id": "C014",
+      "status": "NEX",
+      "expectedObservation": "WRONG_TARGET_CERTIFICATE_ID_MISMATCH"
+    },
+    {
+      "id": "C015",
+      "status": "NEX",
+      "expectedObservation": "EMPTY_RESPONSE_INVALID_EVIDENCE"
+    },
+    {
+      "id": "C017",
+      "status": "NEX",
+      "expectedObservation": "RESPONSE_BEFORE_DISPATCH_INPUT_LIMIT"
+    },
+    {
+      "id": "C018",
+      "status": "NEX",
+      "expectedObservation": "TARGET_BEFORE_DISPATCH_INPUT_LIMIT"
+    },
+    {
+      "id": "C019",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_BEFORE_DISPATCH_INPUT_LIMIT"
+    },
+    {
+      "id": "C020",
+      "status": "NEX",
+      "expectedObservation": "IN_FLIGHT_INPUT_ISOLATION_GOOD"
+    },
+    {
+      "id": "C021",
+      "status": "NEX",
+      "expectedObservation": "QUEUED_CANCELLATION_CANCELLED"
+    },
+    {
+      "id": "C022",
+      "status": "NEX",
+      "expectedObservation": "PROCESSING_STATUS_MALFORMED_REQUEST"
+    },
+    {
+      "id": "C023",
+      "status": "NEX",
+      "expectedObservation": "PROCESSING_STATUS_INTERNAL_ERROR"
+    },
+    {
+      "id": "C024",
+      "status": "NEX",
+      "expectedObservation": "PROCESSING_STATUS_SIGNATURE_REQUIRED"
+    },
+    {
+      "id": "C025",
+      "status": "NEX",
+      "expectedObservation": "PROCESSING_STATUS_UNAUTHORIZED"
+    },
+    {
+      "id": "C026",
+      "status": "NEX",
+      "expectedObservation": "GOOD_WITHOUT_NEXT_UPDATE_GOOD_AT_MAXIMUM_AGE"
+    },
+    {
+      "id": "C027",
+      "status": "NEX",
+      "expectedObservation": "GOOD_WITHOUT_NEXT_UPDATE_PLUS_1NS_STALE_EVIDENCE"
+    },
+    {
+      "id": "C028",
+      "status": "NEX",
+      "expectedObservation": "REVOKED_WITHOUT_REASON_REVOKED_WITH_EXACT_SIGNED_TIME"
+    },
+    {
+      "id": "C031",
+      "status": "NEX",
+      "expectedObservation": "NEGATIVE_MAX_AGE_REJECTED"
+    },
+    {
+      "id": "C032",
+      "status": "NEX",
+      "expectedObservation": "INFINITE_MAX_AGE_REJECTED"
+    },
+    {
+      "id": "C033",
+      "status": "NEX",
+      "expectedObservation": "ZERO_AGE_AT_PRODUCTION_GOOD"
+    },
+    {
+      "id": "C034",
+      "status": "NEX",
+      "expectedObservation": "DIRECT_BEFORE_NEXT_UPDATE_GOOD"
+    },
+    {
+      "id": "C035",
+      "status": "NEX",
+      "expectedObservation": "DELEGATED_PAST_ZERO_AGE_STALE"
+    },
+    {
+      "id": "C036",
+      "status": "NEX",
+      "expectedObservation": "DIRECT_AT_ISSUER_NOT_AFTER_GOOD"
+    },
+    {
+      "id": "C037",
+      "status": "NEX",
+      "expectedObservation": "DIRECT_AFTER_ISSUER_NOT_AFTER_REJECTED"
+    },
+    {
+      "id": "C038",
+      "status": "NEX",
+      "expectedObservation": "DELEGATED_AT_CERTIFICATE_EXPIRY_STALE_THEN_OUTSIDE_VALIDITY"
+    },
+    {
+      "id": "C039",
+      "status": "NEX",
+      "expectedObservation": "WRONG_ISSUER_KEY_CERTIFICATE_ID_MISMATCH"
+    },
+    {
+      "id": "C040",
+      "status": "NEX",
+      "expectedObservation": "TARGET_WITH_DIFFERENT_ISSUER_NAME_CERTIFICATE_ID_MISMATCH"
+    },
+    {
+      "id": "C041",
+      "status": "NEX",
+      "expectedObservation": "DELEGATION_AFTER_ISSUER_EXPIRY_REJECTED"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "C001",
+      "status": "PASS",
+      "observation": "DIRECT_GOOD"
+    },
+    {
+      "id": "C002",
+      "status": "PASS",
+      "observation": "KEYED_GOOD"
+    },
+    {
+      "id": "C003",
+      "status": "PASS",
+      "observation": "DELEGATED_GOOD"
+    },
+    {
+      "id": "C004",
+      "status": "PASS",
+      "observation": "REVOKED_REVOKED"
+    },
+    {
+      "id": "C005",
+      "status": "PASS",
+      "observation": "UNKNOWN_UNKNOWN"
+    },
+    {
+      "id": "C006",
+      "status": "PASS",
+      "observation": "NO_RESPONDER_EVIDENCE_UNAVAILABLE"
+    },
+    {
+      "id": "C007",
+      "status": "PASS",
+      "observation": "NO_RESPONDER_PURPOSE_REJECTED"
+    },
+    {
+      "id": "C008",
+      "status": "PASS",
+      "observation": "STALE_REJECTED"
+    },
+    {
+      "id": "C009",
+      "status": "PASS",
+      "observation": "PROCESSING_STATUS_UNAVAILABLE"
+    },
+    {
+      "id": "C010",
+      "status": "PASS",
+      "observation": "EXACT_METADATA_GOOD"
+    },
+    {
+      "id": "C011",
+      "status": "PASS",
+      "observation": "MAXIMUM_AGE_BOUNDARY_APPLICABLE"
+    },
+    {
+      "id": "C012",
+      "status": "PASS",
+      "observation": "PAST_MAXIMUM_AGE_STALE_EVIDENCE"
+    },
+    {
+      "id": "C013",
+      "status": "PASS",
+      "observation": "BEFORE_PRODUCTION_FUTURE_EVIDENCE"
+    },
+    {
+      "id": "C014",
+      "status": "PASS",
+      "observation": "WRONG_TARGET_CERTIFICATE_ID_MISMATCH"
+    },
+    {
+      "id": "C015",
+      "status": "PASS",
+      "observation": "EMPTY_RESPONSE_INVALID_EVIDENCE"
+    },
+    {
+      "id": "C017",
+      "status": "PASS",
+      "observation": "RESPONSE_BEFORE_DISPATCH_INPUT_LIMIT"
+    },
+    {
+      "id": "C018",
+      "status": "PASS",
+      "observation": "TARGET_BEFORE_DISPATCH_INPUT_LIMIT"
+    },
+    {
+      "id": "C019",
+      "status": "PASS",
+      "observation": "ISSUER_BEFORE_DISPATCH_INPUT_LIMIT"
+    },
+    {
+      "id": "C020",
+      "status": "PASS",
+      "observation": "IN_FLIGHT_INPUT_ISOLATION_GOOD"
+    },
+    {
+      "id": "C021",
+      "status": "PASS",
+      "observation": "QUEUED_CANCELLATION_CANCELLED"
+    },
+    {
+      "id": "C022",
+      "status": "PASS",
+      "observation": "PROCESSING_STATUS_MALFORMED_REQUEST"
+    },
+    {
+      "id": "C023",
+      "status": "PASS",
+      "observation": "PROCESSING_STATUS_INTERNAL_ERROR"
+    },
+    {
+      "id": "C024",
+      "status": "PASS",
+      "observation": "PROCESSING_STATUS_SIGNATURE_REQUIRED"
+    },
+    {
+      "id": "C025",
+      "status": "PASS",
+      "observation": "PROCESSING_STATUS_UNAUTHORIZED"
+    },
+    {
+      "id": "C026",
+      "status": "PASS",
+      "observation": "GOOD_WITHOUT_NEXT_UPDATE_GOOD_AT_MAXIMUM_AGE"
+    },
+    {
+      "id": "C027",
+      "status": "PASS",
+      "observation": "GOOD_WITHOUT_NEXT_UPDATE_PLUS_1NS_STALE_EVIDENCE"
+    },
+    {
+      "id": "C028",
+      "status": "PASS",
+      "observation": "REVOKED_WITHOUT_REASON_REVOKED_WITH_EXACT_SIGNED_TIME"
+    },
+    {
+      "id": "C031",
+      "status": "PASS",
+      "observation": "NEGATIVE_MAX_AGE_REJECTED"
+    },
+    {
+      "id": "C032",
+      "status": "PASS",
+      "observation": "INFINITE_MAX_AGE_REJECTED"
+    },
+    {
+      "id": "C033",
+      "status": "PASS",
+      "observation": "ZERO_AGE_AT_PRODUCTION_GOOD"
+    },
+    {
+      "id": "C034",
+      "status": "PASS",
+      "observation": "DIRECT_BEFORE_NEXT_UPDATE_GOOD"
+    },
+    {
+      "id": "C035",
+      "status": "PASS",
+      "observation": "DELEGATED_PAST_ZERO_AGE_STALE"
+    },
+    {
+      "id": "C036",
+      "status": "PASS",
+      "observation": "DIRECT_AT_ISSUER_NOT_AFTER_GOOD"
+    },
+    {
+      "id": "C037",
+      "status": "PASS",
+      "observation": "DIRECT_AFTER_ISSUER_NOT_AFTER_REJECTED"
+    },
+    {
+      "id": "C038",
+      "status": "PASS",
+      "observation": "DELEGATED_AT_CERTIFICATE_EXPIRY_STALE_THEN_OUTSIDE_VALIDITY"
+    },
+    {
+      "id": "C039",
+      "status": "PASS",
+      "observation": "WRONG_ISSUER_KEY_CERTIFICATE_ID_MISMATCH"
+    },
+    {
+      "id": "C040",
+      "status": "PASS",
+      "observation": "TARGET_WITH_DIFFERENT_ISSUER_NAME_CERTIFICATE_ID_MISMATCH"
+    },
+    {
+      "id": "C041",
+      "status": "PASS",
+      "observation": "DELEGATION_AFTER_ISSUER_EXPIRY_REJECTED"
+    }
+  ],
+  "publicCorpusManifest": {
+    "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/PUBLIC-CORPUS.tsv",
+    "bytes": 1479,
+    "sha256": "ac1806fec3572e1eeb8f1e08d7f134d7a4adbd5f736f794bf535e502452584bd"
+  },
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

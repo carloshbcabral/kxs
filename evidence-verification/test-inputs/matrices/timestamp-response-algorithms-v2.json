@@ -1,0 +1,566 @@
+{
+  "matrix": "timestamp-response-algorithms-v2",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "scope": "Named signature/digest tuples and profile rejections; UNTRUSTED; path, revocation and trusted time are NOT_ASSESSED.",
+  "cases": [
+    {
+      "id": "A001",
+      "label": "RSA3072 CMS SHA512, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA512withRSA"
+    },
+    {
+      "id": "A002",
+      "label": "NIST P256 CMS SHA256, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A003",
+      "label": "NIST P256 CMS SHA384, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA384withECDSA"
+    },
+    {
+      "id": "A004",
+      "label": "NIST P256 CMS SHA512, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA512withECDSA"
+    },
+    {
+      "id": "A005",
+      "label": "NIST P384 CMS SHA256, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A006",
+      "label": "NIST P384 CMS SHA384, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA384withECDSA"
+    },
+    {
+      "id": "A007",
+      "label": "NIST P384 CMS SHA512, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA512withECDSA"
+    },
+    {
+      "id": "A008",
+      "label": "NIST P521 CMS SHA256, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A009",
+      "label": "NIST P521 CMS SHA384, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA384withECDSA"
+    },
+    {
+      "id": "A010",
+      "label": "NIST P521 CMS SHA512, document imprint SHA256",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA512withECDSA"
+    },
+    {
+      "id": "A011",
+      "label": "RSA TSA subjectKeyIdentifier SID with SignerInfo version3",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A012",
+      "label": "ECDSA signature AlgorithmIdentifier has NULL parameters",
+      "expected": "UNSUPPORTED_ALGORITHM",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A013",
+      "label": "ECDSA SHA384 signature OID with SHA256 SignerInfo digest",
+      "expected": "ALGORITHM_MISMATCH",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A014",
+      "label": "ECDSA canonical DER signature r=0, original positive s",
+      "expected": "INVALID_SIGNATURE",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A015",
+      "label": "ECDSA canonical DER signature r=-1, original positive s",
+      "expected": "INVALID_SIGNATURE",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A016",
+      "label": "ECDSA signature SEQUENCE has three native INTEGER values",
+      "expected": "INVALID_SIGNATURE",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A017",
+      "label": "Truncate final byte of ECDSA signature DER only",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A018",
+      "label": "Append native NULL after complete ECDSA signature DER",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A019",
+      "label": "Valid EC TSA key/signature math with RSA signature identifier",
+      "expected": "DISALLOWED_KEY",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A020",
+      "label": "Valid RSA TSA key/signature math with ECDSA signature identifier",
+      "expected": "DISALLOWED_KEY",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A021",
+      "label": "SKI SID with SignerInfo version1",
+      "expected": "UNSUPPORTED_VERSION",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A022",
+      "label": "SKI SID differs from the only candidate certificate SKI",
+      "expected": "MISSING_SIGNER_CERTIFICATE",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A023",
+      "label": "SKI SID with candidate certificate SKI extension absent",
+      "expected": "MISSING_SIGNER_CERTIFICATE",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A024",
+      "label": "Nonempty NULL digest AlgorithmIdentifier parameter",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A025",
+      "label": "Well-formed RSA-PSS timestamp profile remains explicitly unsupported in current increment",
+      "expected": "UNSUPPORTED_ALGORITHM",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "RSASSA-PSS"
+    },
+    {
+      "id": "A026",
+      "label": "Signer CAfalse with keyUsage digitalSignature plus keyCertSign",
+      "expected": "INVALID_TSA_KEY_USAGE",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A027",
+      "label": "Signer certificate BasicConstraints CAtrue",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withRSA"
+    },
+    {
+      "id": "A028",
+      "label": "ECDSA P256 SHA256 with matching signed CMSAlgorithmProtection",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    },
+    {
+      "id": "A029",
+      "label": "ECDSA signed protection NULL parameters mismatch",
+      "expected": "ALGORITHM_MISMATCH",
+      "kind": "REJECT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "requestCertificate": true
+      },
+      "actualPrimitive": "SHA256withECDSA"
+    }
+  ],
+  "releaseQualified": false,
+  "caseCount": 29,
+  "expectedRows": [
+    {
+      "id": "A001",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A002",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A003",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A004",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A005",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A006",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A007",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A008",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A009",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A010",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A011",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A012",
+      "observation": "UNSUPPORTED_ALGORITHM",
+      "status": "PASS"
+    },
+    {
+      "id": "A013",
+      "observation": "ALGORITHM_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A014",
+      "observation": "INVALID_SIGNATURE",
+      "status": "PASS"
+    },
+    {
+      "id": "A015",
+      "observation": "INVALID_SIGNATURE",
+      "status": "PASS"
+    },
+    {
+      "id": "A016",
+      "observation": "INVALID_SIGNATURE",
+      "status": "PASS"
+    },
+    {
+      "id": "A017",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "A018",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "A019",
+      "observation": "DISALLOWED_KEY",
+      "status": "PASS"
+    },
+    {
+      "id": "A020",
+      "observation": "DISALLOWED_KEY",
+      "status": "PASS"
+    },
+    {
+      "id": "A021",
+      "observation": "UNSUPPORTED_VERSION",
+      "status": "PASS"
+    },
+    {
+      "id": "A022",
+      "observation": "MISSING_SIGNER_CERTIFICATE",
+      "status": "PASS"
+    },
+    {
+      "id": "A023",
+      "observation": "MISSING_SIGNER_CERTIFICATE",
+      "status": "PASS"
+    },
+    {
+      "id": "A024",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "A025",
+      "observation": "UNSUPPORTED_ALGORITHM",
+      "status": "PASS"
+    },
+    {
+      "id": "A026",
+      "observation": "INVALID_TSA_KEY_USAGE",
+      "status": "PASS"
+    },
+    {
+      "id": "A027",
+      "observation": "INVALID_TSA_PURPOSE",
+      "status": "PASS"
+    },
+    {
+      "id": "A028",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "A029",
+      "observation": "ALGORITHM_MISMATCH",
+      "status": "PASS"
+    }
+  ],
+  "fixtureStorage": "SOURCE_EMBEDDED_SYNTHETIC_PUBLIC_BYTES",
+  "schema": "evidence412-corpus-contract-v1",
+  "trust": "NOT_ASSESSED",
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json"
+}

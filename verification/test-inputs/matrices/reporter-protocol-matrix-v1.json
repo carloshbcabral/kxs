@@ -1,0 +1,179 @@
+{
+  "schema": "native-reporter-protocol-matrix-v1",
+  "linesTotal": 100,
+  "branchesTotal": 100,
+  "cases": [
+    {
+      "reason": "",
+      "accepted": true,
+      "mutation": "NONE",
+      "exit": 0,
+      "gate": true,
+      "engine": "INTELLIJ",
+      "id": "RP001",
+      "lines": 100
+    },
+    {
+      "reason": "",
+      "accepted": true,
+      "mutation": "NONE",
+      "exit": 1,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP002",
+      "lines": 94
+    },
+    {
+      "reason": "IntelliJ native0 requires",
+      "accepted": false,
+      "mutation": "NONE",
+      "exit": 0,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP003",
+      "lines": 94
+    },
+    {
+      "reason": "IntelliJ native1 with gates PASS",
+      "accepted": false,
+      "mutation": "NONE",
+      "exit": 1,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP004",
+      "lines": 100
+    },
+    {
+      "reason": "IntelliJ native1 diagnostic",
+      "accepted": false,
+      "mutation": "UNEXPECTED_EXCEPTION",
+      "exit": 1,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP005",
+      "lines": 94
+    },
+    {
+      "reason": "Unexpected IntelliJ reporter native exit",
+      "accepted": false,
+      "mutation": "NONE",
+      "exit": 2,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP006",
+      "lines": 94
+    },
+    {
+      "reason": "IntelliJ native1 diagnostic",
+      "accepted": false,
+      "mutation": "EXTRA_CAUSE",
+      "exit": 1,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP007",
+      "lines": 94
+    },
+    {
+      "reason": "Native summary identity/XML binding differs",
+      "accepted": false,
+      "mutation": "WRONG_XML_HASH",
+      "exit": 1,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP008",
+      "lines": 94
+    },
+    {
+      "reason": "Native XML absent",
+      "accepted": false,
+      "mutation": "MISSING_XML",
+      "exit": 1,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP009",
+      "lines": 94
+    },
+    {
+      "reason": "IntelliJ native0 requires",
+      "accepted": false,
+      "mutation": "WARNING",
+      "exit": 0,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP010",
+      "lines": 100
+    },
+    {
+      "reason": "",
+      "accepted": true,
+      "mutation": "NONE",
+      "exit": -999,
+      "gate": true,
+      "engine": "JACOCO",
+      "id": "RP011",
+      "lines": 100
+    },
+    {
+      "reason": "",
+      "accepted": true,
+      "mutation": "NONE",
+      "exit": -999,
+      "gate": false,
+      "engine": "JACOCO",
+      "id": "RP012",
+      "lines": 94
+    },
+    {
+      "reason": "JaCoCo requires actual native task success",
+      "accepted": false,
+      "mutation": "TASK_FAILURE",
+      "exit": -999,
+      "gate": false,
+      "engine": "JACOCO",
+      "id": "RP013",
+      "lines": 100
+    },
+    {
+      "reason": "Missing/duplicate native root counter",
+      "accepted": false,
+      "mutation": "MISSING_COUNTER",
+      "exit": -999,
+      "gate": false,
+      "engine": "JACOCO",
+      "id": "RP014",
+      "lines": 100
+    },
+    {
+      "reason": "Duplicate native summary key",
+      "accepted": false,
+      "mutation": "DUPLICATE_SUMMARY_KEY",
+      "exit": 0,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP015",
+      "lines": 100
+    },
+    {
+      "reason": "Missing/duplicate native root counter",
+      "accepted": false,
+      "mutation": "DUPLICATE_COUNTER",
+      "exit": 0,
+      "gate": false,
+      "engine": "INTELLIJ",
+      "id": "RP016",
+      "lines": 100
+    },
+    {
+      "reason": "Missing/duplicate native root counter",
+      "accepted": false,
+      "mutation": "DUPLICATE_COUNTER",
+      "exit": -999,
+      "gate": false,
+      "engine": "JACOCO",
+      "id": "RP017",
+      "lines": 100
+    }
+  ],
+  "branchesCovered": 90,
+  "fixtureKind": "SYNTHETIC_COUNTER_PROTOCOL_ONLY_NOT_PRODUCT_COVERAGE"
+}

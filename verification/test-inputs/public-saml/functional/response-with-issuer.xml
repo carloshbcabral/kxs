@@ -1,0 +1,7 @@
+<p:Response xmlns:p="urn:oasis:names:tc:SAML:2.0:protocol" xmlns:s="urn:oasis:names:tc:SAML:2.0:assertion" xmlns:t="urn:kxs:test:response" ID="_responseSuccess" Version="2.0" IssueInstant="2026-11-24T13:00:00Z" InResponseTo="_priorRequest" Destination="https://recipient.example.test/saml">
+  <s:Issuer>urn:kxs:test:issuer</s:Issuer>
+  <!-- retain issuer context -->
+  <p:Extensions><t:Label>Example</t:Label></p:Extensions>
+  <p:Status><p:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Success"/></p:Status>
+  <s:Assertion ID="_inner" Version="2.0" IssueInstant="2026-11-24T13:00:00Z"><s:Issuer>urn:kxs:test:issuer</s:Issuer><s:Subject><s:NameID>synthetic-subject</s:NameID></s:Subject></s:Assertion>
+</p:Response>

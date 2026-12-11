@@ -1,0 +1,1 @@
+<e:Envelope xmlns:e="urn:envelope" xmlns:p="urn:payload" Id="R" tenant="unsigned"><e:Body stamp="unsigned"><p:A Id="A"><p:Value Id="D">alpha</p:Value><!--comment--></p:A><p:B Id="B"><p:Value>beta</p:Value></p:B><d:Manifest xmlns:d="http://www.w3.org/2000/09/xmldsig#" Id="M"></d:Manifest></e:Body></e:Envelope>

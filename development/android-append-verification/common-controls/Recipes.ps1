@@ -1,0 +1,28 @@
+function Get-AppendCommonRecipes {
+    @(
+        @{id='SC001';category='POSITIVE';probes=@(@{name='ORIGINAL';accept=$true;reason=$null})},
+        @{id='SC002';category='MISSING_ID';probes=@(@{name='MISSING_ID';accept=$false;reason='APPEND_COMMON_ROWS_COUNT'})},
+        @{id='SC003';category='DUPLICATE_ID';probes=@(@{name='DUPLICATE_ID';accept=$false;reason='APPEND_COMMON_ROW_DUPLICATE'})},
+        @{id='SC004';category='UNKNOWN_ID';probes=@(@{name='UNKNOWN_ID';accept=$false;reason='APPEND_COMMON_ROW_UNKNOWN'})},
+        @{id='SC005';category='REORDERED_ROW';probes=@(@{name='REORDERED_ROW';accept=$false;reason='APPEND_COMMON_ROW_ORDER'})},
+        @{id='SC006';category='TYPED_REJECTION';probes=@(@{name='TYPED_REJECTION';accept=$false;reason='APPEND_COMMON_TYPED_OBSERVATION'})},
+        @{id='SC007';category='PLATFORM_KEYSTORE_STATE';probes=@(@{name='PLATFORM_KEYSTORE_STATE';accept=$false;reason='APPEND_COMMON_PLATFORM_KEYSTORE_STATE'})},
+        @{id='SC008';category='PORTABLE_NEX';probes=@(@{name='PORTABLE_NEX';accept=$false;reason='APPEND_COMMON_ROW_STATUS'})},
+        @{id='SC009';category='COMPLETION_STATE';probes=@(@{name='COMPLETED';accept=$false;reason='APPEND_COMMON_STATE'},@{name='ALL_PASSED';accept=$false;reason='APPEND_COMMON_STATE'},@{name='RELEASE_QUALIFIED';accept=$false;reason='APPEND_COMMON_STATE'})},
+        @{id='SC010';category='BOOLEAN_TYPE';probes=@(@{name='BOOLEAN_STRING';accept=$false;reason='APPEND_COMMON_BOOLEAN_TYPE'})},
+        @{id='SC011';category='SIGNATURE_CALL_COUNT';probes=@(@{name='SIGNATURE_CALL_COUNT';accept=$false;reason='APPEND_COMMON_CALL_COUNT'})},
+        @{id='SC012';category='EXACT_URI';probes=@(@{name='EXACT_URI';accept=$false;reason='APPEND_CAPTURE_TARGET_WIRE'})},
+        @{id='SC013';category='TARGET_DECLARATION_LENGTH_HASH';probes=@(@{name='TARGET_LENGTH';accept=$false;reason='APPEND_CAPTURE_ENTRY_HASH'},@{name='TARGET_HASH';accept=$false;reason='APPEND_CAPTURE_ENTRY_HASH'})},
+        @{id='SC014';category='OWNED_TARGETS';probes=@(@{name='OWNED_TARGETS';accept=$false;reason='APPEND_COMMON_OWNERSHIP'})},
+        @{id='SC015';category='XML_KEY_HASH';probes=@(@{name='XML_HASH';accept=$false;reason='APPEND_CAPTURE_ENTRY_HASH'},@{name='PUBLIC_KEY_HASH';accept=$false;reason='APPEND_CAPTURE_ENTRY_HASH'})},
+        @{id='SC016';category='KEY_ROLE';probes=@(@{name='KEY_ROLE';accept=$false;reason='APPEND_CAPTURE_KEY'})},
+        @{id='SC017';category='MISSING_CAPTURE';probes=@(@{name='MISSING_CAPTURE';accept=$false;reason='APPEND_CAPTURE_ENVELOPE'})},
+        @{id='SC018';category='EXTRA_CAPTURE';probes=@(@{name='EXTRA_CAPTURE';accept=$false;reason='APPEND_CAPTURE_ENVELOPE'})},
+        @{id='SC019';category='CAPTURE_PATH';probes=@(@{name='RENAMED_CAPTURE';accept=$false;reason='APPEND_CAPTURE_ZIP_NAME'},@{name='TRAVERSAL_CAPTURE';accept=$false;reason='APPEND_CAPTURE_ZIP_NAME'})},
+        @{id='SC020';category='DUPLICATE_ZIP_MEMBER';probes=@(@{name='DUPLICATE_ZIP_MEMBER';accept=$false;reason='APPEND_CAPTURE_ZIP_NAME'})},
+        @{id='SC021';category='MAIN_WORKER';probes=@(@{name='MAIN';accept=$false;reason='APPEND_COMMON_MAIN'},@{name='WORKER';accept=$false;reason='APPEND_COMMON_WORKER'},@{name='PUBLIC_WORKER';accept=$false;reason='APPEND_COMMON_PUBLIC_WORKER'},@{name='PRIVATE_WORKER_WITNESS';accept=$false;reason='APPEND_COMMON_PRIVATE_WORKER_WITNESS'})},
+        @{id='SC022';category='PROVIDER_ORDER';probes=@(@{name='PROVIDER_ORDER';accept=$false;reason='APPEND_COMMON_PROVIDER'})},
+        @{id='SC023';category='CANCELLATION';probes=@(@{name='CANCELLATION';accept=$false;reason='APPEND_COMMON_CANCELLATION'})},
+        @{id='SC024';category='NATIVE_LINEAGE';probes=@(@{name='NATIVE_PID';accept=$false;reason='APPEND_COMMON_NATIVE_PID'},@{name='NATIVE_LAUNCH';accept=$false;reason='APPEND_COMMON_NATIVE_LAUNCH'},@{name='NATIVE_ARGUMENT';accept=$false;reason='APPEND_COMMON_NATIVE_ARGUMENTS'},@{name='NATIVE_TERMINAL';accept=$false;reason='APPEND_COMMON_NATIVE_TERMINAL'})}
+    )
+}

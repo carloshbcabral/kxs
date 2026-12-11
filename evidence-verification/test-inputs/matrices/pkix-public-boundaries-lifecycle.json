@@ -1,0 +1,233 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-public-boundaries-lifecycle",
+  "caseCount": 22,
+  "cases": [
+    {
+      "id": "P048.path-count-8",
+      "status": "NEX",
+      "expectedObservation": "DUPLICATE_PATH_CERTIFICATE"
+    },
+    {
+      "id": "P048.path-count-9",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P049.anchor-count-8",
+      "status": "NEX",
+      "expectedObservation": "DUPLICATE_ANCHOR"
+    },
+    {
+      "id": "P049.anchor-count-9",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P050.certificate-16384",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P050.certificate-16385",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P051.aggregate-131072",
+      "status": "NEX",
+      "expectedObservation": "DUPLICATE_ANCHOR"
+    },
+    {
+      "id": "P051.aggregate-131073",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P070.generation-fraction",
+      "status": "NEX",
+      "expectedObservation": "EXACT_FRACTION_AND_CALLER_DATE_PRESERVED"
+    },
+    {
+      "id": "P055.depth-32",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P055.depth-33",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P055.nodes-4096",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P055.nodes-4097",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P066.omitted-anchor",
+      "status": "NEX",
+      "expectedObservation": "NO_ANCHORS"
+    },
+    {
+      "id": "P066.synthetic-anchor-absent-from-default-store",
+      "status": "NEX",
+      "expectedObservation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P057.snapshot-path",
+      "status": "NEX",
+      "expectedObservation": "PATH_SNAPSHOT_RETAINED"
+    },
+    {
+      "id": "P058.snapshot-anchors",
+      "status": "NEX",
+      "expectedObservation": "ANCHOR_SNAPSHOT_RETAINED"
+    },
+    {
+      "id": "P060.same-assessor-concurrent",
+      "status": "NEX",
+      "expectedObservation": "INDEPENDENT_ACCEPTED_AND_EXPIRED"
+    },
+    {
+      "id": "P061.pre-cancelled-caller",
+      "status": "NEX",
+      "expectedObservation": "CANCELLED_BEFORE_INPUT_ACCESS"
+    },
+    {
+      "id": "P062.cancel-in-capture",
+      "status": "NEX",
+      "expectedObservation": "CANCELLED_AT_CAPTURE_CHECKPOINT"
+    },
+    {
+      "id": "P062.cancel-queued-worker",
+      "status": "NEX",
+      "expectedObservation": "CANCELLED_WITH_WORKER_QUEUED"
+    },
+    {
+      "id": "P063.worker-handoff",
+      "status": "NEX",
+      "expectedObservation": "WORKER_DISPATCH_AND_CALLER_RESUMPTION"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "P048.path-count-8",
+      "status": "PASS",
+      "observation": "DUPLICATE_PATH_CERTIFICATE"
+    },
+    {
+      "id": "P048.path-count-9",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P049.anchor-count-8",
+      "status": "PASS",
+      "observation": "DUPLICATE_ANCHOR"
+    },
+    {
+      "id": "P049.anchor-count-9",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P050.certificate-16384",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P050.certificate-16385",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P051.aggregate-131072",
+      "status": "PASS",
+      "observation": "DUPLICATE_ANCHOR"
+    },
+    {
+      "id": "P051.aggregate-131073",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P070.generation-fraction",
+      "status": "PASS",
+      "observation": "EXACT_FRACTION_AND_CALLER_DATE_PRESERVED"
+    },
+    {
+      "id": "P055.depth-32",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P055.depth-33",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P055.nodes-4096",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P055.nodes-4097",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P066.omitted-anchor",
+      "status": "PASS",
+      "observation": "NO_ANCHORS"
+    },
+    {
+      "id": "P066.synthetic-anchor-absent-from-default-store",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P057.snapshot-path",
+      "status": "PASS",
+      "observation": "PATH_SNAPSHOT_RETAINED"
+    },
+    {
+      "id": "P058.snapshot-anchors",
+      "status": "PASS",
+      "observation": "ANCHOR_SNAPSHOT_RETAINED"
+    },
+    {
+      "id": "P060.same-assessor-concurrent",
+      "status": "PASS",
+      "observation": "INDEPENDENT_ACCEPTED_AND_EXPIRED"
+    },
+    {
+      "id": "P061.pre-cancelled-caller",
+      "status": "PASS",
+      "observation": "CANCELLED_BEFORE_INPUT_ACCESS"
+    },
+    {
+      "id": "P062.cancel-in-capture",
+      "status": "PASS",
+      "observation": "CANCELLED_AT_CAPTURE_CHECKPOINT"
+    },
+    {
+      "id": "P062.cancel-queued-worker",
+      "status": "PASS",
+      "observation": "CANCELLED_WITH_WORKER_QUEUED"
+    },
+    {
+      "id": "P063.worker-handoff",
+      "status": "PASS",
+      "observation": "WORKER_DISPATCH_AND_CALLER_RESUMPTION"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 22,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

@@ -1,0 +1,11 @@
+config:
+  validation: true
+  warningsAsErrors: true
+exceptions:
+  active: true
+  ThrowingExceptionFromFinally:
+    active: true
+potential-bugs:
+  active: true
+  AvoidReferentialEquality:
+    active: true

@@ -1,0 +1,63 @@
+{
+  "schema": "public-xades-collector-contract-v1",
+  "matrix": "xadesTimestampDiscovery6-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.xades.PublicTimestampDiscoveryProbeKt",
+  "cases": [
+    {
+      "id": "XTD001",
+      "nativeLabel": "STAMP_CANONICAL_BYTES_MATCH_INDEPENDENT_ORACLE"
+    },
+    {
+      "id": "XTD002",
+      "nativeLabel": "STAMP_TOKEN_MATCHES_UNSIGNED_PROPERTY"
+    },
+    {
+      "id": "XTD003",
+      "nativeLabel": "STAMP_BYTE_GETTERS_ARE_DETACHED"
+    },
+    {
+      "id": "XTD004",
+      "nativeLabel": "STAMP_ABSENCE_HAS_ADMITTED_PAYLOAD"
+    },
+    {
+      "id": "XTD005",
+      "nativeLabel": "WRONG_KEY_DENIES_STAMP_EXTRACTION"
+    },
+    {
+      "id": "XTD006",
+      "nativeLabel": "MALFORMED_STAMP_TOKEN_IS_REJECTED"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "timestamp-discovery/signed-xades.xml",
+      "bytes": 4409,
+      "sha256": "8d8b667188480f1b1742658a7d3333ddeb2f3bbe80c2a220895d26a6324695fe"
+    },
+    {
+      "path": "timestamp-validation-material/xml-signer.spki.der",
+      "bytes": 294,
+      "sha256": "99b6176a793d8d7842b2dba4d6568b28ac5875b2d7e56355f4d2cc3f17997dc1"
+    },
+    {
+      "path": "timestamp-discovery/signature-value.exc-c14n",
+      "bytes": 420,
+      "sha256": "8fde4b1c2bfc8a4f4a2e3bc17aad412a1b64cf72e1acbd795104ae7b71cdf64c"
+    },
+    {
+      "path": "timestamp-discovery/timestamp-token.der",
+      "bytes": 678,
+      "sha256": "7ec084e13adc062f84f6fada8728b85ccbdafbefcbec9caa41e90397179fee8c"
+    },
+    {
+      "path": "binding-base/signed.xml",
+      "bytes": 3161,
+      "sha256": "b6555589bb392a68cea44a1135076a55858675e58016b051c32e71a54e0ff212"
+    },
+    {
+      "path": "binding-base/xml-signer.spki.der",
+      "bytes": 294,
+      "sha256": "381aa78d723ced944cbd8c2455fd777f6c4344b41d465002767f4d14e3c89b7e"
+    }
+  ]
+}

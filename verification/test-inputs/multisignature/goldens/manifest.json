@@ -1,0 +1,57 @@
+{
+  "status": "PREDECLARED_NO_CANDIDATE_EXECUTION",
+  "preflight": 3524,
+  "signatureBytes": 256,
+  "C": 1130,
+  "goldens": [
+    {
+      "sha256": "84a2a66a4be8de35d024978b4520e77f33898c6db39af41ee5225b0e6a19b2f3",
+      "path": "verification/test-inputs/multisignature/goldens/reference-a.xml",
+      "bytes": 71
+    },
+    {
+      "sha256": "92ca0a540318cbcf172431944a75fa4235c17c087f9d884dabbdc346124b0755",
+      "path": "verification/test-inputs/multisignature/goldens/reference-b.xml",
+      "bytes": 63
+    },
+    {
+      "sha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "path": "verification/test-inputs/multisignature/goldens/new-signed-info.xml",
+      "bytes": 996
+    },
+    {
+      "sha256": "1da6d16e6b2ee903590462fb9bb08c748b7bf14f6f9138f1bd9e19c2bfc47d2c",
+      "path": "verification/test-inputs/multisignature/goldens/new-signature-placeholder.xml",
+      "bytes": 1420
+    },
+    {
+      "sha256": "3b3e04b850b0a68a13433df1e7ea6a7a9c53542310773ef419f499b0d48b8e51",
+      "path": "verification/test-inputs/multisignature/goldens/output-placeholder.xml",
+      "bytes": 3107
+    }
+  ],
+  "B": 1130,
+  "components": {
+    "oldP": 1130,
+    "oldS": 1130,
+    "newPIncludingSigningBuffer": 1130,
+    "finalNew": 1130,
+    "referenceA": 71,
+    "newReferenceGenerationS": 134,
+    "finalOld": 1130,
+    "newSignedInfo": 996,
+    "oldSignedInfo": 996,
+    "referenceB": 63
+  },
+  "G": 134,
+  "A": 1130,
+  "signatureBase64Characters": 344,
+  "nativeProcessesStarted": 0,
+  "outputBytes": 3107,
+  "productExecuted": false,
+  "equation": "A+G+2B+2C",
+  "canonicalLimit": 5784,
+  "explanation": "New P SignedInfo is charged once inside C before signing; signing reuses it without canonicalizing or charging it again. Final new verify charges its SignedInfo once inside the second C. G contains only new Reference generation in S.",
+  "schema": "second-signature-independent-preexecution-goldens-v1",
+  "reserved": 2260
+}

@@ -1,0 +1,1 @@
+<?before data?><e:Envelope xmlns:e="urn:env" xmlns:p="urn:payload" xmlns:ds="urn:occupied" xmlns:kxsds="urn:payload"><p:Payload Id="p1" xml:lang="en">a&amp;b<!--kept--><?inside data?><kxsds:Value>𐐀</kxsds:Value></p:Payload></e:Envelope><!--trap </e:Envelope>-->

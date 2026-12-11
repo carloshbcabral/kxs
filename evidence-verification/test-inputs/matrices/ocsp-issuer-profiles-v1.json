@@ -1,0 +1,126 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "ocsp-issuer-profiles-v1",
+  "caseCount": 11,
+  "cases": [
+    {
+      "id": "OIC001",
+      "status": "NEX",
+      "expectedObservation": "GOOD"
+    },
+    {
+      "id": "OIC002",
+      "status": "NEX",
+      "expectedObservation": "GOOD"
+    },
+    {
+      "id": "OIC003",
+      "status": "NEX",
+      "expectedObservation": "UNKNOWN"
+    },
+    {
+      "id": "OIC004",
+      "status": "NEX",
+      "expectedObservation": "REVOKED"
+    },
+    {
+      "id": "OIC005",
+      "status": "NEX",
+      "expectedObservation": "RESPONDER_MISMATCH"
+    },
+    {
+      "id": "OIC006",
+      "status": "NEX",
+      "expectedObservation": "RESPONDER_UNAUTHORIZED"
+    },
+    {
+      "id": "OIC007",
+      "status": "NEX",
+      "expectedObservation": "RESPONDER_UNAUTHORIZED"
+    },
+    {
+      "id": "OIC008",
+      "status": "NEX",
+      "expectedObservation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "OIC009",
+      "status": "NEX",
+      "expectedObservation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "OIC010",
+      "status": "NEX",
+      "expectedObservation": "PATH_VALID_NESTED_CERTIFICATE_CHAIN"
+    },
+    {
+      "id": "OIC011",
+      "status": "NEX",
+      "expectedObservation": "PATH_UNRESOLVED_ISSUER_WITHOUT_INTERMEDIATE"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "OIC001",
+      "status": "PASS",
+      "observation": "GOOD"
+    },
+    {
+      "id": "OIC002",
+      "status": "PASS",
+      "observation": "GOOD"
+    },
+    {
+      "id": "OIC003",
+      "status": "PASS",
+      "observation": "UNKNOWN"
+    },
+    {
+      "id": "OIC004",
+      "status": "PASS",
+      "observation": "REVOKED"
+    },
+    {
+      "id": "OIC005",
+      "status": "PASS",
+      "observation": "RESPONDER_MISMATCH"
+    },
+    {
+      "id": "OIC006",
+      "status": "PASS",
+      "observation": "RESPONDER_UNAUTHORIZED"
+    },
+    {
+      "id": "OIC007",
+      "status": "PASS",
+      "observation": "RESPONDER_UNAUTHORIZED"
+    },
+    {
+      "id": "OIC008",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "OIC009",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "OIC010",
+      "status": "PASS",
+      "observation": "PATH_VALID_NESTED_CERTIFICATE_CHAIN"
+    },
+    {
+      "id": "OIC011",
+      "status": "PASS",
+      "observation": "PATH_UNRESOLVED_ISSUER_WITHOUT_INTERMEDIATE"
+    }
+  ],
+  "publicCorpusManifest": {
+    "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/PUBLIC-CORPUS.tsv",
+    "bytes": 1240,
+    "sha256": "aff1b1a7f6efb7e2f395f986cdaba71730906b6fde77ee6332b52dd06c51306f"
+  },
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

@@ -1,0 +1,226 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "crl-embedded-chronology",
+  "caseCount": 21,
+  "cases": [
+    {
+      "id": "ECRL001",
+      "status": "NEX",
+      "expectedObservation": "LEAF_CHRONOLOGY_USES_PATH_ISSUER"
+    },
+    {
+      "id": "ECRL002",
+      "status": "NEX",
+      "expectedObservation": "TERMINAL_CERTIFICATE_USES_EXPLICIT_ANCHOR_AS_ISSUER"
+    },
+    {
+      "id": "ECRL003",
+      "status": "NEX",
+      "expectedObservation": "LATER_SIGNED_CHRONOLOGY_RETAINS_ORIGINAL_PATH_DATE"
+    },
+    {
+      "id": "ECRL004",
+      "status": "NEX",
+      "expectedObservation": "OTHER_PATH_POSITION_ISSUER_IS_REJECTED"
+    },
+    {
+      "id": "ECRL005",
+      "status": "NEX",
+      "expectedObservation": "UNACCEPTED_PATH_AND_NONCERTIFICATE_INDICES_ARE_DISTINCT"
+    },
+    {
+      "id": "ECRL006",
+      "status": "NEX",
+      "expectedObservation": "EXACT_TOKEN_AND_DETACHED_OUTPUTS"
+    },
+    {
+      "id": "ECRL007",
+      "status": "NEX",
+      "expectedObservation": "DIFFERENT_ORDINARY_DOCUMENT_REJECTED"
+    },
+    {
+      "id": "ECRL008",
+      "status": "NEX",
+      "expectedObservation": "EMPTY_ACCEPTED_POLICIES_REJECTED"
+    },
+    {
+      "id": "ECRL009",
+      "status": "NEX",
+      "expectedObservation": "DIFFERENT_ACCEPTED_POLICY_REJECTED"
+    },
+    {
+      "id": "ECRL010",
+      "status": "NEX",
+      "expectedObservation": "CANONICAL_INPUT_LIMIT_PLUS_ONE_REJECTED"
+    },
+    {
+      "id": "ECRL011",
+      "status": "NEX",
+      "expectedObservation": "EXACT_EXPLICIT_ANCHOR_SELECTED_AND_COPIED_IN_EITHER_ORDER"
+    },
+    {
+      "id": "ECRL012",
+      "status": "NEX",
+      "expectedObservation": "SIGNED_CRL_DOES_NOT_REPLACE_UNRESOLVED_PATH_ANCHOR"
+    },
+    {
+      "id": "ECRL013",
+      "status": "NEX",
+      "expectedObservation": "SIGNED_REVOCATION_AT_THIS_UPDATE_WITH_DETACHED_ISSUER_BOUND_EVIDENCE"
+    },
+    {
+      "id": "ECRL014",
+      "status": "NEX",
+      "expectedObservation": "SIGNED_CHRONOLOGY_RETAINED_ONE_NS_BEFORE_CRL_APPLICABILITY"
+    },
+    {
+      "id": "ECRL015",
+      "status": "NEX",
+      "expectedObservation": "SIGNED_CHRONOLOGY_RETAINED_AT_EXCLUSIVE_CRL_NEXT_UPDATE"
+    },
+    {
+      "id": "ECRL016",
+      "status": "NEX",
+      "expectedObservation": "TOKEN_AT_INCLUSIVE_LIMIT"
+    },
+    {
+      "id": "ECRL017",
+      "status": "NEX",
+      "expectedObservation": "TOKEN_REJECTED_ONE_BYTE_ABOVE_LIMIT"
+    },
+    {
+      "id": "ECRL018",
+      "status": "NEX",
+      "expectedObservation": "SIGNER_AT_INDIVIDUAL_AND_AGGREGATE_CERTIFICATE_LIMITS"
+    },
+    {
+      "id": "ECRL019",
+      "status": "NEX",
+      "expectedObservation": "REPEATED_CERTIFICATE_COUNTS_TOWARD_CONFIGURED_LIMIT"
+    },
+    {
+      "id": "ECRL020",
+      "status": "NEX",
+      "expectedObservation": "EXACT_DUPLICATE_SIGNER_SUCCEEDS_WITHIN_BOTH_BUDGETS"
+    },
+    {
+      "id": "ECRL021",
+      "status": "NEX",
+      "expectedObservation": "INPUTS_ARE_CAPTURED_BEFORE_WORKER_DISPATCH"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "ECRL001",
+      "status": "PASS",
+      "observation": "LEAF_CHRONOLOGY_USES_PATH_ISSUER"
+    },
+    {
+      "id": "ECRL002",
+      "status": "PASS",
+      "observation": "TERMINAL_CERTIFICATE_USES_EXPLICIT_ANCHOR_AS_ISSUER"
+    },
+    {
+      "id": "ECRL003",
+      "status": "PASS",
+      "observation": "LATER_SIGNED_CHRONOLOGY_RETAINS_ORIGINAL_PATH_DATE"
+    },
+    {
+      "id": "ECRL004",
+      "status": "PASS",
+      "observation": "OTHER_PATH_POSITION_ISSUER_IS_REJECTED"
+    },
+    {
+      "id": "ECRL005",
+      "status": "PASS",
+      "observation": "UNACCEPTED_PATH_AND_NONCERTIFICATE_INDICES_ARE_DISTINCT"
+    },
+    {
+      "id": "ECRL006",
+      "status": "PASS",
+      "observation": "EXACT_TOKEN_AND_DETACHED_OUTPUTS"
+    },
+    {
+      "id": "ECRL007",
+      "status": "PASS",
+      "observation": "DIFFERENT_ORDINARY_DOCUMENT_REJECTED"
+    },
+    {
+      "id": "ECRL008",
+      "status": "PASS",
+      "observation": "EMPTY_ACCEPTED_POLICIES_REJECTED"
+    },
+    {
+      "id": "ECRL009",
+      "status": "PASS",
+      "observation": "DIFFERENT_ACCEPTED_POLICY_REJECTED"
+    },
+    {
+      "id": "ECRL010",
+      "status": "PASS",
+      "observation": "CANONICAL_INPUT_LIMIT_PLUS_ONE_REJECTED"
+    },
+    {
+      "id": "ECRL011",
+      "status": "PASS",
+      "observation": "EXACT_EXPLICIT_ANCHOR_SELECTED_AND_COPIED_IN_EITHER_ORDER"
+    },
+    {
+      "id": "ECRL012",
+      "status": "PASS",
+      "observation": "SIGNED_CRL_DOES_NOT_REPLACE_UNRESOLVED_PATH_ANCHOR"
+    },
+    {
+      "id": "ECRL013",
+      "status": "PASS",
+      "observation": "SIGNED_REVOCATION_AT_THIS_UPDATE_WITH_DETACHED_ISSUER_BOUND_EVIDENCE"
+    },
+    {
+      "id": "ECRL014",
+      "status": "PASS",
+      "observation": "SIGNED_CHRONOLOGY_RETAINED_ONE_NS_BEFORE_CRL_APPLICABILITY"
+    },
+    {
+      "id": "ECRL015",
+      "status": "PASS",
+      "observation": "SIGNED_CHRONOLOGY_RETAINED_AT_EXCLUSIVE_CRL_NEXT_UPDATE"
+    },
+    {
+      "id": "ECRL016",
+      "status": "PASS",
+      "observation": "TOKEN_AT_INCLUSIVE_LIMIT"
+    },
+    {
+      "id": "ECRL017",
+      "status": "PASS",
+      "observation": "TOKEN_REJECTED_ONE_BYTE_ABOVE_LIMIT"
+    },
+    {
+      "id": "ECRL018",
+      "status": "PASS",
+      "observation": "SIGNER_AT_INDIVIDUAL_AND_AGGREGATE_CERTIFICATE_LIMITS"
+    },
+    {
+      "id": "ECRL019",
+      "status": "PASS",
+      "observation": "REPEATED_CERTIFICATE_COUNTS_TOWARD_CONFIGURED_LIMIT"
+    },
+    {
+      "id": "ECRL020",
+      "status": "PASS",
+      "observation": "EXACT_DUPLICATE_SIGNER_SUCCEEDS_WITHIN_BOTH_BUDGETS"
+    },
+    {
+      "id": "ECRL021",
+      "status": "PASS",
+      "observation": "INPUTS_ARE_CAPTURED_BEFORE_WORKER_DISPATCH"
+    }
+  ],
+  "publicCorpusManifest": {
+    "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/PUBLIC-CORPUS.tsv",
+    "bytes": 693,
+    "sha256": "c277503e8a7e2758d4906cfad58086053a8fd1e5947db33c66259bb051dafc5a"
+  },
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

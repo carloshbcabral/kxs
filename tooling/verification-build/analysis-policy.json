@@ -1,0 +1,16 @@
+{
+  "schema": "verification-analysis-policy-v1",
+  "mappingSha256": "05184003f4357b400f8acc19c3758d918e09a9371aaca3189c11e95b73279ea8",
+  "configurations": {
+    "harness.yml": {
+      "source": "config/detekt/harness.yml",
+      "sourceSha256": "042da5c99db5846998978b5ad9a5a5789109582c1bea9f80c739805ef074c18f",
+      "derivedSha256": "e84bf199185549aaa572e352bfcca5ba43ca830eb922a7001113956235c308f6"
+    },
+    "production.yml": {
+      "source": "config/detekt/production.yml",
+      "sourceSha256": "e8ea71a9779fc49fb3dabbca2ea9830ff4488da5bee35294ad20ac1a1ea2d74b",
+      "derivedSha256": "6eae4c19f5e362846097fe8d1fa46a7bacad3ba5b69b214223771298b1eda5e3"
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "public-xades-collector-contract-v1",
+  "matrix": "xadesTimestampValidationMaterial24-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.xades.DirectValidationValuesProbeKt",
+  "cases": [
+    {
+      "id": "XTM001",
+      "nativeLabel": "VALIDATION_DATA_ABSENCE_PRESERVES_ORIGINAL_TIMESTAMP_INPUT"
+    },
+    {
+      "id": "XTM002",
+      "nativeLabel": "VALIDATION_DATA_PRESERVES_SIGNED_XML_AND_CAPTURES_GENUINE_BYTES"
+    },
+    {
+      "id": "XTM003",
+      "nativeLabel": "VALIDATION_DATA_ARRAYS_ARE_DETACHED"
+    },
+    {
+      "id": "XTM004",
+      "nativeLabel": "VALIDATION_DATA_OLD_ENTRY_REMAINS_COMPATIBLE"
+    },
+    {
+      "id": "XTM005",
+      "nativeLabel": "VALIDATION_DATA_URI_DOES_NOT_FIND_NON_ADJACENT_CONTAINER"
+    },
+    {
+      "id": "XTM006",
+      "nativeLabel": "VALIDATION_DATA_CONFLICTING_HINT_RETAINS_TWO_LOCAL_ASSOCIATIONS"
+    },
+    {
+      "id": "XTM007",
+      "nativeLabel": "VALIDATION_DATA_REQUIRES_EXACT_CONTAINER_NAMESPACE"
+    },
+    {
+      "id": "XTM008",
+      "nativeLabel": "VALIDATION_DATA_REQUIRES_ORIGINAL_PAYLOAD_ADMISSION"
+    },
+    {
+      "id": "XTM009",
+      "nativeLabel": "VALIDATION_DATA_ENFORCES_INDIVIDUAL_DECODED_LIMIT"
+    },
+    {
+      "id": "XTM010",
+      "nativeLabel": "VALIDATION_DATA_ENFORCES_SHARED_OBJECT_LIMIT"
+    },
+    {
+      "id": "XTM011",
+      "nativeLabel": "VALIDATION_DATA_ENFORCES_SHARED_DECODED_LIMIT"
+    },
+    {
+      "id": "XTM012",
+      "nativeLabel": "VALIDATION_DATA_ENFORCES_SHARED_LEXICAL_LIMIT"
+    },
+    {
+      "id": "XTM013",
+      "nativeLabel": "SIGNATURE_CANDIDATES_ARE_ORDERED_SEPARATE_AND_DETACHED"
+    },
+    {
+      "id": "XTM014",
+      "nativeLabel": "SIGNATURE_CANDIDATES_DO_NOT_ACCEPT_URI"
+    },
+    {
+      "id": "XTM015",
+      "nativeLabel": "SIGNATURE_CANDIDATES_REQUIRE_EXACT_NAMESPACE"
+    },
+    {
+      "id": "XTM016",
+      "nativeLabel": "SIGNATURE_AND_TIMESTAMP_CANDIDATES_SHARE_OBJECT_BUDGET"
+    },
+    {
+      "id": "XTM017",
+      "nativeLabel": "SIGNATURE_CANDIDATE_CONTAINER_COUNT_IS_BOUNDED"
+    },
+    {
+      "id": "XTM018",
+      "nativeLabel": "SIGNATURE_CANDIDATES_CAN_BE_CAPTURED_WITHOUT_A_TIMESTAMP"
+    },
+    {
+      "id": "XTM019",
+      "nativeLabel": "DIRECT_VALUES_REMAIN_DISTINCT_AND_DETACHED"
+    },
+    {
+      "id": "XTM020",
+      "nativeLabel": "DIRECT_CERTIFICATE_VALUES_CAN_APPEAR_ALONE"
+    },
+    {
+      "id": "XTM021",
+      "nativeLabel": "DIRECT_REVOCATION_VALUES_CAN_APPEAR_ALONE"
+    },
+    {
+      "id": "XTM022",
+      "nativeLabel": "DUPLICATE_DIRECT_EVIDENCE_PROPERTIES_ARE_REJECTED"
+    },
+    {
+      "id": "XTM023",
+      "nativeLabel": "FOREIGN_OR_NESTED_ELEMENTS_ARE_NOT_DIRECT_VALUES"
+    },
+    {
+      "id": "XTM024",
+      "nativeLabel": "DIRECT_VALUES_SHARE_THE_TIMESTAMP_OBJECT_BUDGET"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "timestamp-validation-material/signed-xades.xml",
+      "bytes": 4429,
+      "sha256": "24399f6b58466553df94aed7e7e44ad62bfc846a444c238dce4527e51b0aa121"
+    },
+    {
+      "path": "timestamp-validation-material/xml-signer.spki.der",
+      "bytes": 294,
+      "sha256": "99b6176a793d8d7842b2dba4d6568b28ac5875b2d7e56355f4d2cc3f17997dc1"
+    },
+    {
+      "path": "timestamp-validation-material/tsa.der",
+      "bytes": 902,
+      "sha256": "bca1336c3524174933fc28b2da8fe95f97cdfcf9b8fd176ac7a8a4eef795ec5e"
+    },
+    {
+      "path": "timestamp-validation-material/issuer.der",
+      "bytes": 885,
+      "sha256": "93506fe8be28a89a287bbcafc77a01d183940db29c71cf678f8c8f05421f0100"
+    },
+    {
+      "path": "timestamp-validation-material/ocsp-good.der",
+      "bytes": 1431,
+      "sha256": "f767aa643810062310033aa458092dce4ef905ba68df1e104707ae3d2c02e122"
+    },
+    {
+      "path": "timestamp-validation-material/timestamp-token.der",
+      "bytes": 691,
+      "sha256": "9f1e7f39383814ee2e0e224880ed5c74f5fe7f1c7224dddb896bbbbbf125262a"
+    },
+    {
+      "path": "timestamp-validation-material/crl-empty.der",
+      "bytes": 455,
+      "sha256": "3dd5fd63eb6a6306ff7cea8cc7dcf28817aa25dd7975ff3470f5bdfe155aac56"
+    },
+    {
+      "path": "timestamp-validation-material/intermediate-crl-empty.der",
+      "bytes": 453,
+      "sha256": "169dbebafbe33837a917f3b9332112f4cad50e03cacf8789c501f0602759180a"
+    }
+  ]
+}

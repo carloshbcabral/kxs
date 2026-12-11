@@ -1,0 +1,40 @@
+{
+  "schema": "public-profile-pilot-collector-contract-v1",
+  "group": "xpathBounded8",
+  "matrix": "xpathBounded8-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.xpath.BoundedXPathPublicProbeKt",
+  "cases": [
+    {
+      "id": "XP001",
+      "nativeLabel": "XP001"
+    },
+    {
+      "id": "XP002",
+      "nativeLabel": "XP002"
+    },
+    {
+      "id": "XP003",
+      "nativeLabel": "XP003"
+    },
+    {
+      "id": "XP004",
+      "nativeLabel": "XP004"
+    },
+    {
+      "id": "XP005",
+      "nativeLabel": "XP005"
+    },
+    {
+      "id": "XP006",
+      "nativeLabel": "XP006"
+    },
+    {
+      "id": "XP007",
+      "nativeLabel": "XP007"
+    },
+    {
+      "id": "XP008",
+      "nativeLabel": "XP008"
+    }
+  ]
+}

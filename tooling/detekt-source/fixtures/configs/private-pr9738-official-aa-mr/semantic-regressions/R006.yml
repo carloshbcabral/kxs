@@ -1,0 +1,7 @@
+config:
+  validation: true
+  warningsAsErrors: true
+standard-library:
+  active: true
+  UseRequire:
+    active: true

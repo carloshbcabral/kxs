@@ -1,0 +1,442 @@
+{
+  "schema": "public-soap-art-matrix-collector-contract-v1",
+  "matrix": "soapArt65-v1",
+  "cases": [
+    {
+      "id": "SOAP001",
+      "nativeLabel": "SOAP001",
+      "artObservation": "PASS soap11 default body exact ordered required headers"
+    },
+    {
+      "id": "SOAP002",
+      "nativeLabel": "SOAP002",
+      "artObservation": "PASS soap11 default body partial policy yields no payload"
+    },
+    {
+      "id": "SOAP003",
+      "nativeLabel": "SOAP003",
+      "artObservation": "PASS soap11 default with-timestamp exact ordered required headers"
+    },
+    {
+      "id": "SOAP004",
+      "nativeLabel": "SOAP004",
+      "artObservation": "PASS soap11 default with-timestamp partial policy yields no payload"
+    },
+    {
+      "id": "SOAP005",
+      "nativeLabel": "SOAP005",
+      "artObservation": "PASS soap11 explicit body exact ordered required headers"
+    },
+    {
+      "id": "SOAP006",
+      "nativeLabel": "SOAP006",
+      "artObservation": "PASS soap11 explicit body partial policy yields no payload"
+    },
+    {
+      "id": "SOAP007",
+      "nativeLabel": "SOAP007",
+      "artObservation": "PASS soap11 explicit with-timestamp exact ordered required headers"
+    },
+    {
+      "id": "SOAP008",
+      "nativeLabel": "SOAP008",
+      "artObservation": "PASS soap11 explicit with-timestamp partial policy yields no payload"
+    },
+    {
+      "id": "SOAP009",
+      "nativeLabel": "SOAP009",
+      "artObservation": "PASS soap12 default body exact ordered required headers"
+    },
+    {
+      "id": "SOAP010",
+      "nativeLabel": "SOAP010",
+      "artObservation": "PASS soap12 default body partial policy yields no payload"
+    },
+    {
+      "id": "SOAP011",
+      "nativeLabel": "SOAP011",
+      "artObservation": "PASS soap12 default with-timestamp exact ordered required headers"
+    },
+    {
+      "id": "SOAP012",
+      "nativeLabel": "SOAP012",
+      "artObservation": "PASS soap12 default with-timestamp partial policy yields no payload"
+    },
+    {
+      "id": "SOAP013",
+      "nativeLabel": "SOAP013",
+      "artObservation": "PASS soap12 explicit body exact ordered required headers"
+    },
+    {
+      "id": "SOAP014",
+      "nativeLabel": "SOAP014",
+      "artObservation": "PASS soap12 explicit body partial policy yields no payload"
+    },
+    {
+      "id": "SOAP015",
+      "nativeLabel": "SOAP015",
+      "artObservation": "PASS soap12 explicit with-timestamp exact ordered required headers"
+    },
+    {
+      "id": "SOAP016",
+      "nativeLabel": "SOAP016",
+      "artObservation": "PASS soap12 explicit with-timestamp partial policy yields no payload"
+    },
+    {
+      "id": "SOAP017",
+      "nativeLabel": "SOAP017",
+      "artObservation": "PASS required header absence refuses creation"
+    },
+    {
+      "id": "SOAP018",
+      "nativeLabel": "SOAP018",
+      "artObservation": "PASS duplicate required names refuse creation"
+    },
+    {
+      "id": "SOAP019",
+      "nativeLabel": "SOAP019",
+      "artObservation": "PASS a header for the other recipient refuses creation"
+    },
+    {
+      "id": "SOAP020",
+      "nativeLabel": "SOAP020",
+      "artObservation": "PASS overall reference budget includes the optional Timestamp"
+    },
+    {
+      "id": "SOAP021",
+      "nativeLabel": "SOAP021",
+      "artObservation": "PASS options retain the exact required name list"
+    },
+    {
+      "id": "SOAP022",
+      "nativeLabel": "SOAP022",
+      "artObservation": "PASS existing constructor reference retains its source signature"
+    },
+    {
+      "id": "SOAP023",
+      "nativeLabel": "SOAP023",
+      "artObservation": "PASS soap11 signed headers at final receiver"
+    },
+    {
+      "id": "SOAP024",
+      "nativeLabel": "SOAP024",
+      "artObservation": "PASS soap11 headers selected for explicit recipient"
+    },
+    {
+      "id": "SOAP025",
+      "nativeLabel": "SOAP025",
+      "artObservation": "PASS soap11 wrong receiver finds no protected parts"
+    },
+    {
+      "id": "SOAP026",
+      "nativeLabel": "SOAP026",
+      "artObservation": "PASS soap11 unrelated key finds no protected parts"
+    },
+    {
+      "id": "SOAP027",
+      "nativeLabel": "SOAP027",
+      "artObservation": "PASS soap11 additional signature reference is rejected"
+    },
+    {
+      "id": "SOAP028",
+      "nativeLabel": "SOAP028",
+      "artObservation": "PASS soap12 signed headers at final receiver"
+    },
+    {
+      "id": "SOAP029",
+      "nativeLabel": "SOAP029",
+      "artObservation": "PASS soap12 headers selected for explicit recipient"
+    },
+    {
+      "id": "SOAP030",
+      "nativeLabel": "SOAP030",
+      "artObservation": "PASS soap12 wrong receiver finds no protected parts"
+    },
+    {
+      "id": "SOAP031",
+      "nativeLabel": "SOAP031",
+      "artObservation": "PASS soap12 unrelated key finds no protected parts"
+    },
+    {
+      "id": "SOAP032",
+      "nativeLabel": "SOAP032",
+      "artObservation": "PASS soap12 additional signature reference is rejected"
+    },
+    {
+      "id": "SOAP033",
+      "nativeLabel": "SOAP033",
+      "artObservation": "PASS required application headers are absent"
+    },
+    {
+      "id": "SOAP034",
+      "nativeLabel": "SOAP034",
+      "artObservation": "PASS repeated caller requirement is rejected"
+    },
+    {
+      "id": "SOAP035",
+      "nativeLabel": "SOAP035",
+      "artObservation": "PASS same local name in different namespace is rejected"
+    },
+    {
+      "id": "SOAP036",
+      "nativeLabel": "SOAP036",
+      "artObservation": "PASS reference limit rejects complete operation"
+    },
+    {
+      "id": "SOAP037",
+      "nativeLabel": "SOAP037",
+      "artObservation": "PASS projection limit emits no partial group"
+    },
+    {
+      "id": "SOAP038",
+      "nativeLabel": "SOAP038",
+      "artObservation": "PASS soap11 binds exact authenticated Body"
+    },
+    {
+      "id": "SOAP039",
+      "nativeLabel": "SOAP039",
+      "artObservation": "PASS soap11 rejects at expiration with skew"
+    },
+    {
+      "id": "SOAP040",
+      "nativeLabel": "SOAP040",
+      "artObservation": "PASS soap11 checks future boundary"
+    },
+    {
+      "id": "SOAP041",
+      "nativeLabel": "SOAP041",
+      "artObservation": "PASS soap11 maximum age stays within configured bound"
+    },
+    {
+      "id": "SOAP042",
+      "nativeLabel": "SOAP042",
+      "artObservation": "PASS soap11 unavailable with unrelated key"
+    },
+    {
+      "id": "SOAP043",
+      "nativeLabel": "SOAP043",
+      "artObservation": "PASS soap11 unavailable without a signed timestamp"
+    },
+    {
+      "id": "SOAP044",
+      "nativeLabel": "SOAP044",
+      "artObservation": "PASS soap12 binds exact authenticated Body"
+    },
+    {
+      "id": "SOAP045",
+      "nativeLabel": "SOAP045",
+      "artObservation": "PASS soap12 rejects at expiration with skew"
+    },
+    {
+      "id": "SOAP046",
+      "nativeLabel": "SOAP046",
+      "artObservation": "PASS soap12 checks future boundary"
+    },
+    {
+      "id": "SOAP047",
+      "nativeLabel": "SOAP047",
+      "artObservation": "PASS soap12 maximum age stays within configured bound"
+    },
+    {
+      "id": "SOAP048",
+      "nativeLabel": "SOAP048",
+      "artObservation": "PASS soap12 unavailable with unrelated key"
+    },
+    {
+      "id": "SOAP049",
+      "nativeLabel": "SOAP049",
+      "artObservation": "PASS soap12 unavailable without a signed timestamp"
+    },
+    {
+      "id": "SOAP050",
+      "nativeLabel": "SOAP050",
+      "artObservation": "PASS soap11 fresh Body and authenticated application headers"
+    },
+    {
+      "id": "SOAP051",
+      "nativeLabel": "SOAP051",
+      "artObservation": "PASS soap11 signed expiration governs the checked message"
+    },
+    {
+      "id": "SOAP052",
+      "nativeLabel": "SOAP052",
+      "artObservation": "PASS soap11 unauthorized message fails both requirements"
+    },
+    {
+      "id": "SOAP053",
+      "nativeLabel": "SOAP053",
+      "artObservation": "PASS soap12 fresh Body and authenticated application headers"
+    },
+    {
+      "id": "SOAP054",
+      "nativeLabel": "SOAP054",
+      "artObservation": "PASS soap12 signed expiration governs the checked message"
+    },
+    {
+      "id": "SOAP055",
+      "nativeLabel": "SOAP055",
+      "artObservation": "PASS soap12 unauthorized message fails both requirements"
+    },
+    {
+      "id": "SOAP056",
+      "nativeLabel": "SOAP056",
+      "artObservation": "PASS soap11 exact signed token and Body"
+    },
+    {
+      "id": "SOAP057",
+      "nativeLabel": "SOAP057",
+      "artObservation": "PASS soap11 caller pin is mandatory"
+    },
+    {
+      "id": "SOAP058",
+      "nativeLabel": "SOAP058",
+      "artObservation": "PASS soap12 exact signed token and Body"
+    },
+    {
+      "id": "SOAP059",
+      "nativeLabel": "SOAP059",
+      "artObservation": "PASS soap12 caller pin is mandatory"
+    },
+    {
+      "id": "SOAP060",
+      "nativeLabel": "SOAP060",
+      "artObservation": "PASS unsigned token and different Security header refused"
+    },
+    {
+      "id": "SOAP061",
+      "nativeLabel": "SOAP061",
+      "artObservation": "PASS projection includes all four exact protected parts"
+    },
+    {
+      "id": "SOAP062",
+      "nativeLabel": "SOAP062",
+      "artObservation": "PASS existing timestamp policy consumes the same SOAP Body"
+    },
+    {
+      "id": "SOAP063",
+      "nativeLabel": "SOAP063",
+      "artObservation": "PASS every covered application header must be explicitly selected"
+    },
+    {
+      "id": "SOAP064",
+      "nativeLabel": "SOAP064",
+      "artObservation": "PASS projection failure withholds all protected parts"
+    },
+    {
+      "id": "SOAP065",
+      "nativeLabel": "SOAP065",
+      "artObservation": "PASS PublicKey path retains its exact reference profile"
+    }
+  ],
+  "entrypoint": "kotlinxmlsigner.qualification.soap.combined.SoapArtCoverageProbe",
+  "fixtures": [
+    {
+      "assetPath": "current.pk8",
+      "sha256": "c30a4e457ac3c6bf2538358e73de085b6855a8792dda12bcf7069421326c8a4e",
+      "bytes": 1217,
+      "fixtureClass": "PRIVATE_SYNTHETIC_SIGNING_KEY"
+    },
+    {
+      "assetPath": "signer.spki",
+      "sha256": "6fe8ea7d1cb69158b5595e76b2a04841b95608d70b7d10949d9f6a6937117f53",
+      "bytes": 294,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap11-body-timestamp.xml",
+      "sha256": "358ab84db68ae16aefc1602f5e64ac35aa3371cc51a946fcbfe8af0ba282adc9",
+      "bytes": 1980,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap11-body.xml",
+      "sha256": "91130a0d0d1a85b90ea96608a9b145b9f59e490be83df70dad07228fea8d040e",
+      "bytes": 1543,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap11-gateway.xml",
+      "sha256": "ce5ca599fd1bdc3a06fbbe8ece5a5dafccd7d27450833c4cab22b8adfd223726",
+      "bytes": 2941,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap11-headers.xml",
+      "sha256": "8ffbf770021e535fdc827b478f9ca8de4a94471cb36b83b80211c5637daf895e",
+      "bytes": 2297,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap12-body-timestamp.xml",
+      "sha256": "47cbe7a60e3ad41386a09605783292cb095651d6bf813f180c2948fc51f2992e",
+      "bytes": 1981,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap12-body.xml",
+      "sha256": "9231e8dfc38f58c62ae2c5e5e6af51dfca0b10dc253dc6ee7988af2cc52751fc",
+      "bytes": 1544,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap12-gateway.xml",
+      "sha256": "e2ffbd46ebd7fdf526f511b67de90a3ba642ed537a84e4a87e91e020ea1685b0",
+      "bytes": 2939,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap12-headers.xml",
+      "sha256": "976941070b791ebbb78235281a3d5e9eff4ca55dd20f0ca17ed389484bc7774a",
+      "bytes": 2298,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "unrelated.spki",
+      "sha256": "33c4e364387582f88581990b6b3c0862b7357bfa5e443ab314ee11949d8c88d2",
+      "bytes": 294,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap11-bound.xml",
+      "sha256": "834eb9b3b2568e888a92dd8443e95af66d8a14e0b89b50107c305cddf381d71f",
+      "bytes": 3330,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap11-other-header.xml",
+      "sha256": "0ba5126b143462ddad67ebff86788c34c7953ac0ea7cd967a4e4d7d748c2d893",
+      "bytes": 3410,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap12-bound.xml",
+      "sha256": "4590b651f72501798241248cd62c5b086d4f3b2f5f949fab569eaf38c37e44b6",
+      "bytes": 3218,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap12-token-uncovered.xml",
+      "sha256": "9ab6ce1b09861d369960ba213bc436fca26e0e6d5852da9421b669a4122db8cf",
+      "bytes": 3035,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "soap12-all-parts.xml",
+      "sha256": "219904a0b088ba5294744e24336e9a356149454c166d026511bff97208f1a6b0",
+      "bytes": 4059,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "current.der",
+      "sha256": "503af4ad423d3cac58f98abad915fe8924e6baf8533d4db3dc4d7c41a4072482",
+      "bytes": 746,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    },
+    {
+      "assetPath": "previous.der",
+      "sha256": "d3fb098b5ead2356151f97f2a949999e22bd8af2334de6189b14b3b217c98615",
+      "bytes": 748,
+      "fixtureClass": "SYNTHETIC_MATRIX_INPUT"
+    }
+  ]
+}

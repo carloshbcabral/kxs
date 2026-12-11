@@ -1,0 +1,43 @@
+{
+  "originalCodeLicense": "Apache-2.0",
+  "actualAndroidParentRequired": true,
+  "commonFiveRequired": true,
+  "schema": "kxs-independent-public-append-android-adapter-package-v1",
+  "captureFiles": 0,
+  "coreReaderPackageSha256": "07011196b029af3c14598f9ca8e2c15e05f7a1d549cb792a70d135e88e548d09",
+  "positiveReceipts": 0,
+  "files": [
+    {
+      "bytes": 12584,
+      "sha256": "e49981289b12bc4722506afc8d161290576e359baca2eba798392fc3df7e8a61",
+      "path": "Functions.ps1"
+    },
+    {
+      "bytes": 3690,
+      "sha256": "a33079890bd1c5e0d61a4edbaeb9aac18816fdd8e8a63f49ed73c4415a11592a",
+      "path": "Invoke.ps1"
+    },
+    {
+      "bytes": 4771,
+      "sha256": "f371c705c64f35dad94db6e12c48ae0f7abcbba810c3fdb253daeb6b7a5bb9ad",
+      "path": "Prepare.ps1"
+    },
+    {
+      "bytes": 19930,
+      "sha256": "cff3f50eab07de8bc561ab4663f0d8e741e8b02c894d2d91ac5975a67b62845e",
+      "path": "Public-Prerequisites.ps1"
+    },
+    {
+      "bytes": 6476,
+      "sha256": "f674cef457c2489cd49b3692b5ca643277357f35dcb4dcdcfe224fde2c979adc",
+      "path": "Read.ps1"
+    },
+    {
+      "bytes": 5360,
+      "sha256": "e771cccf9a263c97c4c41cbf360d5070b107b47dfdd40f6c087d14a9e1ad540c",
+      "path": "README.md"
+    }
+  ],
+  "nativeBinaries": 0,
+  "publicProducerOnly": true
+}

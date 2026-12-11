@@ -1,0 +1,53 @@
+param([Parameter(Mandatory)][ValidatePattern('^attempt-[0-9]{3}$')][string]$Attempt,[string]$Inputs)
+. (Join-Path $PSScriptRoot 'Common.ps1')
+. (Join-Path $PSScriptRoot 'Warning-Policy.ps1')
+& (Join-Path $PSScriptRoot 'Verify.ps1') -AllowUnqualified
+& (Join-Path $PSScriptRoot 'Generate-Configs.ps1')
+if(!$Inputs){$Inputs=Join-Path $script:DetektProject 'build/reports/tooling/detekt-analysis-inputs.json'}
+$bound=Get-Content -LiteralPath $Inputs -Raw|ConvertFrom-Json -AsHashtable
+if($bound.schema -cne 'detekt-integrated-analysis-inputs-v1'){throw 'Actual resolved analysis inputs are missing/unknown'}
+$matrix=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'qualification-matrix.json') -Raw|ConvertFrom-Json -AsHashtable
+$recordPath=Join-Path $script:DetektHome 'install/record.json'
+$installed=Read-ToolJson $recordPath
+$output=Join-Path $script:DetektHome ('requalification/'+$Attempt)
+if(Test-Path -LiteralPath $output){throw 'Preserve prior matched requalification'}
+[IO.Directory]::CreateDirectory($output)|Out-Null
+$fixed=Join-Path $PSScriptRoot 'fixtures'
+foreach($entry in $matrix.fixedInputFiles){if((Get-ToolHash (Assert-ToolPath $fixed $entry.file)) -cne $entry.sha256){throw 'Shared fixed input changed'}}
+foreach($key in $bound.inputs.Keys){foreach($entry in $bound.inputs[$key]){if((Get-ToolHash $entry.file) -cne $entry.sha256){throw 'Resolved classpath artifact changed'}}}
+foreach($group in $matrix.projectGroups){$actual=@($bound.projectGroups|Where-Object {$_.module -ceq $group.module});if($actual.Count -ne 1 -or $actual[0].sources.Count -eq 0){throw 'Current project source group missing/empty'};$group.files=@(foreach($entry in $actual[0].sources){if((Get-ToolHash $entry.file) -cne $entry.sha256){throw 'Current source changed before snapshot'};$relative=[IO.Path]::GetRelativePath($actual[0].sourceRoot,$entry.file).Replace('\','/');$file=$group.module+'/src/main/kotlin/'+$relative;$target=Assert-ToolPath (Join-Path $output 'sources') $file;Copy-ToolFile $entry.file $target $entry.sha256;@{file=$file;sha256=$entry.sha256}})}
+Write-ToolJson (Join-Path $output 'preexecution.json') @{schema='integrated-detekt-comparison-preexecution-v1';packageManifestSha256=(Assert-ToolPackage);matrix=$matrix;actualInputsSha256=(Get-ToolHash $Inputs);installRecordSha256=(Get-ToolHash $recordPath);sameCurrentSourceSnapshotForBoth=$true;historical211SourceResultTransferred=$false;performanceComparison=$false}
+$profiles=@(@{id='selected-alpha6-baseline';classpath=@($bound.inputs.analyzer|ForEach-Object file);libraryRules=@($bound.inputs.libraryRules|ForEach-Object file)},@{id='private-pr9738-official-aa-mr';classpath=@($installed.runtime|ForEach-Object {Join-Path $script:DetektHome ('install/'+$_.file)});libraryRules=@((Join-Path $script:DetektHome ('install/'+$installed.librariesPlugin.file)))})
+function SourceScope([string]$Path){if(!(Test-Path -LiteralPath $Path)){throw 'Source absent'};$files=@(if(Test-Path -LiteralPath $Path -PathType Leaf){Get-Item -LiteralPath $Path|Where-Object Extension -CEQ '.kt'}else{Get-ChildItem -LiteralPath $Path -File -Recurse -Filter '*.kt'});if($files.Count -eq 0){throw 'Source scope empty'}}
+function Checkstyle([string]$Path){if(!(Test-Path -LiteralPath $Path) -or ([IO.File]::ReadAllBytes($Path)).Length -eq 0){throw 'Report absent/empty'};$settings=[Xml.XmlReaderSettings]::new();$settings.DtdProcessing=[Xml.DtdProcessing]::Prohibit;$settings.XmlResolver=$null;$reader=[Xml.XmlReader]::Create($Path,$settings);$document=[Xml.XmlDocument]::new();$document.XmlResolver=$null;try{$document.Load($reader)}finally{$reader.Dispose()};if($document.DocumentElement.Name -cne 'checkstyle'){throw 'Wrong report root'};return ,$document}
+function ToolText([string]$Text){if(@(Get-EnabledToolWarnings $Text).Count -ne 0){throw 'Runtime/compiler warning remains blocking.'};if($Text.Contains('compiler errors found during analysis')){throw 'Resolution errors remain blocking.'}}
+function Guard([string]$Id,[string]$Prefix){switch($Id){G01 {$empty=$Prefix+'-empty-source';[IO.Directory]::CreateDirectory($empty)|Out-Null;SourceScope $empty} G02 {$null=Checkstyle ($Prefix+'-missing.xml')} G03 {$path=$Prefix+'-empty.xml';[IO.File]::WriteAllText($path,'');$null=Checkstyle $path} G04 {$path=$Prefix+'-malformed.xml';[IO.File]::WriteAllText($path,'<not-checkstyle>');$null=Checkstyle $path} G05 {foreach($warning in $matrix.warningControlInputs){$rejected=$false;try{ToolText $warning}catch{$rejected=$true};if(!$rejected){return}};throw 'All enabled warning families rejected'} G06 {ToolText 'compiler errors found during analysis'} default {throw 'Unknown shared guard'}}}
+$results=[Collections.Generic.List[object]]::new()
+foreach($profile in $profiles){foreach($case in $matrix.cases){
+ $prefix=Join-Path $output ($profile.id+'-'+$case.id)
+ if($case.mode -ceq 'SHARED_GUARD'){$rejected=$false;try{Guard $case.id $prefix}catch{$rejected=$true};$results.Add(@{candidate=$profile.id;id=$case.id;state=if($rejected){'PASS'}else{'FAIL'};kind='SHARED_GUARD';nativeExecuted=$false});continue}
+ $friend=@();$library=$false;$explicit=$false
+ if($case.mode -ceq 'PROJECT_ANALYZER'){$group=@($matrix.projectGroups|Where-Object {$_.id -ceq $case.id});if($group.Count -ne 1){throw 'Project group ambiguous'};$group=$group[0];$source=Join-Path $output ('sources/'+$group.module+'/src/main/kotlin');$library=$group.libraryPlugin;$explicit=$group.explicitApiStrict;$analysisClasspath=@($bound.inputs[$group.compileClasspath]|ForEach-Object file);if($null -ne $group.friendClasspath){$friend=@($bound.inputs[$group.friendClasspath]|ForEach-Object file);$analysisClasspath+=$friend};$configName=if($library){'production.yml'}else{'harness.yml'};$config=if($profile.id -ceq 'selected-alpha6-baseline'){Join-Path $script:DetektProject ('config/detekt/'+$configName)}else{Join-Path $script:DetektHome ('config/'+$configName)}}else{$source=Join-Path $fixed $case.source;$config=if($case.Contains('configByProfile')){Join-Path $fixed $case.configByProfile[$profile.id]}else{Join-Path $fixed $case.config};$analysisClasspath=@($bound.inputs[':verification']|ForEach-Object file);$library=$case.libraryPlugin;$explicit=$case.Contains('explicitApiStrict') -and $case.explicitApiStrict}
+ SourceScope $source
+ $report=$prefix+'.xml';if(Test-Path -LiteralPath $report){throw 'Stale report'}
+ $arguments=@('-Xmx512m','-cp',($profile.classpath -join [IO.Path]::PathSeparator),'dev.detekt.cli.Main','--input',$source,'--config',$config,'--analysis-mode','full','--language-version','2.4','--api-version','2.4','--jvm-target','17','--classpath',($analysisClasspath -join [IO.Path]::PathSeparator),'--jdk-home',$env:JAVA_HOME,'--fail-on-severity','Info','--report',('checkstyle:'+$report))
+ if($library){$arguments+=@('--plugins',($profile.libraryRules -join [IO.Path]::PathSeparator))}
+ $compilerOptions=@()
+ if($explicit){$compilerOptions+='-Xexplicit-api=strict'}
+ if($friend.Count -ne 0){$compilerOptions+=('-Xfriend-paths='+($friend -join [IO.Path]::PathSeparator))}
+ if($compilerOptions.Count -ne 0){$arguments+=@('--')+$compilerOptions}
+ Write-Output ('Matched analyzer '+$profile.id+'/'+$case.id)
+ $native=Invoke-DetektProcess ($profile.id+'/'+$case.id) (Join-Path $env:JAVA_HOME 'bin/java.exe') $arguments ($prefix+'-native') $case.expectedNativeExit
+ $text=$native.stdout+"`n"+$native.stderr;$state='PASS';$failure=$null;$findings=@()
+ try{if($native.timedOut){throw 'Analyzer deadline exceeded'};if(!$case.Contains('reportRequired') -or $case.reportRequired){$xml=Checkstyle $report;$findings=@($xml.GetElementsByTagName('error')|ForEach-Object {@{source=$_.GetAttribute('source');message=$_.GetAttribute('message');severity=$_.GetAttribute('severity');line=$_.GetAttribute('line')}});if($case.Contains('expectedFindings') -and $findings.Count -ne $case.expectedFindings){throw 'Unexpected analyzer findings'};if($case.Contains('requiredDiagnostic') -and @($findings|Where-Object {$_.source.Contains($case.requiredDiagnostic)}).Count -eq 0){throw 'Required XML finding absent'}};if($native.nativeExit -ne $case.expectedNativeExit){throw 'Unexpected analyzer native exit'};if($case.Contains('requiredDiagnostic') -and !$text.Contains($case.requiredDiagnostic)){throw 'Required negative diagnostic absent'};ToolText $text}catch{$failure=$_.Exception.Message;$state=if($native.timedOut){'BLOCKED'}elseif($failure -ceq 'Runtime/compiler warning remains blocking.'){'WARN'}else{'FAIL'}}
+ $results.Add(@{candidate=$profile.id;id=$case.id;state=$state;kind=$case.mode;nativeExit=$native.nativeExit;expectedNativeExit=$case.expectedNativeExit;warnings=$native.warnings;resolutionErrors=$text.Contains('compiler errors found during analysis');findings=$findings;failure=$failure;timedOut=$native.timedOut;pid=$native.pid;arguments=$arguments})
+}}
+foreach($key in $bound.inputs.Keys){foreach($entry in $bound.inputs[$key]){if((Get-ToolHash $entry.file) -cne $entry.sha256){throw 'Resolved classpath changed during comparison'}}}
+foreach($group in $bound.projectGroups){foreach($entry in $group.sources){if((Get-ToolHash $entry.file) -cne $entry.sha256){throw 'Current source changed during comparison'}}}
+$selected=@($results|Where-Object candidate -CEQ 'private-pr9738-official-aa-mr')
+$baseline=@($results|Where-Object candidate -CEQ 'selected-alpha6-baseline')
+$selectedPass=$selected.Count -eq 30 -and @($selected|Where-Object state -CNE 'PASS').Count -eq 0
+$baselineNativeContracts=$baseline.Count -eq 30 -and @($baseline|Where-Object {$_.state -cnotin @('PASS','WARN')}).Count -eq 0
+Write-ToolJson (Join-Path $output 'results.json') @{schema='integrated-detekt-matched-results-v1';packageManifestSha256=(Assert-ToolPackage);completed=$true;cases=$results;caseCountPerCandidate=30;selectedAllPassed=$selectedPass;stockAllStrictPassed=(@($baseline|Where-Object state -CNE 'PASS').Count -eq 0);stockNativeAndFindingContractsPassed=$baselineNativeContracts;allProfilesStrictPassed=(@($results|Where-Object state -CNE 'PASS').Count -eq 0);actualInputSha256=(Get-ToolHash $Inputs);installRecordSha256=(Get-ToolHash $recordPath);sourceManifestSha256=(Get-ToolHash (Join-Path $PSScriptRoot 'source-manifest.json'));performanceComparison=$false;historicalQualificationTransferred=$false}
+if(!$selectedPass -or !$baselineNativeContracts){throw 'Matched integration comparison has an unexpected failure; preserve findings/warnings'}
+Write-Output 'Selected30/30 strict controls passed; stock warnings remain explicit comparative failures. Resource audit and final binding are separate.'

@@ -1,0 +1,153 @@
+{
+  "schema": "public-soap-token-selection-contract-v1",
+  "matrix": "soapTokenSelection12-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.soap.SoapTokenSelectionProbe",
+  "cases": [
+    {
+      "id": "ST001",
+      "nativeLabel": "ST001",
+      "observation": "str-wsu-id",
+      "expected": "AUTHENTICATED"
+    },
+    {
+      "id": "ST002",
+      "nativeLabel": "ST002",
+      "observation": "str-x509-type",
+      "expected": "AUTHENTICATED"
+    },
+    {
+      "id": "ST003",
+      "nativeLabel": "ST003",
+      "observation": "ref-omitted-type",
+      "expected": "AUTHENTICATED"
+    },
+    {
+      "id": "ST004",
+      "nativeLabel": "ST004",
+      "observation": "str-different-type",
+      "expected": "SIGNATURE/STRUCTURE"
+    },
+    {
+      "id": "ST005",
+      "nativeLabel": "ST005",
+      "observation": "ref-different-type",
+      "expected": "SIGNATURE/STRUCTURE"
+    },
+    {
+      "id": "ST006",
+      "nativeLabel": "ST006",
+      "observation": "ref-omitted-uri",
+      "expected": "SIGNATURE/STRUCTURE"
+    },
+    {
+      "id": "ST007",
+      "nativeLabel": "ST007",
+      "observation": "str-no-reference",
+      "expected": "SIGNATURE/STRUCTURE"
+    },
+    {
+      "id": "ST008",
+      "nativeLabel": "ST008",
+      "observation": "signature-no-keyinfo",
+      "expected": "SIGNATURE/STRUCTURE"
+    },
+    {
+      "id": "ST009",
+      "nativeLabel": "ST009",
+      "observation": "token-different-encoding",
+      "expected": "SIGNATURE/STRUCTURE"
+    },
+    {
+      "id": "ST010",
+      "nativeLabel": "ST010",
+      "observation": "ref-unavailable-token",
+      "expected": "SIGNATURE/SIGNING_CERTIFICATE_MISMATCH"
+    },
+    {
+      "id": "ST011",
+      "nativeLabel": "ST011",
+      "observation": "ref-uri-at-limit",
+      "expected": "AUTHENTICATED"
+    },
+    {
+      "id": "ST012",
+      "nativeLabel": "ST012",
+      "observation": "ref-uri-over-configured-limit",
+      "expected": "REFERENCE/REFERENCE_LIMIT"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "synthetic/current.der",
+      "bytes": 746,
+      "sha256": "503af4ad423d3cac58f98abad915fe8924e6baf8533d4db3dc4d7c41a4072482",
+      "fixtureClass": "SYNTHETIC_PUBLIC_CERTIFICATE"
+    },
+    {
+      "path": "synthetic/soap12-bound.xml",
+      "bytes": 3218,
+      "sha256": "4590b651f72501798241248cd62c5b086d4f3b2f5f949fab569eaf38c37e44b6",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/str-wsu-id.xml",
+      "bytes": 3241,
+      "sha256": "bc9ca1f0c710a4ca0ae3ce5a97934889e5c42e2cae8f8d383220776901135d1f",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/str-x509-type.xml",
+      "bytes": 3405,
+      "sha256": "6d9844f73f73d3b5105ffb44d0c7951cd0333d5707b6b0b4f7b33d5374cec911",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/ref-omitted-type.xml",
+      "bytes": 3120,
+      "sha256": "2b6c4c60885cfd18f62fe6e5e4b2dd1300b6117657b78e510a0f9c0ed0c94877",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/str-different-type.xml",
+      "bytes": 3412,
+      "sha256": "18579d5cf5943aae85b55a82465620389a95a6f7e690aa7f04e43ea9c9dfdc57",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/ref-different-type.xml",
+      "bytes": 3225,
+      "sha256": "b970d436154e487f9ddb59d6b8de807fb2ea36468cddcb78381a2482d6043d3c",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/ref-omitted-uri.xml",
+      "bytes": 3199,
+      "sha256": "80826526f03b3b2101aa59a78adda250db88171c293daad9f6daf44d2e4c5d13",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/str-no-reference.xml",
+      "bytes": 3055,
+      "sha256": "6fd229167cf183bfb653eeaa6e1f89eb55fc3fe4e69dcbe4aa800fa79bd812f8",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/signature-no-keyinfo.xml",
+      "bytes": 3000,
+      "sha256": "72e40b9dd47f87d88cefc52c58e2480edd759c4b51c8537fb71cc51298bb32ce",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/token-different-encoding.xml",
+      "bytes": 3285,
+      "sha256": "a239756af2d5c0b3f9da0dc7200706719baf6597bb01631d03152651352d0b36",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    },
+    {
+      "path": "synthetic/ref-unavailable-token.xml",
+      "bytes": 3230,
+      "sha256": "389fce5bcf6f3312baf9388e79a74ae02558af535438b44eb280aceeea408cb5",
+      "fixtureClass": "SYNTHETIC_SOAP_XML"
+    }
+  ]
+}

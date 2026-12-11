@@ -1,0 +1,24 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.idea/
+.tools/
+# Development JVM crash diagnostics can contain local paths and supplied data.
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+/AGENTS.md
+/docs/
+/evidence/
+/laboratory/
+/graphify-out/
+*.iml
+*.jks
+*.keystore
+*.p12
+# Disposable key generated solely for the OPC interoperability test.
+!/verification/test-inputs/public-opc-positive/synthetic.p12
+*.pfx
+*.asc
+!gradle/verification-keyring.keys

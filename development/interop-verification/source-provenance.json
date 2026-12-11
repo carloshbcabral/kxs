@@ -1,0 +1,381 @@
+{
+  "schema": "kxs-independent-interop-source-provenance-v1",
+  "originalCodeLicense": "Apache-2.0",
+  "sources": [
+    {
+      "bytes": 2989,
+      "sha256": "a0afa5c27eaa6c683c316abdce489f6be1ddc7eb4c7c2e2c6da3591ef1e7f6af",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/InteropXml.kt",
+      "curation": "BYTE_IDENTICAL",
+      "originalSourceSha256": "a0afa5c27eaa6c683c316abdce489f6be1ddc7eb4c7c2e2c6da3591ef1e7f6af"
+    },
+    {
+      "bytes": 3736,
+      "sha256": "80fabaebf52e9ed2ed027a94a5ccba449746a55891d03847e94a919077f3c290",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/CreationModel.kt",
+      "curation": "BYTE_IDENTICAL",
+      "originalSourceSha256": "80fabaebf52e9ed2ed027a94a5ccba449746a55891d03847e94a919077f3c290"
+    },
+    {
+      "bytes": 1394,
+      "sha256": "49d75705130f98fdd8210a96eda3e803f2a1ff5c16fedaeb9e1d5b595529f2a7",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/CreationReceipts.kt",
+      "curation": "BYTE_IDENTICAL",
+      "originalSourceSha256": "49d75705130f98fdd8210a96eda3e803f2a1ff5c16fedaeb9e1d5b595529f2a7"
+    },
+    {
+      "bytes": 7332,
+      "sha256": "b02b8401141177444b643429d65fd847a5a966e21fd609e1b16c82aab2d93051",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/CreationVerification.kt",
+      "curation": "BYTE_IDENTICAL",
+      "originalSourceSha256": "b02b8401141177444b643429d65fd847a5a966e21fd609e1b16c82aab2d93051"
+    },
+    {
+      "curation": "ORIGINAL_ENVELOPING_ORACLE_CODE_QA_ONLY_CORRECTIONS",
+      "bytes": 4762,
+      "originalSourceSha256": "48c20d8b43d2f9589f5e798a5e904d3259f2131e416e74ce85455db00ea36da4",
+      "license": "Apache-2.0",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/EnvelopingVerification.kt",
+      "sha256": "48c20d8b43d2f9589f5e798a5e904d3259f2131e416e74ce85455db00ea36da4",
+      "preQaSourceSha256": "c9123a68e92f4c21b66fc7b795db73e6dfc79660a334a8408c86fa30aa92e322",
+      "qaCorrection": "Named arguments, constant declaration order, explicit System.out protocol stream, when braces, import and literal constant; no scenario/expectation/diagnostic changes."
+    },
+    {
+      "curation": "ORIGINAL_ENVELOPING_ORACLE_CODE_QA_ONLY_CORRECTIONS",
+      "bytes": 8634,
+      "originalSourceSha256": "065599a0599a02292e143d1226c2e5e12726ebb18fd26b5ac3fb47c76143b3ef",
+      "license": "Apache-2.0",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/EnvelopingOracleMain.kt",
+      "sha256": "065599a0599a02292e143d1226c2e5e12726ebb18fd26b5ac3fb47c76143b3ef",
+      "preQaSourceSha256": "266354acbed29abc97563c77a7e1ae5783cefc4f2d233bead0380f4340e08186",
+      "qaCorrection": "Named arguments, constant declaration order, explicit System.out protocol stream, when braces, import and literal constant; no scenario/expectation/diagnostic changes."
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/DetachedOracleMain.kt",
+      "curation": "EXPLICIT_PUBLIC_FIXTURE_DECLARATION_V2_REQUIRES_FRESH_NATIVE_QUALIFICATION",
+      "qaCorrection": "Pinned formatter and localized primary-analysis corrections; declared recipes, payloads, URI, booleans, counters and diagnostics unchanged.",
+      "sha256": "e1b25647115f33195935368045e6365c336cfa6d39af2d53cd3386211a555c1d",
+      "license": "Apache-2.0",
+      "originalSourceSha256": "e1b25647115f33195935368045e6365c336cfa6d39af2d53cd3386211a555c1d",
+      "bytes": 22450,
+      "priorSourceSha256": "30473b23fbfd4e334cc00d672dbaaddf3cea64783843917e869640cc0886211b"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/DetachedVerification.kt",
+      "curation": "ORIGINAL_DETACHED_ORACLE_SOURCE_WITH_LOCAL_QA_ONLY_CORRECTIONS",
+      "qaCorrection": "Pinned formatter and localized primary-analysis corrections; declared recipes, payloads, URI, booleans, counters and diagnostics unchanged.",
+      "sha256": "ae330fb2fc748758ba9c013b204a33bdc868c26fac9a36db05f2b177bac0ce29",
+      "license": "Apache-2.0",
+      "originalSourceSha256": "ae330fb2fc748758ba9c013b204a33bdc868c26fac9a36db05f2b177bac0ce29",
+      "bytes": 14692
+    },
+    {
+      "curation": "ORIGINAL_MULTIREFERENCE_ORACLE_FORMATTED",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/MultiOracleInputs.kt",
+      "originalSourceSha256": "03f11d7ba4ac0961975b158268ee060bd5b399a5434ff967bbb919e147f44b45",
+      "execution": "REQUIRES_FRESH_MODULE_COMPILE_PRIMARY_FORMAT_AND_CAPTURE_RUN",
+      "license": "Apache-2.0",
+      "bytes": 8973,
+      "sha256": "03f11d7ba4ac0961975b158268ee060bd5b399a5434ff967bbb919e147f44b45"
+    },
+    {
+      "curation": "ORIGINAL_MULTIREFERENCE_ORACLE_FORMATTED",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/MultiOracleVerification.kt",
+      "originalSourceSha256": "c465aa175d829fb9023efa837c5c7e278129e7f4928717606acbfb0d802d18db",
+      "execution": "REQUIRES_FRESH_MODULE_COMPILE_PRIMARY_FORMAT_AND_CAPTURE_RUN",
+      "license": "Apache-2.0",
+      "bytes": 11892,
+      "sha256": "c465aa175d829fb9023efa837c5c7e278129e7f4928717606acbfb0d802d18db"
+    },
+    {
+      "curation": "ORIGINAL_MULTIREFERENCE_ORACLE_FORMATTED",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/MultiReferenceOracleMain.kt",
+      "originalSourceSha256": "1d017fa066d8d416d9935f27f3fe7d606b718a1b000600ecd522bdd7e306c9c6",
+      "execution": "REQUIRES_FRESH_MODULE_COMPILE_PRIMARY_FORMAT_AND_CAPTURE_RUN",
+      "license": "Apache-2.0",
+      "bytes": 12784,
+      "sha256": "1d017fa066d8d416d9935f27f3fe7d606b718a1b000600ecd522bdd7e306c9c6"
+    },
+    {
+      "sha256": "e1a0f6de7ab676428915af2462cb527bbbee3dbfbf2110316630e29801a33621",
+      "curation": "ORIGINAL_APPEND_ORACLE_SOURCE_FORMATTED_AND_PRIMARY_ANALYSIS_CORRECTIONS",
+      "originalSourceSha256": "e1a0f6de7ab676428915af2462cb527bbbee3dbfbf2110316630e29801a33621",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleInputs.kt",
+      "bytes": 7243,
+      "execution": "REQUIRES_CURRENT_MODULE_COMPILE_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_ADMISSION",
+      "license": "Apache-2.0"
+    },
+    {
+      "sha256": "94d3c4b40405272f9ca3744326cd4f3aa22d999a53d0dfeec78600c2d814edbe",
+      "curation": "ORIGINAL_APPEND_ORACLE_SOURCE_FORMATTED_AND_PRIMARY_ANALYSIS_CORRECTIONS",
+      "originalSourceSha256": "94d3c4b40405272f9ca3744326cd4f3aa22d999a53d0dfeec78600c2d814edbe",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleMain.kt",
+      "bytes": 9116,
+      "execution": "REQUIRES_CURRENT_MODULE_COMPILE_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_ADMISSION",
+      "license": "Apache-2.0"
+    },
+    {
+      "sha256": "26e2360c9289dcbe7dfde81d2f4e1f61e46deac3a51a9edfb3221fb971d02890",
+      "curation": "ORIGINAL_APPEND_ORACLE_SOURCE_FORMATTED_AND_PRIMARY_ANALYSIS_CORRECTIONS",
+      "originalSourceSha256": "26e2360c9289dcbe7dfde81d2f4e1f61e46deac3a51a9edfb3221fb971d02890",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleModel.kt",
+      "bytes": 4083,
+      "execution": "REQUIRES_CURRENT_MODULE_COMPILE_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_ADMISSION",
+      "license": "Apache-2.0"
+    },
+    {
+      "sha256": "d194cfbf3ca0cf1f0287463fd6c603f56faa57a7ef21b16a93be33a5b0b402ca",
+      "curation": "ORIGINAL_APPEND_ORACLE_SOURCE_FORMATTED_AND_PRIMARY_ANALYSIS_CORRECTIONS",
+      "originalSourceSha256": "d194cfbf3ca0cf1f0287463fd6c603f56faa57a7ef21b16a93be33a5b0b402ca",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleResolver.kt",
+      "bytes": 3282,
+      "execution": "REQUIRES_CURRENT_MODULE_COMPILE_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_ADMISSION",
+      "license": "Apache-2.0"
+    },
+    {
+      "sha256": "ec209fcb0410b5a91ca88aa7a5c3352815a0d19cbe690ba1a34fb9c596180842",
+      "curation": "ORIGINAL_APPEND_ORACLE_SOURCE_FORMATTED_AND_PRIMARY_ANALYSIS_CORRECTIONS",
+      "originalSourceSha256": "ec209fcb0410b5a91ca88aa7a5c3352815a0d19cbe690ba1a34fb9c596180842",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleShape.kt",
+      "bytes": 6730,
+      "execution": "REQUIRES_CURRENT_MODULE_COMPILE_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_ADMISSION",
+      "license": "Apache-2.0"
+    },
+    {
+      "sha256": "276e005ab7e1012fceec1299fd62e8748abf59351d8f0c2eec277a52f4667ef6",
+      "curation": "ORIGINAL_APPEND_ORACLE_SOURCE_FORMATTED_AND_PRIMARY_ANALYSIS_CORRECTIONS",
+      "originalSourceSha256": "276e005ab7e1012fceec1299fd62e8748abf59351d8f0c2eec277a52f4667ef6",
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleVerification.kt",
+      "bytes": 8347,
+      "execution": "REQUIRES_CURRENT_MODULE_COMPILE_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_ADMISSION",
+      "license": "Apache-2.0"
+    }
+  ],
+  "matrix": {
+    "synthetic": true,
+    "originalCasesPreserved": true,
+    "changedMetadata": "Replace external workspace product-matrix reference with repository-relative case-definition reference.",
+    "license": "Apache-2.0",
+    "cases": 120
+  },
+  "validator": {
+    "algorithmPreserved": true,
+    "portableChange": "Reject all startup diagnostics; the runner clears injected JVM environment options. No personal machine stderr exception is distributed."
+  },
+  "dependencies": [
+    {
+      "coordinate": "org.apache.santuario:xmlsec:4.0.4",
+      "licenseOrigin": "Pinned JAR META-INF/LICENSE and META-INF/NOTICE",
+      "jarSha256": "8b2f8483b662ba5462126074dadf4d4f33966d8e8244889c6a81d53789da5402",
+      "pomOrigin": "Pinned JAR META-INF/maven/org.apache.santuario/xmlsec/pom.xml"
+    },
+    {
+      "pomUrl": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.pom",
+      "embeddedLicenseOrNotice": "ABSENT",
+      "declaredLicense": "Apache-2.0",
+      "jarSha256": "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3",
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "pomSha256": "b92b23ec9c444b2578b9852447565efc72c24b3ea77b4c3bf4e644f685eeef07"
+    }
+  ],
+  "packagedBinaryFiles": 0,
+  "packagedCaptureFiles": 0,
+  "packagedAcceptanceReceipts": 0,
+  "executionQualification": "REQUIRES_FRESH_LOCAL_BUILD_AND_CAPTURE",
+  "enveloping": {
+    "entryClass": "kotlinxmlsigner.laboratory.ecdsainterop.EnvelopingOracleMain",
+    "diagnostics": "Correlated markers preserve expected negative diagnostics; owning native controller must classify them separately.",
+    "scope": "BOUNDED_XML_OBJECT_WITH_EXPLICIT_ID",
+    "recipeSelection": "Declared ordinal mapping:RSA2048/SHA256;EC256,384,521 times SHA256,384,512;two payloads per recipe. Algorithms are never inferred from XML.",
+    "input": "Actual public XML and X.509 public-key captures only; no private key or product dependency.",
+    "releaseQualified": false,
+    "execution": "REQUIRES_FRESH_COMPILE_ANALYSIS_FORMAT_AND_ACTUAL_CAPTURE_RUN",
+    "scenariosPerCapture": 3,
+    "nativeBooleanChecks": 180,
+    "originalCaptures": 20,
+    "rows": 60,
+    "ioAdmission": {
+      "scripts": [
+        {
+          "bytes": 13081,
+          "path": "tools/Read-Enveloping.ps1",
+          "sha256": "72e3c8357ebdde57042752a739b04ca5dde22bf950eabc57d0b395ff3416be49"
+        },
+        {
+          "bytes": 9651,
+          "path": "tools/Read-EnvelopingChecks.ps1",
+          "sha256": "1c34b40d209868224dac5847b5b826e6780deb38ef4d0597d3b965144d9eb4b0"
+        }
+      ],
+      "releaseQualified": false,
+      "scope": "Strict classification of actual native0 and 140 exactly expected negative runtime diagnostics; original generic failure retained.",
+      "nativeReplay": false,
+      "closureUpdate": "Current seventeen-source/57-resource admission only; earlier source/runtime receipts are preserved and not reclassified."
+    }
+  },
+  "detached": {
+    "releaseQualified": false,
+    "scenariosPerCapture": 3,
+    "entryClass": "kotlinxmlsigner.laboratory.ecdsainterop.DetachedOracleMain",
+    "recipeSelection": "Fixed ordinal algorithms/body/role recipes; portable public-key hashes from an explicitly pinned public declaration produced before creation, never inferred from XML.",
+    "resourceOwnership": "XMLSignatureByteInput receives a fresh owned raw byte copy for each delivery; resources are never parsed as XML.",
+    "opaqueCaptures": 1,
+    "execution": "REQUIRES_FRESH_COMPILATION_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_RUN",
+    "portableCaptures": 40,
+    "resourceResolution": "Per-signature claim-all resolver; exact identifier only; unknown identifiers throw and never delegate to global defaults.",
+    "freshNativeInstancesPerScenario": 3,
+    "columns": 23,
+    "diagnostics": "Strict fresh readback required for 280 portable or 7 opaque expected negative warnings; raw generic result is retained.",
+    "captureFiles": [
+      "document.xml",
+      "public-key.x509",
+      "resource.bin",
+      "reference-uri.txt"
+    ],
+    "modes": [
+      "PORTABLE40",
+      "ANDROID_KEYSTORE1"
+    ],
+    "scope": "BOUNDED_STANDALONE_SIGNATURE_RAW_OCTET_STREAM_NO_REFERENCE_TRANSFORMS",
+    "ioAdmission": {
+      "newlines": "Observation TSV and stdout markers accept uniform LF or uniform CRLF with exact bytes hashed. Stderr admits one LF VM startup notice and its exact logger/context stream, preserving native CRLF/LF bytes; no blank lines.",
+      "typedObservationNegativeControls": 12,
+      "scope": "Strict source/runtime/compiler/process/capture/23-column observation and exact negative-diagnostic admission; expected 280 or 7 warnings, original generic false retained.",
+      "scripts": [
+        {
+          "bytes": 18461,
+          "path": "tools/Read-Detached.ps1",
+          "sha256": "6f331942b59cde35c1d347e566932862f83d25c38388ecb6d5672ffe0db1a01f"
+        },
+        {
+          "bytes": 21348,
+          "path": "tools/Read-DetachedChecks.ps1",
+          "sha256": "69e48a8eaa7bbf0dd599a5d5e45938000921c70164f43d505147bff5324609d0"
+        },
+        {
+          "bytes": 7569,
+          "path": "tools/Detached-PublicFixture.ps1",
+          "sha256": "135dd65fdada28149cb8de1244c3444aa97b4be9127c9969dde3fcd7d5ad8896"
+        }
+      ],
+      "nativeResultsRewritten": false,
+      "newNativeProcesses": 0,
+      "assessmentDoesNotAttestAndroidKeyOrigin": true,
+      "releaseQualified": false,
+      "execution": "REQUIRES_ACTUAL_CURRENT_CAPTURE_NATIVE_RUN_AND_IO_READER_CONTROLS",
+      "modes": [
+        "PORTABLE40",
+        "ANDROID_KEYSTORE1"
+      ]
+    },
+    "publicFixtureDeclaration": {
+      "opaqueLogicalJvmArguments": 8,
+      "schema": "kxs-detached-public-fixture-v2",
+      "globalProvidersChanged": 0,
+      "nativeAssessmentFields": 26,
+      "opaqueApplicationArguments": 3,
+      "beforeCreation": "Fresh generated source manifest and public SPKIs projected and frozen before Full; no capture-derived expectation.",
+      "privateKeysReadByOracle": 0,
+      "newDependencies": 0,
+      "nativeAlgorithmCurveChecks": 7,
+      "scope": "PUBLIC_DATA_ONLY_NOT_EXECUTION_APPROVAL",
+      "portableApplicationArguments": 5,
+      "portableLogicalJvmArguments": 10,
+      "nativeAssessmentSchema": "kxs-independent-detached-oracle-assessment-v2",
+      "roles": 7
+    }
+  },
+  "multireference": {
+    "ioAdmission": {
+      "scripts": [
+        {
+          "path": "tools/Read-MultiReference.ps1",
+          "bytes": 11809,
+          "sha256": "c82d094058599c69a3c31b9301811ce02bd126eaf281bb8a0ab531c14a23b760"
+        },
+        {
+          "path": "tools/Read-MultiReferenceChecks.ps1",
+          "bytes": 11930,
+          "sha256": "9813c59710da8ba6b7edaa80fb694bb7eef4d7b997d1f43d76c19808183453aa"
+        }
+      ],
+      "execution": "REQUIRES_ACTUAL_CURRENT_NATIVE_CAPTURE_RUN_AND_READER_CONTROLS",
+      "releaseQualified": false,
+      "nativeResultsRewritten": false,
+      "newlines": "Observation TSV remains uniformly LF or CRLF with exact-byte hashing. Stderr permits one exact socket startup notice followed by uniform nonblank diagnostic lines; uniform prior forms and the selected Windows startup-LF/diagnostic-CRLF split are admitted. Mixed diagnostic-tail endings and inverse startup-CRLF/tail-LF are rejected."
+    },
+    "opaqueCaptures": 1,
+    "globalProvidersChanged": 0,
+    "portableReferences": 71,
+    "portableRows": 115,
+    "opaqueBooleanChecks": 16,
+    "captureFiles": [
+      "document.xml",
+      "public-key.x509",
+      "targets.tsv"
+    ],
+    "opaqueReferences": 2,
+    "portableCaptures": 29,
+    "columns": 14,
+    "execution": "REQUIRES_FRESH_MODULE_COMPILE_PRIMARY_FORMAT_AND_ACTUAL_CAPTURE_RUN",
+    "resolverRejectionControls": 8,
+    "privateKeysRead": 0,
+    "expectationsInferredFromCapturedXml": false,
+    "releaseQualified": false,
+    "portableBooleanChecks": 513,
+    "scope": "ONE_SIGNATURE_DISTINCT_ORDERED_NONOVERLAPPING_SAME_DOCUMENT_SUBTREES",
+    "opaqueRows": 4,
+    "newDependencies": 0,
+    "entryClass": "kotlinxmlsigner.laboratory.ecdsainterop.MultiReferenceOracleMain",
+    "parserRejectionControls": 2,
+    "opaqueExpectedNegativeWarnings": 13,
+    "portableExpectedNegativeWarnings": 371,
+    "compiledClassOwners": [
+      "MultiClosedResolver",
+      "MultiOracleCapture",
+      "MultiOracleInputsKt",
+      "MultiOracleVerificationKt",
+      "MultiReferenceOracleMain",
+      "MultiReferenceOracleMainKt"
+    ],
+    "compiledResources": 57,
+    "sourceCount": 17
+  },
+  "append": {
+    "opaqueReferences": 4,
+    "portableRows": 204,
+    "portableExpectedNegativeWarnings": 447,
+    "opaqueRows": 12,
+    "opaqueBooleanChecks": 48,
+    "producerAdapters": "PENDING_ACTUAL_FULL_AND_ANDROID_PARENT_CONTRACTS",
+    "opaqueExpectedNegativeWarnings": 27,
+    "portableCaptures": 17,
+    "scope": "TWO_EXPLICIT_DIRECT_CHILD_SIGNATURES_NO_UNION_OR_TRUST",
+    "sourceCount": 6,
+    "portableReferences": 66,
+    "portablePreservationFacts": 204,
+    "entryClass": "kotlinxmlsigner.laboratory.ecdsainterop.AppendOracleMain",
+    "additionalClassOwners": [
+      "AppendOracleCapture",
+      "AppendOracleFacts",
+      "AppendOracleGolden",
+      "AppendOracleInputsKt",
+      "AppendOracleMain",
+      "AppendOracleMainKt",
+      "AppendOracleModelKt",
+      "AppendOracleRecipe",
+      "AppendOracleResolver",
+      "AppendOracleResolverKt",
+      "AppendOracleShapeKt",
+      "AppendOracleSigner",
+      "AppendOracleVerificationKt"
+    ],
+    "opaqueCaptures": 1,
+    "newDependencies": 0,
+    "releaseQualified": false,
+    "execution": "REQUIRES_CURRENT_QUALIFIED_RUNTIME_AND_ACTUAL_PRODUCER_CAPTURE_ADMISSION",
+    "privateKeyInput": false,
+    "portableBooleanChecks": 804,
+    "opaquePreservationFacts": 12
+  }
+}

@@ -1,0 +1,859 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-signed",
+  "caseCount": 32,
+  "cases": [
+    {
+      "id": "P002.intermediate",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P005.expired-anchor",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "ROOT_EXPIRED",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P013.valid-intermediate",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P013.expired-intermediate",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_EXPIRED"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "EXPIRED_AT_CALLER_DATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P014.valid-intermediate",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P014.not-yet-valid-intermediate",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_NOT_YET"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "NOT_YET_VALID_AT_CALLER_DATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P024.correct-order",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P024.wrong-order",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_CHILD",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "MISORDERED_PATH",
+      "status": "NEX"
+    },
+    {
+      "id": "P025.complete-chain",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P025.missing-nonterminal-issuer",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_CHILD"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INCOMPLETE_PATH",
+      "status": "NEX"
+    },
+    {
+      "id": "P026.repeated-certificate-cycle",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER",
+        "N_TSA"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DUPLICATE_PATH_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P027.valid-leaf-signature",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P027.invalid-leaf-issuer-signature",
+      "signer": "N_TSA_BAD_ISSUER_SIGNATURE",
+      "path": [
+        "N_TSA_BAD_ISSUER_SIGNATURE",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_SIGNATURE",
+      "status": "NEX"
+    },
+    {
+      "id": "P028.valid-intermediate-signature",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P028.invalid-intermediate-signature",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_BAD_ISSUER_SIGNATURE"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_SIGNATURE",
+      "status": "NEX"
+    },
+    {
+      "id": "P029.ca-true",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_CA_TRUE_NO_PATHLEN"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P029.ca-false",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_CA_FALSE"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CONSTRAINTS",
+      "status": "NEX"
+    },
+    {
+      "id": "P030.key-cert-sign-present",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "N_INTER"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P030.key-cert-sign-absent",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_NO_KEY_CERT_SIGN"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CONSTRAINTS",
+      "status": "NEX"
+    },
+    {
+      "id": "P031.path-length-accepted",
+      "signer": "TSA_DEEP",
+      "path": [
+        "TSA_DEEP",
+        "I_CHILD",
+        "I_PARENT_ONE"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P031.path-length-exceeded",
+      "signer": "TSA_DEEP",
+      "path": [
+        "TSA_DEEP",
+        "I_CHILD",
+        "I_PARENT_ZERO"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CONSTRAINTS",
+      "status": "NEX"
+    },
+    {
+      "id": "P032.permitted-subtree-matched",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_NC_PERMITTED"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P033.permitted-positive",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_NC_PERMITTED"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P033.permitted-subtree-violated",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_NC_VIOLATED"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CONSTRAINTS",
+      "status": "NEX"
+    },
+    {
+      "id": "P034.excluded-subtree-not-matched",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_NC_EXCLUDED_MISS"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P034.excluded-subtree-matched",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_NC_EXCLUDED"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CONSTRAINTS",
+      "status": "NEX"
+    },
+    {
+      "id": "P035.required-policy-present",
+      "signer": "TSA_POLICY",
+      "path": [
+        "TSA_POLICY",
+        "I_POLICY"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P036.policy-present-positive",
+      "signer": "TSA_POLICY",
+      "path": [
+        "TSA_POLICY",
+        "I_POLICY"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P036.required-policy-absent",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_POLICY"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CONSTRAINTS",
+      "status": "NEX"
+    },
+    {
+      "id": "P037.unknown-noncritical-positive",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_UNKNOWN_NONCRITICAL"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P037.unknown-critical-rejected",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_UNKNOWN_CRITICAL"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CONSTRAINTS",
+      "status": "NEX"
+    },
+    {
+      "id": "P038.unknown-noncritical-accepted",
+      "signer": "N_TSA",
+      "path": [
+        "N_TSA",
+        "I_UNKNOWN_NONCRITICAL"
+      ],
+      "anchor": "N_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "P002.intermediate",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P005.expired-anchor",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P013.valid-intermediate",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P013.expired-intermediate",
+      "status": "PASS",
+      "observation": "EXPIRED_AT_CALLER_DATE"
+    },
+    {
+      "id": "P014.valid-intermediate",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P014.not-yet-valid-intermediate",
+      "status": "PASS",
+      "observation": "NOT_YET_VALID_AT_CALLER_DATE"
+    },
+    {
+      "id": "P024.correct-order",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P024.wrong-order",
+      "status": "PASS",
+      "observation": "MISORDERED_PATH"
+    },
+    {
+      "id": "P025.complete-chain",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P025.missing-nonterminal-issuer",
+      "status": "PASS",
+      "observation": "INCOMPLETE_PATH"
+    },
+    {
+      "id": "P026.repeated-certificate-cycle",
+      "status": "PASS",
+      "observation": "DUPLICATE_PATH_CERTIFICATE"
+    },
+    {
+      "id": "P027.valid-leaf-signature",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P027.invalid-leaf-issuer-signature",
+      "status": "PASS",
+      "observation": "INVALID_SIGNATURE"
+    },
+    {
+      "id": "P028.valid-intermediate-signature",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P028.invalid-intermediate-signature",
+      "status": "PASS",
+      "observation": "INVALID_SIGNATURE"
+    },
+    {
+      "id": "P029.ca-true",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P029.ca-false",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P030.key-cert-sign-present",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P030.key-cert-sign-absent",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P031.path-length-accepted",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P031.path-length-exceeded",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P032.permitted-subtree-matched",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P033.permitted-positive",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P033.permitted-subtree-violated",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P034.excluded-subtree-not-matched",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P034.excluded-subtree-matched",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P035.required-policy-present",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P036.policy-present-positive",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P036.required-policy-absent",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P037.unknown-noncritical-positive",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P037.unknown-critical-rejected",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P038.unknown-noncritical-accepted",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    }
+  ],
+  "expectedParents": [
+    {
+      "id": "P001",
+      "status": "NEX"
+    },
+    {
+      "id": "P002",
+      "status": "PASS"
+    },
+    {
+      "id": "P003",
+      "status": "NEX"
+    },
+    {
+      "id": "P004",
+      "status": "NEX"
+    },
+    {
+      "id": "P005",
+      "status": "PASS"
+    },
+    {
+      "id": "P006",
+      "status": "NEX"
+    },
+    {
+      "id": "P007",
+      "status": "NEX"
+    },
+    {
+      "id": "P008",
+      "status": "NEX"
+    },
+    {
+      "id": "P009",
+      "status": "NEX"
+    },
+    {
+      "id": "P010",
+      "status": "NEX"
+    },
+    {
+      "id": "P011",
+      "status": "NEX"
+    },
+    {
+      "id": "P012",
+      "status": "NEX"
+    },
+    {
+      "id": "P013",
+      "status": "PASS"
+    },
+    {
+      "id": "P014",
+      "status": "PASS"
+    },
+    {
+      "id": "P015",
+      "status": "NEX"
+    },
+    {
+      "id": "P016",
+      "status": "NEX"
+    },
+    {
+      "id": "P017",
+      "status": "NEX"
+    },
+    {
+      "id": "P018",
+      "status": "NEX"
+    },
+    {
+      "id": "P019",
+      "status": "NEX"
+    },
+    {
+      "id": "P020",
+      "status": "NEX"
+    },
+    {
+      "id": "P021",
+      "status": "NEX"
+    },
+    {
+      "id": "P022",
+      "status": "NEX"
+    },
+    {
+      "id": "P023",
+      "status": "NEX"
+    },
+    {
+      "id": "P024",
+      "status": "PASS"
+    },
+    {
+      "id": "P025",
+      "status": "PASS"
+    },
+    {
+      "id": "P026",
+      "status": "PASS"
+    },
+    {
+      "id": "P027",
+      "status": "PASS"
+    },
+    {
+      "id": "P028",
+      "status": "PASS"
+    },
+    {
+      "id": "P029",
+      "status": "PASS"
+    },
+    {
+      "id": "P030",
+      "status": "PASS"
+    },
+    {
+      "id": "P031",
+      "status": "PASS"
+    },
+    {
+      "id": "P032",
+      "status": "PASS"
+    },
+    {
+      "id": "P033",
+      "status": "PASS"
+    },
+    {
+      "id": "P034",
+      "status": "PASS"
+    },
+    {
+      "id": "P035",
+      "status": "PASS"
+    },
+    {
+      "id": "P036",
+      "status": "PASS"
+    },
+    {
+      "id": "P037",
+      "status": "PASS"
+    },
+    {
+      "id": "P038",
+      "status": "PASS"
+    },
+    {
+      "id": "P039",
+      "status": "NEX"
+    },
+    {
+      "id": "P040",
+      "status": "NEX"
+    },
+    {
+      "id": "P041",
+      "status": "NEX"
+    },
+    {
+      "id": "P042",
+      "status": "NEX"
+    },
+    {
+      "id": "P043",
+      "status": "NEX"
+    },
+    {
+      "id": "P044",
+      "status": "NEX"
+    },
+    {
+      "id": "P045",
+      "status": "NEX"
+    },
+    {
+      "id": "P046",
+      "status": "NEX"
+    },
+    {
+      "id": "P047",
+      "status": "NEX"
+    },
+    {
+      "id": "P048",
+      "status": "NEX"
+    },
+    {
+      "id": "P049",
+      "status": "NEX"
+    },
+    {
+      "id": "P050",
+      "status": "NEX"
+    },
+    {
+      "id": "P051",
+      "status": "NEX"
+    },
+    {
+      "id": "P052",
+      "status": "NEX"
+    },
+    {
+      "id": "P053",
+      "status": "NEX"
+    },
+    {
+      "id": "P054",
+      "status": "NEX"
+    },
+    {
+      "id": "P055",
+      "status": "NEX"
+    },
+    {
+      "id": "P056",
+      "status": "NEX"
+    },
+    {
+      "id": "P057",
+      "status": "NEX"
+    },
+    {
+      "id": "P058",
+      "status": "NEX"
+    },
+    {
+      "id": "P059",
+      "status": "NEX"
+    },
+    {
+      "id": "P060",
+      "status": "NEX"
+    },
+    {
+      "id": "P061",
+      "status": "NEX"
+    },
+    {
+      "id": "P062",
+      "status": "NEX"
+    },
+    {
+      "id": "P063",
+      "status": "NEX"
+    },
+    {
+      "id": "P064",
+      "status": "NEX"
+    },
+    {
+      "id": "P065",
+      "status": "NEX"
+    },
+    {
+      "id": "P066",
+      "status": "NEX"
+    },
+    {
+      "id": "P067",
+      "status": "NEX"
+    },
+    {
+      "id": "P068",
+      "status": "NEX"
+    },
+    {
+      "id": "P069",
+      "status": "NEX"
+    },
+    {
+      "id": "P070",
+      "status": "NEX"
+    },
+    {
+      "id": "P071",
+      "status": "NEX"
+    },
+    {
+      "id": "P072",
+      "status": "NEX"
+    },
+    {
+      "id": "P073",
+      "status": "NEX"
+    },
+    {
+      "id": "P074",
+      "status": "NEX"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 32,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

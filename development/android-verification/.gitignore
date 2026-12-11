@@ -1,0 +1,5 @@
+/build/
+/.gradle/
+/.kotlin/
+/gradle/verification-metadata.xml
+local.properties

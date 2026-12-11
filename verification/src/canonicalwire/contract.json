@@ -1,0 +1,46 @@
+{
+  "schema": "canonical-wire-defaults-contract-v1",
+  "matrix": "canonical-wire-defaults-v1",
+  "source": {
+    "path": "verification/src/canonicalwire/kotlin/kotlinxmlsigner/verification/canonicalwire/CanonicalWireDefaults.kt",
+    "bytes": 4722,
+    "sha256": "b893fed7164bcade02be958a2ba40331313d865007a79c3e8a813122e060119b"
+  },
+  "cases": [
+    {
+      "id": "CWIRE001",
+      "status": "PASS",
+      "observation": "XML 1.1 document defaults retain processing instructions and omit comments."
+    },
+    {
+      "id": "CWIRE002",
+      "status": "PASS",
+      "observation": "Exclusive document defaults omit unused namespace bindings."
+    },
+    {
+      "id": "CWIRE003",
+      "status": "PASS",
+      "observation": "Element paths count element children and inherit inclusive subtree context."
+    },
+    {
+      "id": "CWIRE004",
+      "status": "PASS",
+      "observation": "XML 1.1 resolves relative xml:base and preserves an ordinary base attribute."
+    },
+    {
+      "id": "CWIRE005",
+      "status": "PASS",
+      "observation": "Exclusive subtree defaults preserve only visibly used prefixes."
+    },
+    {
+      "id": "CWIRE006",
+      "status": "PASS",
+      "observation": "Exclusive subtree membership queries preserve the selected namespace bindings."
+    },
+    {
+      "id": "CWIRE007",
+      "status": "PASS",
+      "observation": "Exact input and canonical output byte budgets admit ordinary whitespace."
+    }
+  ]
+}

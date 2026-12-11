@@ -1,0 +1,5 @@
+<saml:Assertion xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion" ID="_assertion1" Version="2.0" IssueInstant="2026-11-24T00:00:00Z">
+  <saml:Issuer>urn:kxs:test:issuer</saml:Issuer>
+  <!-- retained -->
+  <saml:Subject><saml:NameID>test-subject</saml:NameID></saml:Subject>
+</saml:Assertion>

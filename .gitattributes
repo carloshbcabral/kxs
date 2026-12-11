@@ -1,0 +1,39 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.xml -text
+/gradle/verification-metadata.xml text eol=lf
+/core/src/main/AndroidManifest.xml text eol=lf
+/vendor/xmlutil-core/patches/KtXmlReader.patch whitespace=-blank-at-eol
+*.pem -text
+*.der -text
+*.zip -text
+*.jar -text
+*.aar -text
+*.docx -text
+*.xlsx -text
+*.pptx -text
+*.odt -text
+*.ods -text
+*.odp -text
+# Preserve audited third-party tool source, dependency metadata and patches byte-exactly.
+/tooling/detekt-source/** -text
+# Preserve fingerprinted source, fixtures and admission recipes across checkout.
+# Kotlin formatting and strict configuration checks remain separate build gates.
+/core/src/main/kotlin/** -text
+/evidence-core/src/main/kotlin/** -text
+/verification/src/** -text
+/evidence-verification/src/main/kotlin/** -text
+/evidence-verification/test-inputs/** -text
+/verification/test-inputs/** -text
+/vendor/xmlutil-core/** -text
+/config/detekt/** -text
+/tooling/verification-audit/** -text
+/tooling/verification-runner/** -text
+/tooling/verification-build/** -text
+/development/android-verification/** -text
+/development/android-append-verification/** -text
+/development/interop-verification/** -text
+/tooling/artifacts/** -text
+/tooling/coverage-reporting/** -text
+/tooling/formatter/** -text
+/LICENSE -text

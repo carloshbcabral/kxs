@@ -1,0 +1,52 @@
+{
+  "schema": "kxs-android-source-selection-v1",
+  "profile": "MultiReference",
+  "expectedCount": 34,
+  "compileNoFriend": true,
+  "sharedSources": [
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiAdmissionCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiAssertions.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCancellationCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCancellationSupport.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCapturePlan.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiConstants.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiConstructorCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCreationBudgetCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiExactBudgetCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiFixture.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiGoldens.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiGuardRunner.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiIdentityGuardCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiIntegrityCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiKeyLifecycleCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiKeyObservers.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiMainCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiModels.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiMutations.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiOwnershipCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiPlan.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiPositiveCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiReuseCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiTargets.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiTopologyGuardCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiUriGuardCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiVerificationBudgetCases.kt",
+    "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiWorkerDispatcher.kt"
+  ],
+  "consumerSources": [
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/multireferenceandroid/AndroidMultiReferenceAssets.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/multireferenceandroid/AndroidMultiReferenceCaptures.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/multireferenceandroid/AndroidMultiReferenceKey.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/multireferenceandroid/AndroidMultiReferenceReports.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/multireferenceandroid/MultiReferenceInstrumentation.kt"
+  ],
+  "excludedHostSources": [
+    "MultiHostCapture.kt",
+    "MultiHostDeclaration.kt",
+    "MultiHostProbe.kt",
+    "MultiHostRecorder.kt",
+    "PairedFixtureKeys.kt"
+  ],
+  "sharedSourceManifestSha256": "fae3bdeb06b136e6fbc7a852c80caba99947a4daddaf987a760cdb4df0101ac3"
+}

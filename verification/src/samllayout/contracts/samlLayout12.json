@@ -1,0 +1,56 @@
+{
+  "schema": "public-profile-pilot-collector-contract-v1",
+  "group": "samlLayout12",
+  "matrix": "samlLayout12-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.saml.layout.SamlLayoutProbeKt",
+  "cases": [
+    {
+      "id": "SL001",
+      "nativeLabel": "SL001 e5e1d2c213638d593dd2eb302a124b6cc991fc9f26e19d9ee7d6112d5c345c1f"
+    },
+    {
+      "id": "SL002",
+      "nativeLabel": "SL002 897d76d41f120fb153c3c6e3784c26a339664191aadae301dc8e9eafd5fb0a4b"
+    },
+    {
+      "id": "SL003",
+      "nativeLabel": "SL003 STRUCTURE"
+    },
+    {
+      "id": "SL004",
+      "nativeLabel": "SL004 STRUCTURE"
+    },
+    {
+      "id": "SL005",
+      "nativeLabel": "SL005 STRUCTURE"
+    },
+    {
+      "id": "SL006",
+      "nativeLabel": "SL006 4c9f74da75cae90f9895da2a6d300262659671df56fba465776595a53732f2b8"
+    },
+    {
+      "id": "SL007",
+      "nativeLabel": "SL007 STRUCTURE"
+    },
+    {
+      "id": "SL008",
+      "nativeLabel": "SL008 d94de603229a3bed653a6f640da44731cf08bc3def4cf4f6fe3b34db1977e0c1"
+    },
+    {
+      "id": "SL009",
+      "nativeLabel": "SL009 f79232fd167ad135c7974ac39b65a67c4a9270c4bb5333abbb4b35adb3845450"
+    },
+    {
+      "id": "SL010",
+      "nativeLabel": "SL010 STRUCTURE"
+    },
+    {
+      "id": "SL011",
+      "nativeLabel": "SL011 STRUCTURE"
+    },
+    {
+      "id": "SL012",
+      "nativeLabel": "SL012 STRUCTURE"
+    }
+  ]
+}

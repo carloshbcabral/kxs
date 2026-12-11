@@ -1,0 +1,842 @@
+{
+  "schema": "ecdsa-engine-exact-observations-v1",
+  "matrixSha256": "26ae7cffa031fe944362055bc877d28853686c7303c3539fe3943ec781339d90",
+  "definedBeforeBehaviorExecution": true,
+  "rows": [
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI001",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI002",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI003",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI004",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI005",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI006",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI007",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI008",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI009",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI010",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI011",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI012",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI013",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI014",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI015",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI016",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI017",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI018",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI019",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI020",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI021",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI022",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI023",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI024",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI025",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI026",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI027",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI028",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI029",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI030",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI031",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI032",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI033",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI034",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI035",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI036",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI037",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI038",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI039",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI040",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI041",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI042",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI043",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI044",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI045",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI046",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI047",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI048",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI049",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI050",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI051",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI052",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI053",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI054",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI055",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI056",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI057",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI058",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI059",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI060",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI061",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI062",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI063",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI064",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI065",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI066",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI067",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI068",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI069",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI070",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI071",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI072",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI073",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI074",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI075",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI076",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI077",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI078",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI079",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI080",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI081",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI082",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI083",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI084",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI085",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI086",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI087",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI088",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI089",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI090",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI091",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI092",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI093",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI094",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI095",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI096",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI097",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI098",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI099",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI100",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI101",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI102",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI103",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI104",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI105",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI106",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI107",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI108",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI109",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI110",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI111",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI112",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI113",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI114",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI115",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI116",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI117",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI118",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI119",
+      "status": "PASS"
+    },
+    {
+      "observation": "PUBLIC_METHOD_REFERENCE_AND_PAYLOAD_VALID",
+      "id": "EI120",
+      "status": "PASS"
+    },
+    {
+      "observation": "INVALID_MATH_NO_REFERENCE_OR_PAYLOAD",
+      "id": "EI121",
+      "status": "PASS"
+    },
+    {
+      "observation": "KEY_TYPE",
+      "id": "EI122",
+      "status": "PASS"
+    },
+    {
+      "observation": "SIGNATURE_ENCODING",
+      "id": "EI123",
+      "status": "PASS"
+    },
+    {
+      "observation": "SIGNATURE_ENCODING",
+      "id": "EI124",
+      "status": "PASS"
+    },
+    {
+      "observation": "SIGNATURE_ENCODING",
+      "id": "EI125",
+      "status": "PASS"
+    },
+    {
+      "observation": "UNSUPPORTED_SIGNATURE_ALGORITHM",
+      "id": "EI126",
+      "status": "PASS"
+    },
+    {
+      "observation": "UNSUPPORTED_PARAMETERS",
+      "id": "EI127",
+      "status": "PASS"
+    },
+    {
+      "observation": "RAW_SIGNATURE_LIMIT_BEFORE_VERIFY",
+      "id": "EI128",
+      "status": "PASS"
+    },
+    {
+      "observation": "WRONG_PAIR_NO_XML",
+      "id": "EI129",
+      "status": "PASS"
+    },
+    {
+      "observation": "XML_PREFLIGHT_NO_PRIVATE_ACCESS",
+      "id": "EI130",
+      "status": "PASS"
+    },
+    {
+      "observation": "CANONICAL_PREFLIGHT_NO_PRIVATE_ACCESS",
+      "id": "EI131",
+      "status": "PASS"
+    },
+    {
+      "observation": "ALTERED_PUBLIC_PARAMETERS_REJECTED",
+      "id": "EI132",
+      "status": "PASS"
+    },
+    {
+      "observation": "ALTERED_PUBLIC_PARAMETERS_REJECTED",
+      "id": "EI133",
+      "status": "PASS"
+    },
+    {
+      "observation": "ALTERED_PUBLIC_PARAMETERS_REJECTED",
+      "id": "EI134",
+      "status": "PASS"
+    },
+    {
+      "observation": "ALTERED_PUBLIC_PARAMETERS_REJECTED",
+      "id": "EI135",
+      "status": "PASS"
+    },
+    {
+      "observation": "ALTERED_PUBLIC_PARAMETERS_REJECTED",
+      "id": "EI136",
+      "status": "PASS"
+    },
+    {
+      "observation": "ALTERED_PUBLIC_PARAMETERS_REJECTED",
+      "id": "EI137",
+      "status": "PASS"
+    },
+    {
+      "observation": "ALTERED_PUBLIC_PARAMETERS_REJECTED",
+      "id": "EI138",
+      "status": "PASS"
+    },
+    {
+      "observation": "HOSTILE_PARAMS_TYPED_PROVIDER_FAILURE",
+      "id": "EI139",
+      "status": "PASS"
+    },
+    {
+      "observation": "SAME_ABORT_PRESERVED",
+      "id": "EI140",
+      "status": "PASS"
+    },
+    {
+      "observation": "SAME_ABORT_PRESERVED",
+      "id": "EI141",
+      "status": "PASS"
+    },
+    {
+      "observation": "SAME_ABORT_PRESERVED",
+      "id": "EI142",
+      "status": "PASS"
+    },
+    {
+      "observation": "SAME_ABORT_PRESERVED",
+      "id": "EI143",
+      "status": "PASS"
+    },
+    {
+      "observation": "NATIVE_INVALID_KEY_DISTINCT_FROM_VERIFY_FALSE",
+      "id": "EI144",
+      "status": "PASS"
+    },
+    {
+      "observation": "RAW64_ALLOWED_NATIVE_DER72_INDEPENDENT_CAP",
+      "id": "EI145",
+      "status": "PASS"
+    },
+    {
+      "observation": "LAST_CHECKPOINT_SAME_CANCELLATION_NO_XML",
+      "id": "EI146",
+      "status": "PASS"
+    },
+    {
+      "observation": "SHARED_FACADES_OPERATION_LOCAL_STATE",
+      "id": "EI147",
+      "status": "PASS"
+    },
+    {
+      "observation": "CANCELLED_BEFORE_START_NO_RESULT",
+      "id": "EI148",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI149",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI150",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI151",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI152",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI153",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI154",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI155",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI156",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI157",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI158",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI159",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI160",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI161",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI162",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI163",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI164",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI165",
+      "status": "PASS"
+    },
+    {
+      "observation": "INDEPENDENT_SIGNEDINFO_VALID_MUTATION_INVALID_REFERENCES_NOT_ASSESSED",
+      "id": "EI166",
+      "status": "PASS"
+    },
+    {
+      "observation": "REAL_ANDROID_KEYSTORE_REQUIRED",
+      "id": "EI167",
+      "status": "NEX"
+    }
+  ]
+}

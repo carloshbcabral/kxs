@@ -1,0 +1,2909 @@
+{
+  "schema": "ecdsa-format-integration-matrix-v3",
+  "matrix": "ecdsa-format-integration-v3",
+  "caseCount": 165,
+  "cases": [
+    {
+      "id": "EF001",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001",
+        "ONE"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF002",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000001",
+        "HIGH_R"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "00000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF003",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000080",
+        "HIGH_S"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000080",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF004",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000080",
+        "HIGH_BOTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "00000000000000000000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000080",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF005",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "FULL_WIDTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF006",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325500000000000000000000000000000000000000000000000000000000000000001",
+        "N_MINUS_R"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325500000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF007",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "0000000000000000000000000000000000000000000000000000000000000001ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550",
+        "N_MINUS_S"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "0000000000000000000000000000000000000000000000000000000000000001ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF008",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P256",
+      "values": [
+        "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550",
+        "N_MINUS_BOTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF009",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P256",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "ZERO_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF010",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P256",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000",
+        "ZERO_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF011",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P256",
+      "values": [
+        "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325510000000000000000000000000000000000000000000000000000000000000001",
+        "N_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF012",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P256",
+      "values": [
+        "0000000000000000000000000000000000000000000000000000000000000001ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+        "N_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF013",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P256",
+      "values": [
+        "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc6325520000000000000000000000000000000000000000000000000000000000000001",
+        "N_PLUS_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF014",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P256",
+      "values": [
+        "0000000000000000000000000000000000000000000000000000000000000001ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632552",
+        "N_PLUS_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF015",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P256",
+      "values": [
+        "0"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF016",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P256",
+      "values": [
+        "63"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF017",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P256",
+      "values": [
+        "65"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF018",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P256",
+      "values": [
+        "62"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF019",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P256",
+      "values": [
+        "66"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF020",
+      "group": "NATIVE_PADDING_TRUNCATION_GUARD",
+      "operation": "DER_OVERSIZE_MAGNITUDE",
+      "curve": "P256",
+      "values": [
+        "33"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF021",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P256",
+      "values": [
+        "TO_XML",
+        "EXACT"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "reason": null,
+        "inputCap": "actualLength",
+        "outputCap": "actualLength",
+        "outputPublished": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF022",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P256",
+      "values": [
+        "TO_XML",
+        "INPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "inputCap": "actualLength-1",
+        "outputCap": "actualLength",
+        "outputPublished": false,
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF023",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P256",
+      "values": [
+        "TO_XML",
+        "OUTPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "OUTPUT_LIMIT",
+        "inputCap": "actualLength",
+        "outputCap": "actualLength-1",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF024",
+      "group": "OWNERSHIP",
+      "operation": "INPUT_SNAPSHOT",
+      "curve": "P256",
+      "values": [
+        "TO_XML"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF025",
+      "group": "OWNERSHIP",
+      "operation": "OUTPUT_OWNERSHIP",
+      "curve": "P256",
+      "values": [
+        "TO_XML"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF026",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P256",
+      "values": [
+        "TO_DER",
+        "EXACT"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "reason": null,
+        "inputCap": "actualLength",
+        "outputCap": "actualLength",
+        "outputPublished": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF027",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P256",
+      "values": [
+        "TO_DER",
+        "INPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "inputCap": "actualLength-1",
+        "outputCap": "actualLength",
+        "outputPublished": false,
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF028",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P256",
+      "values": [
+        "TO_DER",
+        "OUTPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "OUTPUT_LIMIT",
+        "inputCap": "actualLength",
+        "outputCap": "actualLength-1",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF029",
+      "group": "OWNERSHIP",
+      "operation": "INPUT_SNAPSHOT",
+      "curve": "P256",
+      "values": [
+        "TO_DER"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF030",
+      "group": "OWNERSHIP",
+      "operation": "OUTPUT_OWNERSHIP",
+      "curve": "P256",
+      "values": [
+        "TO_DER"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF031",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "ONE"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF032",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "HIGH_R"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF033",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "HIGH_S"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF034",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "HIGH_BOTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF035",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "FULL_WIDTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF036",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "N_MINUS_R"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF037",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972",
+        "N_MINUS_S"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF038",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P384",
+      "values": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972",
+        "N_MINUS_BOTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52972",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF039",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "ZERO_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF040",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ZERO_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF041",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P384",
+      "values": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "N_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF042",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973",
+        "N_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF043",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P384",
+      "values": [
+        "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52974000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "N_PLUS_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF044",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P384",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52974",
+        "N_PLUS_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF045",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P384",
+      "values": [
+        "0"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF046",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P384",
+      "values": [
+        "95"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF047",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P384",
+      "values": [
+        "97"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF048",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P384",
+      "values": [
+        "94"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF049",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P384",
+      "values": [
+        "98"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF050",
+      "group": "NATIVE_PADDING_TRUNCATION_GUARD",
+      "operation": "DER_OVERSIZE_MAGNITUDE",
+      "curve": "P384",
+      "values": [
+        "49"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF051",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P384",
+      "values": [
+        "TO_XML",
+        "EXACT"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "reason": null,
+        "inputCap": "actualLength",
+        "outputCap": "actualLength",
+        "outputPublished": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF052",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P384",
+      "values": [
+        "TO_XML",
+        "INPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "inputCap": "actualLength-1",
+        "outputCap": "actualLength",
+        "outputPublished": false,
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF053",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P384",
+      "values": [
+        "TO_XML",
+        "OUTPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "OUTPUT_LIMIT",
+        "inputCap": "actualLength",
+        "outputCap": "actualLength-1",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF054",
+      "group": "OWNERSHIP",
+      "operation": "INPUT_SNAPSHOT",
+      "curve": "P384",
+      "values": [
+        "TO_XML"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF055",
+      "group": "OWNERSHIP",
+      "operation": "OUTPUT_OWNERSHIP",
+      "curve": "P384",
+      "values": [
+        "TO_XML"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF056",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P384",
+      "values": [
+        "TO_DER",
+        "EXACT"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "reason": null,
+        "inputCap": "actualLength",
+        "outputCap": "actualLength",
+        "outputPublished": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF057",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P384",
+      "values": [
+        "TO_DER",
+        "INPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "inputCap": "actualLength-1",
+        "outputCap": "actualLength",
+        "outputPublished": false,
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF058",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P384",
+      "values": [
+        "TO_DER",
+        "OUTPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "OUTPUT_LIMIT",
+        "inputCap": "actualLength",
+        "outputCap": "actualLength-1",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF059",
+      "group": "OWNERSHIP",
+      "operation": "INPUT_SNAPSHOT",
+      "curve": "P384",
+      "values": [
+        "TO_DER"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF060",
+      "group": "OWNERSHIP",
+      "operation": "OUTPUT_OWNERSHIP",
+      "curve": "P384",
+      "values": [
+        "TO_DER"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF061",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "ONE"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF062",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "HIGH_R"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF063",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "HIGH_S"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF064",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "HIGH_BOTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000080",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF065",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "FULL_WIDTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF066",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "01fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "N_MINUS_R"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "01fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386408000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF067",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386408",
+        "N_MINUS_S"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386408",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF068",
+      "group": "VALID_BOTH_DIRECTIONS",
+      "operation": "PAIR",
+      "curve": "P521",
+      "values": [
+        "01fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e9138640801fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386408",
+        "N_MINUS_BOTH"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawHex": "01fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e9138640801fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386408",
+        "derSource": "AWESN1_NATIVE_BUILDER",
+        "derRoundTripExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF069",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P521",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "ZERO_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF070",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P521",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "ZERO_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF071",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P521",
+      "values": [
+        "01fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "N_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF072",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P521",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409",
+        "N_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF073",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P521",
+      "values": [
+        "01fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e9138640a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "N_PLUS_R"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF074",
+      "group": "SCALAR_RANGE_BOTH_DIRECTIONS",
+      "operation": "INVALID_PAIR",
+      "curve": "P521",
+      "values": [
+        "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e9138640a",
+        "N_PLUS_S"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF075",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P521",
+      "values": [
+        "0"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF076",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P521",
+      "values": [
+        "131"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF077",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P521",
+      "values": [
+        "133"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF078",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P521",
+      "values": [
+        "130"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF079",
+      "group": "XML_LENGTH",
+      "operation": "RAW_LENGTH",
+      "curve": "P521",
+      "values": [
+        "134"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_XML_LENGTH",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF080",
+      "group": "NATIVE_PADDING_TRUNCATION_GUARD",
+      "operation": "DER_OVERSIZE_MAGNITUDE",
+      "curve": "P521",
+      "values": [
+        "67"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF081",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P521",
+      "values": [
+        "TO_XML",
+        "EXACT"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "reason": null,
+        "inputCap": "actualLength",
+        "outputCap": "actualLength",
+        "outputPublished": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF082",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P521",
+      "values": [
+        "TO_XML",
+        "INPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "inputCap": "actualLength-1",
+        "outputCap": "actualLength",
+        "outputPublished": false,
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF083",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P521",
+      "values": [
+        "TO_XML",
+        "OUTPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "OUTPUT_LIMIT",
+        "inputCap": "actualLength",
+        "outputCap": "actualLength-1",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF084",
+      "group": "OWNERSHIP",
+      "operation": "INPUT_SNAPSHOT",
+      "curve": "P521",
+      "values": [
+        "TO_XML"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF085",
+      "group": "OWNERSHIP",
+      "operation": "OUTPUT_OWNERSHIP",
+      "curve": "P521",
+      "values": [
+        "TO_XML"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF086",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P521",
+      "values": [
+        "TO_DER",
+        "EXACT"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "reason": null,
+        "inputCap": "actualLength",
+        "outputCap": "actualLength",
+        "outputPublished": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF087",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P521",
+      "values": [
+        "TO_DER",
+        "INPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "inputCap": "actualLength-1",
+        "outputCap": "actualLength",
+        "outputPublished": false,
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF088",
+      "group": "BUDGET",
+      "operation": "BUDGET",
+      "curve": "P521",
+      "values": [
+        "TO_DER",
+        "OUTPUT_BELOW"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "OUTPUT_LIMIT",
+        "inputCap": "actualLength",
+        "outputCap": "actualLength-1",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF089",
+      "group": "OWNERSHIP",
+      "operation": "INPUT_SNAPSHOT",
+      "curve": "P521",
+      "values": [
+        "TO_DER"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF090",
+      "group": "OWNERSHIP",
+      "operation": "OUTPUT_OWNERSHIP",
+      "curve": "P521",
+      "values": [
+        "TO_DER"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "byteExact": true,
+        "callerMutationEffective": true,
+        "subsequentConversionIndependent": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF091",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "",
+        "EMPTY"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF092",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "020101",
+        "INTEGER_ROOT"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF093",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "3000",
+        "EMPTY_SEQUENCE"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF094",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "3003020101",
+        "ONE_INTEGER"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF095",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "3009020101020101020101",
+        "THREE_INTEGERS"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF096",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "3006040101020101",
+        "OCTET_INSTEAD"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF097",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "30082203020101020101",
+        "CONSTRUCTED_INTEGER"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF098",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "3006020180020101",
+        "NEGATIVE_MINIMAL"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF099",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "30050200020101",
+        "EMPTY_INTEGER"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF100",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "300702020001020101",
+        "REDUNDANT_ZERO"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF101",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "30070202ffff020101",
+        "REDUNDANT_FF"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF102",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "30800201010201010000",
+        "INDEFINITE"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF103",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "308106020101020101",
+        "NONMINIMAL_ROOT_81"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF104",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "30820006020101020101",
+        "NONMINIMAL_ROOT_82"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF105",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "300702810101020101",
+        "NONMINIMAL_INTEGER_81"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF106",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "3f1006020101020101",
+        "HIGH_TAG_SEQUENCE"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF107",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "30071f020101020101",
+        "HIGH_TAG_INTEGER"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF108",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "300602010102010100",
+        "TRAILING"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF109",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "30060201010201013000",
+        "EXTRA_ROOT"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF110",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "3007020101020101",
+        "TRUNCATED_LENGTH"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF111",
+      "group": "DER_STRICT_ALL_CURVES",
+      "operation": "DER_BLOB",
+      "curve": "ALL",
+      "values": [
+        "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "CAP144_MALFORMED"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_DER",
+        "outputPublished": false,
+        "curves": [
+          "P256",
+          "P384",
+          "P521"
+        ]
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF112",
+      "group": "P521_UPPER_BITS",
+      "operation": "INVALID_PAIR",
+      "curve": "P521",
+      "values": [
+        "020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+        "UPPER_FIRST_BYTE_02"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INVALID_COMPONENT",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF113",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_XML",
+        "CE"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "abort",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF114",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_XML",
+        "ERROR"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "abort",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF115",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_XML",
+        "WRAPPED_CE"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "callbackOuter",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF116",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_XML",
+        "WRAPPED_ERROR"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "callbackOuter",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF117",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_DER",
+        "CE"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "abort",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF118",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_DER",
+        "ERROR"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "abort",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF119",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_DER",
+        "WRAPPED_CE"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "callbackOuter",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF120",
+      "group": "CHECKPOINT_ABORT",
+      "operation": "CHECKPOINT",
+      "curve": "P256",
+      "values": [
+        "TO_DER",
+        "WRAPPED_ERROR"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "instance": "callbackOuter",
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF121",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "DIRECT_CE"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "reason": null,
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF122",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "DIRECT_ERROR"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "reason": null,
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF123",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "WRAPPED_CE"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "reason": null,
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF124",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "WRAPPED_ERROR"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "reason": null,
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF125",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "CYCLE"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "NATIVE_FAILURE",
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF126",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "CHAIN65"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "NATIVE_FAILURE",
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF127",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "CHAIN64_CE"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "reason": null,
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF128",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "STRUCTURED"
+      ],
+      "expected": {
+        "terminal": "THROWN_SAME_INSTANCE",
+        "reason": null,
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF129",
+      "group": "INTERNAL_NATIVE_GUARD_SYNTHETIC",
+      "operation": "NATIVE_GUARD",
+      "curve": null,
+      "values": [
+        "PLAIN_ARGUMENT"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "NATIVE_FAILURE",
+        "outputPublished": false,
+        "realParserOrProviderInjection": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF130",
+      "group": "LIMIT_CONSTRUCTOR",
+      "operation": "LIMIT_CONSTRUCTOR",
+      "curve": null,
+      "values": [
+        "INPUT",
+        "-1"
+      ],
+      "expected": {
+        "terminal": "ILLEGAL_ARGUMENT",
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF131",
+      "group": "LIMIT_CONSTRUCTOR",
+      "operation": "LIMIT_CONSTRUCTOR",
+      "curve": null,
+      "values": [
+        "OUTPUT",
+        "-1"
+      ],
+      "expected": {
+        "terminal": "ILLEGAL_ARGUMENT",
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF132",
+      "group": "LIMIT_CONSTRUCTOR",
+      "operation": "LIMIT_CONSTRUCTOR",
+      "curve": null,
+      "values": [
+        "INPUT",
+        "145"
+      ],
+      "expected": {
+        "terminal": "ILLEGAL_ARGUMENT",
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF133",
+      "group": "LIMIT_CONSTRUCTOR",
+      "operation": "LIMIT_CONSTRUCTOR",
+      "curve": null,
+      "values": [
+        "OUTPUT",
+        "145"
+      ],
+      "expected": {
+        "terminal": "ILLEGAL_ARGUMENT",
+        "checkpointCalls": 0
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF134",
+      "group": "LIMIT_ZERO",
+      "operation": "ZERO_LIMIT",
+      "curve": "P256",
+      "values": [
+        "TO_XML"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "checkpointCalls": 0,
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF135",
+      "group": "LIMIT_ZERO",
+      "operation": "ZERO_LIMIT",
+      "curve": "P256",
+      "values": [
+        "TO_DER"
+      ],
+      "expected": {
+        "terminal": "REJECTED",
+        "reason": "INPUT_LIMIT",
+        "checkpointCalls": 0,
+        "outputPublished": false
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF136",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P256",
+      "values": [
+        "0"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 64,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF137",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P256",
+      "values": [
+        "1"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 64,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF138",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P256",
+      "values": [
+        "2"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 64,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF139",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P384",
+      "values": [
+        "3"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 96,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF140",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P384",
+      "values": [
+        "4"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 96,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF141",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P384",
+      "values": [
+        "5"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 96,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF142",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P521",
+      "values": [
+        "6"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 132,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF143",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P521",
+      "values": [
+        "7"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 132,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF144",
+      "group": "FIXED_JCA9",
+      "operation": "JCA",
+      "curve": "P521",
+      "values": [
+        "8"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "rawBytes": 132,
+        "correct": true,
+        "wrongMessage": false,
+        "wrongKey": false,
+        "reencodedDerExact": true
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF145",
+      "group": "JCA_ERROR_DISTINCT_FROM_FALSE",
+      "operation": "JCA_LOOKUP_ERROR",
+      "curve": null,
+      "values": [
+        "KotlinXmlSigner.NO_SUCH_ECDSA_ALGORITHM"
+      ],
+      "expected": {
+        "terminal": "NO_SUCH_ALGORITHM",
+        "productFailureMapping": "NOT_ASSESSED"
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF146",
+      "group": "JCA_ERROR_DISTINCT_FROM_FALSE",
+      "operation": "JCA_INVALID_KEY",
+      "curve": null,
+      "values": [],
+      "expected": {
+        "terminal": "INVALID_KEY",
+        "productFailureMapping": "NOT_ASSESSED"
+      },
+      "dependency": null
+    },
+    {
+      "id": "EF147",
+      "group": "JCA_ERROR_DISTINCT_FROM_FALSE",
+      "operation": "PROVIDER_MAPPING",
+      "curve": null,
+      "values": [],
+      "expected": {
+        "terminal": "TYPED_PROVIDER_FAILURE_NOT_FALSE"
+      },
+      "dependency": "PRODUCTION_ECDSA_JCA_ADAPTER_READY_PENDING_ACTUAL_EXECUTION",
+      "boundary": "CALLER_ECPUBLICKEY_PARAMS_RUNTIME_FAILURE_THROUGH_ACTUAL_JCA_SIGNATURE_CRYPTO_GUARD"
+    },
+    {
+      "id": "EF148",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P256",
+      "values": [
+        "0"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 64,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF149",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P256",
+      "values": [
+        "1"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 64,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF150",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P256",
+      "values": [
+        "2"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 64,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF151",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P384",
+      "values": [
+        "3"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 96,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF152",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P384",
+      "values": [
+        "4"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 96,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF153",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P384",
+      "values": [
+        "5"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 96,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF154",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P521",
+      "values": [
+        "6"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 132,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF155",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P521",
+      "values": [
+        "7"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 132,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF156",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P521",
+      "values": [
+        "8"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 132,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF157",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P256",
+      "values": [
+        "9"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 64,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF158",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P256",
+      "values": [
+        "10"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 64,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF159",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P256",
+      "values": [
+        "11"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 64,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF160",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P384",
+      "values": [
+        "12"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 96,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF161",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P384",
+      "values": [
+        "13"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 96,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF162",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P384",
+      "values": [
+        "14"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 96,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF163",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P521",
+      "values": [
+        "15"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 132,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF164",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P521",
+      "values": [
+        "16"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 132,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    },
+    {
+      "id": "EF165",
+      "group": "PUBLISHED_XMLDSIG_INTEROP",
+      "operation": "XML_INTEROP",
+      "curve": "P521",
+      "values": [
+        "17"
+      ],
+      "expected": {
+        "terminal": "SUCCESS",
+        "independentSignatureValue": true,
+        "tamperedSignedInfo": false,
+        "rawAndDerExact": true,
+        "rawBytes": 132,
+        "references": "NOT_ASSESSED",
+        "trust": "NOT_ASSESSED"
+      },
+      "dependency": "INDEPENDENT_SIGNATUREVALUE_RECEIPTS_NOT_YET_MATERIALIZED"
+    }
+  ],
+  "sameFutureProfiles": [
+    "ANDROID_API30_DEBUG",
+    "ANDROID_API30_R8",
+    "ANDROID_API37_DEBUG",
+    "ANDROID_API37_R8"
+  ],
+  "plainHostScope": "FUNCTIONAL_DIAGNOSTIC_NOT_ANDROID",
+  "curveWidths": {
+    "P256": {
+      "componentBytes": 32,
+      "rawBytes": 64,
+      "orderHex": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551"
+    },
+    "P384": {
+      "componentBytes": 48,
+      "rawBytes": 96,
+      "orderHex": "ffffffffffffffffffffffffffffffffffffffffffffffffc7634d81f4372ddf581a0db248b0a77aecec196accc52973"
+    },
+    "P521": {
+      "componentBytes": 66,
+      "rawBytes": 132,
+      "orderHex": "1fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa51868783bf2f966b7fcc0148f709a5d03bb5c9b8899c47aebb6fb71e91386409"
+    }
+  },
+  "maximumCaps": 144,
+  "allExecution": "NEX",
+  "sameDataOperationsAndExpectedAcrossProfiles": true,
+  "nativeAsn1Only": true,
+  "manualTlvParserOrEncoder": false,
+  "newProvider": false,
+  "lowSRestriction": false,
+  "jcaData": {
+    "role": "Fixed synthetic mathematical/native ASN.1 and Android public-JCA signature fixture values embedded in source; no original report is distributed.",
+    "sha256": "01d629c1d52fe0173e3fc650aa979fa8b0e8bae76513d9a77289d02ab61fc9e5",
+    "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcJcaVector.kt"
+  },
+  "corpus": {
+    "path": "verification/test-inputs/ecdsa-interop/provenance.json",
+    "sha256": "c60b47c1a727d67347f1377a2123939ff96fecd22bd49b99ca46f381e86e712e",
+    "bytes": 33807
+  },
+  "notes": [
+    "No run may omit dependent NEX rows. Missing capability, failure and NEX remain distinct.",
+    "Synthetic native-guard controls do not claim the real parser or provider emitted those exceptions.",
+    "Checkpoint wrapped callbacks preserve their outer instance; native wrapped abort controls call the existing production native guard explicitly.",
+    "No expected conversion bytes are generated by the product codec. Fixed mathematical raw magnitudes and native ASN.1 builders supply synthetic scalar pairs.",
+    "JCA error observations are platform facts, not qualification of a missing product ECDSA JCA adapter.",
+    "These case IDs are independent from the historical RSA full144 matrix; equal or similar counts do not merge evidence.",
+    "EF147 successor invokes the production key-access guard with a controlled ECPublicKey parameter-access failure. It does not claim a real provider cryptographic operation threw that exception."
+  ],
+  "referencesFullProductGate": "PENDING_SEPARATE_PRODUCT_XMLDSIG_QUALIFICATION_NOT_REMOVED"
+}

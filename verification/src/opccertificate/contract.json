@@ -1,0 +1,244 @@
+{
+  "schema": "opc-public-certificate-contract-v1",
+  "matrix": "opc-embedded-certificate-v1",
+  "entrypoint": "kotlinxmlsigner.verification.opc.certificate.OpcPublicCertificateProbe",
+  "arguments": [
+    "HASH_PINNED_CERTIFICATE_FIXTURE_ROOT",
+    "FRESH_OWNED_OUTPUT_DIRECTORY"
+  ],
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "cases": [
+    {
+      "id": "opc-embedded-certificate-exact-owned-certificate-and-content",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-defensive-der-copy",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-trust-not-assessed",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-caller-key-does-not-issue-certificate",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-tampered-part",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-foreign-candidate",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-no-keyinfo",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-ambiguous-keyinfo",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-ambiguous-certificate",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-malformed-base64",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-malformed-der",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-wrong-embedded-key",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-windowsbase-embedded-certificate",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-windowsbase-duplicate-hints",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-windowsbase-keyvalue-does-not-select-key",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-keyinfo-attribute",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-certificate-data-attribute",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-certificate-attribute",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-non-text-certificate",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-no-certificate-data",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-unrecognized-keyinfo-child",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-trailing-certificate-byte",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-decoded-certificate-byte-limit",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-encoded-certificate-lexical-limit",
+      "status": "PASS"
+    },
+    {
+      "id": "opc-embedded-certificate-certificate-xml-whitespace",
+      "status": "PASS"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "trusted.package",
+      "bytes": 5765,
+      "sha256": "232fba40fc72bb2bcca35de05cbe3b7a1626fe8353b6e8e3af3131c4442221e5"
+    },
+    {
+      "path": "leaf.cer",
+      "bytes": 767,
+      "sha256": "3eb187fe8f339ce91e867af68b9af7ff445f05da4449fa7fe7d84cec6b24b044"
+    },
+    {
+      "path": "unrelated.cer",
+      "bytes": 787,
+      "sha256": "6d348dc0c4641007a6b2a2a5fcaa652a0e56c89f9fa73801ec607dfc78640533"
+    },
+    {
+      "path": "signed.package",
+      "bytes": 6215,
+      "sha256": "b9efc18c3225598d0d660e8b87070866bf8addb6dbabfd807dc1e4bb694c226e"
+    },
+    {
+      "path": "signer.cer",
+      "bytes": 739,
+      "sha256": "08d81b8b1ac3b061367fa6dd2940c8d64e1801328aed722602848b067b962f1b"
+    }
+  ],
+  "generatedArchives": [
+    {
+      "path": "altered-content.package",
+      "bytes": 5763,
+      "sha256": "76f5b37dd5dc09dd17223179284fdee458da50878768f025be6ff72b2a074a81"
+    },
+    {
+      "path": "certificate-attribute.package",
+      "bytes": 5776,
+      "sha256": "243e4ea49f86f58f68399b6603b7287d74dbf826779aedce33b917b3d62a5571"
+    },
+    {
+      "path": "certificate-data-attribute.package",
+      "bytes": 5777,
+      "sha256": "f50f229ef6cd9e68712fbfa64b405604aabaa06d1a164020fda769c159fc65cc"
+    },
+    {
+      "path": "certificate-xml-whitespace.package",
+      "bytes": 5783,
+      "sha256": "cf3e17f1432cf43c92bda228fb504b23a5c392a30c632c676c719bf8926c15d4"
+    },
+    {
+      "path": "decoded-certificate-byte-limit.package",
+      "bytes": 5076,
+      "sha256": "26d6dd50b9b9d060597aa240520db59de2988fcc00068421486776b2a2c36158"
+    },
+    {
+      "path": "different-certificate.package",
+      "bytes": 5783,
+      "sha256": "acfa7ef35d803e57fbfc2f67a4ce70b51598817ddb66260f42452fae9b534f3f"
+    },
+    {
+      "path": "duplicate-certificate.package",
+      "bytes": 5782,
+      "sha256": "55125b5bca0bb2cefd6525beb23c241220ef4ce0de230ce6d4aeda1da5e1334a"
+    },
+    {
+      "path": "duplicate-keyinfo.package",
+      "bytes": 5784,
+      "sha256": "41f92ecba69eac0c589bd71403dbcd5f6f99b2a36c41d1d50d21225aeeef863a"
+    },
+    {
+      "path": "duplicate-KeyName.package",
+      "bytes": 3907,
+      "sha256": "e2eb36c30954b3c4c93b0528dde2727377b5e8bfbb56e17fdb223b38c10b5013"
+    },
+    {
+      "path": "duplicate-KeyValue.package",
+      "bytes": 3916,
+      "sha256": "50ff51f06313048a14a691ba487dd0e87d03b8bc19b77d4350edaa719625fc28"
+    },
+    {
+      "path": "encoded-certificate-lexical-limit.package",
+      "bytes": 5869,
+      "sha256": "5a1c8a5cafcd613447f9d6bd640c990726ae38e07bc99aa9154dde5664698930"
+    },
+    {
+      "path": "inert-keyvalue.package",
+      "bytes": 3908,
+      "sha256": "1f591ca3e42d0bc8de809466c137dc82cf41600d0d16a467bf06c5042c14f014"
+    },
+    {
+      "path": "keyinfo-attribute.package",
+      "bytes": 5780,
+      "sha256": "746256906013d2e1ef4116d3c61fd52f5ea3d5c4052d345cf580cb91d351271e"
+    },
+    {
+      "path": "malformed-base64.package",
+      "bytes": 4991,
+      "sha256": "972e33c3dbed343d0e212538cd4622edaab835c31c405e23850d45e2d44554f2"
+    },
+    {
+      "path": "malformed-der.package",
+      "bytes": 4988,
+      "sha256": "eb09de31331d4df5347927b970e6adb8af7c4ce669e161b02f0c0d2edf3331bc"
+    },
+    {
+      "path": "missing.package",
+      "bytes": 4957,
+      "sha256": "1cf0c92e5fd2ed40fca8436c334a9f532c15398b0c6e55b035c468a0bad970bc"
+    },
+    {
+      "path": "no-certificate-data.package",
+      "bytes": 4984,
+      "sha256": "10142aa41471936e9aa77fd8296bd07f4fd278e984e4a3e8c33a0f35dfee6c8c"
+    },
+    {
+      "path": "non-text-certificate.package",
+      "bytes": 4990,
+      "sha256": "0ce83212fd1510cd3e8db3276ca52bd3fd0accf0e1a23da5c4a13291c66bc188"
+    },
+    {
+      "path": "trailing-certificate-byte.package",
+      "bytes": 5767,
+      "sha256": "db8528f5ea03b3bf8501961c803708a4485cc6bed9a1085361e5001c508770ab"
+    },
+    {
+      "path": "unrecognized-keyinfo-child.package",
+      "bytes": 5772,
+      "sha256": "4aa235fa725c0295522ed342058edd52d4d5aad7ebb938a2f337cc17f5884353"
+    }
+  ]
+}

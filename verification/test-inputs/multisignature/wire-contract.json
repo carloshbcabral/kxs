@@ -1,0 +1,896 @@
+{
+  "captures": [
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P01",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+          "role": "EC_256_01",
+          "signatureBytes": 64
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "8855c188fe1605de58aea315cef8ab25f47a07015b14453dd4bb4ccccb7aa616",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_256_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P02",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+          "role": "EC_256_01",
+          "signatureBytes": 64
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "8855c188fe1605de58aea315cef8ab25f47a07015b14453dd4bb4ccccb7aa616",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_256_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P03",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+          "role": "EC_256_01",
+          "signatureBytes": 64
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "8855c188fe1605de58aea315cef8ab25f47a07015b14453dd4bb4ccccb7aa616",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_256_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P04",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+          "role": "EC_384_01",
+          "signatureBytes": 96
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "cb9253b614c15febdd6d4b21ac37d68a4e8613f098cd6224a2b9f5f6348112be",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_384_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P05",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+          "role": "EC_384_01",
+          "signatureBytes": 96
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "cb9253b614c15febdd6d4b21ac37d68a4e8613f098cd6224a2b9f5f6348112be",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_384_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P06",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+          "role": "EC_384_01",
+          "signatureBytes": 96
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "cb9253b614c15febdd6d4b21ac37d68a4e8613f098cd6224a2b9f5f6348112be",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_384_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P07",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+          "role": "EC_521_01",
+          "signatureBytes": 132
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "5a8de40ac40383a89b33d57b0ee91cad5e152786ace099a2dc83334790877a9d",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_521_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P08",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+          "role": "EC_521_01",
+          "signatureBytes": 132
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "5a8de40ac40383a89b33d57b0ee91cad5e152786ace099a2dc83334790877a9d",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_521_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P09",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+          "role": "EC_521_01",
+          "signatureBytes": 132
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "5a8de40ac40383a89b33d57b0ee91cad5e152786ace099a2dc83334790877a9d",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tEC_521_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P10",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "f8b8f208898f61d6d40af7dc62f9b6b7b279fcc84830373adebb5e158094c338",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+          "role": "EC_256_01",
+          "signatureBytes": 64
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A03",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "8855c188fe1605de58aea315cef8ab25f47a07015b14453dd4bb4ccccb7aa616",
+      "preservedSignedInfoSha256": "bb9fbcc20b16d01fb5c68aa779b01378e5fb5043e40c3322ba83f000098c4540",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\te934ae2aa425561112f6cf50920ae4ee88a1b77d2c426032cfde427eebbd8426\npreservedSignedInfoSha256\tbb9fbcc20b16d01fb5c68aa779b01378e5fb5043e40c3322ba83f000098c4540\npreservedSignatureValueSha256\tf8b8f208898f61d6d40af7dc62f9b6b7b279fcc84830373adebb5e158094c338\nsignature\t0\t1\tEC_256_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P11",
+      "sourceFixtureSha256": "e934ae2aa425561112f6cf50920ae4ee88a1b77d2c426032cfde427eebbd8426"
+    },
+    {
+      "preservedSignatureValueSha256": "75cf0c3b27c866b3d1cf12260cc3575757f31bfa9ca144026d62c23d1036f8bd",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+          "role": "EC_384_01",
+          "signatureBytes": 96
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A11",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "cb9253b614c15febdd6d4b21ac37d68a4e8613f098cd6224a2b9f5f6348112be",
+      "preservedSignedInfoSha256": "0a9d8f0b4b9fb00c76a523e9c6159f501229fff15ba82d7097306518a7ee981e",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\taa066f397be7dfa4e943f4cfe61c3bd1e9045d52f18398b5d699ad26523112c3\npreservedSignedInfoSha256\t0a9d8f0b4b9fb00c76a523e9c6159f501229fff15ba82d7097306518a7ee981e\npreservedSignatureValueSha256\t75cf0c3b27c866b3d1cf12260cc3575757f31bfa9ca144026d62c23d1036f8bd\nsignature\t0\t1\tEC_384_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P12",
+      "sourceFixtureSha256": "aa066f397be7dfa4e943f4cfe61c3bd1e9045d52f18398b5d699ad26523112c3"
+    },
+    {
+      "preservedSignatureValueSha256": "2b05e585b9cda79918cc83c645c6b6e03e47209f68c0f67af029ba218546ca34",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+          "role": "EC_521_01",
+          "signatureBytes": 132
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A19",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "5a8de40ac40383a89b33d57b0ee91cad5e152786ace099a2dc83334790877a9d",
+      "preservedSignedInfoSha256": "3ab5e3d63b244c5e9ea6284e6c060f79d5a9e5de5b44e77fe4273b1b94028240",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\t93fdb085205b5053421f59ad7ae20020efde2d09e12417e3f73d5c20ab25fbe1\npreservedSignedInfoSha256\t3ab5e3d63b244c5e9ea6284e6c060f79d5a9e5de5b44e77fe4273b1b94028240\npreservedSignatureValueSha256\t2b05e585b9cda79918cc83c645c6b6e03e47209f68c0f67af029ba218546ca34\nsignature\t0\t1\tEC_521_01\thttp://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P13",
+      "sourceFixtureSha256": "93fdb085205b5053421f59ad7ae20020efde2d09e12417e3f73d5c20ab25fbe1"
+    },
+    {
+      "preservedSignatureValueSha256": "0a71f6076f0498fbcf498a9dff7c9087e58669597f3eadeb60438bd72510f44f",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A22",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "36cb57f9d05f8761c2e2c212b07e6d91f733d9b3037fe76ddf670cc787a4ec4c",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tbf3eb40db6a4daf30f6e840dfa2424eb5a4b05665141776ea35950e622dc6193\npreservedSignedInfoSha256\t36cb57f9d05f8761c2e2c212b07e6d91f733d9b3037fe76ddf670cc787a4ec4c\npreservedSignatureValueSha256\t0a71f6076f0498fbcf498a9dff7c9087e58669597f3eadeb60438bd72510f44f\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t1\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t1\nreference\t1\t0\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "P14",
+      "sourceFixtureSha256": "bf3eb40db6a4daf30f6e840dfa2424eb5a4b05665141776ea35950e622dc6193"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "Q01",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "Q07",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "preservedSignatureValueSha256": "9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa",
+      "signatures": [
+        {
+          "slot": 1,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_01",
+          "signatureBytes": 256
+        },
+        {
+          "slot": 2,
+          "targets": [
+            "A",
+            "B"
+          ],
+          "algorithm": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+          "role": "RSA_2048_02",
+          "signatureBytes": 256
+        }
+      ],
+      "oldAsset": "A01",
+      "newPublicKeySha256": "893b60f713b29e1df986c1862ba8978c3b977bedc9e1464a62c407b36074ad5c",
+      "oldPublicKeySha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699",
+      "preservedSignedInfoSha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "declaration": "same-document-second-signature-targets-v1\nsourceFixtureSha256\tc539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a\npreservedSignedInfoSha256\ta3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623\npreservedSignatureValueSha256\t9b14e5557fd1cfe5af66764a234c52667714588f83dbbae93a0d460966e34cfa\nsignature\t0\t1\tRSA_2048_01\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t0\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t0\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\nsignature\t1\t2\tRSA_2048_02\thttp://www.w3.org/2001/04/xmldsig-more#rsa-sha256\t2\nreference\t1\t0\t#A\t0.0\turn:payload\tA\turn:envelope\tBody\nreference\t1\t1\t#B\t0.1\turn:payload\tB\turn:envelope\tBody\n",
+      "id": "Q08",
+      "sourceFixtureSha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    }
+  ],
+  "summary": "scope=HOST\nsharedCases=42\npassed=42\nplatformNotExecuted=1\ncreationCalls=34\nverificationCalls=51\npublicSignatureCalls=85\nconstructorChecks=0\nportableCaptures=17\nportableSignatures=34\nportableReferences=66\nreleaseQualified=false\n",
+  "matrixSha256": "b07a0f2c99d58ad52947f8c28b242927955caaddbf4ca5ff09be2cd991e2f98c",
+  "schema": "append-public-wire-contract-v1",
+  "goldensSha256": "dbff503512ac338a908c7f55b0e1734f6e794cdc32c46e08ba2ab5f730c78d33",
+  "rows": [
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P01",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P02",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P03",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P04",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P05",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P06",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P07",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P08",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P09",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P10",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P11",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P12",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P13",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SELECTED_VALID=true|ALL_REFERENCES_VALID=true|OLD_SIGNED_INFO_PRESERVED=true|OLD_SIGNATURE_VALUE_PRESERVED=true|NO_UNION=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "P14",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "UNIQUE_REJECTED=true|EXACT_OLD_VALID=true|EXACT_NEW_VALID=true",
+      "status": "PASS",
+      "verificationCalls": 3,
+      "creationCalls": 0,
+      "id": "S01",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_SELECTED_VALID=true|NEW_SIGNATURE_INVALID=true|NEW_PAYLOAD_ABSENT=true|GLOBAL_SUCCESS_NOT_INFERRED=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 0,
+      "id": "S02",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_EXPLICIT_SELECTION_VALID=true|MALFORMED_SELECTED_REJECTED=true|ALL_SIGNATURE_SUCCESS_NOT_CLAIMED=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 0,
+      "id": "S03",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "EXPECTED_PATHS_UNCHANGED=true|DISTINCT_KEYS=true|NO_KEY_SEARCH_FALLBACK=true|PAYLOADS_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 0,
+      "id": "S04",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "EXACT_ORIGINAL_SCOPE_VALID=true|EXACT_DUPLICATE_SCOPE_VALID=true|SAME_SIGNATURE_BYTES=true|SECOND_SIGNER_OR_APPROVAL_NOT_INFERRED=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 0,
+      "id": "S05",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "BOTH_SIGNATURE_VALUES_VALID=true|BOTH_A_REFERENCES_INVALID=true|PAYLOADS_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 0,
+      "id": "T01",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OLD_A_VALID=true|NEW_B_REFERENCE_INVALID=true|NO_CROSS_SIGNATURE_REPAIR=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 0,
+      "id": "T02",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "BOTH_INTEGRITIES_VALID=true|UNSIGNED_BODY_NOT_ADMITTED=true|NO_UNION_COVERAGE=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 0,
+      "id": "T03",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.SIGNATURE_SELECTION|LEGACY_UNSIGNED_REQUIREMENT_RETAINED=true|PRIVATE_READS=0|EXPORT_READS=0",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N01",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.SIGNATURE_PROCESSING_FAILURE|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N02",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.SIGNATURE_PROCESSING_FAILURE|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N03",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.SIGNATURE_SELECTION|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N04",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "REFERENCE.UNSUPPORTED_REFERENCE|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N05",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.SIGNATURE_SELECTION|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N06",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "REFERENCE.UNSUPPORTED_REFERENCE|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N07",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "REFERENCE.DUPLICATE_ID|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N08",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "REFERENCE.LOCATION_MISMATCH|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N09",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "REFERENCE.UNSUPPORTED_REFERENCE|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N10",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.UNSUPPORTED_PARAMETERS|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N11",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.CANONICAL_BYTES_LIMIT|INDIVIDUAL_OLD=1130|INDIVIDUAL_NEW_CREATION=2260|COMPOUND_REQUIRED=5784|PRIVATE_READS=0|NO_BUDGET_RESET=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "N12",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "OUTPUT=3107|CANONICAL=5784|A=1130|G=134|B=1130|C=1130|EXPLICIT_LITERAL_TEMPLATE=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "Q01",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "XML.OUTPUT_LIMIT|OUTPUT_LIMIT=3106|PRIVATE_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "Q02",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "SIGNATURE.CANONICAL_BYTES_LIMIT|CAP=5783|REQUIRED=5784|PRIVATE_READS=0|NO_REPLAY_RESET=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "Q03",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "REFERENCE.SELECTION_LIMIT|VISITS=0|PRIVATE_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "Q04",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "ENTRY_MAIN=true|PRIVATE_METADATA_WORKER=true|RESUMED_MAIN=true|PRIVATE_READS=1|EXPORT_READS=0|SAME_CANCELLATION=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "Q05",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "PRE_CANCELLED=true|PRIVATE_READS=0|EXPORT_READS=0|OUTPUT_ABSENT=true",
+      "status": "PASS",
+      "verificationCalls": 0,
+      "creationCalls": 1,
+      "id": "Q06",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": null,
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "Q07",
+      "detailKind": "PUBLIC_MAIN_WITNESS"
+    },
+    {
+      "details": "AFTER_CAPTURE_PUBLIC_OBSERVER=true|CALLER_LIST_MUTATED=true|TARGET_ORDER=A,B|OWNED_PATH_UNCHANGED=true|ORIGINAL_NATIVE_PRIVATE_HANDLE=true",
+      "status": "PASS",
+      "verificationCalls": 2,
+      "creationCalls": 1,
+      "id": "Q08",
+      "detailKind": "EXACT"
+    },
+    {
+      "details": "",
+      "status": "NOT_EXECUTED_PLATFORM_CAPABILITY",
+      "verificationCalls": 0,
+      "creationCalls": 0,
+      "id": "K01",
+      "detailKind": "EXACT"
+    }
+  ]
+}

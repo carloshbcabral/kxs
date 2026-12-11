@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+Implementation-Vendor: JetBrains
+Implementation-Title: kotlin-analysis-api-implementation
+Implementation-Version: 2.5.0-uranus-26
+Multi-Release: true
+

@@ -1,0 +1,9 @@
+<e:Envelope xmlns:e="urn:env" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="urn:payload" Id="e1" xml:lang="en"><p:Payload Id="p1">café&#128512;<p:Value a="1">42</p:Value><!--keep--></p:Payload><p:Payload Id="p2">second</p:Payload><ds:Signature Id="sig1"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#p1"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>p+jzhLH9P4eHCMXIYBRoEG6D9xOS/KoOqjWNU7+rxpQ=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>l6Sk5do+bOx29jGhCzstOI7ImjIzyTuOsFCHf0av958ViARIB/9Ma7XLqrm4sQW3ZXxw2Iop+QVt&#13;
+ZuzUw77lau8F+1FBr3AyHdVr8aNLCIvnbWVA2ouFYMP2ou6rCqaV4VibajdeIrYLl42uFVAmskrs&#13;
+yBcgUbuEc+HxAymRaFCosrGBviibFFTQYrXAEv5bamDOmcKdFPHobGUpEI4woqao1LEiOd1fsJma&#13;
+LDrhdHcBGMvm3yrxDZngzm4T47AYzvmYxRUJflsNnp1PpzWbKROaetxxdSBAejzaOIiB8JdDSbuh&#13;
+fQeW14mtXvd4V4Ylk5Rz+77+iwgsOXLTtKcgAruFS+gG9g/DrXEdL7PsHYnHRcncIqpbXmgzQzic&#13;
+hQ7DhHqa9YF+fC0uOpQQagY832t5IRrfGSbpxqbpTPfmJSHLKMBQqH/vjlpDGMADUbydEJ8QtWaU&#13;
+pO33jq67pmhsMRKzqYU9F8rvV5ziU4qXwfXchlyF2aF1DhrhKBuq76mDAXEFpbsC3Jc50t/M3oBH&#13;
+I/paHb9fWISnugLHOM4zG3L5IbeHo/Dp9p7vh0kLeCjCaWDE0QMrz48NA1o0xWPhE/sybX3fcqOX&#13;
+Ts+cWohkssr0YvHS93QImL5bd6KAfq4ZSYHckuOqYk2yQDs1KEnYy5OMsN3CdPQyk4ypXi2SOHs=</ds:SignatureValue></ds:Signature></e:Envelope>

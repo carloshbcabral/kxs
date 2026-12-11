@@ -1,0 +1,157 @@
+{
+  "schema": "ecdsa-engine-android-matrix-v1",
+  "definedBeforeNativeCompilationAndExecution": true,
+  "conditions": [
+    "api30-debug",
+    "api30-r8",
+    "api37-debug",
+    "api37-r8"
+  ],
+  "sameTwoApksAndIdenticalTestData": true,
+  "engineMatrix": "../../verification/test-inputs/matrices/ecdsa-engine167.json",
+  "engineMatrixSha256": "26ae7cffa031fe944362055bc877d28853686c7303c3539fe3943ec781339d90",
+  "codecMatrix": "../../verification/test-inputs/matrices/ecdsa-codec165.json",
+  "codecMatrixSha256": "70cf954952d4d1058c54e3bd1d7637427a29e375561e0731f161b8851e99a7a5",
+  "engineExpected": 167,
+  "codecExpected": 165,
+  "keystoreExpected": 24,
+  "totalNonDuplicateBehaviorRows": 356,
+  "sharedEngineOriginalPendingRowPreserved": true,
+  "EI167AndroidExpectation": {
+    "observation": "REAL_ANDROID_KEYSTORE_24_CONTROLS_PASSED",
+    "requiresAllKeystoreRowsAndOwnedAliasCleanup": true,
+    "id": "EI167",
+    "status": "PASS"
+  },
+  "keystoreRows": [
+    {
+      "id": "KEC001",
+      "status": "PASS",
+      "observation": "GENERATED_EC_256_KEYINFO_NO_EXPORT"
+    },
+    {
+      "id": "KEC002",
+      "status": "PASS",
+      "observation": "GENERATED_EC_384_KEYINFO_NO_EXPORT"
+    },
+    {
+      "id": "KEC003",
+      "status": "PASS",
+      "observation": "GENERATED_EC_521_KEYINFO_NO_EXPORT"
+    },
+    {
+      "id": "KEC004",
+      "status": "PASS",
+      "observation": "PUBLIC_256_ECDSA_SHA256_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC005",
+      "status": "PASS",
+      "observation": "PUBLIC_256_ECDSA_SHA384_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC006",
+      "status": "PASS",
+      "observation": "PUBLIC_256_ECDSA_SHA512_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC007",
+      "status": "PASS",
+      "observation": "PUBLIC_384_ECDSA_SHA256_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC008",
+      "status": "PASS",
+      "observation": "PUBLIC_384_ECDSA_SHA384_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC009",
+      "status": "PASS",
+      "observation": "PUBLIC_384_ECDSA_SHA512_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC010",
+      "status": "PASS",
+      "observation": "PUBLIC_521_ECDSA_SHA256_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC011",
+      "status": "PASS",
+      "observation": "PUBLIC_521_ECDSA_SHA384_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC012",
+      "status": "PASS",
+      "observation": "PUBLIC_521_ECDSA_SHA512_VALID_REFERENCE_AND_PAYLOAD"
+    },
+    {
+      "id": "KEC013",
+      "status": "PASS",
+      "observation": "RAW_64_MINUS_ONE_REJECTED_WITHOUT_PRIVATE_ACCESS"
+    },
+    {
+      "id": "KEC014",
+      "status": "PASS",
+      "observation": "RAW_96_MINUS_ONE_REJECTED_WITHOUT_PRIVATE_ACCESS"
+    },
+    {
+      "id": "KEC015",
+      "status": "PASS",
+      "observation": "RAW_132_MINUS_ONE_REJECTED_WITHOUT_PRIVATE_ACCESS"
+    },
+    {
+      "id": "KEC016",
+      "status": "PASS",
+      "observation": "XML_OUTPUT_PREFLIGHT_WITHOUT_PRIVATE_ACCESS"
+    },
+    {
+      "id": "KEC017",
+      "status": "PASS",
+      "observation": "CANONICAL_PREFLIGHT_WITHOUT_PRIVATE_ACCESS"
+    },
+    {
+      "id": "KEC018",
+      "status": "PASS",
+      "observation": "MAIN_ENTRY_AND_RESUMPTION_DEFAULT_WORKER"
+    },
+    {
+      "id": "KEC019",
+      "status": "PASS",
+      "observation": "EACH_PUBLIC_CALL_DISPATCHED_NON_MAIN"
+    },
+    {
+      "id": "KEC020",
+      "status": "PASS",
+      "observation": "CANCEL_BEFORE_PUBLIC_ENTRY_NO_XML"
+    },
+    {
+      "id": "KEC021",
+      "status": "PASS",
+      "observation": "THREE_CONCURRENT_CALLS_SHARED_FACADES_AND_BORROWED_HANDLE"
+    },
+    {
+      "id": "KEC022",
+      "status": "PASS",
+      "observation": "PAYLOAD_MUTATION_INVALID_REFERENCE_NO_PROTECTED_PAYLOAD"
+    },
+    {
+      "id": "KEC023",
+      "status": "PASS",
+      "observation": "NATIVE_KEYSTORE_SIGN_VALID_AND_MUTATED_FALSE"
+    },
+    {
+      "id": "KEC024",
+      "status": "PASS",
+      "observation": "ALL_THREE_OWNED_ALIASES_REMOVED_AFTER_PUBLIC_KEY_READBACK"
+    }
+  ],
+  "freshRandomKeysExpectedToDifferAcrossConditions": true,
+  "providerIdentityAndOrderMustStayUnchanged": true,
+  "generatedFullXmlPerCondition": 120,
+  "generatedPublicArtifactsPerCondition": 240,
+  "independentFullXmlVerification": "MANDATORY_SEPARATE_SAME_MATRIX",
+  "referencesFor18IndependentSignedInfoCases": "NOT_ASSESSED",
+  "trust": "NOT_ASSESSED",
+  "hardwarePhysicalArm": "NOT_QUALIFIED",
+  "releaseQualified": false
+}

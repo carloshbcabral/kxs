@@ -1,0 +1,224 @@
+{
+  "caseIds": [
+    "DG001",
+    "DG002",
+    "DG003",
+    "DG004",
+    "DG005",
+    "DG006",
+    "DG007",
+    "DG008",
+    "DG009",
+    "DG010",
+    "DG011",
+    "DG012"
+  ],
+  "matrix": "dev9-public-gap-contracts-v1",
+  "count": 12,
+  "subject": "PUBLIC_FACADE",
+  "product": {
+    "classCount": 254,
+    "friendFlags": 0,
+    "artifact": "Inspected dev9 AAR classes.jar only",
+    "sha256": "decb7fc4384457d6776ba3b97a6aa8852c648e9a2fcabc20359b824160e1ac35"
+  },
+  "workerDispatcher": "Default, supplied through the shared runner dispatcher parameter",
+  "positiveAssertions": [
+    "Signature/integrity and the single Reference VALID",
+    "Required coverage MATCH with nonnull source-bound protected payload at payload child0",
+    "Both required namespaces committed from the same payload source/output context",
+    "Signer trust/certificate/revocation/time/profile remain NOT_ASSESSED"
+  ],
+  "fixtures": {
+    "publicKey": {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/A2048.public.x509",
+      "role": "Synthetic TEST A2048 X509 public key; existing platform JCA only",
+      "sha256": "2128ab72a6cbbc2de09828bf307dea9d657b55b56bfbd77f80a637b094d01ff4"
+    },
+    "xml": {
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/source.xml"
+    }
+  },
+  "sameInputsOperationsAssertionsAndConditions": true,
+  "cases": [
+    {
+      "operation": "Verify BASE_A2048 with exact Signature child2 selector, payload child0 and both real e/p namespace requirements",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "protectedPayloadExpected": true,
+      "mode": "CONTROL",
+      "xmlUtf16BeSha256": "e8183902a2306bc52d2e03b692c7bd711411652d807fea5d4f1169e03879f112",
+      "expected": "VALID",
+      "id": "DG001",
+      "expectedResultType": "XmlSignatureChecked",
+      "expectedCode": "VALID_AND_ADMITTED"
+    },
+    {
+      "operation": "Select existing payload child0 by its exact QName and real parent as the Signature; reject without fallback to Unique",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "protectedPayloadExpected": false,
+      "mode": "NON_SIGNATURE",
+      "xmlUtf16BeSha256": "e8183902a2306bc52d2e03b692c7bd711411652d807fea5d4f1169e03879f112",
+      "expected": "SIGNATURE_SELECTION",
+      "id": "DG002",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "SIGNATURE.SIGNATURE_SELECTION"
+    },
+    {
+      "operation": "Select absent child3 as Signature with otherwise valid bounded descriptor; reject without fallback",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "protectedPayloadExpected": false,
+      "mode": "MISSING_SELECTION",
+      "xmlUtf16BeSha256": "e8183902a2306bc52d2e03b692c7bd711411652d807fea5d4f1169e03879f112",
+      "expected": "SIGNATURE_SELECTION",
+      "id": "DG003",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "SIGNATURE.SIGNATURE_SELECTION"
+    },
+    {
+      "operation": "Same valid two-binding requirement as control; per-operation maxRequiredNamespaceBindings1",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "protectedPayloadExpected": false,
+      "mode": "NAMESPACE_QUOTA",
+      "xmlUtf16BeSha256": "e8183902a2306bc52d2e03b692c7bd711411652d807fea5d4f1169e03879f112",
+      "expected": "RECEIPT_EVENT_LIMIT",
+      "id": "DG004",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "RECEIPT.EVENT_LIMIT"
+    },
+    {
+      "operation": "Valid Id and secondaryId registration descriptors with construction cap128; per-operation maxRegistryEntries1",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "protectedPayloadExpected": false,
+      "mode": "ID_QUOTA",
+      "xmlUtf16BeSha256": "e8183902a2306bc52d2e03b692c7bd711411652d807fea5d4f1169e03879f112",
+      "expected": "REFERENCE_ID_LIMIT",
+      "id": "DG005",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.ID_LIMIT"
+    },
+    {
+      "operation": "Valid payload path length1 and Signature selector path length1; per-operation maxDepth1",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "protectedPayloadExpected": false,
+      "mode": "DEPTH_QUOTA",
+      "xmlUtf16BeSha256": "e8183902a2306bc52d2e03b692c7bd711411652d807fea5d4f1169e03879f112",
+      "expected": "REFERENCE_SELECTION_LIMIT",
+      "id": "DG006",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.SELECTION_LIMIT"
+    },
+    {
+      "operation": "Reject malformed percent-triplet hex character at one of the six ASCII class boundaries before cryptographic checking",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5bd860321171263f43c39f29b3dc9ddbe216ca1fb627943ac31db656d396c3a5",
+      "protectedPayloadExpected": false,
+      "mode": "URI_HEX",
+      "xmlUtf16BeSha256": "d65b9355e033d7466661a2d582955a8d9e9d926c8409ccc7cf0c7fab879e0f28",
+      "referenceUri": "#p1%/0",
+      "expected": "REFERENCE_MALFORMED",
+      "invalidHexCodePoint": 47,
+      "id": "DG007",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.MALFORMED_REFERENCE"
+    },
+    {
+      "operation": "Reject malformed percent-triplet hex character at one of the six ASCII class boundaries before cryptographic checking",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5ede2e0a4cab5e1aeebe5cdfe70d63dcde59eee8ba606d9255351593cf5d0fd3",
+      "protectedPayloadExpected": false,
+      "mode": "URI_HEX",
+      "xmlUtf16BeSha256": "e9371faab99b17cb6f99c0445a3d160a357227c41af7153827cefd10a27a1ab0",
+      "referenceUri": "#p1%:0",
+      "expected": "REFERENCE_MALFORMED",
+      "invalidHexCodePoint": 58,
+      "id": "DG008",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.MALFORMED_REFERENCE"
+    },
+    {
+      "operation": "Reject malformed percent-triplet hex character at one of the six ASCII class boundaries before cryptographic checking",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "1e04108fd7d9414c58d650754520eeb96b247b2d13baf32fff87c42d15a87c71",
+      "protectedPayloadExpected": false,
+      "mode": "URI_HEX",
+      "xmlUtf16BeSha256": "8f6d79a369ef0f133d7769392ee33e9a5bc3e34afced59270c102a2c8ce411f5",
+      "referenceUri": "#p1%@0",
+      "expected": "REFERENCE_MALFORMED",
+      "invalidHexCodePoint": 64,
+      "id": "DG009",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.MALFORMED_REFERENCE"
+    },
+    {
+      "operation": "Reject malformed percent-triplet hex character at one of the six ASCII class boundaries before cryptographic checking",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "b424d3f7f26d7bb7a1e10dc67405d6d19a9cfc6c14da4b56aeda027f483242a7",
+      "protectedPayloadExpected": false,
+      "mode": "URI_HEX",
+      "xmlUtf16BeSha256": "420892d9f089840f9e3a26a288eaf4e082ac865e3db775e8f5e44cb204117b8c",
+      "referenceUri": "#p1%G0",
+      "expected": "REFERENCE_MALFORMED",
+      "invalidHexCodePoint": 71,
+      "id": "DG010",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.MALFORMED_REFERENCE"
+    },
+    {
+      "operation": "Reject malformed percent-triplet hex character at one of the six ASCII class boundaries before cryptographic checking",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "b94473e1585186ec98a0e4a881a103442c9300ca4f375537a4e556f671c94d0a",
+      "protectedPayloadExpected": false,
+      "mode": "URI_HEX",
+      "xmlUtf16BeSha256": "f90e03a483784e6e537ced42d7c8edd529e7a23d1bfc353e193019d476337682",
+      "referenceUri": "#p1%`0",
+      "expected": "REFERENCE_MALFORMED",
+      "invalidHexCodePoint": 96,
+      "id": "DG011",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.MALFORMED_REFERENCE"
+    },
+    {
+      "operation": "Reject malformed percent-triplet hex character at one of the six ASCII class boundaries before cryptographic checking",
+      "subject": "PUBLIC_FACADE",
+      "xmlUtf8Sha256": "5b25659ca24ad5c0e4efc1b1663f2ee493270297b59e6e691d9af159e30b9ea1",
+      "protectedPayloadExpected": false,
+      "mode": "URI_HEX",
+      "xmlUtf16BeSha256": "f5e89dbb66adfe8c4d139c7d729f0fcc63c415b4cebd0e469d0650d77af6424b",
+      "referenceUri": "#p1%g0",
+      "expected": "REFERENCE_MALFORMED",
+      "invalidHexCodePoint": 103,
+      "id": "DG012",
+      "expectedResultType": "XmlSignatureRejected",
+      "expectedCode": "REFERENCE.MALFORMED_REFERENCE"
+    }
+  ],
+  "adapters": [
+    {
+      "version": "1.0.777",
+      "id": "INTELLIJ"
+    },
+    {
+      "version": "0.8.16",
+      "id": "JACOCO"
+    }
+  ],
+  "thresholds": {
+    "line": 95,
+    "branch": 90,
+    "changed": false
+  },
+  "schema": "dev9-public-gap-contracts-v1",
+  "negativeAssertions": [
+    "Exact rejected result subtype and exact public domain/reason enums",
+    "No protected payload; a rejected result has no partial snapshot or checked-state fields",
+    "No fallback from the explicit invalid Signature selection",
+    "No assertion of dynamic OS I/O or provider-call counts"
+  ]
+}

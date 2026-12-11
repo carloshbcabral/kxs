@@ -1,0 +1,91 @@
+{
+  "schema": "public-xades-collector-contract-v1",
+  "matrix": "xadesSigningCertificateReference8-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.xades.SigningCertificateReferenceProbeKt",
+  "cases": [
+    {
+      "id": "XCR001",
+      "nativeLabel": "FIRST_MATCHES"
+    },
+    {
+      "id": "XCR002",
+      "nativeLabel": "FIRST_DIFFERS"
+    },
+    {
+      "id": "XCR003",
+      "nativeLabel": "OPTIONAL_HINT"
+    },
+    {
+      "id": "XCR004",
+      "nativeLabel": "MALFORMED_HINT"
+    },
+    {
+      "id": "XCR005",
+      "nativeLabel": "NONE"
+    },
+    {
+      "id": "XCR006",
+      "nativeLabel": "DUPLICATE"
+    },
+    {
+      "id": "XCR007",
+      "nativeLabel": "EMPTY"
+    },
+    {
+      "id": "XCR008",
+      "nativeLabel": "NINE_REFERENCES"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "binding-reference-order/xml-signer.der",
+      "bytes": 784,
+      "sha256": "2bbf4d87cd0c6aa1310b4682949ed9d47ace8ecc7696c46e34b089ae0815f1dd"
+    },
+    {
+      "path": "binding-reference-order/xml-signer.spki.der",
+      "bytes": 294,
+      "sha256": "9864834e0ed09766e726916296e6e78af41efe49efe4c54dec5a0e4c8ebce2dc"
+    },
+    {
+      "path": "binding-reference-order/first_matches.xml",
+      "bytes": 3371,
+      "sha256": "1456139fb0360463bb278cdc0c5abad66bdfc38e42f3728719f159a83060380d"
+    },
+    {
+      "path": "binding-reference-order/first_differs.xml",
+      "bytes": 3371,
+      "sha256": "17e4a86b01f7e93d3d09820d010e4cf1dd8d9e26c4f6184399a9484ecd3660fc"
+    },
+    {
+      "path": "binding-reference-order/optional_hint.xml",
+      "bytes": 3251,
+      "sha256": "c6c17b3788b2292cdd146855872fb0915125930674f89d1ce9ca5ea36ed445be"
+    },
+    {
+      "path": "binding-reference-order/malformed_hint.xml",
+      "bytes": 3257,
+      "sha256": "106b897aad96e5f57d59bbcfb86795d7a14e7aae717b57cc84dcf01eda8820b3"
+    },
+    {
+      "path": "binding-reference-order/none.xml",
+      "bytes": 2894,
+      "sha256": "502aa71b8a4fdedefa67be56898bdce189f0ae2a97b1ada250f25e25880eb4bb"
+    },
+    {
+      "path": "binding-reference-order/duplicate.xml",
+      "bytes": 3428,
+      "sha256": "a0beb40442802a22b619c070885581120f0b415ab1ec540b387c367fad959fa5"
+    },
+    {
+      "path": "binding-reference-order/empty.xml",
+      "bytes": 2924,
+      "sha256": "6e8d97e3a7fa743dadf558ce49e590299449b22e7a9486797f24fe8c2c43441f"
+    },
+    {
+      "path": "binding-reference-order/nine_references.xml",
+      "bytes": 4841,
+      "sha256": "75714956b35b5fa80f9ad232e8200545ed01eb6730bc022d43c1f5ec68859398"
+    }
+  ]
+}

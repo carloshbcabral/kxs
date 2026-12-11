@@ -1,0 +1,143 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-generic-offline",
+  "caseCount": 13,
+  "cases": [
+    {
+      "id": "P001.generic-explicit-anchor",
+      "status": "NEX",
+      "expectedObservation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P001.generic-owned-evidence",
+      "status": "NEX",
+      "expectedObservation": "OWNED_EVIDENCE"
+    },
+    {
+      "id": "P001.generic-no-anchor",
+      "status": "NEX",
+      "expectedObservation": "NO_ANCHORS"
+    },
+    {
+      "id": "P001.generic-leaf-as-anchor",
+      "status": "NEX",
+      "expectedObservation": "LEAF_AS_ANCHOR"
+    },
+    {
+      "id": "P001.generic-wrong-leaf",
+      "status": "NEX",
+      "expectedObservation": "LEAF_MISMATCH"
+    },
+    {
+      "id": "P001.generic-caller-date",
+      "status": "NEX",
+      "expectedObservation": "EXPIRED_AT_CALLER_DATE"
+    },
+    {
+      "id": "P001.generic-empty-leaf",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P001.generic-oversized-leaf",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P001.generic-oversized-path",
+      "status": "NEX",
+      "expectedObservation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P001.generic-cancelled",
+      "status": "NEX",
+      "expectedObservation": "CANCELLED"
+    },
+    {
+      "id": "P001.generic-platform-date-underflow",
+      "status": "NEX",
+      "expectedObservation": "DATE_OUT_OF_RANGE"
+    },
+    {
+      "id": "P001.generic-explicit-anchor-end-entity",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P001.generic-explicit-anchor-key-cert-sign-absent",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CONSTRAINTS"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "P001.generic-explicit-anchor",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P001.generic-owned-evidence",
+      "status": "PASS",
+      "observation": "OWNED_EVIDENCE"
+    },
+    {
+      "id": "P001.generic-no-anchor",
+      "status": "PASS",
+      "observation": "NO_ANCHORS"
+    },
+    {
+      "id": "P001.generic-leaf-as-anchor",
+      "status": "PASS",
+      "observation": "LEAF_AS_ANCHOR"
+    },
+    {
+      "id": "P001.generic-wrong-leaf",
+      "status": "PASS",
+      "observation": "LEAF_MISMATCH"
+    },
+    {
+      "id": "P001.generic-caller-date",
+      "status": "PASS",
+      "observation": "EXPIRED_AT_CALLER_DATE"
+    },
+    {
+      "id": "P001.generic-empty-leaf",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P001.generic-oversized-leaf",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P001.generic-oversized-path",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P001.generic-cancelled",
+      "status": "PASS",
+      "observation": "CANCELLED"
+    },
+    {
+      "id": "P001.generic-platform-date-underflow",
+      "status": "PASS",
+      "observation": "DATE_OUT_OF_RANGE"
+    },
+    {
+      "id": "P001.generic-explicit-anchor-end-entity",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    },
+    {
+      "id": "P001.generic-explicit-anchor-key-cert-sign-absent",
+      "status": "PASS",
+      "observation": "INVALID_CONSTRAINTS"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 13,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

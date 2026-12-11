@@ -1,0 +1,36 @@
+{
+  "schema": "kxs-xmlutil-publication-contract-v1",
+  "component": {
+    "group": "io.github.carloshbcabral.kotlinxmlsigner",
+    "module": "xmlutil-core-jvm",
+    "version": "1.0.2.1-kxs.1"
+  },
+  "upstream": {
+    "group": "io.github.pdvrieze.xmlutil",
+    "version": "1.0.2.1",
+    "commit": "f03b53bf83f608cf184f82c9f1ca5d890334476f"
+  },
+  "kotlinVersion": "2.4.21",
+  "serializationVersion": "1.12.0",
+  "gradleVersion": "9.8.2",
+  "formatVersion": "1.1",
+  "jvmTarget": 8,
+  "capabilities": [
+    "io.github.carloshbcabral.kotlinxmlsigner:xmlutil-core-jvm:1.0.2.1-kxs.1",
+    "io.github.pdvrieze.xmlutil:core:1.0.2.1",
+    "io.github.pdvrieze.xmlutil:core-jvm:1.0.2.1"
+  ],
+  "pomName": "xmlutil core - KotlinXmlSigner maintained correction",
+  "pomDescription": "Unreleased, distinctly identified derivative of xmlutil core 1.0.2.1 with bounded Unicode name corrections. Not an official xmlutil release.",
+  "license": {
+    "name": "Apache License, Version 2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+    "distribution": "repo"
+  },
+  "pomMetadataWarningException": {
+    "publication": "corrected",
+    "variants": ["apiElements", "runtimeElements"],
+    "onlyReason": "Maven POM has no representation for the two upstream capabilities; the complete three-capability sets remain mandatory in Gradle module metadata.",
+    "allOtherWarningsRemainBlocking": true
+  }
+}

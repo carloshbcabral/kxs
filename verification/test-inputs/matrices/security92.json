@@ -1,0 +1,454 @@
+{
+  "schema": "signature-gap-security-matrix-v1",
+  "matrix": "xml-dsig-dev14-security-append-guards-v1",
+  "totalCases": 92,
+  "internalContractCases": 88,
+  "publicFacadeCases": 4,
+  "order": [
+    "SG001",
+    "SG002",
+    "SG003",
+    "SG004",
+    "SG005",
+    "SG006",
+    "SG007",
+    "SG008",
+    "SG009",
+    "SG010",
+    "SG011",
+    "SG012",
+    "SG013",
+    "SG014",
+    "SG015",
+    "SG016",
+    "SG017",
+    "SG018",
+    "SG019",
+    "SG020",
+    "SG021",
+    "SG022",
+    "SG023",
+    "SG024",
+    "SG025",
+    "SG026",
+    "SG027",
+    "SG028",
+    "SG029",
+    "SG030",
+    "SG031",
+    "SG032",
+    "SG033",
+    "SG034",
+    "SG035",
+    "SG036",
+    "SG037",
+    "SG038",
+    "SG039",
+    "SG040",
+    "SG041",
+    "SG042",
+    "SG043",
+    "SG044",
+    "SG045",
+    "SG046",
+    "SG047",
+    "SG048",
+    "SG053",
+    "SG054",
+    "SG055",
+    "SG056",
+    "SG057",
+    "SG058",
+    "SG059",
+    "SG060",
+    "SG061",
+    "SG062",
+    "SG063",
+    "SG064",
+    "SG065",
+    "SG066",
+    "SG067",
+    "SG068",
+    "SG069",
+    "SG070",
+    "SG071",
+    "SG072",
+    "SG073",
+    "SG074",
+    "SG075",
+    "SG076",
+    "SG077",
+    "SG078",
+    "SG079",
+    "SG080",
+    "SG081",
+    "SG082",
+    "SG083",
+    "SG084",
+    "SG085",
+    "SG086",
+    "SG087",
+    "SG088",
+    "SG089",
+    "SG090",
+    "SG091",
+    "SG092",
+    "SG049",
+    "SG050",
+    "SG051",
+    "SG052"
+  ],
+  "legacyCases": [
+    "SG001",
+    "SG002",
+    "SG003",
+    "SG004",
+    "SG005",
+    "SG006",
+    "SG007",
+    "SG008",
+    "SG009",
+    "SG010",
+    "SG011",
+    "SG012",
+    "SG013",
+    "SG014",
+    "SG015",
+    "SG016",
+    "SG017",
+    "SG018",
+    "SG019",
+    "SG020",
+    "SG021",
+    "SG022",
+    "SG023",
+    "SG024",
+    "SG025",
+    "SG026",
+    "SG027",
+    "SG028",
+    "SG029",
+    "SG030",
+    "SG031",
+    "SG032",
+    "SG033",
+    "SG034",
+    "SG035",
+    "SG036",
+    "SG037",
+    "SG038",
+    "SG039",
+    "SG040",
+    "SG041",
+    "SG042",
+    "SG043",
+    "SG044",
+    "SG045",
+    "SG046",
+    "SG047",
+    "SG048",
+    "SG049",
+    "SG050",
+    "SG051",
+    "SG052"
+  ],
+  "newCases": [
+    {
+      "id": "SG053",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Complete exact reservation transaction and byte forwarding",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG054",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Negative aggregate allowance fails closed",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG055",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Overspend cannot invoke crypto observer",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG056",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Negative new reservation",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG057",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Negative old reservation",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG058",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Reservation phase single transition",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG059",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "New reservation beyond remaining allowance",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG060",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Old reservation beyond remaining after new reservation",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG061",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "New completion phase order",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG062",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "New completion requires complete debit",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG063",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Old completion phase order",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG064",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Old completion requires complete debit",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG065",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "SignedInfo capture owned, detached and take-once",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG066",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Cancellation before and after debit/capture prevents delegate",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG067",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Typed failure mapping preserves rejection domain",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG068",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Missing typed failure rejects processing",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG069",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Invalid or unevaluated signature rejects aggregate",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG070",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "SignedInfo canonical mutation rejects preservation both ways",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG071",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "SignatureValue bit mutation rejects preservation both ways",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG072",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Invalid integrity precedes payload selection",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG073",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Positive sibling cohort and supported profile",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG074",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Extra Signature child rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG075",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Unsupported canonicalization rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG076",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Inconsistent typed descriptor URI rejected; internal-only guard",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG077",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Typed Reference rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG078",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Missing transform rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG079",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Different transform rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG080",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Unresolved bare ID rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG081",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Overlapping payload references rejected both ancestor orders",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG082",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Root payload target rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG083",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Root location round-trip",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG084",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Signature location round-trip",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG085",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Empty target list rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG086",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "New reference count limit rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG087",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "New transform quota rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG088",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Digest lexical43 rejected",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG089",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Replay reference count mismatch before canonical debit",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG090",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Nested Signature cannot be replaced",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG091",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Replacement preserves outside-root metadata, original input and SignedInfo",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    },
+    {
+      "id": "SG092",
+      "subject": "INTERNAL_CONTRACT",
+      "contract": "Digest lexical44 admitted",
+      "expectedStatus": "PASS",
+      "expectedObservation": "MATCH"
+    }
+  ],
+  "comparison": {
+    "engines": [
+      "INTELLIJ",
+      "JACOCO"
+    ],
+    "sameSources": true,
+    "sameInputs": true,
+    "sameOrder": true,
+    "sameExpectedOutcomes": true,
+    "thresholds": {
+      "linePercent": 95,
+      "branchPercent": 90
+    },
+    "performanceClaim": false
+  },
+  "scope": "Development internal contracts only. Observer crypto stubs provide no primitive or Android behavior credit.",
+  "invariantPolicy": "No reflection or mutation of private state; unreachable derived invariants remain uncovered. SG076 explicitly constructs an inconsistent typed descriptor to exercise its internal validation boundary."
+}

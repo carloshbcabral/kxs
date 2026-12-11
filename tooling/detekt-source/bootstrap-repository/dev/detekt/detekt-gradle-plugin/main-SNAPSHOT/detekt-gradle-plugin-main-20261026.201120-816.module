@@ -1,0 +1,113 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.detekt",
+    "module": "detekt-gradle-plugin",
+    "version": "main-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.8.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "files": [
+        {
+          "name": "detekt-gradle-plugin-main-SNAPSHOT.jar",
+          "url": "detekt-gradle-plugin-main-SNAPSHOT.jar",
+          "size": 286419,
+          "sha512": "3497fae6d57ea6c3fd1cc3a44850264e4018e1252216fca9dd14a3bc77c6202f639dc959d65e5dd0d7749af5220e9db3e5556a5b93832a6b840c95622e2ba1a3",
+          "sha256": "2aebac0c515ff95abd741342a45720c010ea8381cf644f2a5d4c39e14bd576e3",
+          "sha1": "83bc763f3ec35a99d3a991d497cb7e16f7d20014",
+          "md5": "4f5fb52328c38438e817dd3faae68beb"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 8,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.github.detekt.sarif4k",
+          "module": "sarif4k",
+          "version": {
+            "requires": "0.8.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "detekt-gradle-plugin-main-SNAPSHOT.jar",
+          "url": "detekt-gradle-plugin-main-SNAPSHOT.jar",
+          "size": 286419,
+          "sha512": "3497fae6d57ea6c3fd1cc3a44850264e4018e1252216fca9dd14a3bc77c6202f639dc959d65e5dd0d7749af5220e9db3e5556a5b93832a6b840c95622e2ba1a3",
+          "sha256": "2aebac0c515ff95abd741342a45720c010ea8381cf644f2a5d4c39e14bd576e3",
+          "sha1": "83bc763f3ec35a99d3a991d497cb7e16f7d20014",
+          "md5": "4f5fb52328c38438e817dd3faae68beb"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "detekt-gradle-plugin-main-SNAPSHOT-sources.jar",
+          "url": "detekt-gradle-plugin-main-SNAPSHOT-sources.jar",
+          "size": 26824,
+          "sha512": "c2fda93f8fd45265a2fcdc40a525685b54027dd512f0e5da8f55cff5d199cfd9c5db9168731b775d536bceadaaa60a85020191558f41584acbf33403259fa023",
+          "sha256": "337ba823de19693ad9b15f392eaf653a737507fdcc4bdc2ebae767b8f262f05a",
+          "sha1": "ea007817663be3dce0a4eca1cf83860379929001",
+          "md5": "94d43e78037f560f6bb51a37199c08ad"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "detekt-gradle-plugin-main-SNAPSHOT-javadoc.jar",
+          "url": "detekt-gradle-plugin-main-SNAPSHOT-javadoc.jar",
+          "size": 261,
+          "sha512": "1487e5a20c9e4d74f298e07c42e96a61be11b7a768c3fbc199ee138cd68e1fc2267d1cfe3f11f288acc05df755315344d052cc5f6f751f126ab4fe1caa5125ea",
+          "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+          "sha1": "2ad14aed781c4a73ed4dbb421966d408a0a06686",
+          "md5": "f43436d6bec321290f6af228ad602604"
+        }
+      ]
+    }
+  ]
+}

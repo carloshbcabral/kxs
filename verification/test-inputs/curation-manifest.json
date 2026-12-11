@@ -1,0 +1,3173 @@
+{
+  "schema": "curated-verification-files-v1",
+  "selfExcluded": true,
+  "files": [
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedAssertions.kt",
+      "bytes": 6218,
+      "sha256": "ad49e89d7a990424ea8adef90dd13805e79700fa905d7e750fb97d5c1285a2b3"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedBudgetSupport.kt",
+      "bytes": 3664,
+      "sha256": "4e0f5227ffa978f3d1dde28204671f9947b0f6da3bf4e113eaf6be3da1bf719a"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCancellationCases.kt",
+      "bytes": 7447,
+      "sha256": "afb6abb5c9005b6a9617afd0c87d0e36e2f739d4fd8660edb537452cd6fe54b8"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCanonicalBudgetCases.kt",
+      "bytes": 6203,
+      "sha256": "5cac527f715906799c7ec2395ed4513fb42ae791b87ea83387e1f0627b27bf95"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCases.kt",
+      "bytes": 2709,
+      "sha256": "c746e878f1f9ced1b458b7919659083d3a1fc8ccaa08f976ba0eb9e4663a400d"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedData.kt",
+      "bytes": 1559,
+      "sha256": "3bbb502d3aa0acd57c715e2b2ed06b2fc60a47f7755ffb5557a4c4536c439f61"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedFixture.kt",
+      "bytes": 5359,
+      "sha256": "2c5b342e4a554b3ef6672b5555503dcd03a60d0eee51592dfd41c9c1170a502a"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedHostProbe.kt",
+      "bytes": 5536,
+      "sha256": "c2b12e80d5a3f294e102e70c49843918e1f7bef1f8647fdfd6a1509f582a62c1"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedHostRecorder.kt",
+      "bytes": 1746,
+      "sha256": "46149400f5252b77ecf2a53199595a43eedcc0460e4a59500323105b25dd0e00"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedKeyAdapters.kt",
+      "bytes": 2590,
+      "sha256": "35d21ee10e1cc4d4de5bf8ea34ffbaff1ee8b635eb00439f7c7c9b23979177e4"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedKeyCases.kt",
+      "bytes": 2832,
+      "sha256": "4c700094df9fffea77c185fb82c32dcf174a5eee8298d68019826723e1568d5d"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedMainCases.kt",
+      "bytes": 4424,
+      "sha256": "f727bf9ed43724de44f78eadc55acca8fc76277fcf40e9b99ad33e604cba17e0"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedModels.kt",
+      "bytes": 3865,
+      "sha256": "09bbe2e7c52afd9b991f789ceaeac984b5ab42dcc1163b03f82c9b1adbe41cea"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedOwnershipCases.kt",
+      "bytes": 4885,
+      "sha256": "5b92a61a6d6199ea08a7b0be408992e587c6ec1a05c1bb3d51d31d38ad2ff6e4"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedPositiveCases.kt",
+      "bytes": 3279,
+      "sha256": "dbd0a804cb85ff3c5e2c2985e3d39dfa571728515ab4a666b27e8deb19d6fcab"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedResolver.kt",
+      "bytes": 1165,
+      "sha256": "c8f1f4d2f88c5c4a7748b2e774bf12c84671d56281b66574a289382955155c7b"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedResourceBudgetCases.kt",
+      "bytes": 6999,
+      "sha256": "aba2247db6c3302f59130a26db2038d28253f8c4b8a2ac148e48d12618c93e0d"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedReuseCases.kt",
+      "bytes": 2916,
+      "sha256": "ca25b78dfe9f6e1d37cc097049f4023edf9a4f0586cf0617e0c570deb268b06e"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedSerializationBudgetCases.kt",
+      "bytes": 7935,
+      "sha256": "40b1060f2f157df6d78eef4687b35097da2f2edae13d60d886f94aac67f38f76"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriIdentityCases.kt",
+      "bytes": 2484,
+      "sha256": "833bbd31973c0baaa4d2c263c27ce70d6e40055e1d7021099c1a711f25597d0d"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriProfileCases.kt",
+      "bytes": 14437,
+      "sha256": "f195a7daa4d606991a3d54010ca395ad5abdb53aedec4415e078bf060186cd6b"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriResourceCases.kt",
+      "bytes": 7973,
+      "sha256": "f4d8f4707379d473f4a67aca2e618e735d309410b3deb7d48fe63e302809993a"
+    },
+    {
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/UnavailableDetachedKey.kt",
+      "bytes": 657,
+      "sha256": "12ea7b966f75f0407fd518dad3f1614803a7ed7bf0c58017e6f63a5a76e8fe2c"
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingBudgetCases.kt",
+      "bytes": 2995,
+      "sha256": "2245e03ba3788b466b18f6f1a931f72d5f10aaec6b79af79b59c177d04266e96"
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingCases.kt",
+      "bytes": 734,
+      "sha256": "da1ec1d9ede6ce432173ebbb8e9f91f65e4dbe5d018fa0abc94dbdd92d480a35"
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingFixture.kt",
+      "bytes": 5620,
+      "sha256": "a7dde79db50d9fc0d1faf316cb133a4238323d755a7ff7f89409ccfb2d8642ac"
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingHostProbe.kt",
+      "bytes": 3435,
+      "sha256": "b92abb16a455d154c9507680552c55ee2e740d4d2931db1bcefbbfd23438a3c1"
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingLifecycleCases.kt",
+      "bytes": 5194,
+      "sha256": "be4ef92e147ede61e3f1620cc1ecfb0bda78680253b8658ea0a8870a8eee82aa"
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingPositiveCases.kt",
+      "bytes": 3044,
+      "sha256": "5c2331d1fa3c983d8f551dc74cd4c7b2a0446844ebc8436d04f130d64767f794"
+    },
+    {
+      "path": "verification/src/enveloping/kotlin/kotlinxmlsigner/privatefixtures/enveloping/EnvelopingRejectionCases.kt",
+      "bytes": 4154,
+      "sha256": "dd4dae4fbe20fd71c0a2608a65b48513c95ccfd5a6633a2f841b086785295ac4"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/c14n/ProjectionControls.kt",
+      "bytes": 2872,
+      "sha256": "83c042e1fcc8f19bc66d530cc2fcc5dd111d66b59a0b5bcb49e3335e6ea32cd5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/c14n/ProjectionControlSupport.kt",
+      "bytes": 4152,
+      "sha256": "e55f59beb1076886b9242f063f4b44c7029602fbf3484635e07d6c9feaabf86f"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/c14n/ProjectionFailureControls.kt",
+      "bytes": 5450,
+      "sha256": "f49040849f3be4676b7f7d08128271198583a1d160f08115b44426ce062abfa2"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/c14n/ProjectionPositiveControls.kt",
+      "bytes": 12112,
+      "sha256": "d7d3f32a8c4b7c16b47de4d4071c90b9e50cdf723a64f85cce4460f08ef6e722"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewBudgetControls.kt",
+      "bytes": 3563,
+      "sha256": "5b1e6dec7b8e5147820a01d8e8e2b331b30f4655640dad7e5c5925f88cc93975"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewCancellationControls.kt",
+      "bytes": 4352,
+      "sha256": "0bfe2d17ffe363f198c2f48b83b8d4644a818fa5cb2d5579db267f2b9dbaaea8"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewControls.kt",
+      "bytes": 4491,
+      "sha256": "15fd1254c3554ce4387700abad2a956c56c34dc30bb1ac6c551b518de9ab9d1a"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewFixtures.kt",
+      "bytes": 9376,
+      "sha256": "0545cd482e84f82198d638c61648375c723ba643865ffb4e25525d5b0ea6e006"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewLocationControls.kt",
+      "bytes": 2228,
+      "sha256": "a0ce47a22a602a02e8e94ee23463b26711a80fbb4fc49e964fb59422e1ec5f1f"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewModelControls.kt",
+      "bytes": 11194,
+      "sha256": "685e28d13bf01915a44632725fe396cb2e48ee97011641ca65c72c6a90f9943d"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewProviderControls.kt",
+      "bytes": 1830,
+      "sha256": "87472258539bfdab59c3fea4743999f7820d94273d8c35af743d45d35555b593"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewTraceControls.kt",
+      "bytes": 4401,
+      "sha256": "300a0c6c3bba2ff05312cdc848c568bc248411f29b7cec6059d3b35e8b08d4c0"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewValueControls.kt",
+      "bytes": 7198,
+      "sha256": "b9fe4e1bc2bec84a99b829e8b5fdb86cc316f8d2e549fd5bccd763421f76c160"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/payload/OutputViewWorkerControls.kt",
+      "bytes": 2802,
+      "sha256": "ccbfdab5c8d8740d7fd720ddf2860db81aa4a40f7ba68bebe96a9b09ecbf97f2"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signature/SignatureReviewControlsV4.kt",
+      "bytes": 7694,
+      "sha256": "00ad9d4bda9afcfc2f67104cf04d35ac847627182e58bda55091c260b3856927"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signature/SignatureReviewProviderCases.kt",
+      "bytes": 4480,
+      "sha256": "2beb1763826f883d1ee68d685c096250a4ba22bfbb4abc51a099747aeb85ba9d"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionContractCases.kt",
+      "bytes": 7488,
+      "sha256": "9b27502c83440e6619bbf0f663958c8399ea419121de2d6c27a9be226bbad587"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionControls.kt",
+      "bytes": 6576,
+      "sha256": "b07f33cc0e60a19d075f078e06ce3ab55d85805c34f5c6a39729287a99f62d74"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionGuardCases.kt",
+      "bytes": 6838,
+      "sha256": "9dd61e13a43d555e2f5f9185c7c49c84f0a160c9b1ca5756dd08794ea97ba7c8"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionGuardTamperCases.kt",
+      "bytes": 4930,
+      "sha256": "5ed28436a874a894046c706bbf22b2673042a2937487b3fa29649cd6ae644102"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionLimitCancellationCases.kt",
+      "bytes": 5220,
+      "sha256": "b5e9af4f9521755cc04924933c1250570d351a6345772ec3635fa9672c6c5a3f"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionNamespaceUnitCases.kt",
+      "bytes": 2607,
+      "sha256": "948f183fd34819f19c462edb38f355c0f35267e01499ed7aefdd9e4491123e68"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionRealCasesA.kt",
+      "bytes": 6503,
+      "sha256": "b7800f4da7688559dabcdcf8509c51932c9577ae2e2e130dd3449e95ab2e4d9d"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionRealCasesB.kt",
+      "bytes": 5710,
+      "sha256": "f1e4b29dd7edfa9ddbd1a5e6caa7984b074f67a3baa16ebe0374cc03702bba65"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionRealNamespaceCases.kt",
+      "bytes": 8090,
+      "sha256": "b7eead55ad063cbc5e31def155c8d77aae703b60be1b924fa37eec8c5751e5d1"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionRunnerChecks.kt",
+      "bytes": 4866,
+      "sha256": "c41c0042ad3bf524b866243fa9179cbddbff4b36ea082d4af9277108d40c8c5d"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionRunnerInputs.kt",
+      "bytes": 9350,
+      "sha256": "2d35368401829aab4ca159edde0f9091474eec5378147f3f35cb2a54fbd15d87"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionSourceUnitCases.kt",
+      "bytes": 6976,
+      "sha256": "92f1630da1a2205d97cbeaadc020081abd011d60ffcfe791b3f054e8f53fb00c"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/AdmissionUnitFixtures.kt",
+      "bytes": 6726,
+      "sha256": "c182535868cc9a4dbb2de37ca6bcd29e4f3ee546f12638dfc59d8b9e4091a305"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/OutputAdmissionDeltaControls.kt",
+      "bytes": 3202,
+      "sha256": "cb1cec18b279faeb98b875b8e2b31cfb41476c2b8853228fc3994fc0459f0f61"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/OutputAdmissionNamespaceDelta.kt",
+      "bytes": 3105,
+      "sha256": "02a71eaa6a7e48988fa8b231453dbf40dde3cce4cd8eefac66703e83c8ff5088"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/internal/signatureapi/OutputAdmissionSelectionDelta.kt",
+      "bytes": 5124,
+      "sha256": "a91ec06d5bbfde1a2217857fada6bde296b7db5ed6a86b916645e70a76146df0"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/dev9gap/Dev9GapAssertions.kt",
+      "bytes": 4863,
+      "sha256": "a98f1f922ddc7be0e2e916519a800976289c4136ff1a67ca55aa906499519238"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/dev9gap/Dev9GapCases.kt",
+      "bytes": 3518,
+      "sha256": "a12b9bbce6729b5b85c1af714325eede3847eecca748953d1c790a692c435236"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/dev9gap/Dev9GapControls.kt",
+      "bytes": 5046,
+      "sha256": "77434ff4313ae6ffd453bb10ac2515768456eacd7e2652f5b4f3232e4b39d4ce"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/dev9gap/Dev9GapVerification.kt",
+      "bytes": 5065,
+      "sha256": "5f8f3b4d14c57385301b2d4dfddb17b926475f31f7e9a55f335ddfc725c49df8"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/preflightgap/FocusedPreflightInputs.kt",
+      "bytes": 2615,
+      "sha256": "5d6fbc86119564fb0b95f07278b2939108e164e51235683878838d2fc6513e30"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/preflightgap/FocusedPreflightProbe.kt",
+      "bytes": 4191,
+      "sha256": "62e7f293e0cb8945ff7c53403139b5cd6e9882a2be7502dfb4f35bfcdc272384"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/preflightgap/FocusedPreflightReport.kt",
+      "bytes": 1194,
+      "sha256": "51fb87fdf920ccdf4ba7d2ac8ae5a49e5eb7171af3305bf060497f18c2997bc1"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/preflightgap/FocusedPreflightVectors.kt",
+      "bytes": 1287,
+      "sha256": "bc82ec58d855685298cb51ad735a4678ee5d697918047f0c2cae4acaddd7da74"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendBoundaryCases.kt",
+      "bytes": 6074,
+      "sha256": "9b8ef5ee382079c88af0708ffbe366650b17943bc679d7e601cd15c4817f9d9a"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendInputs.kt",
+      "bytes": 4412,
+      "sha256": "b423a2e0da4eb20724d22e6a72d5a97b41ff976f240717172d55bc1fb6f08425"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendIntegrityCases.kt",
+      "bytes": 9073,
+      "sha256": "2eb7bf6bc947ec88a2998da8d1f3a1893a5b0f0b408f6d929339f47a6378eab5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendLedgerCases.kt",
+      "bytes": 14048,
+      "sha256": "9a59429f5f3cc401a8c66c9babd084738c4d2eacb7649ec44c748196db5379bf"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendProfileCases.kt",
+      "bytes": 6493,
+      "sha256": "ce66eb3bc4278453233554fd213a7f89ca16ed5cdea628580f0fbed5d35878ae"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapAppendProfileInputs.kt",
+      "bytes": 5281,
+      "sha256": "de4772bdf2459c54015a17444730a4137d8ab2be9df3a8da509eca33efa04734"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapBase64Cases.kt",
+      "bytes": 1540,
+      "sha256": "7ba60d7b7995b8850dfb06ecf16827f92491003bc9b2a40b613324273cb09d05"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapCanonicalCases.kt",
+      "bytes": 8364,
+      "sha256": "268e245efa50d53fd238227623d5bf268adc68d46c33655da74f93d99f532e7b"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapDescriptorCases.kt",
+      "bytes": 6327,
+      "sha256": "639482a04afb468d0c1d5133163c4885d550f3b55eb7385040a728aab9dc4c5b"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapInputs.kt",
+      "bytes": 2092,
+      "sha256": "ed6836c87dc68f47f413f3f5c14b5ff9b30e5344819f34c24e40297f31a3c4a8"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapRsaCases.kt",
+      "bytes": 6205,
+      "sha256": "75576fbeb32b62d8923bedb19d521a6e2908ed235f7d6e2961d485c2216fb9a5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapSupport.kt",
+      "bytes": 4032,
+      "sha256": "d151b857f7f8afb5f60b29b3282f6a9fb4f0951478a3b5eb0a7a3b26edde5a33"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/GapTreeCases.kt",
+      "bytes": 3220,
+      "sha256": "264bd443b889e4198d62331c1c51192415c3485a8c5e3a4464b3d0b362313553"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatecoverage/signaturegap/SignatureGapControls.kt",
+      "bytes": 5736,
+      "sha256": "3032c898ec7b8d949a379b5bd1df01bb8559e1f881fa364ab52a70b77d6ab950"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ConstructorAssertions.kt",
+      "bytes": 3033,
+      "sha256": "d3ea56d9c1baa5c6d48febad2d552813184c0d2539888d86fbc0e0b6291ec9f4"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creation/PublicCreationOracleProbe.kt",
+      "bytes": 8721,
+      "sha256": "367778f843f2b1dce7f3a045711ece2dfacc9a5f3698eaf51a5c77ccfd21cc5e"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creationboundary/CreationBoundaryProbe.kt",
+      "bytes": 11147,
+      "sha256": "471862cc76e684c34d62425cda0954445d79dacd2f3640ed1fd89c446727fbf5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creationfixture/DeterministicRsaTestKeys.kt",
+      "bytes": 9130,
+      "sha256": "5527b8c155038ee334ec213ea4998b7ac010e69d718313d1349a7919eb6b5a0d"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creationpreflight/CountingRsaPrivateKey.kt",
+      "bytes": 1380,
+      "sha256": "f4092b5c662569ede72589e545380bf8dd7f8dd40506dc56e7ac4332f7fcbf06"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creationpreflight/CreationCanonicalInputs.kt",
+      "bytes": 2684,
+      "sha256": "3e82c299515d6d4034ee90be92eef259289806f24061a66aaa0339cf9ab17860"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creationpreflight/CreationCumulativePreflightProbe.kt",
+      "bytes": 5290,
+      "sha256": "b3701cea714795643fe62c326fb02d45a31a61d1e1247095e5ca035b5f47abc6"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creationpreflight/CreationPreflightObservation.kt",
+      "bytes": 1335,
+      "sha256": "820e22cd282cb8188f07cedc76936acc0bea5507161b5934de04530b4755de71"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/creationpreflight/CreationPreflightOutput.kt",
+      "bytes": 3200,
+      "sha256": "0d48e8b6bae7d37fd21ad7140b7a0acdc7155b748666a3e6b4f66c08800aa649"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineFixtures.kt",
+      "bytes": 3748,
+      "sha256": "edc41c595dbff65440559fa6045bdaf54fb7d85c6a9f42155ff8e5e7b011d58a"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineInteropCases.kt",
+      "bytes": 1839,
+      "sha256": "0b33ecbe4d2873b91a4c8cffa751ac1fa40ce6406183a957f59e4d58f627ca6e"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineKeyCases.kt",
+      "bytes": 4906,
+      "sha256": "f52b02c2cb491b7262eb29776a3cdea18a3e7dca500ef0e7b663cb556eae48c0"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineLifecycleCases.kt",
+      "bytes": 7510,
+      "sha256": "635ca3ab0eef3d26f2696112ff373c743d99d9efe04f5cf98917a4e18825381c"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineMain.kt",
+      "bytes": 2021,
+      "sha256": "d1839e3853d8ca7f558adac8f95f367e98e5ae22406ea707886c77e36e1e6eac"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineProbe.kt",
+      "bytes": 2411,
+      "sha256": "a973e74ee5c179056d73f64e1e290555edc08d6dde195cc3e3e3a7e67a51f489"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EnginePublicCases.kt",
+      "bytes": 3382,
+      "sha256": "be953db4221bacdf95bcfac28f1eac1f168151d68e70453e803402f0a81a9acf"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineRejectionCases.kt",
+      "bytes": 3446,
+      "sha256": "67e6fc74d16b111162bf2b1407b0c19420888d36f0b9a291dce7c6889a766b30"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/PairedFixtureGenerator.kt",
+      "bytes": 3224,
+      "sha256": "156922e59a05992033dc9af7ec73c92fe7d4822ec3caf22f787d40c92220470f"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/PairedFixtureKeys.kt",
+      "bytes": 3998,
+      "sha256": "2c62dab79924651bb81cabcd5fdb2a4fd1b8399d95ae10dc576e73a465fc1085"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcAbortCases.kt",
+      "bytes": 10163,
+      "sha256": "9b58d0fa7eb97bf3e88266fa977c8f9c9929d70a09bbd2efdc7215b7ab6a6194"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcCodecCases.kt",
+      "bytes": 6600,
+      "sha256": "5851eb04b005d5e063293dbb811347f44cfa05b9ea76da2da893e1e6223a2fb5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcCodecTools.kt",
+      "bytes": 4212,
+      "sha256": "f5d42a0566a89c8709695fdaa5cfc4d91f323ff0fead81be9ec0bbd1312abc2f"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcFormatMain.kt",
+      "bytes": 1530,
+      "sha256": "dd1e28ea738c305280fb508e3daca9d75d7dd27ebc54ef1786305e1f7c520ee5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcFormatProbe.kt",
+      "bytes": 4163,
+      "sha256": "c6c8702355bce355e39d22271b11e1293fbea82c4501da5c994e33859425ac47"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcInteropCases.kt",
+      "bytes": 2351,
+      "sha256": "6d45effb3f7b4c05c32594dceb44affbd4687c1eb03c6e1556da3035cbdb3149"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcJcaCases.kt",
+      "bytes": 3891,
+      "sha256": "b8cf48b94b9d9763429f0b96f68f8abb55aef7c17553ddf63b5f78f7fe7b2876"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcJcaVector.kt",
+      "bytes": 6131,
+      "sha256": "01d629c1d52fe0173e3fc650aa979fa8b0e8bae76513d9a77289d02ab61fc9e5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcProviderMappingCases.kt",
+      "bytes": 2112,
+      "sha256": "b6b06469a73aaf86dd48d4c9e2d5bd56cc9d0768c1b057c3636dff6fc0501bce"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcRecipe.kt",
+      "bytes": 51841,
+      "sha256": "c91bb545a0cf25e0c1b909b38ab27dd03d7593d2fd9a626abd7eae387d073036"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/InputCopyCases.kt",
+      "bytes": 3398,
+      "sha256": "95a8dcaca10a66df2739f5c219a4a7a0d75e3d67feed1a7c206bfefd1153dd14"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/InputNamePathCases.kt",
+      "bytes": 6066,
+      "sha256": "b9ffc1ea355088550e347b51622b9ab17e6198c30a156b039a9982f9dd81eed9"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/InputPolicyCases.kt",
+      "bytes": 7022,
+      "sha256": "9e441dffcaba2b560f0a9ac4c0a3a17c66eb41c7827404a2acad1c49379bf879"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/InputRegistrationPayloadCases.kt",
+      "bytes": 4980,
+      "sha256": "eae60e837a5e748ea37cdea8e6694c7f1a2cf380e10bca63a73a2d4f69f92c48"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/keypreflight/CreationKeyPreflightProbe.kt",
+      "bytes": 4521,
+      "sha256": "67cbf800f8bf09214c761cf7369315960ccfff13b7defaec6731c56a13a04f85"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/PublicFacadeSmoke.kt",
+      "bytes": 18538,
+      "sha256": "c57dad0fd48ccc4077093e3418f39512d9bbb9ce49e1e9c743520f4303837134"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/PublicMappingControls.kt",
+      "bytes": 4246,
+      "sha256": "ae3c448e2cac15cd1dfc2eabaf98e47f7500170016a07496c1a80df58dd5a78b"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/PublicMappingMetadataCases.kt",
+      "bytes": 8330,
+      "sha256": "95a44d6762b0434f0fec0056a851e46b68c42db5a44d3ef74a7e63f4d511beeb"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/PublicMappingReasonCases.kt",
+      "bytes": 12374,
+      "sha256": "0be3cd9652cf83a66f43a8036264cd042a7601c768050e5a3c65cf119687f39b"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/PublicMappingSupport.kt",
+      "bytes": 3843,
+      "sha256": "4aa5e4d0d07340ce7a4ae374d9867d44670023a3e51849988e62c2558ae0366a"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/RsaInternalSmoke.kt",
+      "bytes": 14074,
+      "sha256": "9cd2cc04bc1577973b7c0f503c68a5024d434eb5c88b1fc3bceb3c48c52f7efb"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/SignatureProjectionIntegrationControls.kt",
+      "bytes": 15236,
+      "sha256": "b80e51acd8e0c8366fbb37c5632a1f19889da41716a5f8727354c6317754e1f9"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/XmlSignatureInputConstructorProbe.kt",
+      "bytes": 3083,
+      "sha256": "85b6c614e04703c6a2bf553c3c860dda4ea8857d14a6423c9c2fc695938abe16"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/Canonical11Probe.kt",
+      "bytes": 52077,
+      "sha256": "2bfa2d4d76cbc90a9c6e37dcf2209394407f70a3bbdfb152dd637cc5ecfcff2a"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/CanonicalDocumentProbe.kt",
+      "bytes": 19404,
+      "sha256": "3ac185c5b321d34845b1f0b0ce2c8a0554b9898b14674f05503d166d514b4942"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/CanonicalReaderCoverageVectors.kt",
+      "bytes": 3216,
+      "sha256": "ce0005ca1acbdf8c6418944121db3cf5d1eaac433c6636fd9a8b6a05fdd09850"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/CanonicalReaderNamesProbe.kt",
+      "bytes": 20361,
+      "sha256": "4ff88d86b8498f96fac93cd1e90a86b3df3693b57344731dbed38cb9b7101a29"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/CanonicalReaderProbe.kt",
+      "bytes": 15383,
+      "sha256": "da9c2f6d4d32e4234fba0c0435c9bf93d7f4628ac7b84374983d00d8fa2e4dc9"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/CanonicalSubtreeProbe.kt",
+      "bytes": 26190,
+      "sha256": "582778002d8d67e888358a4994ba3519b01f53e15c3c3e4cb04454e4874a596b"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/CanonicalWriterProbe.kt",
+      "bytes": 18445,
+      "sha256": "a32c731894ea25ea3763ec0d9ae6a33b386ea5d76a2b9ca1488c6e01fb02d9f5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/CoreScalarBoundaryProbe.kt",
+      "bytes": 2586,
+      "sha256": "a2d29f4151b6ff23c4a1ed35b9cb9dd4e4b18a240f6cbc7db5abdf166a9d47fc"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/CheckedCoverageEngine.kt",
+      "bytes": 910,
+      "sha256": "f8d583b0a5e9f30c351e9a452232ded277e2fe59b618e7b262b7e099bcd6f5f6"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/CoverageIdentity.kt",
+      "bytes": 11496,
+      "sha256": "b625e47f95d77a86f7eeb3f1478382cf58640c60c5387c04e8422659dc362c4d"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/CoverageIntegrityControls.kt",
+      "bytes": 10761,
+      "sha256": "304910a8d14e7c11758cb63c342576fced7a8665c8c9b40df39e840dccaacee8"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/CoverageReportMain.kt",
+      "bytes": 4116,
+      "sha256": "44862e38fd9bad9905b18bf056db42f11e64e830829c61b69d869d4151865cfd"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/CoverageXml.kt",
+      "bytes": 4175,
+      "sha256": "ec864d636e0f82bfbceb4a77704456d4179ef9742775bfd6d0aadafd5145c908"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/raw/RawCases0.kt",
+      "bytes": 19015,
+      "sha256": "51519ff10bf20bdd7ac7039fdf11f24d4075b18d1d0a6cb79460862c782f8566"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/raw/RawCases1.kt",
+      "bytes": 17559,
+      "sha256": "00b48c17eb07731b54fdbe02a59ab749cc6cd24e20a2a151b42142f4c085f5b6"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/raw/RawCases2.kt",
+      "bytes": 256929,
+      "sha256": "6e22b1a19051c27599e64da9422371ef45024ce8092b6d8dea2b6b270e9fa246"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/raw/RawFixtureLiterals.kt",
+      "bytes": 2199,
+      "sha256": "1d597862609642c7edef5eb5655f136c89f5c8a6575ee0461f9af65cf6b5fdf7"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/coverage/raw/RawParserObservations.kt",
+      "bytes": 8757,
+      "sha256": "fe6ab4552452f10909b4e218fb626a0b67e2a183ae4b71c71d8f872233b60b05"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/ExclusiveCanonicalDocumentProbe.kt",
+      "bytes": 20985,
+      "sha256": "c5341536a8b6c38321b43e71e325f3a28ea66f817413932f2bd1b6d9c4e66287"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/Main.kt",
+      "bytes": 423,
+      "sha256": "ee605c3ae1abecc1eee6466fdea2d4359f89d5ced0196f515695ca5e32049905"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbe.kt",
+      "bytes": 8413,
+      "sha256": "a2de6e43f31bfd94c265c275fa2b582873540439566b72eebcbeb5bb5aedc33e"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeAudit.kt",
+      "bytes": 771,
+      "sha256": "4fa7bfb3f4f4a67478fb79b7636fb837537993767b9e2257654f4c01f517b124"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeCanonical.kt",
+      "bytes": 1933,
+      "sha256": "880bd36ed6eeb1572c35d2a60e9f14ae3a97462e3ae6cc7ab3be6a4425ba7384"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeChecks.kt",
+      "bytes": 8236,
+      "sha256": "96e4e4bf4d37947b61a9e8d2c3c0f2d9f1e6be6b7e17fdd9ab489eb697afcbae"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeGrammar.kt",
+      "bytes": 4375,
+      "sha256": "081ee8917b68340afec07d1cfce9b5819c7e116bf1dc94a05a3b500c3790b251"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeGrammarVectors.kt",
+      "bytes": 9405,
+      "sha256": "3cbfcb69a9eca537fb61cabaaeb823ea32015898cd993ed287fdff81521ba58e"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeIdentity.kt",
+      "bytes": 5829,
+      "sha256": "75fac7232c6341598d05dbed98fb52a4935434479586882d28445c13dbda8a9c"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeLifecycle.kt",
+      "bytes": 5278,
+      "sha256": "ebd26e6f7887167404affd22a09103695ea40645a02af6d45f7d614600d371ee"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeMembership.kt",
+      "bytes": 3175,
+      "sha256": "efb5e412e0a57e4b0be2b53aa1801acfc2d23fddde3ca20a91a7ca0e033ed95e"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeSession.kt",
+      "bytes": 3494,
+      "sha256": "ade33c1c584435fe9d5a89a4cdd2ad9a127bad4717c4f4066634e46c8d878398"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors.kt",
+      "bytes": 3251,
+      "sha256": "eb0794ea9a648c8b6f07b29cceed3a7e7204a43c43bd61cb4a15e5e905ecfffc"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors1.kt",
+      "bytes": 18583,
+      "sha256": "ee3ea6a2290ccea055bbbbaaf012d92694b2a480859ff11943f478063032d149"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors2.kt",
+      "bytes": 17663,
+      "sha256": "3fe1eb3e16ebdb38479e2cf086cfba9ab010d852dfe960ed892219408abc79f0"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors3.kt",
+      "bytes": 20377,
+      "sha256": "46c78a0f9da69a661099c1cc0989b8f18cb52b523a8a7f4d2c98a9f5e3eac276"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors4.kt",
+      "bytes": 18172,
+      "sha256": "ec99979725de771fd834b47d11b26634c6411f9edf204d65229ae5e1c16aaf17"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors5.kt",
+      "bytes": 17909,
+      "sha256": "56ff439d91d9f9875888722dc07071c58a5ccfdb167ff65b97eace237c12eafb"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors6.kt",
+      "bytes": 19555,
+      "sha256": "127ec5fe8ae768a369c7ed70f21e30a30671c405666d3c5b6d3e8c1f2c4b898b"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectors7.kt",
+      "bytes": 18928,
+      "sha256": "8b8daf792fca9a638fad2204c2847776f1bd416f270dbcd7095db5c2a2dce725"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceVectorsFixtures.kt",
+      "bytes": 526,
+      "sha256": "ed56a38b6bf4c518ec88bff0e369e1e3006112281aa123824d6d40d1d91529a2"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbe.kt",
+      "bytes": 7561,
+      "sha256": "182bd9dca60ee6542e43e0d248f0ef05abdb8254a452e08780853f98840b0cf5"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbeAtoms.kt",
+      "bytes": 5414,
+      "sha256": "252bb04671e66c06e3e17022edff6ab74b2b60848a9333823123ac0d64dd0716"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbeDocument.kt",
+      "bytes": 4709,
+      "sha256": "847bf6b99f8d7045e3564aeb55305b9d35ee673e13207b3d57946aa274889670"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbeOperations.kt",
+      "bytes": 2821,
+      "sha256": "d3bdd443c66d5435dadc4ede39379cd9f6605984d26bff1e5ae671a1f6ed5b63"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbePolicy.kt",
+      "bytes": 4603,
+      "sha256": "7d1e831dcdf8af1983fc283e6311a0925834ce7b49163ba978fcc1ac3ee2c282"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryProbeWork.kt",
+      "bytes": 3893,
+      "sha256": "fa6fc4261fd5d50ebdd4b0d0ca9ebad565fb9e99b6bc94e25166612361d8d566"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryVectors.kt",
+      "bytes": 1445,
+      "sha256": "075ef36ff8a4b4d64b48c8789e6e938779a741edb39e31eeec7b5faf6862c02d"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryVectorsPart01.kt",
+      "bytes": 13205,
+      "sha256": "d67f55778e28b7c16615b982c369dff84708c661019a358ec615ff629b98cadf"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryVectorsPart02.kt",
+      "bytes": 12618,
+      "sha256": "4636fa0325d43e21adf873353aef157e3acf94a91490cb354aae3846a2bbed00"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryVectorsPart03.kt",
+      "bytes": 12110,
+      "sha256": "cab87746d3d6270d124d963d0e215bfbc9d9ecd28baafc638f537a49039a21da"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryVectorsPart04.kt",
+      "bytes": 13022,
+      "sha256": "a84c1290f5a46f1153aba99587cbe2777c06cbbf226a4e7d8f38029402a844f1"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionBoundaryVectorsPart05.kt",
+      "bytes": 12217,
+      "sha256": "8283a3258585083c585d27cbdc38a3a19af8bfdaa7c04f0ae2b9c081f54aba64"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbe.kt",
+      "bytes": 4200,
+      "sha256": "88ffb06c6dc349e1e5237ccf39291cd7b7681d0ac8c9053f3b700df675fd4bfd"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeAtoms.kt",
+      "bytes": 3800,
+      "sha256": "f9ca562512e86773a941763a1f5185a13f231cfe0f73e85a462c8e0300dba532"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeChecks.kt",
+      "bytes": 4453,
+      "sha256": "21705360b47961dd35c55b89dd29039fb72edf0efa076cf53aa14271409f8e02"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeEvaluation.kt",
+      "bytes": 5077,
+      "sha256": "760eb113a40c1398a0b4754f5d17f270a9e2f11bc03ce4ab867631c51bd878e8"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeIdentity.kt",
+      "bytes": 4028,
+      "sha256": "f10d3e06b602a21bfb429ec7c42c7f38ac2c2f00d4c5bec9d2d82c97afb2fb79"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeLifecycle.kt",
+      "bytes": 7310,
+      "sha256": "be378de413341246b80328368219bf3382dbbdf33426c80e17b1f047beff1224"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeModel.kt",
+      "bytes": 4688,
+      "sha256": "5390eec34261008066eccc3c8b7f6db881541ff97cff5fdb4b45296704ccc450"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeMutation.kt",
+      "bytes": 2353,
+      "sha256": "276193ea42c67ffdf4ad48e284f36b5c4340075883bc112c8000cb42548ef24f"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionProbeSession.kt",
+      "bytes": 6119,
+      "sha256": "80ab138860bb555f08dde5835bd10ecb03ee3b6578b7fa1d262998af92fb3958"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart01.kt",
+      "bytes": 26066,
+      "sha256": "990634f52d332c74a0a9a653ca8396f1b6425648aac6299e9bf867ffed24994a"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart02.kt",
+      "bytes": 30443,
+      "sha256": "8c0f04d6dfcb8e3fbf0d96b6d58cd9ee449b4a25ac43d78b8d534334ebe60de0"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart03.kt",
+      "bytes": 27131,
+      "sha256": "f8a374bebb9fb4aedfd958f72cd29c61540ef134483b1cb09a1a453f3fb282c4"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart04.kt",
+      "bytes": 24071,
+      "sha256": "523bb58a160a2bdd7888c350b5a4a996355655dfd51d9ee424dce3dde90dad8f"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart05.kt",
+      "bytes": 25050,
+      "sha256": "acbb758f45d0daacfecb1223ba7f5fd2936ebcd63e05b719c7b9e871d9891453"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart06.kt",
+      "bytes": 25454,
+      "sha256": "0f92c0866b146d09a39aa6d1393ec247ac2cd08b220e337b2c94904ce548a7d1"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart07.kt",
+      "bytes": 24965,
+      "sha256": "eff521bcca22289301a08c43f5fdd22e5495773e5a501d367afe50e2ac68bab3"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlSelectionVectorsPart08.kt",
+      "bytes": 9408,
+      "sha256": "ffa6687300ab639dfbfc8c62a51eb2dfc8b6d571af42afcb01e5c75c4b511f47"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiAdmissionCases.kt",
+      "bytes": 4025,
+      "sha256": "5bfc65a2d369ccd9ef0618a2d7d1bd627a6b79a646850877e4c26d03766cf32d"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiAssertions.kt",
+      "bytes": 5207,
+      "sha256": "3b84c58c89c1c45add3f137be36794d4a2bead55403aa77ed406d8f4784baf3e"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCancellationCases.kt",
+      "bytes": 4933,
+      "sha256": "7e192b9f73110f92c9c5a9167e69343ea9aef252ff8047cdb20b26c4e3ec969a"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCancellationSupport.kt",
+      "bytes": 736,
+      "sha256": "f14c9d5e15600a00e980a10c68edfe55fc6e54ac734ddb506f8564f4c62feab1"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCapturePlan.kt",
+      "bytes": 1141,
+      "sha256": "07f36b895431aa6f70aaa2fe5598ed2c978666e5c1a303b48dba8b5a22b71f07"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCases.kt",
+      "bytes": 4596,
+      "sha256": "058ace0710c6b9399f0dc10cea1998da332764265189cce812d70d99c557a901"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiConstants.kt",
+      "bytes": 1794,
+      "sha256": "5441e2c78a567c688555bfd75f24d932219a3adb1ef59825f380df6d00963160"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiConstructorCases.kt",
+      "bytes": 942,
+      "sha256": "90f15b4eb7daced207eead1a9dd82a6a7caec874f8fd99f85ff1ce0f2d595930"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiCreationBudgetCases.kt",
+      "bytes": 3746,
+      "sha256": "604093a45b310d2f97db71dc442c12ff620cc5138f5606ce68095f15ff20e37b"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiExactBudgetCases.kt",
+      "bytes": 4327,
+      "sha256": "189baf33319089dc248bbee64cecefdbba894af30b4e67edcbb2a5e40066f2ff"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiFixture.kt",
+      "bytes": 4815,
+      "sha256": "5ae709f698ce68b5aa2efc85e0290540082543a2ac700acdd97f86b88c90c260"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiGoldens.kt",
+      "bytes": 619,
+      "sha256": "55a4e13891c08b44376dbc9f66b10dff202562fcf203943c114ace79ff77c3f0"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiGuardRunner.kt",
+      "bytes": 2276,
+      "sha256": "6e3899cec5640249a45b2aac5bf41e94ef430ef3980f49f10b7de0c136cd0503"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostCapture.kt",
+      "bytes": 2650,
+      "sha256": "88d4aea051b5b27903bd604620a1b35c8216a9dbe4b17a361d74aeb5ce9c4003"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostDeclaration.kt",
+      "bytes": 3089,
+      "sha256": "15e075ed8470eb1c16faacd9ba6d6f97ccdf28146eb48bd46b31255c09f1d219"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostProbe.kt",
+      "bytes": 5104,
+      "sha256": "c304e452f879f26ace9143fa2bfa0e752af93a2a27ab5b44199600913f8a45ce"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiHostRecorder.kt",
+      "bytes": 1915,
+      "sha256": "5dd51f18e7a575c13d7dc88878913be82d489bca5149272d4fb52e27c1819f84"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiIdentityGuardCases.kt",
+      "bytes": 3179,
+      "sha256": "3a52b31b55a828aa67253cd954c7e944951628d0d16061e2667391432f5acde4"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiIntegrityCases.kt",
+      "bytes": 3583,
+      "sha256": "2acb7cb8e61ddde76c21c9253728817faaffe2aaa6a44e0fae7275998a9a291c"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiKeyLifecycleCases.kt",
+      "bytes": 2928,
+      "sha256": "a30b4b660309d4e724a164dc482cbd5dfa47820113da817049c9eeb924042618"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiKeyObservers.kt",
+      "bytes": 1265,
+      "sha256": "a5a11b2cd972216888eac1573d12c3badec78a6ce902b3e851e27295fce972c3"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiMainCases.kt",
+      "bytes": 2363,
+      "sha256": "c0f7a2f0b5999525fb570f56480dad9b546cdcb4658c49a367e3837f5386d5a0"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiModels.kt",
+      "bytes": 2094,
+      "sha256": "bb323757f6da4f814f299122d68629ccc4fda7530c34ba567db14486b50890e0"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiMutations.kt",
+      "bytes": 943,
+      "sha256": "0464db6ca749ad006ded68d0817b696ad8b06572cd7862098d7ff514cfb77cca"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiOwnershipCases.kt",
+      "bytes": 3687,
+      "sha256": "8a37c8ad5bd9b6716d3009f3313beab37019dac20c10772e537d09c762655c42"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiPlan.kt",
+      "bytes": 8668,
+      "sha256": "e72531377619cb7704a7109b31128b9f5c42f25fd86ee95ccbceaf0ff12a41f4"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiPositiveCases.kt",
+      "bytes": 4348,
+      "sha256": "86f2e8681a477bc1d311d47f9bbd1f70b1d82c1b2781e98ebf8195e985dec695"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiReuseCases.kt",
+      "bytes": 3615,
+      "sha256": "0da9ee1ae3d57d6a2ef8c0548f048ac036c4329ad01a22efa4120154493d0064"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiTargets.kt",
+      "bytes": 4452,
+      "sha256": "f1a9a1f520b3e2667c6f5f4120bc684def20b13809acd56a3f81ca9df6757a96"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiTopologyGuardCases.kt",
+      "bytes": 2336,
+      "sha256": "25c37b9be9300f87e583cc47e604cb0b3c75ea9ba5509c17d3dd48da03cba8cf"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiUriGuardCases.kt",
+      "bytes": 1358,
+      "sha256": "0114a421c9fd263bae66e0040856ad6bb6c8cc07ed9b5f7eea6e44c80d3a8501"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiVerificationBudgetCases.kt",
+      "bytes": 4100,
+      "sha256": "1bdc3835d9c651f9048e3baf98d965d07b9145e75f6d1a787ab23dbc60bf63ca"
+    },
+    {
+      "path": "verification/src/multireference/kotlin/kotlinxmlsigner/privatefixtures/multireference/MultiWorkerDispatcher.kt",
+      "bytes": 924,
+      "sha256": "2c358a865bbd277f059bbbd83b926feb9ce4f940e4d9a46d16eaa9b8a03a025e"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendAssertions.kt",
+      "bytes": 6356,
+      "sha256": "0f9ddfe387b050d790f066c7dfe346b0adc46aa89f10e42f970799ce89391f44"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCancellationCases.kt",
+      "bytes": 2503,
+      "sha256": "34ae818c3ef63049b79bd88e79d2245031efde5cc80fb4afaf191c5b6be49bf4"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCancellationSupport.kt",
+      "bytes": 743,
+      "sha256": "62495c17e4db096c2c7c54071ed947cd75f3eeae278cb125e05bb0ab550d116f"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCaptureDeclaration.kt",
+      "bytes": 2218,
+      "sha256": "cac82a304a424f6ba5ed4898ad856a21bddd0787dea9b26fa2d0c503f6cd4cd7"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCases.kt",
+      "bytes": 2754,
+      "sha256": "f328feb46d526f6e5bc9b585df4a7cd7ea6d26209800e595594f6fd34e4a3c7b"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendConstants.kt",
+      "bytes": 2553,
+      "sha256": "42bad0f18ec4c8d00182a793eca60929f79b7723c14ac1a5e948ac1baa1c0a98"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendFixture.kt",
+      "bytes": 5700,
+      "sha256": "ff8f803d8e81ad23834b6f8f6a7bb42fee4b16753ce7df79ce967cb1e13790dd"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendGuardCases.kt",
+      "bytes": 4557,
+      "sha256": "bdf6ab22579e11d66d0d0d91ac40145790ef84f58ae797be3abcebeaa3e92f2c"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendHostCapture.kt",
+      "bytes": 1727,
+      "sha256": "92fa9764c431cfb374603e5a426ade06aea9ef19779db7bd8ac835e3b84d4f0c"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendHostDeclaration.kt",
+      "bytes": 2470,
+      "sha256": "4f3907ae5339de32d1d0ce05295c995defc04421e2d1a9634bff0b197723070c"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendHostProbe.kt",
+      "bytes": 6182,
+      "sha256": "2e097c41c305194cdff39c515399622054fd518c86bdb96bb17eca61015eb6a9"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendHostRecorder.kt",
+      "bytes": 1743,
+      "sha256": "1c12db07b893b2b38fff34472f4a5ef463429e39704af83af61920506418792b"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendKeyObservers.kt",
+      "bytes": 1279,
+      "sha256": "4cf88116adca7a5e87b23afec0fdf5326eecdfb1267a6e1e9c3bd0c551806429"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendLifecycleCases.kt",
+      "bytes": 4452,
+      "sha256": "81d6f6cf93a16923001ac9ba48294eadef8fcbc92f3e690d47c9d10d7eec088a"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendModels.kt",
+      "bytes": 2376,
+      "sha256": "c5f99e12c063b5bc30f6d731ae31904af03f5294341142c75ff270c3a6959ddb"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendPlan.kt",
+      "bytes": 2343,
+      "sha256": "f9854580c8dac1b93c7375448f748c1c77f0c8205884824a60eab1325c2c553d"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendPositiveCases.kt",
+      "bytes": 2458,
+      "sha256": "856afce5fc2b0838e981e7b28c4b9a4bb9d518c8c3f9e46f96232469bacd1769"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendQuotaCases.kt",
+      "bytes": 5051,
+      "sha256": "844dcc1b52594a25d4f0d0aeaa0724d70f26f244135cea788042ce1311fd212d"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendSelectionCases.kt",
+      "bytes": 4193,
+      "sha256": "0ea8e1b0a92b9972b9cdc3815ebf4a200d4f2dd0b01720d930c382c9a2018359"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendTamperCases.kt",
+      "bytes": 2540,
+      "sha256": "09cbb5568d6049681e9d90b130db773e387deed648ad86c920fd0163c04d37ad"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendTargets.kt",
+      "bytes": 4753,
+      "sha256": "297a9ab7da1bcce89b3d2444cb910919c37ad4f531f41bb092586909ae9d8a83"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendTopologyCases.kt",
+      "bytes": 3883,
+      "sha256": "7aa384fba8d78e8c24322d1bdfa7ae373c23f6a4175b89f853b444c64937b740"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendWorkerDispatcher.kt",
+      "bytes": 926,
+      "sha256": "519c954cb0bfa7d9ed5380a4216b25a0ec47d1c499fae91c6c862e12e26ea667"
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendXml.kt",
+      "bytes": 3568,
+      "sha256": "d0d89faad7e16187336740b08768891d0fa38c5deb3b04d1d2418551d5524613"
+    },
+    {
+      "path": "verification/test-inputs/CONTRACT.md",
+      "bytes": 14902,
+      "sha256": "1d94ca682176de658e6aabf45b0174807ada202243cbdfa3370a5a2f4c6cbf1d"
+    },
+    {
+      "path": "verification/test-inputs/creation/BASE.xml",
+      "bytes": 230,
+      "sha256": "5849574d2a6823c555052123b74a1ec9e0714163c50867f824b074cf0c3605de"
+    },
+    {
+      "path": "verification/test-inputs/creation/PREFIX_SHADOW.xml",
+      "bytes": 264,
+      "sha256": "e1c44b7cc8ba7513c60596177136fc58fdf624431e5ce11af4aac20957472421"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/all256.bin",
+      "bytes": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/bom-crlf.bin",
+      "bytes": 28,
+      "sha256": "08b9aca6f6f46239a564847730c66e28cbda8568250ec0a7892b0fa863ea9f37"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/empty.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/opaque-xml.bin",
+      "bytes": 209,
+      "sha256": "67688d8ac82a32a7010e55148e411cc6ba459d447c5b11651106b1b3c70b0d67"
+    },
+    {
+      "path": "verification/test-inputs/detached/fixtures/canonical-signed-info.xml",
+      "bytes": 550,
+      "sha256": "cab48f9f650d3996e63e1582df2832b4a0ac9727da6f4b65032f4d7a4ba8a32b"
+    },
+    {
+      "path": "verification/test-inputs/detached/fixtures/placeholder-document.xml",
+      "bytes": 974,
+      "sha256": "e5df93f2218972bfce6fa8da85fad5af09605cea8ae9cccf36561327ed9eb434"
+    },
+    {
+      "path": "verification/test-inputs/detached/matrix.json",
+      "bytes": 79523,
+      "sha256": "30e9e61a631b1afa5badbcddc381ce4411f6e4e14da98c5842ee036efba67c4b"
+    },
+    {
+      "path": "verification/test-inputs/detached/source-manifest.json",
+      "bytes": 6056,
+      "sha256": "d13d5420a59fb1b93664eb28063e03bff7b568b43894de8d2c68553c08630047"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/public-key.x509",
+      "bytes": 91,
+      "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/signature.der",
+      "bytes": 72,
+      "sha256": "d319503d78ce36dcefdb94c0d38bfde0058d7b869df9c3dd16a344b9f2c5e028"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/signature.xml-raw",
+      "bytes": 64,
+      "sha256": "3f0bc324660b4818f62a5849a196180a85a8fc15c863ea921fb4efe412934a0f"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/signedinfo.c14n",
+      "bytes": 572,
+      "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/public-key.x509",
+      "bytes": 91,
+      "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/signature.der",
+      "bytes": 72,
+      "sha256": "8848833a38d8d553fc5c9125bc40e83bfe8d1f3838b096e336c29947f214c020"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/signature.xml-raw",
+      "bytes": 64,
+      "sha256": "adc144b6266fe1a480fed8ae3fe4582f7dac4fc157f3719cd79dd8ee82cdbae4"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/signedinfo.c14n",
+      "bytes": 598,
+      "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/public-key.x509",
+      "bytes": 91,
+      "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/signature.der",
+      "bytes": 71,
+      "sha256": "05ebf87315011b518d5254123e0e51327de62b9a45175601eed494d49b34e76c"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/signature.xml-raw",
+      "bytes": 64,
+      "sha256": "6efa3fc4ad5d2a6ecc28218915377d036d66019e608c275a82c2f9a677099240"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/signedinfo.c14n",
+      "bytes": 616,
+      "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/public-key.x509",
+      "bytes": 120,
+      "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/signature.der",
+      "bytes": 102,
+      "sha256": "6c5e9ab6696cffd781596a3e9798fa10cea0dcf38a0bc28f43106b8f0591607a"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/signature.xml-raw",
+      "bytes": 96,
+      "sha256": "a627320c347aa373ba9a54f699f518ceb45e1820505a4be709d091a4996e7453"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/signedinfo.c14n",
+      "bytes": 572,
+      "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/public-key.x509",
+      "bytes": 120,
+      "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/signature.der",
+      "bytes": 102,
+      "sha256": "7de7828f55b57b8e4639716dc5d1a87d4d4819cd1aa8a6e4f8745ebfcb732ddd"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/signature.xml-raw",
+      "bytes": 96,
+      "sha256": "1f2d76a8fd08ba79a64cecc5064eca8baea351a33bac2512c8fa2e3aee8ca55f"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/signedinfo.c14n",
+      "bytes": 598,
+      "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/public-key.x509",
+      "bytes": 120,
+      "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/signature.der",
+      "bytes": 104,
+      "sha256": "5100370bd5f866b27c36bc5774016dc25ad31e686c020d58a8cf3a09e2ff1592"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/signature.xml-raw",
+      "bytes": 96,
+      "sha256": "e2f44f7c297f5fda52aa659e360095fb907532799ca5799c6be0bc314ce8b789"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/signedinfo.c14n",
+      "bytes": 616,
+      "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/public-key.x509",
+      "bytes": 158,
+      "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/signature.der",
+      "bytes": 139,
+      "sha256": "eca04cd3f5ac4eb44ef5dfe0c22872f059b80d8edcded7cc18622c76816657df"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/signature.xml-raw",
+      "bytes": 132,
+      "sha256": "3404f5498912ca0938f5d6fbf53c6757a2dd7e78eb284e34b67c10c9ef87a3e5"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/signedinfo.c14n",
+      "bytes": 572,
+      "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/public-key.x509",
+      "bytes": 158,
+      "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/signature.der",
+      "bytes": 139,
+      "sha256": "3fc7adeaea95a7482c4896460f16c94b5931852564a4d1ac23939e38af0289dd"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/signature.xml-raw",
+      "bytes": 132,
+      "sha256": "c30b894a10e554b07fe5022dec2bf484105042fcf2c9925b1dbb5a0429fabb4d"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/signedinfo.c14n",
+      "bytes": 598,
+      "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/public-key.x509",
+      "bytes": 158,
+      "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/signature.der",
+      "bytes": 137,
+      "sha256": "2627b8bbf627e7138036559e403df04377c20992edac6e95aaa57fd2c20629e7"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/signature.xml-raw",
+      "bytes": 132,
+      "sha256": "b10ddc07c43767728ab283adebc1e8d90b6fba61c990d6d846f3128c5a68ee9b"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/signedinfo.c14n",
+      "bytes": 616,
+      "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/public-key.x509",
+      "bytes": 91,
+      "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/signature.der",
+      "bytes": 71,
+      "sha256": "3ca62a6504d442a2aa142cd192aa279599d9a312ca4fd00e53a2c2eeab6eef84"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/signature.xml-raw",
+      "bytes": 64,
+      "sha256": "44a3d24433cd9980524f63c01355cd5451a505900e540b04bd02857767c22bcb"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/signedinfo.c14n",
+      "bytes": 585,
+      "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/public-key.x509",
+      "bytes": 91,
+      "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/signature.der",
+      "bytes": 70,
+      "sha256": "072e8c5e0fde9d8f9d602e1e8346de9cdf22c4ee9149343b1537e9f22df71d58"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/signature.xml-raw",
+      "bytes": 64,
+      "sha256": "7ba419cecf78504ed6f955d7a1b35e563b0083338de8f6f70effd942cb408b14"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/signedinfo.c14n",
+      "bytes": 611,
+      "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/public-key.x509",
+      "bytes": 91,
+      "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/signature.der",
+      "bytes": 71,
+      "sha256": "0552131ad20472ec6c3f1d3ec646af3aabaf53db8831922f8e4963db404561da"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/signature.xml-raw",
+      "bytes": 64,
+      "sha256": "293ea570c8b726f17014256568d475a96c4d67fa484b53e26ea1e67f4123f977"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/signedinfo.c14n",
+      "bytes": 629,
+      "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/public-key.x509",
+      "bytes": 120,
+      "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/signature.der",
+      "bytes": 103,
+      "sha256": "92ebb850c85b405c29f4a8ca69d06e89b8db674accc3c71fab097e8dd837a677"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/signature.xml-raw",
+      "bytes": 96,
+      "sha256": "4cd9e71ebd60478062ed5e18bf8069ebabedc4ccca334dc713e937e545682423"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/signedinfo.c14n",
+      "bytes": 585,
+      "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/public-key.x509",
+      "bytes": 120,
+      "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/signature.der",
+      "bytes": 103,
+      "sha256": "0ce5432e66951e14096976f043dc9a613b2689b737a2adab0a32de3d935f375d"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/signature.xml-raw",
+      "bytes": 96,
+      "sha256": "627278b833a1227411591891fb524281554b41345b6f87e7b31a5e3df450b0ca"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/signedinfo.c14n",
+      "bytes": 611,
+      "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/public-key.x509",
+      "bytes": 120,
+      "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/signature.der",
+      "bytes": 102,
+      "sha256": "60679afd0a65b09602b92b39d85fe973be13aeb7173f5b759b5e43d09a5f71c9"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/signature.xml-raw",
+      "bytes": 96,
+      "sha256": "996cc05dad4af00a04dd8d7f249172d12fc9dc69061611ef5295ca3363c4fffc"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/signedinfo.c14n",
+      "bytes": 629,
+      "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/public-key.x509",
+      "bytes": 158,
+      "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/signature.der",
+      "bytes": 139,
+      "sha256": "157c81e3d930911576a919585c4d5b4c1b507da82d44f5ab40d9317109c45465"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/signature.xml-raw",
+      "bytes": 132,
+      "sha256": "1ce67debbe75fed813e8a3192a616eb1bfb956d71dfa3c305c3f83730437f144"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/signedinfo.c14n",
+      "bytes": 585,
+      "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/public-key.x509",
+      "bytes": 158,
+      "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/signature.der",
+      "bytes": 138,
+      "sha256": "3efa62a6809900913bbee83023235a5d60bcbecbf97910801f6650a5f23ee1dd"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/signature.xml-raw",
+      "bytes": 132,
+      "sha256": "d2965da4274c3885e17cd645e3cdf4337dcd23d7c79cc782ae8ef04cd465626b"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/signedinfo.c14n",
+      "bytes": 611,
+      "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/public-key.x509",
+      "bytes": 158,
+      "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/signature.der",
+      "bytes": 139,
+      "sha256": "8fb32fe3047137f29c6177a79e93f7ddd60447bf4ba184ab68f456f0360be2fe"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/signature.xml-raw",
+      "bytes": 132,
+      "sha256": "74108021c3831bfaab2f5667bc851bb79333c7dfc8b40c79b7c34ee090f6e019"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/signedinfo.c14n",
+      "bytes": 629,
+      "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/NOTICE.txt",
+      "bytes": 558,
+      "sha256": "dcaf1463fb859335d772376e4da0a0a21ff151fcc0e8b6f657327a724eece44d"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha256_c14n.xml",
+      "bytes": 1097,
+      "sha256": "7be4b3986a66cfe9bd15a1e3347ce654e7f6681206cbeee2f12f0635c82b91f0"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha384_c14n.xml",
+      "bytes": 1123,
+      "sha256": "887eea4dfe4b0bc5e1b9d1c16dd2151ad6b3e5ade76547f36afc90cfb6a2d52e"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha512_c14n.xml",
+      "bytes": 1141,
+      "sha256": "cb42f7d06d5baee401887099893bca6d91ecfc3366eeb6d01b3e8f98c876e496"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha256_c14n.xml",
+      "bytes": 1207,
+      "sha256": "973a6110825134a26f474b952463a42151ee96f0a0dc8ce8bd573243a9fdd016"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha384_c14n.xml",
+      "bytes": 1233,
+      "sha256": "46b170646b984f29ff3dee95b88b0b41dbc919c0f9234d69bf56659726496435"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha512_c14n.xml",
+      "bytes": 1251,
+      "sha256": "71f97b008f021b504b663033698d06f4d4d3c6225b6811d0bccb4d27732298cf"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha256_c14n.xml",
+      "bytes": 1338,
+      "sha256": "3d34dce16934f983f8a6043c1ea61bc6d004286318a2e7cb0416b64428e91639"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha384_c14n.xml",
+      "bytes": 1364,
+      "sha256": "535b0a916e10de3ee3d9271407583e12bc64b83967ecf53906d345c806c47cde"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha512_c14n.xml",
+      "bytes": 1382,
+      "sha256": "e6bd195b642fab069da3090814be446189de54c288ee159e1f44d43a61e2b591"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha256.xml",
+      "bytes": 1055,
+      "sha256": "9f6622702dffc1532cc8aa94f5fb6c65ec272f1a39cd3076db68271ca3d7e0b5"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha384.xml",
+      "bytes": 1081,
+      "sha256": "cb13a35b1a2d97d25c8b3b35d2ddcf643cc5e5f9fd20d6e9f1e77c69e44315cf"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha512.xml",
+      "bytes": 1099,
+      "sha256": "267776d7718306d66278426208088aaf96bace5a2592ca8b43c47b4eb7cb4016"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha256.xml",
+      "bytes": 1132,
+      "sha256": "9c44aa380a9c257718842fbe403d881cf726039a665811a60aeecd1a6822b1cf"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha384.xml",
+      "bytes": 1158,
+      "sha256": "a8ce19a25f5b31f8376c69e3c7ebe0ae71656610c3c6eabb9965855bcea75281"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha512.xml",
+      "bytes": 1176,
+      "sha256": "39f01a3a824b9fd2b57177fef1f8de1e6374cc9828b6e94b60816d971dfe55f1"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha256.xml",
+      "bytes": 1228,
+      "sha256": "d6f2609bc53675b335b2334643aa1075829de9a093ad9ca653964bc76021ac33"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha384.xml",
+      "bytes": 1254,
+      "sha256": "ddc2672ff0b8560a83d14938e9c7d456c193ded4ed417878d75685472fa43aaf"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha512.xml",
+      "bytes": 1272,
+      "sha256": "0310b0d202cfdd5e56d683e2760ea27c3a65315e33b2951c83284ef17ce88c9d"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/provenance.json",
+      "bytes": 33807,
+      "sha256": "c60b47c1a727d67347f1377a2123939ff96fecd22bd49b99ca46f381e86e712e"
+    },
+    {
+      "path": "verification/test-inputs/enveloping/a.xml",
+      "bytes": 181,
+      "sha256": "1633fccd7d22ac2aae96c724e01954dda46098562ac288e24ca3d1bcfb749cba"
+    },
+    {
+      "path": "verification/test-inputs/enveloping/b.xml",
+      "bytes": 166,
+      "sha256": "af9aea5342be6b43937cc086083f8038668ccf976ef285cf694443e2ffcce2bd"
+    },
+    {
+      "path": "verification/test-inputs/enveloping/source-manifest.json",
+      "bytes": 2263,
+      "sha256": "bdc795e30c90cf95cb647f69cb100000f510a93c4b4304cee0c1f9b8992a3a48"
+    },
+    {
+      "path": "verification/test-inputs/input-manifest.json",
+      "bytes": 95297,
+      "sha256": "5c617315350deeac53ca55b3dd0beb3b9017bd5966afa3a0739a6ccc0870601a"
+    },
+    {
+      "path": "verification/test-inputs/matrices/ecdsa-codec165.json",
+      "bytes": 83613,
+      "sha256": "70cf954952d4d1058c54e3bd1d7637427a29e375561e0731f161b8851e99a7a5"
+    },
+    {
+      "path": "verification/test-inputs/matrices/ecdsa-engine167-expected.json",
+      "bytes": 21742,
+      "sha256": "8e2f8faa25c733114ea1aebb9af9e38808033b56be66a29fbd9b14f88db73e2f"
+    },
+    {
+      "path": "verification/test-inputs/matrices/ecdsa-engine167.json",
+      "bytes": 65447,
+      "sha256": "26ae7cffa031fe944362055bc877d28853686c7303c3539fe3943ec781339d90"
+    },
+    {
+      "path": "verification/test-inputs/matrices/ecdsa-protocol-matrix-v1.json",
+      "bytes": 2689,
+      "sha256": "29b4f21ce77403b2f4592490669785b11763ef6c5226dbd498fb90867baf76a2"
+    },
+    {
+      "path": "verification/test-inputs/matrices/public-gap12.json",
+      "bytes": 9836,
+      "sha256": "1d5f841c1f1e8fce516c6b3f3e3b5529d56b19e099ae76c2962ff9a60750f945"
+    },
+    {
+      "path": "verification/test-inputs/matrices/raw150-expected.json",
+      "bytes": 99177,
+      "sha256": "343f9a19243e3313a76f0645126b8a642bbeb73850bf237210b6968059364d33"
+    },
+    {
+      "path": "verification/test-inputs/matrices/raw150-protocol-matrix-v3.json",
+      "bytes": 1947,
+      "sha256": "d06917c84ae3e34a563853e7179ddc7fe4feb9bf5aa5f7f5345ed90d79a3603f"
+    },
+    {
+      "path": "verification/test-inputs/matrices/reference-engine70.json",
+      "bytes": 47458,
+      "sha256": "bcd222f0e383132106730a91cb0966b0454cacf72ec6cae5eaf2b3edd1c34d15"
+    },
+    {
+      "path": "verification/test-inputs/matrices/reporter-protocol-matrix-v1.json",
+      "bytes": 4135,
+      "sha256": "a13b13dea53052e8cb1a85e44fc702823f40758152eb8b957e50e060bc19de42"
+    },
+    {
+      "path": "verification/test-inputs/matrices/security92.json",
+      "bytes": 11305,
+      "sha256": "a7d7d589b1c52c3f5044c80269ed679eff2a87ce06122592aa2f7dafb752255b"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/concurrent-first.xml",
+      "bytes": 267,
+      "sha256": "3fbe69cef14d9b1abd80f0fc38507347c6ff8ec643c09c3a1744667859be62f2"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/concurrent-second.xml",
+      "bytes": 268,
+      "sha256": "241a10f4a7379b7a692068a3f738babc5a6f3461cc291a586c7dbcabdb49f4d8"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/default.xml",
+      "bytes": 267,
+      "sha256": "11658954ff60d77dac2a48b61402e324f3c31ed7c7e1ccfaf8d7713f97617184"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/duplicate-id.xml",
+      "bytes": 267,
+      "sha256": "d4b6f9f0e503a351353f71933d42f5dd8ccda91afd423be9e7fbfbfc443bf3bc"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/existing-signature.xml",
+      "bytes": 339,
+      "sha256": "653054d9c12788da1f30c47783a628f5de44fd9b627a0d57fb35a8a3c7b9115f"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/flat16.xml",
+      "bytes": 766,
+      "sha256": "ef836114606c4832f0b6a5a928d2044d381435e0a7fb7d8fafef1dd74621ff5e"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/flat17.xml",
+      "bytes": 808,
+      "sha256": "666207fb678917408b3e6be95330a340a6bcb1b68be1aaa6c8428a56f08a5143"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/foreign-prefix.xml",
+      "bytes": 328,
+      "sha256": "f0b55b059692370ad96da72a94f36c04763b02caf05edc08eec013cb14550044"
+    },
+    {
+      "path": "verification/test-inputs/multireference/assets/manifest.xml",
+      "bytes": 310,
+      "sha256": "16b070183257f08417db38d9f4b43134202a1538f07398e326bf42cd60719963"
+    },
+    {
+      "path": "verification/test-inputs/multireference/goldens/manifest.json",
+      "bytes": 1984,
+      "sha256": "2b3cd678a2737e34247a657dd3b0e91dd15cd30253873ee7e49e05971bee6973"
+    },
+    {
+      "path": "verification/test-inputs/multireference/goldens/output-placeholder.xml",
+      "bytes": 1687,
+      "sha256": "7c3e4880b71650ca1ac12902c25962e023d6fbdd95f646ccbd4f0edfafb9bb49"
+    },
+    {
+      "path": "verification/test-inputs/multireference/goldens/reference-A.xml",
+      "bytes": 71,
+      "sha256": "84a2a66a4be8de35d024978b4520e77f33898c6db39af41ee5225b0e6a19b2f3"
+    },
+    {
+      "path": "verification/test-inputs/multireference/goldens/reference-B.xml",
+      "bytes": 63,
+      "sha256": "92ca0a540318cbcf172431944a75fa4235c17c087f9d884dabbdc346124b0755"
+    },
+    {
+      "path": "verification/test-inputs/multireference/goldens/signed-info.xml",
+      "bytes": 996,
+      "sha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623"
+    },
+    {
+      "path": "verification/test-inputs/multireference/matrix.json",
+      "bytes": 54348,
+      "sha256": "f69ea90c3f4dcbdc7bd675276d8418bed6416e3cb62f99dd89b8159f14802277"
+    },
+    {
+      "path": "verification/test-inputs/multireference/source-manifest.json",
+      "bytes": 11865,
+      "sha256": "fae3bdeb06b136e6fbc7a852c80caba99947a4daddaf987a760cdb4df0101ac3"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/manifest.json",
+      "bytes": 2022,
+      "sha256": "dbff503512ac338a908c7f55b0e1734f6e794cdc32c46e08ba2ab5f730c78d33"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/new-signature-placeholder.xml",
+      "bytes": 1420,
+      "sha256": "1da6d16e6b2ee903590462fb9bb08c748b7bf14f6f9138f1bd9e19c2bfc47d2c"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/new-signed-info.xml",
+      "bytes": 996,
+      "sha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/output-placeholder.xml",
+      "bytes": 3107,
+      "sha256": "3b3e04b850b0a68a13433df1e7ea6a7a9c53542310773ef419f499b0d48b8e51"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/reference-a.xml",
+      "bytes": 71,
+      "sha256": "84a2a66a4be8de35d024978b4520e77f33898c6db39af41ee5225b0e6a19b2f3"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/reference-b.xml",
+      "bytes": 63,
+      "sha256": "92ca0a540318cbcf172431944a75fa4235c17c087f9d884dabbdc346124b0755"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/matrix.json",
+      "bytes": 17527,
+      "sha256": "b07a0f2c99d58ad52947f8c28b242927955caaddbf4ca5ff09be2cd991e2f98c"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A01.public.x509",
+      "bytes": 294,
+      "sha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A01.targets.tsv",
+      "bytes": 191,
+      "sha256": "12d62e8ce75ce8a6b14a0874a24137e863f512e653a328875b6c2b6b88b08a3e"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A01.xml",
+      "bytes": 1687,
+      "sha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A03.public.x509",
+      "bytes": 91,
+      "sha256": "8855c188fe1605de58aea315cef8ab25f47a07015b14453dd4bb4ccccb7aa616"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A03.targets.tsv",
+      "bytes": 193,
+      "sha256": "c16329fb4dd40f27d118cc59f5ec2b0b330c8ecfecb04c036e35945bab4e3b3e"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A03.xml",
+      "bytes": 1433,
+      "sha256": "e934ae2aa425561112f6cf50920ae4ee88a1b77d2c426032cfde427eebbd8426"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A11.public.x509",
+      "bytes": 120,
+      "sha256": "cb9253b614c15febdd6d4b21ac37d68a4e8613f098cd6224a2b9f5f6348112be"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A11.targets.tsv",
+      "bytes": 193,
+      "sha256": "d26f3f268f6b1bef1c9d2e9540bed5cedf8f466237ea7e9ce6bb4659aef74a65"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A11.xml",
+      "bytes": 1473,
+      "sha256": "aa066f397be7dfa4e943f4cfe61c3bd1e9045d52f18398b5d699ad26523112c3"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A19.public.x509",
+      "bytes": 158,
+      "sha256": "5a8de40ac40383a89b33d57b0ee91cad5e152786ace099a2dc83334790877a9d"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A19.targets.tsv",
+      "bytes": 193,
+      "sha256": "6bc60720a41875edf329a8bd24a0248b6b98b0815333ddece08a4ecbece9292c"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A19.xml",
+      "bytes": 1521,
+      "sha256": "93fdb085205b5053421f59ad7ae20020efde2d09e12417e3f73d5c20ab25fbe1"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A22.public.x509",
+      "bytes": 294,
+      "sha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A22.targets.tsv",
+      "bytes": 150,
+      "sha256": "e4f677213345bdb1ac7859b0623db6c9f681016c62e3efb0c65c590ba8803c50"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A22.xml",
+      "bytes": 1343,
+      "sha256": "bf3eb40db6a4daf30f6e840dfa2424eb5a4b05665141776ea35950e622dc6193"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/N05.public.x509",
+      "bytes": 294,
+      "sha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/N05.xml",
+      "bytes": 1442,
+      "sha256": "3ddbe1726b06a162f6b6b50033b85ba8b031523d981660a3cc9feaeb2e7208d7"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/public-fixture-declaration.tsv",
+      "bytes": 2328,
+      "sha256": "5d21938f89a5995452a848ba8b00646d1f8457569919d4c2e264a738a2269820"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/source-manifest.json",
+      "bytes": 12583,
+      "sha256": "56e3d33418e803a99c3ff0a4eccac615d4e9fe9688fbedc299e7ebd6edd836d6"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/wire-contract.json",
+      "bytes": 44234,
+      "sha256": "1b69110aca874a9e95c9011b117ba8c2171cf203c5e33c5956801f0bd2079830"
+    },
+    {
+      "path": "verification/test-inputs/registry.json",
+      "bytes": 87187,
+      "sha256": "ed2b8c4b97c33a64bbd9b19c526c34283e7ea0e9d9494e2a82925ea009f4399e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/controls/supplement/BASE_A2048-bitflip.xml",
+      "bytes": 1147,
+      "sha256": "84a78b744640e99c0d607c4bc0a2fa02ab96ce1a294defb96581bc8c6bc4e507"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/A2048.public.x509",
+      "bytes": 294,
+      "sha256": "2128ab72a6cbbc2de09828bf307dea9d657b55b56bfbd77f80a637b094d01ff4"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/A3072.public.x509",
+      "bytes": 422,
+      "sha256": "7af1a9a5191d3852a1833af442d9d13362e1a7634445b3f420cb30bb88e0a3be"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/A4096.public.x509",
+      "bytes": 550,
+      "sha256": "2a4e926b7bbb25d2f57f1925a9b2be7a31019016cc602627232b7acfc2ea916e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/B2048.public.x509",
+      "bytes": 294,
+      "sha256": "77899bb39840ccc6b3e7d704b31fc27cef153657028af2a880ee5fa40ab17397"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/signature.bin",
+      "bytes": 256,
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/source.xml",
+      "bytes": 1175,
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/signature.bin",
+      "bytes": 256,
+      "sha256": "a6ede2242a26f44a1e5a4522a744a4086a710cd95bfa6004420745a6acc1bfc3"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/source.xml",
+      "bytes": 1175,
+      "sha256": "6b2bf1192ea18bcdedfebe32105d6f1b36bfa3344b35655451fb8744117bf080"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/reference-0.c14n",
+      "bytes": 237,
+      "sha256": "472164cfaccd6d27c185ee78c5d4225e47f784870053933c9aea62f6294c17cc"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/reference-0.digest",
+      "bytes": 32,
+      "sha256": "5b2cafedf6866c5a7b109d18ca248747e9cd3924d463c99fc64880a003bc2b09"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/signature.bin",
+      "bytes": 256,
+      "sha256": "714dc719cc134243e42df107a19f623dc6758f562949993db6f7b4ca712146ac"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/signedinfo.c14n",
+      "bytes": 742,
+      "sha256": "ccb1c4b204a1f99421c454b1170d0db4e124fc8b3a19062a21e058305a7523ac"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/source.xml",
+      "bytes": 1253,
+      "sha256": "dbdab8954e45c2b655fc4377cdb6049e53f7748f97fff80be20d9ae6060be9f5"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/reference-0.c14n",
+      "bytes": 1101,
+      "sha256": "3c67b017c450596364350a8d7ab93ce0dd307aee2c4fed6338094b81859dd3c2"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/reference-0.digest",
+      "bytes": 32,
+      "sha256": "c113f1e1770f218bde07ab0d86fbe1eab37a02b77055d7b70d34b0f10cf93f99"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/signature.bin",
+      "bytes": 256,
+      "sha256": "a0aaa244a12933774c2e74f8933f7167aae25f9052ec071b2c22379d341517fd"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/signedinfo.c14n",
+      "bytes": 742,
+      "sha256": "dbeb53cc125bea68ea04d3f06e024db39230c81348b189bd0cfa86eefd672bc5"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/source.xml",
+      "bytes": 2053,
+      "sha256": "397719430f42cd0b5509780b12c5dd67aa98f6d852882e977390df1710cb66cc"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/reference-0.c14n",
+      "bytes": 237,
+      "sha256": "472164cfaccd6d27c185ee78c5d4225e47f784870053933c9aea62f6294c17cc"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/reference-0.digest",
+      "bytes": 32,
+      "sha256": "5b2cafedf6866c5a7b109d18ca248747e9cd3924d463c99fc64880a003bc2b09"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/signature.bin",
+      "bytes": 256,
+      "sha256": "d0068b64713686f49616629b69f2627fcf8e9a7a6870d63dd6d3ebc54b6a03e5"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/signedinfo.c14n",
+      "bytes": 664,
+      "sha256": "e6c338eeb81d1c3448b5697009f8a8b6f5ae4cf1282e90c0b83f0c385d112577"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/source.xml",
+      "bytes": 1189,
+      "sha256": "817d62df484b03b40e1848d0737590da8f5ac725eec749fac71164afa2111840"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/signature.bin",
+      "bytes": 256,
+      "sha256": "ff283146985e8b53b5356352c394cb09fe4ca08777d634c236a3cd9c345dbed4"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/signedinfo.c14n",
+      "bytes": 541,
+      "sha256": "f3eabd6d2c4e0e8a0808c9f25791666489e7d69da61f5930e18c6bfc203aa0fa"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/source.xml",
+      "bytes": 1080,
+      "sha256": "7d3c1a061f275a0751938b6b26d3bc17275413a7ea6e6f779c57f96b57ad54cf"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/signature.bin",
+      "bytes": 256,
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/source.xml",
+      "bytes": 1688,
+      "sha256": "ced91150ade319aa28c92ea45c470f60574512610b6594b9307fe47677d99e80"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/signature.bin",
+      "bytes": 256,
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/source.xml",
+      "bytes": 1255,
+      "sha256": "c245f29bfa93d89bac81b059691108fcb6dd10d23c25f283f95b1138f07b4e8c"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/signature.bin",
+      "bytes": 256,
+      "sha256": "003412a5ac6f2ea036d5e37f91fc813c1691fa5dfc1515c4b7ca5234251b8d72"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/signedinfo.c14n",
+      "bytes": 698,
+      "sha256": "37e47cd951a1c5b1b9897c97da563e23807d528415649639f45f346b7c15149e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/source.xml",
+      "bytes": 1223,
+      "sha256": "2e7cdbda311a5405b94e645bd57d6a65b4239a478248475a54e4141a56fb3b87"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/signature.bin",
+      "bytes": 256,
+      "sha256": "d3adf7290128e9b496fcbac2eef48952a867ab088e6229afeb6f258984bdbef7"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/signedinfo.c14n",
+      "bytes": 672,
+      "sha256": "8ab84ca20c1276b282521ef4de4bc506834778f6aba6050fac579abe1ea9c7f7"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/source.xml",
+      "bytes": 1197,
+      "sha256": "ca3b0ceac989445e67e140276cba07ffb6175545b97204890ccd6f575ba78788"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/signature.bin",
+      "bytes": 256,
+      "sha256": "9a5fa3e568f7af2c932bc317a7a38d69f969d219d3d34efe9905fe0e8f759361"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/signedinfo.c14n",
+      "bytes": 676,
+      "sha256": "91df9003660902211060145f7302b745a393f0ad6c8b7592a601eb9e60df6674"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/source.xml",
+      "bytes": 1201,
+      "sha256": "21a5f897c555858740857381d5500fbf652c93b69a66a89fae8b5689dfccdbfd"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/signature.bin",
+      "bytes": 256,
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/source.xml",
+      "bytes": 1175,
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/reference-0.c14n",
+      "bytes": 89,
+      "sha256": "55f3ff63dd6ef1d1253a76f489f507bf2048a35ce393060d11e11f3da801bb8a"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/reference-0.digest",
+      "bytes": 32,
+      "sha256": "b8a4a3377a0e2517c02f1e56c9b2387a4cd80f099550ee00c67192938e8d63c7"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/signature.bin",
+      "bytes": 256,
+      "sha256": "b9bf05d476cab946fd18644d3a6c365d9b0dbb13d0cab860aa2af228994f0a40"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/signedinfo.c14n",
+      "bytes": 626,
+      "sha256": "432900cebbb071cb855bf4b0d3176d95b0a2e7c55e3a42c31171dc8ddd740c60"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/source.xml",
+      "bytes": 1205,
+      "sha256": "1208c71f8da0ca65de1c7f5fa4a930c560a536410d81eadce53e85f1e2496526"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/reference-0.c14n",
+      "bytes": 89,
+      "sha256": "55f3ff63dd6ef1d1253a76f489f507bf2048a35ce393060d11e11f3da801bb8a"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/reference-0.digest",
+      "bytes": 32,
+      "sha256": "b8a4a3377a0e2517c02f1e56c9b2387a4cd80f099550ee00c67192938e8d63c7"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/signature.bin",
+      "bytes": 256,
+      "sha256": "d3c3e56cd1c8afa310091d918f820376302578310c81623a2883f0d0b04bbffb"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/signedinfo.c14n",
+      "bytes": 872,
+      "sha256": "3711408a6b6f00933e76787462cc6a4772f143f87e443de4093712ed37471dbf"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/source.xml",
+      "bytes": 1422,
+      "sha256": "75058e6029fb914017f61f540b56fee72be75eb788cd9639211b3b4d51c01f0f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/reference-0.c14n",
+      "bytes": 89,
+      "sha256": "55f3ff63dd6ef1d1253a76f489f507bf2048a35ce393060d11e11f3da801bb8a"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/reference-0.digest",
+      "bytes": 32,
+      "sha256": "b8a4a3377a0e2517c02f1e56c9b2387a4cd80f099550ee00c67192938e8d63c7"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/signature.bin",
+      "bytes": 256,
+      "sha256": "817aba6e45155bea2d129a10af5528b11b4a75f85d99eba56cd3e0a32bfaf89d"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/signedinfo.c14n",
+      "bytes": 602,
+      "sha256": "a4a2014e136dd0fae41d4ca32ad43cab09197a56a1bddf7e4f4d9a368fecfbc6"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/source.xml",
+      "bytes": 1181,
+      "sha256": "1c95b39d89204c2f92820c37b9e436b995d92303254ab54f4524d20dcac61ea8"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-1.c14n",
+      "bytes": 137,
+      "sha256": "ea34ca9069e08c2212efac0b46a14f73c28f017f2381e69327c26e9444ca33a0"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-1.digest",
+      "bytes": 32,
+      "sha256": "30d662d93a988c6ff393d1ff1ad50ebb5985b545eb2543c95383321973bf787e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-2.c14n",
+      "bytes": 136,
+      "sha256": "1718c09a8de0e9d6d7347f5552b5be9fd462d76a44e8af0beea689671971fc0d"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-2.digest",
+      "bytes": 32,
+      "sha256": "505086418af488761f735c9299ccf22fa956be31b15ab9cd8918b0281bf16ffb"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/signature.bin",
+      "bytes": 256,
+      "sha256": "6148447ad0a00e7ebbd461bab5f42a5c640ffcc506bb26bfeb1a9600f3841999"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/signedinfo.c14n",
+      "bytes": 1274,
+      "sha256": "033f17ccee40309d64ce86f899612811365c4edec73915df6db8b0623fba6e4f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/source.xml",
+      "bytes": 1773,
+      "sha256": "77e425d6ecebcf222b02a9af73eb3b0be661d40f8e14e78854735feaf9759818"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-0.c14n",
+      "bytes": 137,
+      "sha256": "ea34ca9069e08c2212efac0b46a14f73c28f017f2381e69327c26e9444ca33a0"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-0.digest",
+      "bytes": 32,
+      "sha256": "30d662d93a988c6ff393d1ff1ad50ebb5985b545eb2543c95383321973bf787e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-1.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-1.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/signature.bin",
+      "bytes": 256,
+      "sha256": "d95d0bd2e4fe441ffee9110eacad5a297e2c5d88e26beb9203e82144f78e976e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/signedinfo.c14n",
+      "bytes": 962,
+      "sha256": "b3c3251f6d402bc0ac0279f971e682558ec74d47c64c8d52f5b9a03e20f3fcbc"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/source.xml",
+      "bytes": 1456,
+      "sha256": "240bdba97e48bdb74eba718954f2ec1314940bc887c2f0c6ff8fd5d59cb624e9"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/signature.bin",
+      "bytes": 128,
+      "sha256": "1a0bcb720626dc33c573b8100ddff185f810845385110ec66470bd6b2485e02d"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/source.xml",
+      "bytes": 989,
+      "sha256": "3aa1e38565c236f1430aff76e83a09723737d7d39eb5f41a967349f423275944"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/signature.bin",
+      "bytes": 384,
+      "sha256": "ad4fdd4d6fdb184c1db4a0ecb8bb80a6a435e2fb49bb8bc6ee18953d34f12b5f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/source.xml",
+      "bytes": 1357,
+      "sha256": "93ac69415710249baa833ac554aa904fe713157cdd4d47a7ad10230a69b14472"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/signature.bin",
+      "bytes": 512,
+      "sha256": "c667d6ae5afe405a4b8602ab629876ab1657d72c33c6418279a6648010399424"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/source.xml",
+      "bytes": 1543,
+      "sha256": "2e51415c616cdaf5fd792f883db9ae573f1ce7173a9b74c44344d11794c22959"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/signature.bin",
+      "bytes": 256,
+      "sha256": "1cdd2af10224a0ac3499a4cb7fed571221bc47b760cd146bc43f109ce39ca38d"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/signedinfo.c14n",
+      "bytes": 663,
+      "sha256": "281c9aff32f588243e8e25ecd0eb51abcd7a28b61fa2affdb03ddd93dc9257dd"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/source.xml",
+      "bytes": 1188,
+      "sha256": "45b19511a3a1793d943b8ca13721a6c51d88523136d3ecf7ae48016152eb7fe6"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-1.c14n",
+      "bytes": 137,
+      "sha256": "ea34ca9069e08c2212efac0b46a14f73c28f017f2381e69327c26e9444ca33a0"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-1.digest",
+      "bytes": 32,
+      "sha256": "30d662d93a988c6ff393d1ff1ad50ebb5985b545eb2543c95383321973bf787e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/signature.bin",
+      "bytes": 256,
+      "sha256": "0d877ffdc57077b5b5f2f3a27598e45c6f4f95f1d879e057e9f3493d4fc4d5ff"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/signedinfo.c14n",
+      "bytes": 962,
+      "sha256": "f5f85d343cbfcfdf56a083a675a5fd282e18445ee4c98f510e4f6ad7f63e9f76"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/source.xml",
+      "bytes": 1456,
+      "sha256": "0a9067516d3cfe559cc527fe9c8a3f5df09acaa764b35eeac48608a178d1aa4d"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/reference-0.c14n",
+      "bytes": 170,
+      "sha256": "f12a4b0457165ad7a0bd2e8eb37eb0efd07e0dcc96f66ac327ced69b8c8e5362"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/reference-0.digest",
+      "bytes": 32,
+      "sha256": "14eb1dff26fab3c2e742be63e2cf249f9348f07560a93c078c75fa7599e966b9"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/signature.bin",
+      "bytes": 256,
+      "sha256": "120263dbda0ab396ca3eef7f0f8480eff4392f97b4861704ff4f1e8ca1a1836c"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/signedinfo.c14n",
+      "bytes": 657,
+      "sha256": "94c20bb06d4676c7552734a0c81e5b944b5f11516ef19fbd42a8f94c260faa64"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/source.xml",
+      "bytes": 1185,
+      "sha256": "05ae0b307a443b5951ced39ad7ace2eafd1e441d42c90fe49af896f6819601db"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/WEAK1024.public.x509",
+      "bytes": 162,
+      "sha256": "08c43724b1e6fb5687912d7ba1ddf732485d1fd1c6219d16d2400985d74a2b29"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/reference-0.c14n",
+      "bytes": 178,
+      "sha256": "49412117a655220cc93a3a7d41d2cdf6b4039684e1d55138014cf8505592d6ed"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/reference-0.digest",
+      "bytes": 32,
+      "sha256": "6bbe746950f9dfdbea2738db387bc2a718539634dffb6e385a6f333155cc620d"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/signature.bin",
+      "bytes": 256,
+      "sha256": "3acb2d39b13a717afda71b5ba32e1cf7b90c8cd7255c9bef7d165685eb093d14"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/signedinfo.c14n",
+      "bytes": 679,
+      "sha256": "e90fb7bd8349fecd3162f2236f312e5acd9083e1dc9e96ff9490c08a0f957712"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/source.xml",
+      "bytes": 1204,
+      "sha256": "e7fbbd08e82a1797f4ea00fc1aadda5a89782ef3d2af8c76fc1249c8054b6cb0"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/reference-0.c14n",
+      "bytes": 248,
+      "sha256": "51d08f5fe37d12ff03042f9a099e3c914ca3d2b905fb9abfdc0f424a26ce3a49"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/reference-0.digest",
+      "bytes": 32,
+      "sha256": "ccbdb23814b59e08a7f77d4a9304c93e0932507445fe7411a16cded240996417"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/signature.bin",
+      "bytes": 256,
+      "sha256": "d8b6d1a4bcc24588039124af860a7511e72bf8bbc66247cebffcf21ef392153c"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/signedinfo.c14n",
+      "bytes": 767,
+      "sha256": "0253bca4e3cec3d28abe7d5abc4e750d2deea5fbfea2c2ebf6e399ef99e45f83"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/source.xml",
+      "bytes": 1278,
+      "sha256": "c7d48d22138e88bf001b98deed7218e2829a79b12b9b07a3e74a830f37213c86"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/reference-0.digest",
+      "bytes": 32,
+      "sha256": "14eb1dff26fab3c2e742be63e2cf249f9348f07560a93c078c75fa7599e966b9"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/reference-0.origin-id.txt",
+      "bytes": 11,
+      "sha256": "750fc2026aaacdcdea04c8911028b6ad2bc4abd4cda84fe6b558046b58c8fb44"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/reference-0.origin-input.c14n",
+      "bytes": 170,
+      "sha256": "f12a4b0457165ad7a0bd2e8eb37eb0efd07e0dcc96f66ac327ced69b8c8e5362"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/signature.bin",
+      "bytes": 256,
+      "sha256": "d5e7f57bc0476d24de20613eb535a698873904e0065b2a8b604da3db43a15970"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/signedinfo.c14n",
+      "bytes": 661,
+      "sha256": "f1dd4b356d7ae40694bb71f838837b6389abc749f47276767b8dbb7277738029"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/source.xml",
+      "bytes": 1189,
+      "sha256": "2f52ee839c0ee12ef06ae90ee7a5153f778d2c77e36d34793e95cf6c70e579b0"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/reference-0.digest",
+      "bytes": 32,
+      "sha256": "14eb1dff26fab3c2e742be63e2cf249f9348f07560a93c078c75fa7599e966b9"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/reference-0.origin-id.txt",
+      "bytes": 11,
+      "sha256": "750fc2026aaacdcdea04c8911028b6ad2bc4abd4cda84fe6b558046b58c8fb44"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/reference-0.origin-input.c14n",
+      "bytes": 170,
+      "sha256": "f12a4b0457165ad7a0bd2e8eb37eb0efd07e0dcc96f66ac327ced69b8c8e5362"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/signature.bin",
+      "bytes": 256,
+      "sha256": "995805717946ec5363df9806804c68ba593f19c1a21a1641509e9d2ff0df9598"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/signedinfo.c14n",
+      "bytes": 657,
+      "sha256": "b54d302f3e88198a251028bf7a081bae9d2da0288c9e7b924dff88945e22e909"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/source.xml",
+      "bytes": 1185,
+      "sha256": "98c42cbc5c59715905aa2c8eaf950703c3bb53dd4a2a6ae5b317d52bfae151bb"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/reference-0.digest",
+      "bytes": 32,
+      "sha256": "42a79d313b70c8b702021c451c901fa64fc1d556aaf0d8f098a8c6974dff8676"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/reference-0.origin-id.txt",
+      "bytes": 11,
+      "sha256": "6ec8d183764afc65074e29ea561e8ceee925ffd4efd8f6a8c1e0b363412411bf"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/reference-0.origin-input.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/signature.bin",
+      "bytes": 256,
+      "sha256": "9a6b09c5e530d682cd28ca901fa12ff14d4ae595ff846d1e570f7a14348455b9"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "724544179cc17919315038c7b096886d7d6f7def47d5ecda7de16a973d9d1c93"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/source.xml",
+      "bytes": 1175,
+      "sha256": "b12afb16cb05808f64be71bca9057971d8454d34f9d36a05c7f970a5141be8dd"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/A2048.public.x509",
+      "bytes": 294,
+      "sha256": "2128ab72a6cbbc2de09828bf307dea9d657b55b56bfbd77f80a637b094d01ff4"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG001.xml",
+      "bytes": 1126,
+      "sha256": "c00689f3751c422972be5b89fb509453ed1da5ccb5c2870d472274a268e407d3"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG002.xml",
+      "bytes": 1171,
+      "sha256": "e735c06aa7a0dceb03aabca9908a404aecd939a5aef0b4422bb6356f54868712"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG003.xml",
+      "bytes": 1387,
+      "sha256": "245b13099b393e7553f44be7c7a3fc8cd1cb4dd736d7b18f04d1096ab42dba75"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG004.xml",
+      "bytes": 1335,
+      "sha256": "80f4571b2549ef89e34a26f2b43406bd5c8456b9d9eb63fbd76b92ad4c79f0f9"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG005.xml",
+      "bytes": 764,
+      "sha256": "af06144226bee8a18b7c9e03be9348024e7368736c56227cafa71fbe8281995d"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG006.xml",
+      "bytes": 894,
+      "sha256": "ef43bf51e3f6ebba57c52d5b89fd96afebcc802dfbb75ce0499e4c452f64d02f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG007.xml",
+      "bytes": 1175,
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG008.xml",
+      "bytes": 807,
+      "sha256": "94a63d4f80d661c53aed0d350bb9ed08afa4474a3e5aac7dce52307267b52ac3"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG009.xml",
+      "bytes": 1113,
+      "sha256": "6cb2cb44e41cad5a419fed59d2d0a98190e7663f34efc0b08ddfe80a93d07ef0"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/rsa-input-closure.tsv",
+      "bytes": 11286,
+      "sha256": "4ae2427eb30c99dca9ae5f4357b2e782b58b1a45ddaef470e51c96779689bcc5"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/base/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/base/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/base/source.xml",
+      "bytes": 1175,
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/reference-0.c14n",
+      "bytes": 167,
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/reference-0.digest",
+      "bytes": 32,
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/RSA8192.public.x509",
+      "bytes": 1062,
+      "sha256": "c8b15b2551a1f0ab783f7084ca047d4c4240cc5ad09981539c77cadde2e0f857"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/signedinfo.c14n",
+      "bytes": 650,
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/source.xml",
+      "bytes": 2290,
+      "sha256": "894e2ef9364633dbee54dccee04cebcb802c71ca9d746ffd707dc2d540be454c"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/smoke-cases.tsv",
+      "bytes": 6686,
+      "sha256": "b1e0a02b8ffe7b37b86960e29af102231cd9961cf55097a92ddd53816d2cc72a"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/A2048.public.x509",
+      "bytes": 294,
+      "sha256": "c311764ae4880fa463f7140219fe418dd2a66323f4d3e93ed5a08edc47f400b3"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD019_ELIGIBLE_NO_COMMENTS/reference-0.c14n",
+      "bytes": 122,
+      "sha256": "97cf31750b3f16ff41112056ce94d8ceb55faca315b226c92c3d32fa49a7f441"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD019_ELIGIBLE_NO_COMMENTS/signedinfo.c14n",
+      "bytes": 652,
+      "sha256": "81ff19c5fe17d8e18c4bebf28fc1e39027e4bbfd2be5db81363a6e65cfcd7383"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD019_ELIGIBLE_NO_COMMENTS/source.xml",
+      "bytes": 1104,
+      "sha256": "4eef2b0b2eadd7c1b18213a192617683b427ad415b88648640f2dc6dc6f5c8ef"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD030_PREFIXLIST_UNUSED/reference-0.c14n",
+      "bytes": 81,
+      "sha256": "48f6169b539d1fbbcb131356c4d28383832c186c9057bcaf2504425a36bdec35"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD030_PREFIXLIST_UNUSED/signedinfo.c14n",
+      "bytes": 717,
+      "sha256": "701efcca8341a7382a295097160e4a93a66df1524f95d3d4fe8c70472d9e0828"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD030_PREFIXLIST_UNUSED/source.xml",
+      "bytes": 1211,
+      "sha256": "07248a07993af41fc52ae02f6f201697611ba199d41a756779310c54b117c4cb"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD032_SOURCE_SHADOW/reference-0.c14n",
+      "bytes": 114,
+      "sha256": "c70b022c6769383a2fbac1a2434d7594cd4a564e778e8175486912fdf8eba044"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD032_SOURCE_SHADOW/signedinfo.c14n",
+      "bytes": 694,
+      "sha256": "4285066f825d91b560fcdb2f83ae0e094780795f3a4018242447ede0c917843e"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD032_SOURCE_SHADOW/source.xml",
+      "bytes": 1185,
+      "sha256": "0bb2cd3c8c08dfe76ac734a60028452e3f11d41f0b6f9eeee1e44fab3ff781d3"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD033_SIGNEDINFO_ONLY/reference-0.c14n",
+      "bytes": 60,
+      "sha256": "4065e3fb2b92f39273bf936030e7012448ec7949f16c4fef1eefbe87dc3d64a4"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD033_SIGNEDINFO_ONLY/signedinfo.c14n",
+      "bytes": 738,
+      "sha256": "a0aef5e247dc074bfc1a0988c829be6cb957fc9ef305a29bb8b67bbdd98f3b67"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD033_SIGNEDINFO_ONLY/source.xml",
+      "bytes": 1224,
+      "sha256": "224e3c40696c4d4fb091f5e97ad2deb52e7ecc0bff031423617ee57507338458"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/independent-serialized-checks.tsv",
+      "bytes": 613,
+      "sha256": "d19bafea4e65487b0c047dfa93f9b53ede13ce9dc77d3f56114f125b23c649e6"
+    },
+    {
+      "path": "verification/test-inputs/source-manifest.json",
+      "bytes": 70477,
+      "sha256": "b38391e7472e6fb89b64bbdbd95c0a9a3364795617958ff38511a843bb4a7c53"
+    },
+    {
+      "path": "verification/test-inputs/validators/Append-ProtocolControls.ps1",
+      "bytes": 11264,
+      "sha256": "c4e2222920f58b65f6081ad17a1b117c892b0a6ee8028cf929e691370b167af0"
+    },
+    {
+      "path": "verification/test-inputs/validators/Append-ReportFunctions.ps1",
+      "bytes": 10400,
+      "sha256": "3e1e31dd75b2e497d909c23e18ad5835dc29eef68836383d7834f82d43b08573"
+    },
+    {
+      "path": "verification/test-inputs/validators/Append-WireFunctions.ps1",
+      "bytes": 10877,
+      "sha256": "22e93d5284f1fdb3e94da4fb560688af192e3b6b1e5f5d3a3a5a78b70d97d9b5"
+    },
+    {
+      "path": "verification/test-inputs/validators/Creation-WireChecks.ps1",
+      "bytes": 4508,
+      "sha256": "ff7648ab71e5cf397a79067397fd314ae0bfc50d9aaf81f1c5ef3be58708431d"
+    },
+    {
+      "path": "verification/test-inputs/validators/Detached-ProtocolControls.ps1",
+      "bytes": 15088,
+      "sha256": "4677ca0b907a8e3a18e08a4be3dcb480997ba526e7fa20f5cc57c2124d3cde68"
+    },
+    {
+      "path": "verification/test-inputs/validators/Detached-ReportFunctions.ps1",
+      "bytes": 26327,
+      "sha256": "6564f11c924776daa75381d1e3ef4fba1faab5857325150fab314ce5872e107e"
+    },
+    {
+      "path": "verification/test-inputs/validators/Ecdsa-ReportFunctions.ps1",
+      "bytes": 8202,
+      "sha256": "0a41f28d632e7dc579440e7866de3727f928f63bf7e7b7cb8645a514ddcb0e6a"
+    },
+    {
+      "path": "verification/test-inputs/validators/Enveloping-ProtocolControls.ps1",
+      "bytes": 11415,
+      "sha256": "8a02f1437cb67551247ce1359421031b3bfa8f37b9ceac9af0baeb27aa5bdbfc"
+    },
+    {
+      "path": "verification/test-inputs/validators/Enveloping-ReportFunctions.ps1",
+      "bytes": 15143,
+      "sha256": "e966df3e47e93297f111005f437169e3979001c792a9bbeac932c12c4bcdeff7"
+    },
+    {
+      "path": "verification/test-inputs/validators/Initialize.ps1",
+      "bytes": 3211,
+      "sha256": "30548161646296e4da14333b9eba286861498fc4e206e5d142d4b83d902bd1c6"
+    },
+    {
+      "path": "verification/test-inputs/validators/MultiReference-ProtocolControls.ps1",
+      "bytes": 10804,
+      "sha256": "cea30774b50b6cf0ab5c33e152a81f44b2fddf96603e0e41301e0a37ffae227f"
+    },
+    {
+      "path": "verification/test-inputs/validators/MultiReference-ReportFunctions.ps1",
+      "bytes": 9972,
+      "sha256": "fbbb30adc250fbe1555b5bf17aa864ba19bb56daf3a5621f9c69edc7b7da58fd"
+    },
+    {
+      "path": "verification/test-inputs/validators/MultiReference-WireFunctions.ps1",
+      "bytes": 7527,
+      "sha256": "eaaa32a788000aadf67ad713295ead9480799a5d1db6f04a1af7c9afa2c2a3a9"
+    },
+    {
+      "path": "verification/test-inputs/validators/Report-Functions.ps1",
+      "bytes": 8621,
+      "sha256": "96a70d0ec69ac07946670a78299222b126970b8de9ce385a84df8383a0771729"
+    },
+    {
+      "path": "verification/test-inputs/validators/Test-AppendProtocol.ps1",
+      "bytes": 1146,
+      "sha256": "bf681697eff130649e9ff09b60bba7ebe612e9cffcc3489ff9d8a345e16eb96c"
+    },
+    {
+      "path": "verification/test-inputs/validators/Test-DetachedProtocol.ps1",
+      "bytes": 1280,
+      "sha256": "dd8741d48d25ca5ce9d0fc7d603f9fdb32e7e251690912d976fcad3ae584100e"
+    },
+    {
+      "path": "verification/test-inputs/validators/Test-EcdsaProtocol.ps1",
+      "bytes": 4017,
+      "sha256": "a2f383b21e44013a2c7037ef5ef0a8868107c3f5c7fa0a197fad6e567e5b19c4"
+    },
+    {
+      "path": "verification/test-inputs/validators/Test-EnvelopingProtocol.ps1",
+      "bytes": 1293,
+      "sha256": "853bf12e612018ab2fd12faef89bac8c48c94196840a32615ddd916ee22ff82c"
+    },
+    {
+      "path": "verification/test-inputs/validators/Test-MultiReferenceProtocol.ps1",
+      "bytes": 1258,
+      "sha256": "3101b0314061566516e83d7dae1544c3b23016a08df30647e6889afcd6cb1e70"
+    },
+    {
+      "path": "verification/test-inputs/validators/Test-Raw150Protocol.ps1",
+      "bytes": 4662,
+      "sha256": "923eb333f0299b35caa2b0ca10d6495939d0824181cc37786bd6ba5ec78fd91e"
+    },
+    {
+      "path": "verification/test-inputs/validators/Validate-Report.ps1",
+      "bytes": 1767,
+      "sha256": "7e80880f1aa28af3f0422f7b1b21b330b02301e06b297ea628cd1048068840a1"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/octets/CanonicalApiCalls.kt",
+      "bytes": 3145,
+      "sha256": "c8054a9aff8860ec5792a78b53ce1c04c046b3a2df88ab0f7de28ac49d6ea711"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/octets/CanonicalOctetProbe.kt",
+      "bytes": 2985,
+      "sha256": "f2e61fbba4e7ad4255cbe4b27adaa87148d3b9f119f41f14ded8cf149172c2ac"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/octets/OctetDocuments.kt",
+      "bytes": 2871,
+      "sha256": "94df59358da9d96ca78e485e0a496739ac2abaef62b84b87145ea6fed4f08d64"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/octets/OctetLifecycleControls.kt",
+      "bytes": 8250,
+      "sha256": "417e54bc5edb39dd7c53af7e31ea7d6d31689140ccc34ee50f1eb13a96abc819"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/octets/OctetModel.kt",
+      "bytes": 5909,
+      "sha256": "17ed3b46475e0fd59b3ebeeb8962865d2b3a7718f00123c1f0984ffd84779342"
+    },
+    {
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/verification/octets/OctetNegativeControls.kt",
+      "bytes": 27028,
+      "sha256": "a360b7a279b3017b7efba73fe7bf6759304f915304637d44784f22a733b3b6ec"
+    }
+  ],
+  "sources": 257,
+  "pools": 8,
+  "groups": 37,
+  "executableCasesPerEngine": 2209,
+  "nativeBehaviorExecutedByCuration": false,
+  "generatedAuditBindingRequired": true,
+  "sourceMemberships": 255
+}

@@ -1,0 +1,18 @@
+{
+  "manifestSha256": "6dc83633193a1b39b97108574c43eba361203208f303be5dbed2007d1be9ad07",
+  "schema": "analysis-api-manifest-only-build-input-v2",
+  "cacheOnly": true,
+  "originalJarUrl": "https://redirector.kotlinlang.org/maven/intellij-dependencies/org/jetbrains/kotlin/kotlin-analysis-api-implementation/0.1.0.0-dev-10/kotlin-analysis-api-implementation-0.1.0.0-dev-10.jar",
+  "derivedJarSha256": "addf30cf9ae37827e760c6503a1b696530dddcd47a7a0a35bc50366a6e1a7a53",
+  "modification": "Only manifest Multi-Release:true; all other payloads, services, module metadata and notices preserved",
+  "license": "Apache-2.0; original embedded notices preserved",
+  "entryCount": 22613,
+  "runtimeAndroidDependency": false,
+  "originalJarSha256": "7eebdd4f2612cdecdf58d93d0246eff09de20d0d03b07b8d2b856a92089572be",
+  "runtime": {
+    "dotnet": "10.0.14",
+    "powerShell": "7.6.9"
+  },
+  "coordinate": "local.kotlinxmlsigner.qualification:kotlin-analysis-api-implementation-local-mr:0.1.0.0-dev-10-local.1",
+  "derivedPomSha256": "2a50f791e822c226f0a57b01ba2eebca42c82019a604a5b2234d7f57ad6bbff6"
+}

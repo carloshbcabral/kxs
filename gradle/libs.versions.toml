@@ -1,0 +1,33 @@
+[versions]
+kotlin = "2.4.21"
+agp = "9.5.0-rc02"
+xmlutil = "1.0.2.1"
+coroutines = "1.11.0"
+awesn1 = "0.8.1"
+ktfmt = "0.65"
+jacoco = "0.8.16"
+detekt = "2.0.0-alpha.6"
+caffeine = "3.3.1"
+serialization = "1.12.0"
+intellij-coverage = "1.0.777"
+coverage-report-builder = "1.0.27"
+
+[libraries]
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "serialization" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+xmlutil-core = { module = "io.github.pdvrieze.xmlutil:core", version.ref = "xmlutil" }
+coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+awesn1-core = { module = "at.asitplus.awesn1:core", version.ref = "awesn1" }
+ktfmt = { module = "org.jetbrains.kotlinx:ktfmt", version.ref = "ktfmt" }
+detekt-cli = { module = "dev.detekt:detekt-cli", version.ref = "detekt" }
+detekt-libraries = { module = "dev.detekt:detekt-rules-libraries", version.ref = "detekt" }
+caffeine = { module = "com.github.ben-manes.caffeine:caffeine", version.ref = "caffeine" }
+intellij-coverage-agent = { module = "org.jetbrains.intellij.deps:intellij-coverage-agent", version.ref = "intellij-coverage" }
+intellij-coverage-reporter = { module = "org.jetbrains.intellij.deps:intellij-coverage-reporter", version.ref = "intellij-coverage" }
+intellij-coverage-report-builder = { module = "org.jetbrains.intellij.deps:coverage-report", version.ref = "coverage-report-builder" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+android-application = { id = "com.android.application", version.ref = "agp" }

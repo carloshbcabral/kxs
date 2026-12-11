@@ -1,0 +1,93 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-representation",
+  "caseCount": 8,
+  "cases": [
+    {
+      "id": "P054.signed-v3-canonical-options",
+      "status": "NEX",
+      "expectedObservation": "PATH_ACCEPTED_ANCHOR_SELECTED"
+    },
+    {
+      "id": "P054.unsupported-version",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P054.explicit-default-version",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P054.duplicated-extension-wrapper",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P054.wrong-extension-wrapper-child",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P056.signed-whole-second-utc",
+      "status": "NEX",
+      "expectedObservation": "PATH_ACCEPTED_ANCHOR_SELECTED"
+    },
+    {
+      "id": "P056.fractional-generalized-validity",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P056.generalized-for-utc-range",
+      "status": "NEX",
+      "expectedObservation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "P054.signed-v3-canonical-options",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED_ANCHOR_SELECTED"
+    },
+    {
+      "id": "P054.unsupported-version",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P054.explicit-default-version",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P054.duplicated-extension-wrapper",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P054.wrong-extension-wrapper-child",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P056.signed-whole-second-utc",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED_ANCHOR_SELECTED"
+    },
+    {
+      "id": "P056.fractional-generalized-validity",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    },
+    {
+      "id": "P056.generalized-for-utc-range",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE_NO_ANCHOR"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 8,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

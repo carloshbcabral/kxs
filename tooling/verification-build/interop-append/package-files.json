@@ -1,0 +1,75 @@
+{
+  "files": [
+    {
+      "sha256": "ada77fc7079e797b23fe0ab800648a8398874cf8b777d36b1ab530aee1b3fb08",
+      "bytes": 11892,
+      "path": "Captures.ps1"
+    },
+    {
+      "sha256": "86c8c8f3a288fdcd3a6b77b24abf039464d5a8e94f5604d0231536d17103b00d",
+      "bytes": 7479,
+      "path": "Core.ps1"
+    },
+    {
+      "sha256": "21fcbd91e744abc62f5c3a73ca48c0b95e38d8cfaac7c8d678f6c89e9cc8078e",
+      "bytes": 2518,
+      "path": "Dataset.ps1"
+    },
+    {
+      "sha256": "7da003e17f89334ae2db772f80bc4e5a8d9b1673b18117ae83928d362d37c738",
+      "bytes": 4727,
+      "path": "Diagnostics.ps1"
+    },
+    {
+      "sha256": "c9c8997aaacc78a16336de4506f15d2db6066d836788c9508f8738487d0289e4",
+      "bytes": 12326,
+      "path": "Host-Checks.ps1"
+    },
+    {
+      "sha256": "919ad07995986680b4cedc15bead7dd71980160a2fad5da72921a441a9d07601",
+      "bytes": 8577,
+      "path": "Host.ps1"
+    },
+    {
+      "sha256": "2c7672cc4da1f3fb44770f985be0526598369d15d05712979638e4e458745054",
+      "bytes": 3480,
+      "path": "Invoke.ps1"
+    },
+    {
+      "sha256": "b5250474644cfd227f504ae3e5614fdea86d25242cb4da57a88eb48b1fc73a59",
+      "bytes": 14370,
+      "path": "matrix.json"
+    },
+    {
+      "sha256": "0be1b0239bb2706a255aa96fce04d20a73bbc8e7dee9af25e87fc72face506d0",
+      "bytes": 3116,
+      "path": "Prepare.ps1"
+    },
+    {
+      "sha256": "36b3bbd74eddcf9134232df6c9d108930ac5d2f2aee9b111b6c8e1cde0d88800",
+      "bytes": 5713,
+      "path": "Read.ps1"
+    },
+    {
+      "sha256": "55751151845e03234f7f02343027b45739f96a1e6ce5070bcfc937069d9925fb",
+      "bytes": 2937,
+      "path": "README.md"
+    },
+    {
+      "sha256": "cdadaa4d0e8b94d6117bd55be9f14c5efa87aabaf149eb7f2f3bb6cde51236c1",
+      "bytes": 5227,
+      "path": "Runtime.ps1"
+    },
+    {
+      "sha256": "f9c528e62048862c4bb7ba7dc69f77de01cef960600132106a963f3062f6fa81",
+      "bytes": 7693,
+      "path": "Wire.ps1"
+    }
+  ],
+  "runtimeBinaryFiles": 0,
+  "acceptanceReceipts": 0,
+  "captureFiles": 0,
+  "schema": "kxs-independent-append-reader-package-v1",
+  "originalCodeLicense": "Apache-2.0",
+  "freshQualificationRequired": true
+}

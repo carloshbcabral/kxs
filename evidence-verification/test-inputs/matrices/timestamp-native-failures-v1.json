@@ -1,0 +1,92 @@
+{
+  "matrix": "timestamp-native-failures-v1",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "scope": "Host-only internal request failure-boundary injection; no ART equivalence.",
+  "cases": [
+    {
+      "id": "F001",
+      "expected": "TimestampRequestException INVALID_DER; exact safe message; no cause/suppressed.",
+      "operations": [
+        "Asn1Exception(message, IllegalArgumentException(message))",
+        "Direct IllegalArgumentException(message)"
+      ]
+    },
+    {
+      "id": "F002",
+      "expected": "Same own TimestampRequestException instance and POLICY_LIMIT, despite requested fallback INVALID_DER.",
+      "operations": [
+        "Direct own TimestampRequestException POLICY_LIMIT",
+        "Asn1Exception(IllegalArgumentException(message, own TimestampRequestException POLICY_LIMIT))"
+      ]
+    },
+    {
+      "id": "F003",
+      "expected": "Same AssertionError instance propagates, never TimestampRequestException.",
+      "operations": [
+        "Asn1Exception(IllegalArgumentException(message, synthetic AssertionError))",
+        "IllegalArgumentException(message, Asn1Exception(synthetic AssertionError))"
+      ]
+    },
+    {
+      "id": "F004",
+      "expected": "Same CancellationException instance propagates, never TimestampRequestException.",
+      "operations": [
+        "Asn1Exception(IllegalArgumentException(message, synthetic CancellationException))",
+        "IllegalArgumentException(message, Asn1Exception(synthetic CancellationException))"
+      ]
+    },
+    {
+      "id": "F005",
+      "expected": "Terminates with safe invalid-chain IllegalStateException, not TimestampRequestException.",
+      "operations": [
+        "Asn1Exception wrapping two IllegalArgumentExceptions whose causes cycle to one another"
+      ]
+    },
+    {
+      "id": "F006",
+      "expected": "64-node chain maps safely to INVALID_DER;65-node chain terminates with safe invalid-chain IllegalStateException.",
+      "operations": [
+        "Acyclic chain of exactly 64 nodes including outer native wrapper and final ordinary argument exception",
+        "Acyclic chain of exactly 65 nodes including outer native wrapper and final ordinary argument exception"
+      ]
+    }
+  ],
+  "releaseQualified": false,
+  "caseCount": 6,
+  "expectedRows": [
+    {
+      "id": "F001",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "F002",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "F003",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "F004",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "F005",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "F006",
+      "observation": "MATCH",
+      "status": "PASS"
+    }
+  ],
+  "fixtureStorage": "SOURCE_EMBEDDED_SYNTHETIC_PUBLIC_BYTES",
+  "schema": "evidence412-corpus-contract-v1",
+  "trust": "NOT_ASSESSED",
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json"
+}

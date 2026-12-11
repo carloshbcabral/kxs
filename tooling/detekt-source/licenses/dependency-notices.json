@@ -1,0 +1,51 @@
+{
+  "schema": "detekt-runtime-embedded-license-notices-v1",
+  "scope": "Original embedded notices from all68 qualified runtime artifacts; POM licenses/checksums retained in locked build graph",
+  "notices": [
+    {
+      "artifact": "kotlin-analysis-api-intellij-implementation-components-0.1.0.0-dev-10.jar",
+      "entry": "META-INF/LICENSE",
+      "sha256": "521bb271ac56e0e29a1b1b688b94af17d00d378fc8e63478d8c8b2a7c4a229d0"
+    },
+    {
+      "artifact": "kotlin-analysis-api-intellij-implementation-components-0.1.0.0-dev-10.jar",
+      "entry": "META-INF/NOTICE",
+      "sha256": "ebed5172d012c19756675b2b9e8061f17814c01a937035a5772afaecdb316ffe"
+    },
+    {
+      "artifact": "kotlin-analysis-api-intellij-api-surface-components-0.1.0.0-dev-10.jar",
+      "entry": "org/apache/log4j/NOTICE",
+      "sha256": "0bb1786271220fb5cb7c12acede871f85eb8c43ea7ba9621bd0d628f5156ecee"
+    },
+    {
+      "artifact": "caffeine-3.3.1.jar",
+      "entry": "META-INF/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "artifact": "guava-33.3.1-jre.jar",
+      "entry": "META-INF/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "artifact": "aalto-xml-1.3.0.jar",
+      "entry": "META-INF/LICENSE",
+      "sha256": "f5dcefacc54412ec8d41074c9e382807e2c2fdd6f5ffcb1e71b05aeec04e1ca0"
+    },
+    {
+      "artifact": "stax2-api-4.2.1.jar",
+      "entry": "META-INF/LICENSE",
+      "sha256": "b3e969d18f690ab8783e4ec77729c9fea85691b8090c550bb3c626dda5e837a7"
+    },
+    {
+      "artifact": "oro-2.0.8.jar",
+      "entry": "META-INF/LICENSE",
+      "sha256": "632072c545bc4a542196d2baac36842a108f39c991c4b6b2d0fb01fd645b9365"
+    },
+    {
+      "artifact": "checker-qual-3.43.0.jar",
+      "entry": "META-INF/LICENSE.txt",
+      "sha256": "e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5"
+    }
+  ]
+}

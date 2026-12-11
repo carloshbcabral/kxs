@@ -1,0 +1,48 @@
+{
+  "schema": "public-profile-pilot-collector-contract-v1",
+  "group": "xadesTimestampRepresentation10",
+  "matrix": "xadesTimestampRepresentation10-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.xades.representation.TimestampRepresentationProbeKt",
+  "cases": [
+    {
+      "id": "XD001",
+      "nativeLabel": "XD001"
+    },
+    {
+      "id": "XD002",
+      "nativeLabel": "XD002"
+    },
+    {
+      "id": "XD003",
+      "nativeLabel": "XD003"
+    },
+    {
+      "id": "XD004",
+      "nativeLabel": "XD004"
+    },
+    {
+      "id": "XD005",
+      "nativeLabel": "XD005"
+    },
+    {
+      "id": "XD006",
+      "nativeLabel": "XD006"
+    },
+    {
+      "id": "XD007",
+      "nativeLabel": "XD007"
+    },
+    {
+      "id": "XD008",
+      "nativeLabel": "XD008"
+    },
+    {
+      "id": "XD009",
+      "nativeLabel": "XD009"
+    },
+    {
+      "id": "XD010",
+      "nativeLabel": "XD010"
+    }
+  ]
+}

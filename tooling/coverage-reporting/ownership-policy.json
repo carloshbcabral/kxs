@@ -1,0 +1,12 @@
+{
+  "schema": "coverage-patch-ownership-policy-v1",
+  "source": "nl/adaptivity/xmlutil/core/KtXmlReader.kt",
+  "sourceSha256": "9aa5faf6daec36704653873da999acbc754d50ce255aad2070a2bb8ed0566626",
+  "mapSha256": "d767393f17cec24f380adc6202c19fea709866b363206d35bfb20c97468f7252",
+  "csv": "691,879,880,881,882,883,884,885,886,887,888,889,890,891,892,893,894,895,896,897,898,899,900,901,902,903,904,905,906,907,908,909,910,911,912,913,914,915,916,917,919,920,923,925,926,927,928,933,934,937,939,940,941,942,953,954,955,956,957,958,959,962,963,964,965,966,1401,1402,1506,1507,1508,1509",
+  "sourceLineCount": 72,
+  "executableRows": 51,
+  "requiredLinePercent": 95,
+  "requiredBranchPercent": 90,
+  "scope": "Fixed current maintained-source ownership; native counters are never normalized or rewritten."
+}

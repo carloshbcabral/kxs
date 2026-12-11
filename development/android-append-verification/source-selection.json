@@ -1,0 +1,162 @@
+{
+  "friendCoreAllowed": false,
+  "consumerSources": [
+    {
+      "path": "development/android-append-verification/src/main/kotlin/kotlinxmlsigner/appendandroid/AndroidAppendAssets.kt",
+      "bytes": 8094,
+      "sha256": "6d5ec1d0f2a393ba1eb7d0bf4c6e27c6eebec34e5708de0cff6d236bbbb34c0f",
+      "scope": "ANDROID_ADAPTER"
+    },
+    {
+      "path": "development/android-append-verification/src/main/kotlin/kotlinxmlsigner/appendandroid/AndroidAppendCaptures.kt",
+      "bytes": 4545,
+      "sha256": "5fb5bf56c5663dd04f36f5393a39e0e624fe70aa631e84fc08a953dcbe69a09d",
+      "scope": "ANDROID_ADAPTER"
+    },
+    {
+      "path": "development/android-append-verification/src/main/kotlin/kotlinxmlsigner/appendandroid/AndroidAppendKey.kt",
+      "bytes": 2649,
+      "sha256": "22b9e8af1867e8987897c68ba0934b3044a80755f1426cf11576d560bf257004",
+      "scope": "ANDROID_ADAPTER"
+    },
+    {
+      "path": "development/android-append-verification/src/main/kotlin/kotlinxmlsigner/appendandroid/AndroidAppendReports.kt",
+      "bytes": 11471,
+      "sha256": "a45970201ea42d1dc382c76129f38e1bc7390a51721035b829507cc7c0bb1d3c",
+      "scope": "ANDROID_ADAPTER"
+    },
+    {
+      "path": "development/android-append-verification/src/main/kotlin/kotlinxmlsigner/appendandroid/AppendInstrumentation.kt",
+      "bytes": 5196,
+      "sha256": "90aa2c2092aa11b62722798bb61e95e513cf7a5309a5c1da079d2f332b3de614",
+      "scope": "ANDROID_ADAPTER"
+    }
+  ],
+  "sharedSourceManifest": "verification/test-inputs/multisignature/source-manifest.json",
+  "adapters": 5,
+  "sharedSources": [
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendAssertions.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "0f9ddfe387b050d790f066c7dfe346b0adc46aa89f10e42f970799ce89391f44",
+      "bytes": 6356
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCancellationCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "34ae818c3ef63049b79bd88e79d2245031efde5cc80fb4afaf191c5b6be49bf4",
+      "bytes": 2503
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCancellationSupport.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "62495c17e4db096c2c7c54071ed947cd75f3eeae278cb125e05bb0ab550d116f",
+      "bytes": 743
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCaptureDeclaration.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "cac82a304a424f6ba5ed4898ad856a21bddd0787dea9b26fa2d0c503f6cd4cd7",
+      "bytes": 2218
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "f328feb46d526f6e5bc9b585df4a7cd7ea6d26209800e595594f6fd34e4a3c7b",
+      "bytes": 2754
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendConstants.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "42bad0f18ec4c8d00182a793eca60929f79b7723c14ac1a5e948ac1baa1c0a98",
+      "bytes": 2553
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendFixture.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "ff8f803d8e81ad23834b6f8f6a7bb42fee4b16753ce7df79ce967cb1e13790dd",
+      "bytes": 5700
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendGuardCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "bdf6ab22579e11d66d0d0d91ac40145790ef84f58ae797be3abcebeaa3e92f2c",
+      "bytes": 4557
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendKeyObservers.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "4cf88116adca7a5e87b23afec0fdf5326eecdfb1267a6e1e9c3bd0c551806429",
+      "bytes": 1279
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendLifecycleCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "81d6f6cf93a16923001ac9ba48294eadef8fcbc92f3e690d47c9d10d7eec088a",
+      "bytes": 4452
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendModels.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "c5f99e12c063b5bc30f6d731ae31904af03f5294341142c75ff270c3a6959ddb",
+      "bytes": 2376
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendPlan.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "f9854580c8dac1b93c7375448f748c1c77f0c8205884824a60eab1325c2c553d",
+      "bytes": 2343
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendPositiveCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "856afce5fc2b0838e981e7b28c4b9a4bb9d518c8c3f9e46f96232469bacd1769",
+      "bytes": 2458
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendQuotaCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "844dcc1b52594a25d4f0d0aeaa0724d70f26f244135cea788042ce1311fd212d",
+      "bytes": 5051
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendSelectionCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "0ea8e1b0a92b9972b9cdc3815ebf4a200d4f2dd0b01720d930c382c9a2018359",
+      "bytes": 4193
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendTamperCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "09cbb5568d6049681e9d90b130db773e387deed648ad86c920fd0163c04d37ad",
+      "bytes": 2540
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendTargets.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "297a9ab7da1bcce89b3d2444cb910919c37ad4f531f41bb092586909ae9d8a83",
+      "bytes": 4753
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendTopologyCases.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "7aa384fba8d78e8c24322d1bdfa7ae373c23f6a4175b89f853b444c64937b740",
+      "bytes": 3883
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendWorkerDispatcher.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "519c954cb0bfa7d9ed5380a4216b25a0ec47d1c499fae91c6c862e12e26ea667",
+      "bytes": 926
+    },
+    {
+      "path": "verification/src/multisignature/kotlin/kotlinxmlsigner/privatefixtures/multisignature/AppendXml.kt",
+      "scope": "SHARED_HOST_ANDROID",
+      "sha256": "d0d89faad7e16187336740b08768891d0fa38c5deb3b04d1d2418551d5524613",
+      "bytes": 3568
+    }
+  ],
+  "shared": 20,
+  "sourceCount": 25,
+  "schema": "append-public-android-source-selection-v1"
+}

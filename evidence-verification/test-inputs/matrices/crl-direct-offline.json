@@ -1,0 +1,446 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "crl-direct-offline",
+  "caseCount": 43,
+  "cases": [
+    {
+      "id": "CRL001",
+      "status": "NEX",
+      "expectedObservation": "LISTED_EXACT_THIS_UPDATE"
+    },
+    {
+      "id": "CRL002",
+      "status": "NEX",
+      "expectedObservation": "NOT_LISTED"
+    },
+    {
+      "id": "CRL003",
+      "status": "NEX",
+      "expectedObservation": "FUTURE_BY_ONE_NANOSECOND"
+    },
+    {
+      "id": "CRL004",
+      "status": "NEX",
+      "expectedObservation": "APPLICABLE_BEFORE_NEXT_UPDATE"
+    },
+    {
+      "id": "CRL005",
+      "status": "NEX",
+      "expectedObservation": "STALE_AT_NEXT_UPDATE"
+    },
+    {
+      "id": "CRL006",
+      "status": "NEX",
+      "expectedObservation": "FOREIGN_TARGET"
+    },
+    {
+      "id": "CRL007",
+      "status": "NEX",
+      "expectedObservation": "EMPTY_LIST"
+    },
+    {
+      "id": "CRL008",
+      "status": "NEX",
+      "expectedObservation": "CRL_LIMIT_BEFORE_DISPATCH"
+    },
+    {
+      "id": "CRL009",
+      "status": "NEX",
+      "expectedObservation": "TARGET_LIMIT_BEFORE_DISPATCH"
+    },
+    {
+      "id": "CRL010",
+      "status": "NEX",
+      "expectedObservation": "ISSUER_LIMIT_BEFORE_DISPATCH"
+    },
+    {
+      "id": "CRL011",
+      "status": "NEX",
+      "expectedObservation": "OWNED_SNAPSHOT"
+    },
+    {
+      "id": "CRL012",
+      "status": "NEX",
+      "expectedObservation": "QUEUED_CANCELLATION"
+    },
+    {
+      "id": "CRL013",
+      "status": "NEX",
+      "expectedObservation": "EMPTY_DIRECT_LIST_AT_THIS_UPDATE_NOT_LISTED_WITH_EXACT_SIGNED_TIMES"
+    },
+    {
+      "id": "CRL014",
+      "status": "NEX",
+      "expectedObservation": "EMPTY_DIRECT_LIST_ONE_NS_BEFORE_NEXT_UPDATE_NOT_LISTED"
+    },
+    {
+      "id": "CRL015",
+      "status": "NEX",
+      "expectedObservation": "EMPTY_DIRECT_LIST_AT_NEXT_UPDATE_STALE_LIST"
+    },
+    {
+      "id": "CRL016",
+      "status": "NEX",
+      "expectedObservation": "REASONLESS_ENTRY_AT_THIS_UPDATE_REVOKED_WITH_EXACT_SIGNED_TIME_AND_NULL_REASON"
+    },
+    {
+      "id": "CRL017",
+      "status": "NEX",
+      "expectedObservation": "REASONLESS_ENTRY_AT_NEXT_UPDATE_STALE_LIST"
+    },
+    {
+      "id": "CRL018",
+      "status": "NEX",
+      "expectedObservation": "DIFFERENT_CRL_SIGNING_CA_ISSUER_MISMATCH"
+    },
+    {
+      "id": "CRL019",
+      "status": "NEX",
+      "expectedObservation": "END_ENTITY_ISSUER_CERTIFICATE_CONSTRAINTS"
+    },
+    {
+      "id": "CRL020",
+      "status": "NEX",
+      "expectedObservation": "MISSING_NEXT_UPDATE_DISTINGUISHES_LISTED_AND_UNLISTED"
+    },
+    {
+      "id": "CRL021",
+      "status": "NEX",
+      "expectedObservation": "LISTED_V1_WITHOUT_NEXT_UPDATE_IS_UNAVAILABLE_AT_ISSUE"
+    },
+    {
+      "id": "CRL022",
+      "status": "NEX",
+      "expectedObservation": "V1_WITHOUT_NEXT_UPDATE_IS_FUTURE_BEFORE_ISSUE"
+    },
+    {
+      "id": "CRL023",
+      "status": "NEX",
+      "expectedObservation": "V1_WITHOUT_NEXT_UPDATE_REJECTS_UNRELATED_ISSUER"
+    },
+    {
+      "id": "CRL024",
+      "status": "NEX",
+      "expectedObservation": "V1_DIRECT_CRL_CROSSES_UTC_TIME_BOUNDARY"
+    },
+    {
+      "id": "CRL025",
+      "status": "NEX",
+      "expectedObservation": "V2_NUMBERED_LIST_APPLIES_AT_ISSUER_NOT_AFTER"
+    },
+    {
+      "id": "CRL026",
+      "status": "NEX",
+      "expectedObservation": "V2_NUMBERED_LIST_IS_UNAVAILABLE_AFTER_ISSUER_NOT_AFTER"
+    },
+    {
+      "id": "CRL027",
+      "status": "NEX",
+      "expectedObservation": "V2_NUMBERED_LIST_RETAINS_GENERALIZED_TIME_CHRONOLOGY"
+    },
+    {
+      "id": "CRL028",
+      "status": "NEX",
+      "expectedObservation": "CERTIFICATE_HOLD_RETAINS_SIGNED_REASON_AND_EQUAL_ISSUE_TIME"
+    },
+    {
+      "id": "CRL029",
+      "status": "NEX",
+      "expectedObservation": "RENEWED_ISSUER_DOES_NOT_COVER_ORIGINAL_ISSUE_TIME"
+    },
+    {
+      "id": "CRL030",
+      "status": "NEX",
+      "expectedObservation": "RENEWED_ISSUER_CHRONOLOGY_RETAINS_SIGNED_ENTRY_AND_OUTSIDE_ISSUE"
+    },
+    {
+      "id": "CRL031",
+      "status": "NEX",
+      "expectedObservation": "DELTA_LIST_REQUIRES_A_SEPARATE_PROFILE"
+    },
+    {
+      "id": "CRL032",
+      "status": "NEX",
+      "expectedObservation": "FRESHEST_CRL_REQUIRES_A_SEPARATE_PROFILE"
+    },
+    {
+      "id": "CRL033",
+      "status": "NEX",
+      "expectedObservation": "SCOPED_USER_LIST_REQUIRES_A_SEPARATE_PROFILE"
+    },
+    {
+      "id": "CRL034",
+      "status": "NEX",
+      "expectedObservation": "RSA_SHA384_LIST_IS_OUTSIDE_THE_DIRECT_SIGNATURE_PROFILE"
+    },
+    {
+      "id": "CRL035",
+      "status": "NEX",
+      "expectedObservation": "ECDSA_SHA256_LIST_IS_OUTSIDE_THE_DIRECT_SIGNATURE_PROFILE"
+    },
+    {
+      "id": "CRL036",
+      "status": "NEX",
+      "expectedObservation": "HOLD_APPLICABILITY_BEGINS_AT_THIS_UPDATE"
+    },
+    {
+      "id": "CRL037",
+      "status": "NEX",
+      "expectedObservation": "HOLD_APPLICABILITY_ENDS_AT_NEXT_UPDATE"
+    },
+    {
+      "id": "CRL038",
+      "status": "NEX",
+      "expectedObservation": "HOLD_CHRONOLOGY_RETAINS_EXACT_ISSUER_AND_ENTRY"
+    },
+    {
+      "id": "CRL039",
+      "status": "NEX",
+      "expectedObservation": "RENEWED_SIGNER_PRESERVES_CHRONOLOGY_AND_CHANGES_ISSUER_IDENTITY"
+    },
+    {
+      "id": "CRL040",
+      "status": "NEX",
+      "expectedObservation": "RENEWAL_AT_NOT_BEFORE_DOES_NOT_EXTEND_VALIDITY_BACKWARD"
+    },
+    {
+      "id": "CRL041",
+      "status": "NEX",
+      "expectedObservation": "FUTURE_LIST_PRECEDES_SIGNER_VALIDITY"
+    },
+    {
+      "id": "CRL042",
+      "status": "NEX",
+      "expectedObservation": "EXCLUSIVE_NEXT_UPDATE_PRECEDES_SIGNER_VALIDITY"
+    },
+    {
+      "id": "CRL043",
+      "status": "NEX",
+      "expectedObservation": "MISSING_NEXT_UPDATE_PRECEDES_SIGNER_EXPIRY"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "CRL001",
+      "status": "PASS",
+      "observation": "LISTED_EXACT_THIS_UPDATE"
+    },
+    {
+      "id": "CRL002",
+      "status": "PASS",
+      "observation": "NOT_LISTED"
+    },
+    {
+      "id": "CRL003",
+      "status": "PASS",
+      "observation": "FUTURE_BY_ONE_NANOSECOND"
+    },
+    {
+      "id": "CRL004",
+      "status": "PASS",
+      "observation": "APPLICABLE_BEFORE_NEXT_UPDATE"
+    },
+    {
+      "id": "CRL005",
+      "status": "PASS",
+      "observation": "STALE_AT_NEXT_UPDATE"
+    },
+    {
+      "id": "CRL006",
+      "status": "PASS",
+      "observation": "FOREIGN_TARGET"
+    },
+    {
+      "id": "CRL007",
+      "status": "PASS",
+      "observation": "EMPTY_LIST"
+    },
+    {
+      "id": "CRL008",
+      "status": "PASS",
+      "observation": "CRL_LIMIT_BEFORE_DISPATCH"
+    },
+    {
+      "id": "CRL009",
+      "status": "PASS",
+      "observation": "TARGET_LIMIT_BEFORE_DISPATCH"
+    },
+    {
+      "id": "CRL010",
+      "status": "PASS",
+      "observation": "ISSUER_LIMIT_BEFORE_DISPATCH"
+    },
+    {
+      "id": "CRL011",
+      "status": "PASS",
+      "observation": "OWNED_SNAPSHOT"
+    },
+    {
+      "id": "CRL012",
+      "status": "PASS",
+      "observation": "QUEUED_CANCELLATION"
+    },
+    {
+      "id": "CRL013",
+      "status": "PASS",
+      "observation": "EMPTY_DIRECT_LIST_AT_THIS_UPDATE_NOT_LISTED_WITH_EXACT_SIGNED_TIMES"
+    },
+    {
+      "id": "CRL014",
+      "status": "PASS",
+      "observation": "EMPTY_DIRECT_LIST_ONE_NS_BEFORE_NEXT_UPDATE_NOT_LISTED"
+    },
+    {
+      "id": "CRL015",
+      "status": "PASS",
+      "observation": "EMPTY_DIRECT_LIST_AT_NEXT_UPDATE_STALE_LIST"
+    },
+    {
+      "id": "CRL016",
+      "status": "PASS",
+      "observation": "REASONLESS_ENTRY_AT_THIS_UPDATE_REVOKED_WITH_EXACT_SIGNED_TIME_AND_NULL_REASON"
+    },
+    {
+      "id": "CRL017",
+      "status": "PASS",
+      "observation": "REASONLESS_ENTRY_AT_NEXT_UPDATE_STALE_LIST"
+    },
+    {
+      "id": "CRL018",
+      "status": "PASS",
+      "observation": "DIFFERENT_CRL_SIGNING_CA_ISSUER_MISMATCH"
+    },
+    {
+      "id": "CRL019",
+      "status": "PASS",
+      "observation": "END_ENTITY_ISSUER_CERTIFICATE_CONSTRAINTS"
+    },
+    {
+      "id": "CRL020",
+      "status": "PASS",
+      "observation": "MISSING_NEXT_UPDATE_DISTINGUISHES_LISTED_AND_UNLISTED"
+    },
+    {
+      "id": "CRL021",
+      "status": "PASS",
+      "observation": "LISTED_V1_WITHOUT_NEXT_UPDATE_IS_UNAVAILABLE_AT_ISSUE"
+    },
+    {
+      "id": "CRL022",
+      "status": "PASS",
+      "observation": "V1_WITHOUT_NEXT_UPDATE_IS_FUTURE_BEFORE_ISSUE"
+    },
+    {
+      "id": "CRL023",
+      "status": "PASS",
+      "observation": "V1_WITHOUT_NEXT_UPDATE_REJECTS_UNRELATED_ISSUER"
+    },
+    {
+      "id": "CRL024",
+      "status": "PASS",
+      "observation": "V1_DIRECT_CRL_CROSSES_UTC_TIME_BOUNDARY"
+    },
+    {
+      "id": "CRL025",
+      "status": "PASS",
+      "observation": "V2_NUMBERED_LIST_APPLIES_AT_ISSUER_NOT_AFTER"
+    },
+    {
+      "id": "CRL026",
+      "status": "PASS",
+      "observation": "V2_NUMBERED_LIST_IS_UNAVAILABLE_AFTER_ISSUER_NOT_AFTER"
+    },
+    {
+      "id": "CRL027",
+      "status": "PASS",
+      "observation": "V2_NUMBERED_LIST_RETAINS_GENERALIZED_TIME_CHRONOLOGY"
+    },
+    {
+      "id": "CRL028",
+      "status": "PASS",
+      "observation": "CERTIFICATE_HOLD_RETAINS_SIGNED_REASON_AND_EQUAL_ISSUE_TIME"
+    },
+    {
+      "id": "CRL029",
+      "status": "PASS",
+      "observation": "RENEWED_ISSUER_DOES_NOT_COVER_ORIGINAL_ISSUE_TIME"
+    },
+    {
+      "id": "CRL030",
+      "status": "PASS",
+      "observation": "RENEWED_ISSUER_CHRONOLOGY_RETAINS_SIGNED_ENTRY_AND_OUTSIDE_ISSUE"
+    },
+    {
+      "id": "CRL031",
+      "status": "PASS",
+      "observation": "DELTA_LIST_REQUIRES_A_SEPARATE_PROFILE"
+    },
+    {
+      "id": "CRL032",
+      "status": "PASS",
+      "observation": "FRESHEST_CRL_REQUIRES_A_SEPARATE_PROFILE"
+    },
+    {
+      "id": "CRL033",
+      "status": "PASS",
+      "observation": "SCOPED_USER_LIST_REQUIRES_A_SEPARATE_PROFILE"
+    },
+    {
+      "id": "CRL034",
+      "status": "PASS",
+      "observation": "RSA_SHA384_LIST_IS_OUTSIDE_THE_DIRECT_SIGNATURE_PROFILE"
+    },
+    {
+      "id": "CRL035",
+      "status": "PASS",
+      "observation": "ECDSA_SHA256_LIST_IS_OUTSIDE_THE_DIRECT_SIGNATURE_PROFILE"
+    },
+    {
+      "id": "CRL036",
+      "status": "PASS",
+      "observation": "HOLD_APPLICABILITY_BEGINS_AT_THIS_UPDATE"
+    },
+    {
+      "id": "CRL037",
+      "status": "PASS",
+      "observation": "HOLD_APPLICABILITY_ENDS_AT_NEXT_UPDATE"
+    },
+    {
+      "id": "CRL038",
+      "status": "PASS",
+      "observation": "HOLD_CHRONOLOGY_RETAINS_EXACT_ISSUER_AND_ENTRY"
+    },
+    {
+      "id": "CRL039",
+      "status": "PASS",
+      "observation": "RENEWED_SIGNER_PRESERVES_CHRONOLOGY_AND_CHANGES_ISSUER_IDENTITY"
+    },
+    {
+      "id": "CRL040",
+      "status": "PASS",
+      "observation": "RENEWAL_AT_NOT_BEFORE_DOES_NOT_EXTEND_VALIDITY_BACKWARD"
+    },
+    {
+      "id": "CRL041",
+      "status": "PASS",
+      "observation": "FUTURE_LIST_PRECEDES_SIGNER_VALIDITY"
+    },
+    {
+      "id": "CRL042",
+      "status": "PASS",
+      "observation": "EXCLUSIVE_NEXT_UPDATE_PRECEDES_SIGNER_VALIDITY"
+    },
+    {
+      "id": "CRL043",
+      "status": "PASS",
+      "observation": "MISSING_NEXT_UPDATE_PRECEDES_SIGNER_EXPIRY"
+    }
+  ],
+  "publicCorpusManifest": {
+    "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/PUBLIC-CORPUS.tsv",
+    "bytes": 2249,
+    "sha256": "1bcbe05c3a255d4f2ef37770ae8932ae958a73110fc0ae6d97f2674e17d07d24"
+  },
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

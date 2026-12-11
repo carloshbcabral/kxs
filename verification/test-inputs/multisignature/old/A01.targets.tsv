@@ -1,0 +1,4 @@
+same-document-multireference-targets-v1
+signatureAlgorithm	http://www.w3.org/2001/04/xmldsig-more#rsa-sha256
+0	#A	0.0	urn:payload	A	urn:envelope	Body
+1	#B	0.1	urn:payload	B	urn:envelope	Body

@@ -1,0 +1,12 @@
+config:
+  validation: true
+  warningsAsErrors: true
+exceptions:
+  active: true
+  ThrowingExceptionFromFinally:
+    active: true
+    kotlinXmlSignerUnknownOption: true
+potential-bugs:
+  active: true
+  AvoidReferentialEquality:
+    active: true

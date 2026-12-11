@@ -1,0 +1,66 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "timestamp-signature-key-profiles-v1",
+  "caseCount": 5,
+  "cases": [
+    {
+      "id": "TSKC001",
+      "status": "NEX",
+      "expectedObservation": "AUTHENTICATED_UNTRUSTED"
+    },
+    {
+      "id": "TSKC002",
+      "status": "NEX",
+      "expectedObservation": "AUTHENTICATED_UNTRUSTED"
+    },
+    {
+      "id": "TSKC003",
+      "status": "NEX",
+      "expectedObservation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "TSKC004",
+      "status": "NEX",
+      "expectedObservation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "TSKC005",
+      "status": "NEX",
+      "expectedObservation": "DISALLOWED_KEY"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "TSKC001",
+      "status": "PASS",
+      "observation": "AUTHENTICATED_UNTRUSTED"
+    },
+    {
+      "id": "TSKC002",
+      "status": "PASS",
+      "observation": "AUTHENTICATED_UNTRUSTED"
+    },
+    {
+      "id": "TSKC003",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "TSKC004",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    },
+    {
+      "id": "TSKC005",
+      "status": "PASS",
+      "observation": "DISALLOWED_KEY"
+    }
+  ],
+  "publicCorpusManifest": {
+    "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/PUBLIC-CORPUS.tsv",
+    "bytes": 1374,
+    "sha256": "6fea8517ce2e3c671f9f0d88f52546bded1d1cbf74f5535973fe3933294523b1"
+  },
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

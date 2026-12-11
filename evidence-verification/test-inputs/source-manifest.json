@@ -1,0 +1,744 @@
+{
+  "sourcesAreProductRuntime": false,
+  "schema": "evidence-pkix-source-manifest-v1",
+  "sources": [
+    {
+      "bytes": 165403,
+      "sha256": "2a79fdd14fdfaed43a7aa238e0e32a6ab29465d8a16b68216bb30689dc51b0cb",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/ResponseBoundaryProbe.kt"
+    },
+    {
+      "bytes": 6449,
+      "sha256": "380d14c3a0e861f9c8338ead0a97d0fcd136a77e0faad0519fb2b715cf394c9d",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/ResponseNativeFailureProbe.kt"
+    },
+    {
+      "bytes": 3783,
+      "sha256": "a40f8cbdd397de488ea8edf62e99a739ebc18d0f557f0aebfb53e102e26ce4d7",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampAlgorithmChecks.kt"
+    },
+    {
+      "bytes": 172096,
+      "sha256": "331ee03a9dabcf47da99b19039df82b29e7de560dd7c29429d0eaa393d1b3c54",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampAlgorithmFixtureData.kt"
+    },
+    {
+      "bytes": 2940,
+      "sha256": "40d23f060e8c8fd68906ddd21e1434e9da31a4e33bb54e36cf1f48520d166e24",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampAlgorithmProbe.kt"
+    },
+    {
+      "bytes": 875,
+      "sha256": "b3cab9ed4655ecf6e4bb112ba1db77047ec47d9f785961f09fa1480d3f0672cd",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampAlgorithmVectors.kt"
+    },
+    {
+      "bytes": 4012,
+      "sha256": "d3e274b4922fa0e94a9304c96ef6dd13765b1851cc0437fded7baa007146f680",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampAlgorithmVectors1.kt"
+    },
+    {
+      "bytes": 2789,
+      "sha256": "98409fe75122ec21bac8235ac40cf09978d49b0c6df3c4362cee7423238359fe",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampAlgorithmVectors2.kt"
+    },
+    {
+      "bytes": 3116,
+      "sha256": "1949db8d51ae76fd16741e9a744dcfff44856e055e057ba244b936f1ddea6b1e",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampAlgorithmVectors3.kt"
+    },
+    {
+      "bytes": 4150,
+      "sha256": "3f0ed582d4d542860282a42753aa0db0dfdb762f7326d93768af292f9948e0dc",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampIntegrationChecks.kt"
+    },
+    {
+      "bytes": 2950,
+      "sha256": "f334a26d67c12766534d18afaefad9977189a2a5797e1c7d727d045e67bb7ca7",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampIntegrationProbe.kt"
+    },
+    {
+      "bytes": 8026,
+      "sha256": "712330d7b61e72ff26e1a89d7a60c7adcf1cf5e089b1a677830964cb7383a957",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampIntegrationVectors.kt"
+    },
+    {
+      "bytes": 8024,
+      "sha256": "a6164dc1330f5dd500f427006b35d3c198b0c698912810978a68cb0853c75eda",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampNativeFailureProbe.kt"
+    },
+    {
+      "bytes": 4407,
+      "sha256": "babbba1b7181ad3e0d356b23607b8db2a1c6543516d1bee0b4801c478e5e9eb8",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampRequestChecks.kt"
+    },
+    {
+      "bytes": 12385,
+      "sha256": "7fb4f09b0675db144d99fad48bb11bfc0c1cfe0b5238c4bbd8e7b56dd841ae82",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampRequestHostileVectors.kt"
+    },
+    {
+      "bytes": 8625,
+      "sha256": "7e53cf540c1834081e28eca4b93c7bee9c1312e5697d030b9d0d02a2602c3481",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampRequestLifecycle.kt"
+    },
+    {
+      "bytes": 9546,
+      "sha256": "c2658077f5026e0aecd8125fd2e9084da9265b1c2e8b143646bce467bd94cebe",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampRequestPositiveVectors.kt"
+    },
+    {
+      "bytes": 3310,
+      "sha256": "a2337ce79fd2ba411a6017e42a9012d3b47900c524e0a8f2d41768cde78aa2be",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampRequestProbe.kt"
+    },
+    {
+      "bytes": 4039,
+      "sha256": "88bceb85cdf2c8daa6c46ec1438b4726f1010b9520d847ea554f370cea980785",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampRequestTypedVectors.kt"
+    },
+    {
+      "bytes": 2204,
+      "sha256": "6b4fd5ae58a7b86282a22050e7d7de414727464b34a454777688b30fa66cefac",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampRequestVectors.kt"
+    },
+    {
+      "bytes": 7236,
+      "sha256": "5643a94fa6a311cb1e7a0a8f7365719eb54128c42765b5ea81d6fb1aacaff6b3",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseBudgetChecks.kt"
+    },
+    {
+      "bytes": 5353,
+      "sha256": "484df3ec6a91c72c90660e7d2c04a55f541b9869cf15158cd91a04ecfa24aaa0",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseCertificates.kt"
+    },
+    {
+      "bytes": 7063,
+      "sha256": "5d17d3aa0311022b37e9084df9858a32270cba32b948abbde71c746c34024f06",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseChecks.kt"
+    },
+    {
+      "bytes": 343469,
+      "sha256": "48c3c434d66671b3978f9525f372b83e356ffca417c53344742bd18ad57d6d03",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseFixtureData.kt"
+    },
+    {
+      "bytes": 6171,
+      "sha256": "35a6126c1bea55c2482070fa99693e6ed6ecc3fefb0858c5842f436b26800180",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseLifecycle.kt"
+    },
+    {
+      "bytes": 5242,
+      "sha256": "df301dab5e5789f4c2033ecdbb6a168818caba5e33df6a5fb149dbf8c952a2c0",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseProbe.kt"
+    },
+    {
+      "bytes": 1486,
+      "sha256": "fc542e464c67d30294ad7f99a364076396f3888f0b05cca4417d404dd14988ff",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseProbeTypes.kt"
+    },
+    {
+      "bytes": 902,
+      "sha256": "3177348b00ede37430becce6cbdae5abb8201130b37521c29ad526c502e3e3c0",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors.kt"
+    },
+    {
+      "bytes": 13791,
+      "sha256": "9abbdb381ef89c8f67337009d39ee5a410e4f85ed04f8c862a78f2ab5bc729eb",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors1.kt"
+    },
+    {
+      "bytes": 4109,
+      "sha256": "cdb66ac42f73e386fbf4ccfcba881fb821ba915c210237c85d800d61f337c3cd",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors10.kt"
+    },
+    {
+      "bytes": 10884,
+      "sha256": "815b782262bfbb629cab8f3670d49d9456951f9a3155cf76534424be076b17d5",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors2.kt"
+    },
+    {
+      "bytes": 8559,
+      "sha256": "23b433e375a85a7203b52445b0136c63759a5231c74c65536d66400ee90ec853",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors3.kt"
+    },
+    {
+      "bytes": 8606,
+      "sha256": "f0f2688d6c107ce5eaef2e70b9c11e613ed7d0b4d266b3a1e129a9610b5b0569",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors4.kt"
+    },
+    {
+      "bytes": 8616,
+      "sha256": "b4d186958c4c0189f9ae71f069fbd961fe2b8d4aa1ce815c5d5216cef3879710",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors5.kt"
+    },
+    {
+      "bytes": 8861,
+      "sha256": "5ef1710203f5e5657fd42af25e89c30d5e8bc19dd631eb2f90f2065ba1a80cbd",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors6.kt"
+    },
+    {
+      "bytes": 12924,
+      "sha256": "2a2ff3dc82c615c3b12b3d5b900e1affc5f2640c170092d4e250ed15d85f3e65",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors7.kt"
+    },
+    {
+      "bytes": 10847,
+      "sha256": "28f69c6fe408c5661ff63bd0d2c8138f42be78337ebb4d7bdd23a542d4a7b4f1",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors8.kt"
+    },
+    {
+      "bytes": 9395,
+      "sha256": "7476c399cb39bbe158b823c7a67efca5f6015a71b70a82d8fc9e0bb5c758d2d6",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampResponseVectors9.kt"
+    },
+    {
+      "bytes": 210240,
+      "sha256": "8af21636180889fafa1f28c17b8fa2f891aceceb88994f1cc3be9bead0ecfaac",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaBlob1.kt"
+    },
+    {
+      "bytes": 231579,
+      "sha256": "367708634651fa7d31052422818a7facade33e90c2cac197407b9093052bbe0c",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaBlob2.kt"
+    },
+    {
+      "bytes": 155769,
+      "sha256": "f7832808cd0c0f26140f77b0d0d2aa5ab7006e94f20e61343fdedee7c8978ba2",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaBlob3.kt"
+    },
+    {
+      "bytes": 2712,
+      "sha256": "0d84dfd6d381986a0be917677a218dfdc793002310cb0b2598eb121f7bd0f867",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaChecks.kt"
+    },
+    {
+      "bytes": 17349,
+      "sha256": "d8a5d0abee4675b37c8866519b3c43e6ac197b139b6aa3564bb6097cd26081b5",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaFixtureData.kt"
+    },
+    {
+      "bytes": 5067,
+      "sha256": "10219209061e26688cae9579148938324d9ef4fa606a1999f27ba409cea53a28",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaProbe.kt"
+    },
+    {
+      "bytes": 1080,
+      "sha256": "671303a0d42b22d5d941375ddd06ede9d4a7a1b85089db07b1ef45bf74d2cad3",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaTypes.kt"
+    },
+    {
+      "bytes": 680,
+      "sha256": "d09d13779e5a72ea2417290674874ac35b43e1c25ed7f359a4b8740618d99b8a",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors.kt"
+    },
+    {
+      "bytes": 3444,
+      "sha256": "e9bde4eb7f4c26562f7987f9efd8d823d85bf1b527fafb6709963fdf3d7a08c2",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors1.kt"
+    },
+    {
+      "bytes": 3480,
+      "sha256": "a3a42e4216175c3e6e70051242586ef37967a703a941bca0003d6f950f5f3b3a",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors10.kt"
+    },
+    {
+      "bytes": 3855,
+      "sha256": "373ec6144f95a8cc5d199272ee71be27aa6b9b9049ff934e72f636b57baf22b6",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors11.kt"
+    },
+    {
+      "bytes": 3254,
+      "sha256": "dc21658536ed8308fc26e60b70b305489cb3ac661daee081d196b7d1b699f438",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors12.kt"
+    },
+    {
+      "bytes": 3442,
+      "sha256": "9210ae051ce87ab5bfd5d0197d879329975068028fef0704d6a645c6ae5bec83",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors2.kt"
+    },
+    {
+      "bytes": 3501,
+      "sha256": "e690e0487be14d85d95b932eb500782a27318d1c4ab60a1175177f69d4c0d298",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors3.kt"
+    },
+    {
+      "bytes": 3494,
+      "sha256": "139ad7a61c3739ff9296bde096468e9264971c95e1f84349189ff2e499dadbb3",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors4.kt"
+    },
+    {
+      "bytes": 3622,
+      "sha256": "6252658408784c75a22d296efab38123274a276792c859ee21af4c1cd4085e74",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors5.kt"
+    },
+    {
+      "bytes": 3763,
+      "sha256": "b2aef725f4d02b371758157e3551311a9f67d29a542996e7976f1cb13fdafba4",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors6.kt"
+    },
+    {
+      "bytes": 3749,
+      "sha256": "4c34b8830c5b0d720ee3c0eaa2d73f74a2641d66c61d80f296986a5ac04627b4",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors7.kt"
+    },
+    {
+      "bytes": 3853,
+      "sha256": "ff4c7021564cf66f1dd7ff0902e88a7bb6f5b5403a6b923fcb7b8d911691729f",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors8.kt"
+    },
+    {
+      "bytes": 4460,
+      "sha256": "9433693582e3c995019a6d3d2c83c85fd267111506f794ad720d649556abea1d",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/TimestampSchemaVectors9.kt"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 6049,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflinePathExistingCases.kt",
+      "sha256": "35bd6c8b45d58159cc53f4d6e6c48fcf02177762de073ee0bb0665920f0104cc",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 11275,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflinePathExistingProbe.kt",
+      "sha256": "81e4527fc4ea54063e3c08b41c0e62ff15b98662d1c6c93ff69e9fd6f3854cf9",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 6656,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflinePathSignedCases.kt",
+      "sha256": "92a17164a355c44459c6246cf7de78de01990f92b6149013c25f0f34a0bd2a30",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 5804,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflinePathSignedProbe.kt",
+      "sha256": "947da8722d9f6f8bd9265da69975d02b3f82481b09c16f5e5b72851130361082",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 4675,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunSignedPathCorpus.kt",
+      "sha256": "eea0ed0db336f5b2cc3999b9b5fabd42dce5e86f5c7998f2aa1f2fb6f9e1b888",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 4942,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/HardeningPathCases.kt",
+      "sha256": "ecd07c5a726a036e582597425c37df9fe8c84a48afb6ee35ffb8bcd41364c7cd",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 5111,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/HardeningPathProbe.kt",
+      "sha256": "430c56775186235ff63cc91af148d434c2f6ad2c8fbf95388c137d29b01027af",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 9547,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/AlgorithmPathCases.kt",
+      "sha256": "8d251e1ac7bb2f8a39747a4d5e0955b86f5bb1743951c11c2e53f6c88a9910d5",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 5228,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/AlgorithmPathProbe.kt",
+      "sha256": "c23627abeb493bcc3da09ba4bec8982d7d60c19e44e46a2240497d1b3e098f10",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 1140,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunHardeningPathCorpus.kt",
+      "sha256": "007af009a07097ddb3566ab990901b1f222cf13cdaa4c69ee0a2c665ade53da9",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 713,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunAlgorithmPathCorpus.kt",
+      "sha256": "3a21729ad0c4d845b512addffb4ad8f19c12e7889e9ed9198271631823b51fbe",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 7536,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/PublicPathBoundaryProbe.kt",
+      "sha256": "56fe753a3d1835f5f6c772081dfcb9d7fc518932868bd1595fbace0c54abccc5",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 2656,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/PublicPathCountCases.kt",
+      "sha256": "49f121b2aa77373d3c7288bb16dc7e04d32192ae32241d525700119a2771afe4",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 11071,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/LifecyclePathProbe.kt",
+      "sha256": "7387ddd83eb5e99132ef7ab0237f66f061af76264fb91d3e9795c1db27738a6c",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 3050,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunPublicPathBoundaryLifecycleCorpus.kt",
+      "sha256": "c213419753c50c7bf01d38dba20551026a5ad1d48b020df55e022f8fc591bd32",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 5325,
+      "path": "evidence-verification/src/main/kotlin/qualification/certlayout/LayoutCases.kt",
+      "sha256": "deba294a4704b6c61165950a56d9235c58aca9a7e5f567c4f7b016c983154c8e",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 1702,
+      "path": "evidence-verification/src/main/kotlin/qualification/evidence/RunInternalEvidenceCorpus.kt",
+      "sha256": "e40fa7e6aea0cd933f98e4d877a6832bbeb0b9ace67c07d3c88ca70137a57e69",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 5882,
+      "path": "evidence-verification/src/main/kotlin/qualification/keypolicy/KeyEncodingCases.kt",
+      "sha256": "27bdf0d3c3f5be0da27279448f2adc906461d9ad4cf7f63c87e50fefa02114de",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 4098,
+      "path": "evidence-verification/src/main/kotlin/qualification/keypolicy/KeyPolicyCases.kt",
+      "sha256": "cda971ddb088308de8eb95b7c9b7326580ac791fa464923968009bdae2fd2e69",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 7164,
+      "path": "evidence-verification/src/main/kotlin/qualification/tsapolicy/PolicyCases.kt",
+      "sha256": "417ee996b279f6ffa9b39a865565b712ae21f3dad242c2c2f2e9403bcd4e241c",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 2287,
+      "path": "evidence-verification/src/main/kotlin/qualification/tsapolicy/ScalarCases.kt",
+      "sha256": "c82ab38c8cb38a192046e8f434e0dee72e56c89a6ac4125efbfe4a560fd41f26",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 4974,
+      "path": "evidence-verification/src/main/kotlin/qualification/tsapolicy/TimeCases.kt",
+      "sha256": "633446318cbfb84dda3b3eddb2796d4869d2a9f10ad7ae0b8a82542517256fda",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 5031,
+      "path": "evidence-verification/src/main/kotlin/qualification/validity/ValidityCases.kt",
+      "sha256": "74bbe7ab7c8e505eab9d3638afe24df250e6862104ebb0740e71df03a889d13e",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 3677,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunPathRepresentationCorpus.kt",
+      "sha256": "7e6479cf6a866f3f184b4be546e9b8ed2da2220fa1a85f6022fc56da899cabaf",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 16348,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunOcspRequestContracts.kt",
+      "sha256": "44a92094522b529105d6848b53a58adad40882d97dc93e152894f6e381cac2fd",
+      "license": "Apache-2.0"
+    },
+    {
+      "bytes": 7001,
+      "sha256": "76d3da1c7803f8b570ae019a2668dbf432f5b2ed317b90752f76fd2870262d10",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0",
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunGenericOfflinePathCorpus.kt"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 8363,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflineCrlPublicCases.kt",
+      "sha256": "360f43745160c02c68cb24623aef6de4396d611ab2f580016672f0e7f710d3d9",
+      "license": "Apache-2.0"
+    },
+    {
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "bytes": 4924,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunOfflineCrlContracts.kt",
+      "sha256": "66bdfdf5b64d76e4dc209ad78c922f037ac53d9acbed4620f3857d810420c406",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunOfflineOcspResponseContracts.kt",
+      "bytes": 17207,
+      "sha256": "cfcd94d32db01f67bd39cc7ae746639f53d00933929dd6a432bab0d50f34d4d4",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflineOcspPublicSafetyCases.kt",
+      "bytes": 5616,
+      "sha256": "a395b3f698fda8292ec333f288c21186073bd70b94b843014ee877e0bd5e1c93",
+      "license": "Apache-2.0",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/EmbeddedCrlChronologyCases.kt",
+      "bytes": 5968,
+      "sha256": "47ae353e9a2688a8b10090de65d6430a8aa35d1c8b116fe902347205f8316837",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/EmbeddedTimestampInputCases.kt",
+      "bytes": 3329,
+      "sha256": "d9060d62e18131e78326f32bd12f13079939156dbc48793138059a52eeea4006",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunEmbeddedCrlChronologyContracts.kt",
+      "bytes": 5165,
+      "sha256": "24f6ac2564e09ca4016cdded4efc6630fe97f9316e676f2137455b1d28d2e111",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "sha256": "c3ab65d4eab7b8ce5f2b6a42374304aa3ddd3e0baed38eecd127762d85fa58c1",
+      "bytes": 12284,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/EmbeddedRevocationCases.kt",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "sha256": "809685349795b188a7aa1ceb80de5c680cf3f6c3c3f895b6e46d290d79174d64",
+      "bytes": 3357,
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunEmbeddedRevocationContracts.kt",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflineCrlOptionalCases.kt",
+      "bytes": 5701,
+      "sha256": "f1214ecf05d980484c2856e4239e38143f922ecf04d89101b0427e191373f5c1",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/EmbeddedRevocationRequirementCases.kt",
+      "bytes": 5665,
+      "sha256": "9a1916d777b10befbdb4d8a2a7570d09b24c9d394263bdca176a20814e7d0a43",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflineCrlBoundaryCases.kt",
+      "bytes": 5254,
+      "sha256": "54af41df2787f0b5ee566487524c089c5bda0ccd54c4cfcc5644bcb9bbd286a5",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/timestampkeys/RunTimestampSignatureKeyProfiles.kt",
+      "bytes": 4959,
+      "sha256": "5c33874b9cdc5e758b21d330caeb6e28e99599150e6208ba5702974cbcfddeaf",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/RunOcspIssuerProfileContracts.kt",
+      "bytes": 6520,
+      "sha256": "135b4c2b0c3b5bce3ad131fd80ce2a0880ef56b675acf8238c48e0e8b87f1f46",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflineCrlIssuerCases.kt",
+      "bytes": 4458,
+      "sha256": "7a5443ce5dd727c7165b9e3f48e7bd7fe4e5c5890ef86fb7a5a7a4cc07354e2c",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/qualification/crlusage/DirectCrlIssuerUsageCases.kt",
+      "bytes": 2537,
+      "sha256": "fada625a90457a7431860112c953c9e800854a5e8277a1018550c2368c687622",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/OfflineCrlHoldCases.kt",
+      "bytes": 3422,
+      "sha256": "6049f4051aa6cccef7ec87eb9b0bbe00fe5cf8cdb428064dfc469deafc5fdcc6",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/qualification/ocsp/OcspTimelineCases.kt",
+      "bytes": 5469,
+      "sha256": "2bba994ec5e8d3030aab35057bcd37401d49e1f1bdb80d18b6b285025d782104",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/EmbeddedCrlPathCases.kt",
+      "bytes": 7422,
+      "sha256": "717a56d72613f5bae6a8dbe4057d0d11f9ac108db7809dae03a26881e80af7e5",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/EmbeddedTimestampBudgetCases.kt",
+      "bytes": 5530,
+      "sha256": "cb2ee6b022129abc710603c6a033dd0c6b7667d8df56b42d7bfcc5b0a7574a8a",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    },
+    {
+      "path": "evidence-verification/src/main/kotlin/kotlinxmlsigner/verification/certificate/DirectCrlPrecedenceCases.kt",
+      "bytes": 5618,
+      "sha256": "056b0a6638e4f7a7f7e1b59288d4acf8cac5e896745b32a5756866e54bc060de",
+      "role": "PROJECT_AUTHORED_EVIDENCE_TEST_OR_EMBEDDED_SYNTHETIC_PUBLIC_FIXTURE",
+      "license": "Apache-2.0"
+    }
+  ],
+  "license": "Apache-2.0",
+  "count": 105,
+  "externalFixtureFilesRequired": true
+}

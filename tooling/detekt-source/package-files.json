@@ -1,0 +1,923 @@
+{
+  "fileCount": 183,
+  "runtimeAndroidDependency": false,
+  "localVersion": "2.0.0-alpha.6-local-aa25-mr.2",
+  "schema": "maintained-detekt-build-package-v2",
+  "files": [
+    {
+      "path": "Accept-Qualification.ps1",
+      "bytes": 2725,
+      "sha256": "cd4cd25eb13c5caade5cc3d3aa9315df92249015fdddf958312cb0cf95158bac"
+    },
+    {
+      "path": "locks/detekt-cli/gradle.lockfile",
+      "bytes": 5448,
+      "sha256": "47b89e3c05bf527e68e2637721371ee76b20406fb084eba4e88fb7cd8f81b1ba"
+    },
+    {
+      "path": "locks/detekt-core/gradle.lockfile",
+      "bytes": 2857,
+      "sha256": "b61f8ecd5b95845ccf1e72d182bd4e9ee6283f4e5087bc941df496451323a448"
+    },
+    {
+      "path": "locks/detekt-generator/gradle.lockfile",
+      "bytes": 2238,
+      "sha256": "2b0dbc2c9efc000d6da2d76ebeb7410538bac6c7b622b7026594470a79e5919f"
+    },
+    {
+      "path": "locks/detekt-gradle-plugin/buildscript-gradle.lockfile",
+      "bytes": 3856,
+      "sha256": "f62d363eb1feed33ba4d866e072e02a41b8576105f2619b7598412b71cdc492c"
+    },
+    {
+      "path": "locks/detekt-gradle-plugin/gradle.lockfile",
+      "bytes": 4018,
+      "sha256": "f1dcd2975a6e37ab57bf2d728b8d9d82a6b4533c76ec0f712625c12ae883e5f6"
+    },
+    {
+      "path": "locks/detekt-metrics/gradle.lockfile",
+      "bytes": 2607,
+      "sha256": "014cc5910ee39921dc06b7af8b5c1be6696c28e73c40abb73638e55dd8718c3e"
+    },
+    {
+      "path": "locks/detekt-parser/gradle.lockfile",
+      "bytes": 2014,
+      "sha256": "42aaffb53e425166e5797a3ffe6d698ce49447fe454ca45bb12090bc299d655f"
+    },
+    {
+      "path": "locks/detekt-psi-utils/gradle.lockfile",
+      "bytes": 2698,
+      "sha256": "13de3271db32f6e841fe5ae88c34a060c71b68648f91fbfd6afa1a01e16130ae"
+    },
+    {
+      "path": "locks/detekt-report-checkstyle/gradle.lockfile",
+      "bytes": 2106,
+      "sha256": "8c5b7239e37c7330ce3d33939de2f25d80161588f01c0b8fcc8fcb1910fc7dbc"
+    },
+    {
+      "path": "locks/detekt-report-complexity/gradle.lockfile",
+      "bytes": 2106,
+      "sha256": "af4b24b1ecf070c29967507a054de2522e2b7fe143c7ace40e984bcd6bad30e1"
+    },
+    {
+      "path": "locks/detekt-report-html/gradle.lockfile",
+      "bytes": 2163,
+      "sha256": "76329fe4d037272d78b0116c9d23b2e42570eb7934a9cbc78abb8b797f10a065"
+    },
+    {
+      "path": "locks/detekt-report-markdown/gradle.lockfile",
+      "bytes": 2104,
+      "sha256": "b354b89071402589a3aa98e93da124ab7cd624e129bd85cb8e110dcad413bf33"
+    },
+    {
+      "path": "locks/detekt-report-sarif/gradle.lockfile",
+      "bytes": 3002,
+      "sha256": "b4a5e6870d0d90523925c673dbc4d54441be0bde07e04b593532a61c183c7df5"
+    },
+    {
+      "path": "locks/detekt-rules/gradle.lockfile",
+      "bytes": 1908,
+      "sha256": "1e8b4d7d45349c73dbef4a9549e4a8bc90041fc56b08f5f9f634d9314bafa1e4"
+    },
+    {
+      "path": "locks/detekt-rules-comments/gradle.lockfile",
+      "bytes": 5169,
+      "sha256": "e993bf716a869167d39630500b7a634cabaabec0ab787f3c19a39894d5f175cd"
+    },
+    {
+      "path": "locks/detekt-rules-complexity/gradle.lockfile",
+      "bytes": 5052,
+      "sha256": "9958f218b12875368edb550698eadee2bf5540a3d72bf5b1414a854a7f3d09a5"
+    },
+    {
+      "path": "locks/detekt-rules-coroutines/gradle.lockfile",
+      "bytes": 5171,
+      "sha256": "783e4ac9d3f5e89ecebb346e8fbe8e32d3befb4fecf92d12f2831c9a10ae0281"
+    },
+    {
+      "path": "locks/detekt-rules-empty-blocks/gradle.lockfile",
+      "bytes": 5054,
+      "sha256": "4eb9e3b4c31aea074f6da70c2e9e5e68dea3e795be2aa23d455c2bd595f94889"
+    },
+    {
+      "path": "locks/detekt-rules-exceptions/gradle.lockfile",
+      "bytes": 5188,
+      "sha256": "0539d7e40e319eebb0c29bfc37912f91f06b0c0959e158a275e9df6a6c2af116"
+    },
+    {
+      "path": "locks/detekt-api/gradle.lockfile",
+      "bytes": 2817,
+      "sha256": "e21b81780f7529110d14babd61f16ecaf393cd8a460e7c43bfd7c662415d266a"
+    },
+    {
+      "path": "locks/detekt-rules-ktlint-wrapper/gradle.lockfile",
+      "bytes": 3414,
+      "sha256": "ecb7a7a9dd60182dfa9575828ff4809afc024822fabd8a057e0e227f6ce72301"
+    },
+    {
+      "path": "locks/settings-gradle.lockfile",
+      "bytes": 198,
+      "sha256": "e58bb2ed80db9f829601a658d7c33b9802eb7d2191c31e79c28e01f14c225926"
+    },
+    {
+      "path": "licenses/dependencies/oro-2.0.8.jar/META-INF/LICENSE",
+      "bytes": 2690,
+      "sha256": "632072c545bc4a542196d2baac36842a108f39c991c4b6b2d0fb01fd645b9365"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R009.yml",
+      "bytes": 126,
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R010.kt",
+      "bytes": 39,
+      "sha256": "75ead1a2406f6cddbe8accb872f22a047b2dc0edf37e21ef6593c3b29c83f69c"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R010.yml",
+      "bytes": 126,
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R011.kt",
+      "bytes": 59,
+      "sha256": "8cf6bf6d0c8d43840e0bfc8f3383dd3b2814387a34755fadf39662920dbd1813"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R011.yml",
+      "bytes": 126,
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R012.kt",
+      "bytes": 64,
+      "sha256": "04b40ec01661041090555203866f652b67cd3c32fb4652c8b2c118027b5b5725"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R012.yml",
+      "bytes": 124,
+      "sha256": "e4c97353b2500c8fc80e46889db29a40807415b4591a987876ca13d304f82ad2"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R013.kt",
+      "bytes": 63,
+      "sha256": "c3e490e65f61ca58a5ee93c54cc2104990edadb17274bf86be59557f3ff6b943"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R013.yml",
+      "bytes": 124,
+      "sha256": "e4c97353b2500c8fc80e46889db29a40807415b4591a987876ca13d304f82ad2"
+    },
+    {
+      "path": "fixtures/typed/TypedFailure.kt",
+      "bytes": 108,
+      "sha256": "dffe276f6358b95aed186cd5bf0e9bdfb5ef9dd321f7c2046a35f66dd80edfa4"
+    },
+    {
+      "path": "licenses/dependency-notices.json",
+      "bytes": 1978,
+      "sha256": "e430a138a1ab1dcd08aff9c3046cf1465ed6b6d6bd85be3cc0f48f0253cffe36"
+    },
+    {
+      "path": "licenses/LICENSE.detekt-Apache-2.0.txt",
+      "bytes": 11360,
+      "sha256": "73441d2a64885018e2adb6e2b6dddc324c2aaa8c4e3db74e12ae220d216e17a5"
+    },
+    {
+      "path": "licenses/dependencies/aalto-xml-1.3.0.jar/META-INF/LICENSE",
+      "bytes": 577,
+      "sha256": "f5dcefacc54412ec8d41074c9e382807e2c2fdd6f5ffcb1e71b05aeec04e1ca0"
+    },
+    {
+      "path": "licenses/dependencies/caffeine-3.3.1.jar/META-INF/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/dependencies/checker-qual-3.43.0.jar/META-INF/LICENSE.txt",
+      "bytes": 1126,
+      "sha256": "e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5"
+    },
+    {
+      "path": "licenses/dependencies/guava-33.3.1-jre.jar/META-INF/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/dependencies/kotlin-analysis-api-intellij-api-surface-components-0.1.0.0-dev-10.jar/org/apache/log4j/NOTICE",
+      "bytes": 161,
+      "sha256": "0bb1786271220fb5cb7c12acede871f85eb8c43ea7ba9621bd0d628f5156ecee"
+    },
+    {
+      "path": "licenses/dependencies/kotlin-analysis-api-intellij-implementation-components-0.1.0.0-dev-10.jar/META-INF/LICENSE",
+      "bytes": 788,
+      "sha256": "521bb271ac56e0e29a1b1b688b94af17d00d378fc8e63478d8c8b2a7c4a229d0"
+    },
+    {
+      "path": "licenses/dependencies/kotlin-analysis-api-intellij-implementation-components-0.1.0.0-dev-10.jar/META-INF/NOTICE",
+      "bytes": 160,
+      "sha256": "ebed5172d012c19756675b2b9e8061f17814c01a937035a5772afaecdb316ffe"
+    },
+    {
+      "path": "licenses/dependencies/stax2-api-4.2.1.jar/META-INF/LICENSE",
+      "bytes": 389,
+      "sha256": "b3e969d18f690ab8783e4ec77729c9fea85691b8090c550bb3c626dda5e837a7"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R009.kt",
+      "bytes": 94,
+      "sha256": "7f12efc3684fcd01092a2ec016ecb9a5573d8b46c8de4adbaee0cef5ff836277"
+    },
+    {
+      "path": "locks/detekt-rules-libraries/gradle.lockfile",
+      "bytes": 5051,
+      "sha256": "b764e937d8c332fdfa2398bddac79f31433d24183e7133870b9e79b07fb6c9bf"
+    },
+    {
+      "path": "locks/detekt-rules-performance/gradle.lockfile",
+      "bytes": 5172,
+      "sha256": "80ae435abf7e604e5b14fa0fec843a1099f4fde360d3f3370cb54c118e65fe7f"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/IgnoredReturnValue.kt",
+      "bytes": 10181,
+      "sha256": "f749eece67a586390b7d751b8540112683fdc875fcf7a437000da54a98381fdd"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnnecessaryNotNullOperator.kt",
+      "bytes": 1996,
+      "sha256": "14ca659b7091a668f30e1e0de442d8d554846acb4e01f47bdf1f8eecf11533ae"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnnecessarySafeCall.kt",
+      "bytes": 1964,
+      "sha256": "6a4b0484bdb258c6259506e38938746e572e7468f268d5168dcf192a7b4eaa01"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnreachableCode.kt",
+      "bytes": 2157,
+      "sha256": "93592c8927cb5b14b7be204709f5e23029a68a26eb942659a742bab12bd0b99f"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnsafeCast.kt",
+      "bytes": 2389,
+      "sha256": "709bc8d0bb8b5e0d955c39626f0b9fdf047fd208d5eb81a26950a54562f78236"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnusedUnaryOperator.kt",
+      "bytes": 2817,
+      "sha256": "d99d988be7ca65088e3ab380fb307e33449ab557bb31068af264e7bc6f91ab90"
+    },
+    {
+      "path": "source-overrides/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/ArrayPrimitive.kt",
+      "bytes": 4254,
+      "sha256": "babcfbb730cdcba389c49eb6d938f7a5fb93a9f5144ff44aea697b9dc0ae3a45"
+    },
+    {
+      "path": "source-overrides/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryAny.kt",
+      "bytes": 9545,
+      "sha256": "2e766673856071d6121e659666dc3ce4289481d495fa16d22a9f511e5827c08c"
+    },
+    {
+      "path": "source-overrides/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryFilter.kt",
+      "bytes": 7736,
+      "sha256": "a30a771de2c5d7e1366e8a255ebaddf73f7eaa1808aa3cb58e5ba5e367024992"
+    },
+    {
+      "path": "source-overrides/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryLet.kt",
+      "bytes": 6010,
+      "sha256": "8415494ed01d1ce935f102661d98d87d3a8727865c3ad8f52cf5167a0ad6564f"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/AbstractClassCanBeInterface.kt",
+      "bytes": 8992,
+      "sha256": "15efd74be4454d4808e0531ba0eb8ec2bac84bb02d84e92a05ad6ed7b083847f"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/CanBeNonNullable.kt",
+      "bytes": 25599,
+      "sha256": "add4dd7f7a0a2ada467e51f3da6ad233fd486d39459bfb50c976cb92c4d1ac82"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/CascadingCallWrapping.kt",
+      "bytes": 4328,
+      "sha256": "c0eb5691f1cfa5c08015a5c65c99614a8365f2bc4e8cb0670ed83f72aff8885c"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/ExplicitCollectionElementAccessMethod.kt",
+      "bytes": 7846,
+      "sha256": "f69e833dfd5e67219af45a600e7fa4925caca67c6b15dce7530f7befa46a54ff"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/NullableBooleanCheck.kt",
+      "bytes": 2506,
+      "sha256": "dd3830b590c4a26a78388cf20935d1a047a4679fc0553c57827d1723d5a1fa60"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/RedundantExplicitType.kt",
+      "bytes": 3553,
+      "sha256": "f8e7713ea85e7c1f7a8bc909966de1846cf696c935d6cf8e4baf9e5e0b3c16fe"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/UnnecessaryCompanionObjectAccess.kt",
+      "bytes": 5792,
+      "sha256": "8f9f35ca553401ec7cf46df5e879f78673e72e91621eb77f8bbb271d66b4185f"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/UnusedPrivateFunction.kt",
+      "bytes": 9998,
+      "sha256": "45c92152871fc460fc22d241ada59dfe02f8fe9b68c08318ebdc7face9341423"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/UnusedPrivateProperty.kt",
+      "bytes": 10185,
+      "sha256": "42e2b20d83bf59c6251b55e4e83ee4f647a4d03183c21ec33ed9971febac5630"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/ElseCaseInsteadOfExhaustiveWhen.kt",
+      "bytes": 4249,
+      "sha256": "70a0b9faa95d30244d447cafe57656970503214b4f84ab6b79de4620b1cd9668"
+    },
+    {
+      "path": "locks/detekt-rules-naming/gradle.lockfile",
+      "bytes": 5048,
+      "sha256": "54ccce78b2fa85f00897c24cba92105f7da8cb5ba09153d767531e7d5f929b8e"
+    },
+    {
+      "path": "source-overrides/detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/Deprecation.kt",
+      "bytes": 1932,
+      "sha256": "890bc9692d0bdb78ce0d85f6b8b322d06780ca5cafd93df753153659f0039f73"
+    },
+    {
+      "path": "source-overrides/detekt-rules-libraries/src/main/kotlin/dev/detekt/rules/libraries/LibraryCodeMustSpecifyReturnType.kt",
+      "bytes": 3157,
+      "sha256": "33805880a34a0e74ecec9b086595742dca6e6b438339a07849c04afc5282f6ff"
+    },
+    {
+      "path": "locks/detekt-rules-potential-bugs/gradle.lockfile",
+      "bytes": 5192,
+      "sha256": "956cc7c54ef37f5893ced69c36cdf5b509356b49db68284c9c09dd660e591eef"
+    },
+    {
+      "path": "locks/detekt-rules-ruleauthors/gradle.lockfile",
+      "bytes": 3411,
+      "sha256": "b76f6ea28e8c63d3b5a9dbe24b44cf488626caeaf91c2354dbf44b0b9b7eb0b0"
+    },
+    {
+      "path": "locks/detekt-rules-standard-library/gradle.lockfile",
+      "bytes": 5177,
+      "sha256": "43aea8194347779c09482720f5667180b21c01c202e3902b743b00fed4bf8600"
+    },
+    {
+      "path": "locks/detekt-rules-style/gradle.lockfile",
+      "bytes": 5183,
+      "sha256": "3ea5d9f6c53b25354f00445912fc1c55c690bbf32463ab09a0052063d8487343"
+    },
+    {
+      "path": "locks/detekt-tooling/gradle.lockfile",
+      "bytes": 2096,
+      "sha256": "22810aadb44ec1aab3aa8cd339a3c8a3b176e09c4622ed549bcb6e2a46315e0f"
+    },
+    {
+      "path": "locks/detekt-utils/gradle.lockfile",
+      "bytes": 1908,
+      "sha256": "ce32eda08ab7bedd2c409d84c9c22f992ed66b250640a26c930c3b7d518bc5d5"
+    },
+    {
+      "path": "locks/gradle/verification-metadata.xml",
+      "bytes": 287416,
+      "sha256": "934a596d2c203fbc0efc6d921cb10d82c84fd0537fcbd1a1805380c074dab0b7"
+    },
+    {
+      "path": "patches/UnnecessaryAny-symbol-identity.patch",
+      "bytes": 1000,
+      "sha256": "bc666aaff0378d7f58de0f29c50d5b8dde209ce02035f9d4e65027ebf5496841"
+    },
+    {
+      "path": "qa/InstalledRuntimeIdentity.java",
+      "bytes": 5484,
+      "sha256": "b3489ed9911756565b08f08637a0c72c7ee0482c5be5bcda9bbe88a0216458e3"
+    },
+    {
+      "path": "source-overrides/detekt-core/src/main/kotlin/dev/detekt/core/settings/EnvironmentAware.kt",
+      "bytes": 5847,
+      "sha256": "11721906e187e9e67e7e3431dbf885d35e4b9e6a4d1d8e7641122d2812880c9d"
+    },
+    {
+      "path": "source-overrides/detekt-psi-utils/src/main/kotlin/dev/detekt/psi/KtLambdaExpression.kt",
+      "bytes": 1454,
+      "sha256": "1cb2c82cf3b8d6f880d0191ba53697cd5e9fcfee61f49d5d872e5ae0570099eb"
+    },
+    {
+      "path": "source-overrides/detekt-psi-utils/src/main/kotlin/dev/detekt/psi/KtValueArgument.kt",
+      "bytes": 838,
+      "sha256": "b7d6d9961e7fec7362c037bab03aa51353d18b7fdc057951a13b157d326b88e9"
+    },
+    {
+      "path": "source-overrides/detekt-psi-utils/src/main/kotlin/dev/detekt/psi/MethodSignature.kt",
+      "bytes": 2253,
+      "sha256": "4249227c2d453a13a672edd4256d64a3b966b96d7f553b99b1a0b2fea81aefce"
+    },
+    {
+      "path": "source-overrides/detekt-psi-utils/src/main/kotlin/dev/detekt/psi/TypeUtils.kt",
+      "bytes": 1987,
+      "sha256": "58d4928a528be7229c9438ba257cef0eef2e268ec969356cc5dbd820b28fda6d"
+    },
+    {
+      "path": "source-overrides/detekt-rules-coroutines/src/main/kotlin/dev/detekt/rules/coroutines/RedundantSuspendModifier.kt",
+      "bytes": 4874,
+      "sha256": "c15e1a34fa0cc134d5f2d3040790bd9540c529828d2b80ad2bc62787aa89d0b7"
+    },
+    {
+      "path": "source-overrides/detekt-rules-coroutines/src/main/kotlin/dev/detekt/rules/coroutines/SuspendFunSwallowedCancellation.kt",
+      "bytes": 17002,
+      "sha256": "5be7c1bb38e991bb0438b425a91049b2223db75395229288161a1f66acca915a"
+    },
+    {
+      "path": "source-overrides/detekt-rules-exceptions/src/main/kotlin/dev/detekt/rules/exceptions/ErrorUsageWithThrowable.kt",
+      "bytes": 3013,
+      "sha256": "bc5deb3d7e3b409f0cbfa333e3fc781428c45513209e849954549d4bb41bfd54"
+    },
+    {
+      "path": "source-overrides/detekt-rules-exceptions/src/main/kotlin/dev/detekt/rules/exceptions/ReturnFromFinally.kt",
+      "bytes": 4950,
+      "sha256": "8de591aaba90f9009f4d164fa28d597261a3df4c868d14535469b1482102d296"
+    },
+    {
+      "path": "source-overrides/detekt-rules-exceptions/src/main/kotlin/dev/detekt/rules/exceptions/TooGenericExceptionThrown.kt",
+      "bytes": 1995,
+      "sha256": "5e62e90679c95efba61963c8ae6df7db39650bba809ced79aa6340bddb83d9c4"
+    },
+    {
+      "path": "source-overrides/detekt-rules-naming/src/main/kotlin/dev/detekt/rules/naming/BooleanPropertyNaming.kt",
+      "bytes": 2894,
+      "sha256": "1d1239e496c6927666f7af1939fe72b7b7ddb3ea606a16cbae8e24aee156cc25"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/VarCouldBeVal.kt",
+      "bytes": 10438,
+      "sha256": "d7d2faa38dd038f16f4f88e60663743c2378986395cc36ced4a08574146dfd10"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R008.yml",
+      "bytes": 126,
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R007.yml",
+      "bytes": 126,
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025"
+    },
+    {
+      "path": "Verify.ps1",
+      "bytes": 4025,
+      "sha256": "016d8eff57db8d7e317c2d04a5cd5008e6ee49ce2aa47d1b24fc30a5cff8fcf9"
+    },
+    {
+      "path": "Warning-Policy.ps1",
+      "bytes": 946,
+      "sha256": "038b91dad987d92cd625c501c943a8defd4ed399ddba187c7fc7d757194257f5"
+    },
+    {
+      "path": "warnings-regex.txt",
+      "bytes": 640,
+      "sha256": "120730af2d50f927e0ac97b9df1ffbccf0c62ee68ab57a3a2a85cbd0500f23d7"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-20261026.201120-816-sources.jar",
+      "bytes": 26824,
+      "sha256": "337ba823de19693ad9b15f392eaf653a737507fdcc4bdc2ebae767b8f262f05a"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-20261026.201120-816.jar",
+      "bytes": 286419,
+      "sha256": "2aebac0c515ff95abd741342a45720c010ea8381cf644f2a5d4c39e14bd576e3"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-20261026.201120-816.module",
+      "bytes": 4036,
+      "sha256": "6934f745c8a0d3ccaa796fc7bc6cf640e9b0fd5e824cedc27f1ac099db0d8392"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-20261026.201120-816.pom",
+      "bytes": 1560,
+      "sha256": "a2cea63d6c384784552fadd2bef68a19f7cd8530db65d3e7a83e84d0f18b3bb8"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-SNAPSHOT-sources.jar",
+      "bytes": 26824,
+      "sha256": "337ba823de19693ad9b15f392eaf653a737507fdcc4bdc2ebae767b8f262f05a"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-SNAPSHOT.jar",
+      "bytes": 286419,
+      "sha256": "2aebac0c515ff95abd741342a45720c010ea8381cf644f2a5d4c39e14bd576e3"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-SNAPSHOT.module",
+      "bytes": 4036,
+      "sha256": "6934f745c8a0d3ccaa796fc7bc6cf640e9b0fd5e824cedc27f1ac099db0d8392"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/detekt-gradle-plugin-main-SNAPSHOT.pom",
+      "bytes": 1560,
+      "sha256": "a2cea63d6c384784552fadd2bef68a19f7cd8530db65d3e7a83e84d0f18b3bb8"
+    },
+    {
+      "path": "bootstrap-repository/dev/detekt/detekt-gradle-plugin/main-SNAPSHOT/maven-metadata.xml",
+      "bytes": 1390,
+      "sha256": "bc9a80cc05b6aac362d02d7a0f05ac74963bdab672a3478d7028d844ffbd7520"
+    },
+    {
+      "path": "build-overrides/build.gradle.kts",
+      "bytes": 5050,
+      "sha256": "e3c6a794af24e79b2639a46a1d2ebfb1bfed8b96bcb0d51ba358980c77eac04e"
+    },
+    {
+      "path": "build-overrides/gradle.properties",
+      "bytes": 741,
+      "sha256": "3e3971d7d7d13785be75c7203df4eed8639e39d99e8046094e0a8eac4f309f0c"
+    },
+    {
+      "path": "build-overrides/settings.gradle.kts",
+      "bytes": 3091,
+      "sha256": "ad21f0b6864695ba7fa16436499bb2410c63d363100be7581a805944ddbb70dd"
+    },
+    {
+      "path": "build-overrides/build-logic/build.gradle.kts",
+      "bytes": 575,
+      "sha256": "7263e837b9940e89c9db7993507ef2edd0c34e5fb408b583e86cc44a96c715f2"
+    },
+    {
+      "path": "build-overrides/build-logic/settings.gradle.kts",
+      "bytes": 626,
+      "sha256": "2a220968c72c1251db786b2f9aacb9729a199b1255c94e4037db1f532e58d44e"
+    },
+    {
+      "path": "build-overrides/build-logic/src/main/kotlin/module.gradle.kts",
+      "bytes": 4611,
+      "sha256": "b6612982902456215df1b71cdf01dcd4ca8c164f9df496ffda9053973e1cab15"
+    },
+    {
+      "path": "build-overrides/build-logic/src/main/kotlin/public-api.gradle.kts",
+      "bytes": 145,
+      "sha256": "29b54a99443ffe8f383e361cb40cf767ddb9d090c12c2c553906a2e980252cbc"
+    },
+    {
+      "path": "Test-RuntimeContract.ps1",
+      "bytes": 6107,
+      "sha256": "b492fcf4599cc8b2ad7d6280b8016d050e4d85bf3c5ba392793d311428b677f0"
+    },
+    {
+      "path": "build-overrides/build-logic/src/main/kotlin/Versions.kt",
+      "bytes": 318,
+      "sha256": "0d8b8ef6ffdf60a031c02d22ead8a4d51cca75f5a27caa049872c249b1caeb5f"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 440994,
+      "sha256": "662da2fe8f2d9be9dec106b57e8bb6e66b6db70641dca8b53121a8e7dfc8b751"
+    },
+    {
+      "path": "Runtime-Contract.ps1",
+      "bytes": 4017,
+      "sha256": "a486b2a8a4610768b65ff59d0b3ca4afd6845b1b373cc944d725ee976e7ffa72"
+    },
+    {
+      "path": "analysis-api-derived.pom",
+      "bytes": 2507,
+      "sha256": "2a50f791e822c226f0a57b01ba2eebca42c82019a604a5b2234d7f57ad6bbff6"
+    },
+    {
+      "path": "analysis-api-MANIFEST.MF",
+      "bytes": 179,
+      "sha256": "6dc83633193a1b39b97108574c43eba361203208f303be5dbed2007d1be9ad07"
+    },
+    {
+      "path": "analysis-api-manifest.patch",
+      "bytes": 225,
+      "sha256": "228caa69a8fc01f93b3019e45460cd8842ae975026d51519a0ea97969a797b52"
+    },
+    {
+      "path": "analysis-api-packaging.json",
+      "bytes": 1107,
+      "sha256": "812888256a4b3cde1aeb8f2b936954f4959ccd7d440dd87b5fe909645ad091be"
+    },
+    {
+      "path": "Audit-Runtime.ps1",
+      "bytes": 5924,
+      "sha256": "88ca449c240f38870436122ad6b7021c380fa016b7f2c194f3ec878b5e140d32"
+    },
+    {
+      "path": "Bootstrap.ps1",
+      "bytes": 1784,
+      "sha256": "ed3681e3e2bc55161a0894787814faffeba8d2ad63d3ff6192b6ea6957fda8ab"
+    },
+    {
+      "path": "build-profile.patch",
+      "bytes": 310765,
+      "sha256": "6c543a84443c5fb1b2ac59c258b84af868c2192da20383042f2b92f3c6f696e9"
+    },
+    {
+      "path": "Build.ps1",
+      "bytes": 4472,
+      "sha256": "5c8d9ddbb9dc9c498752dbaa828e31277f668f512c70530490343b0eb2c535dc"
+    },
+    {
+      "path": "canonical-rule-group-mapping.json",
+      "bytes": 12987,
+      "sha256": "05184003f4357b400f8acc19c3758d918e09a9371aaca3189c11e95b73279ea8"
+    },
+    {
+      "path": "Common.ps1",
+      "bytes": 5648,
+      "sha256": "8f347155cc92052831d007f023c057759a9fdfe605f700ec610b7f48e2d704b8"
+    },
+    {
+      "path": "Generate-Configs.ps1",
+      "bytes": 3699,
+      "sha256": "ae1884776d37b105d12093b3575dfc9094910695b9d46d05d48a2891d762b2bd"
+    },
+    {
+      "path": "Install.ps1",
+      "bytes": 6050,
+      "sha256": "332d667ade97b07b7238c4f47dca6c4e8c48bf728500f4b9b4b86b1a31730f99"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 14754,
+      "sha256": "8ff2ff5e6639fdb62b5d5580b4a2bfddcab65814dc0e188dc3f9a7655ca73119"
+    },
+    {
+      "path": "New-AnalysisApiDerivative.ps1",
+      "bytes": 2418,
+      "sha256": "b3cd7866d55a4a7b1495a5d38af77f74d507ea9ea666ae17bda9fc880524dc87"
+    },
+    {
+      "path": "Prepare.ps1",
+      "bytes": 4693,
+      "sha256": "e086cae7307f21b5ceec3c98f92b19d3adba5ece80c00c52e8df278e01bb86d6"
+    },
+    {
+      "path": "qualification-matrix.json",
+      "bytes": 24366,
+      "sha256": "2089a1de34fdf0322d70125bd7158e3f8113fce485b5e3fe4bdb49c02aa50ffa"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5828,
+      "sha256": "4808ac60d6f26ae8a9c3c331983ccb9b2e35cfd82fb14c0e761d992c345cef5b"
+    },
+    {
+      "path": "Requalify.ps1",
+      "bytes": 10508,
+      "sha256": "f0f6fc81e2b824963bbacd0ace2ef411b1b1e39c73b301c90e4b934476c40793"
+    },
+    {
+      "path": "Resolve-Profile.ps1",
+      "bytes": 2034,
+      "sha256": "b7ee5333947c0e662918e1cdcbe45679cbfe2622f74993eba2574f850b3f0509"
+    },
+    {
+      "path": "runtime-lock.json",
+      "bytes": 14511,
+      "sha256": "60f89d93abb036a2e90b8c682526a867062063deb6821b26c6e628255fb8b4a9"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R008.kt",
+      "bytes": 55,
+      "sha256": "d09dca092b06ed6112644f385390480b7ec2dc487d2685857f7a6576af5cfcee"
+    },
+    {
+      "path": "build-overrides/detekt-gradle-plugin/build.gradle.kts",
+      "bytes": 10365,
+      "sha256": "5e44613d4142c5766dda2e0f09cda44c34d00d3b56efb0675ae191505a9a9178"
+    },
+    {
+      "path": "build-overrides/detekt-gradle-plugin/settings.gradle.kts",
+      "bytes": 2031,
+      "sha256": "af4417009866efabff15488cd140cd63fe8c54a2e0f2b2e9b5a71bd0ad9d5fd1"
+    },
+    {
+      "path": "fixtures/configs/selected-alpha6-baseline/production.yml",
+      "bytes": 23475,
+      "sha256": "6a866bf8b3ccef0ba6f575b2dd3418b0b01076c3823ee9863d038b37fbff3d6f"
+    },
+    {
+      "path": "fixtures/configs/selected-alpha6-baseline/semantic-regressions/R003.yml",
+      "bytes": 105,
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1"
+    },
+    {
+      "path": "fixtures/configs/selected-alpha6-baseline/semantic-regressions/R004.yml",
+      "bytes": 105,
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1"
+    },
+    {
+      "path": "fixtures/configs/selected-alpha6-baseline/semantic-regressions/R005.yml",
+      "bytes": 105,
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1"
+    },
+    {
+      "path": "fixtures/configs/selected-alpha6-baseline/semantic-regressions/R006.yml",
+      "bytes": 105,
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1"
+    },
+    {
+      "path": "fixtures/finally/FinallyFailure.kt",
+      "bytes": 184,
+      "sha256": "cbdfbe8a934c8d619ccdf5d08292845d2ea87f0b7f23a8f2f8566b4bc1fef1c5"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R001.kt",
+      "bytes": 90,
+      "sha256": "f5d59cfd60c0e5a1485405eb24497bfb4d8a4d9a23e7c14847b0258f35219b61"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R001.yml",
+      "bytes": 121,
+      "sha256": "20f38cd4ae355fdd400fc18afe1c2fca4122d2fe8dcd18a7f78fc4efe8ad816e"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R002.kt",
+      "bytes": 90,
+      "sha256": "eb4b7ad057c47e377f4e1649cfcfcbc24e59b0182fdf0af6cb86c36dbec9b8aa"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R002.yml",
+      "bytes": 121,
+      "sha256": "20f38cd4ae355fdd400fc18afe1c2fca4122d2fe8dcd18a7f78fc4efe8ad816e"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R003.kt",
+      "bytes": 120,
+      "sha256": "04aed0ea0a6286774be22616f07534e480843066f4adf792c9902f2a04fa4e24"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R003.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R004.kt",
+      "bytes": 121,
+      "sha256": "8208b38a386b83b2acab3474ccfec2d32467edeae446256c3a557353b4dc42ad"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R004.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R005.kt",
+      "bytes": 148,
+      "sha256": "5f97b6b064ab17127fa10ff11a2ff3fbd22f3683f4eab0208f1533c1bd368150"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R005.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R006.kt",
+      "bytes": 119,
+      "sha256": "3fa6ac59f7b4df31381a8104cd52091d78d117846220edfb7003451270af495d"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R006.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "fixtures/semantic-regressions/R007.kt",
+      "bytes": 54,
+      "sha256": "706d904a10e6b1968f00e5e28216eb61ce56cbc73694a6a1bfc06029d2d12252"
+    },
+    {
+      "path": "fixtures/configs/selected-alpha6-baseline/harness.yml",
+      "bytes": 21127,
+      "sha256": "042da5c99db5846998978b5ad9a5a5789109582c1bea9f80c739805ef074c18f"
+    },
+    {
+      "path": "build-overrides/detekt-gradle-plugin/gradle.properties",
+      "bytes": 858,
+      "sha256": "e368e3a53ff5531b7c661bfe09156650a82664a53627448432f05cfc810cb0d4"
+    },
+    {
+      "path": "fixtures/configs/private-pr9738-official-aa-mr/semantic-regressions/R006.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "fixtures/configs/private-pr9738-official-aa-mr/semantic-regressions/R004.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "build-overrides/detekt-rules-exceptions/build.gradle.kts",
+      "bytes": 802,
+      "sha256": "4fe71440121988a249c5d03bd575df9be21bf3c347c48be8e6da8600efc7a610"
+    },
+    {
+      "path": "build-overrides/detekt-rules-style/build.gradle.kts",
+      "bytes": 921,
+      "sha256": "e999d104b329e824139c2f42a8db90407626e16d99514319b760002a0c1dd218"
+    },
+    {
+      "path": "build-overrides/gradle/libs.versions.toml",
+      "bytes": 7548,
+      "sha256": "704c59fde6f6e438d2c63709be00f499016d7c46e816910e6bef2d1c23529a10"
+    },
+    {
+      "path": "build-overrides/gradle/verification-metadata.xml",
+      "bytes": 287416,
+      "sha256": "934a596d2c203fbc0efc6d921cb10d82c84fd0537fcbd1a1805380c074dab0b7"
+    },
+    {
+      "path": "build-overrides/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 368,
+      "sha256": "62779c1edca4389b50577428c5cab724a2ddd3ea4cac0685ce48bab709cce6c6"
+    },
+    {
+      "path": "fixtures/api-controls.yml",
+      "bytes": 123,
+      "sha256": "d8c801710e328b3855a3462b061118cfd02aab217b7ee9aadd8e736749e20bce"
+    },
+    {
+      "path": "fixtures/ApiDefect.kt",
+      "bytes": 91,
+      "sha256": "6013121a912e4a21bbf3b745b77bd4cedf488bd60d1d29542843475b579e03f1"
+    },
+    {
+      "path": "fixtures/controls.yml",
+      "bytes": 204,
+      "sha256": "90cc27fec709b06795382273943138ce5c688de6e346d03c75e51bab26c4c119"
+    },
+    {
+      "path": "fixtures/harness.yml",
+      "bytes": 21127,
+      "sha256": "042da5c99db5846998978b5ad9a5a5789109582c1bea9f80c739805ef074c18f"
+    },
+    {
+      "path": "fixtures/invalid-control.yml",
+      "bytes": 243,
+      "sha256": "27bd1dbf8f575399072fde2a4fdd8f88dcaef0d8d955dd7158c77e021f84b470"
+    },
+    {
+      "path": "fixtures/production.yml",
+      "bytes": 23475,
+      "sha256": "6a866bf8b3ccef0ba6f575b2dd3418b0b01076c3823ee9863d038b37fbff3d6f"
+    },
+    {
+      "path": "fixtures/style-controls.yml",
+      "bytes": 106,
+      "sha256": "b5c04adbad07b1f1bd9037bb8ed73e41a667945632b7341a8078ed206b8d0488"
+    },
+    {
+      "path": "fixtures/StyleComparisonPositive.kt",
+      "bytes": 109,
+      "sha256": "ccd0f682d8eb1739f696223ed5e46c9819d29401f32002c8766333b392c4a10c"
+    },
+    {
+      "path": "fixtures/StyleDefect.kt",
+      "bytes": 80,
+      "sha256": "9d237cfd19bfd9c67750af2ce11812525af7b5031ffb3c746ddabc278d912b98"
+    },
+    {
+      "path": "fixtures/StyleReturnConstantNegative.kt",
+      "bytes": 80,
+      "sha256": "9d237cfd19bfd9c67750af2ce11812525af7b5031ffb3c746ddabc278d912b98"
+    },
+    {
+      "path": "fixtures/clean/Clean.kt",
+      "bytes": 106,
+      "sha256": "97228f901ee1e31841a782a1781c539ca9f34834e947a757fc369a2527816e1f"
+    },
+    {
+      "path": "fixtures/configs/private-pr9738-official-aa-mr/harness.yml",
+      "bytes": 20769,
+      "sha256": "e84bf199185549aaa572e352bfcca5ba43ca830eb922a7001113956235c308f6"
+    },
+    {
+      "path": "fixtures/configs/private-pr9738-official-aa-mr/production.yml",
+      "bytes": 23117,
+      "sha256": "4b59fa26162d831e70eb64907bee1457a15db8715f5c64da5c6a5354479b1c36"
+    },
+    {
+      "path": "fixtures/configs/private-pr9738-official-aa-mr/semantic-regressions/R003.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "fixtures/configs/private-pr9738-official-aa-mr/semantic-regressions/R005.yml",
+      "bytes": 116,
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34"
+    },
+    {
+      "path": "source-overrides/detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/optional/OptionalUnit.kt",
+      "bytes": 6643,
+      "sha256": "c8d97272045867029ffa7c072e02fef1095f503c46965c994905045a73848591"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+<s:Envelope xmlns:s="urn:signed" Id="e1"><p:Payload xmlns:p="urn:payload" Id="p1">s:Thing</p:Payload></s:Envelope>

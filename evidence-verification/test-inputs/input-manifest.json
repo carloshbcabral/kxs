@@ -1,0 +1,1515 @@
+{
+  "license": "Apache-2.0",
+  "privatePathsIncluded": false,
+  "nativeExecutionReceiptsIncluded": false,
+  "schema": "evidence412-public-input-manifest-v1",
+  "privateKeyMaterialIncluded": false,
+  "files": [
+    {
+      "path": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 105791,
+      "sha256": "8a46008de159ee2b2ba0f54ff11098678dc3f5ecd9ff32e10d83c541b3a461b0"
+    },
+    {
+      "path": "evidence-verification/test-inputs/LICENSE",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/rfc3161-request-v1.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 71445,
+      "sha256": "cc439cd6fb48613cf738cf3b5ebcaabf4ddedc4937b7c33179c36f51e8a06b6f"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-native-failures-v1.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 3148,
+      "sha256": "50e48335187bef96be938e650d46e5dbd13cac1fe9b0414cc93e08389dcb4dc1"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-request-integration-v1.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 14986,
+      "sha256": "73fdd4b6c928a43768ff8446e59304077b3afb995da39f426a41af4cf0088bc4"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-response-algorithms-v2.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 17014,
+      "sha256": "60ca802c6990316e42a8b5969b77792c107c71b66630cb8725d9b5a9916ebc4f"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-response-authentication-v3.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 111569,
+      "sha256": "42097a0ed5ec8fc6a9beda433fa4f760164a48371cbbd44d56e23a255bee2650"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-response-boundaries-v2.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 19022,
+      "sha256": "418dc0c9fa0edf3d0969f8cfe69fd9a3ade52ad8f8fc93485fe5e2807998aa0d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-response-native-failures-v1.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 2487,
+      "sha256": "d34ff2c8f0575c27d155e591530cf266918a22ac0d840640915f1dc65dbdff24"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-response-schema-v1.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 99959,
+      "sha256": "c31638e0c0fb99c92df19fd09d83eb9940d83070f0f78fd5b12c20d827294c13"
+    },
+    {
+      "path": "evidence-verification/test-inputs/provenance.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 994,
+      "sha256": "1fa960229dcca8b46fca1bb8af8305dd03a60e5a33fb43921ea633cb6156426a"
+    },
+    {
+      "path": "evidence-verification/test-inputs/README.md",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 9719,
+      "sha256": "094dde1a93ce59dcf956322dc0cea86d626c9bc9c3b2fe4af4d9ccd969b6effe"
+    },
+    {
+      "path": "evidence-verification/test-inputs/registry.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 51582,
+      "sha256": "ae37f61d7348c7eaab492e7bd8b89f89586355993d53adeaa30f455f774c1e63"
+    },
+    {
+      "path": "evidence-verification/test-inputs/source-manifest.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 37511,
+      "sha256": "d9a0ed9f5f0e0ea5731061810fc54e71cc2d1c2579e75cfd81483d2dddc9d3e0"
+    },
+    {
+      "path": "evidence-verification/test-inputs/Validate-Inputs.ps1",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 23321,
+      "sha256": "ef0e85da164b0e09c73ef4a3ebb2dc605764dbe412a163d962eda88ac91624f3"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-existing-der.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 13695,
+      "sha256": "8193da6abf606e97843e9f68ad66296857f129eb7afe263c9f12aa1450c08822"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_BAD_ISSUER_SIGNATURE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "636e3df4d9e5af72e6f078f667e17b3c06e9e0122ef7e1d6c70eb40001614728"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_CA_FALSE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 731,
+      "sha256": "fe6efbbfc39d1a331345434fa599fb3b6b3e7f14f02694c4e1d7d1da7b9d4810"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_CA_TRUE_NO_PATHLEN.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 734,
+      "sha256": "e4bdde8381aa62f8aa761a76cbc3a9ea6784bcded837bf6c30c40f2df64a6d91"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_CHILD.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 732,
+      "sha256": "4f57745483e60e29db6c8b9bc4d6610d6cb4adab23bc5a2530a79578f27aea53"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_EXPIRED.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "2a9c0e90914c089c47dbc7db9f8a26cf6f7f73c2d2de163a3b56c2e892851728"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_NC_EXCLUDED_MISS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 796,
+      "sha256": "482ab18a7dee1007dfa37738c632dcdde9232360f7690e875b1b61c712bac721"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_NC_EXCLUDED.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 787,
+      "sha256": "d750f3d36fd3d28fedf16874802e20202acca99fd6cd2b17da19f41a920ad5be"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_NC_PERMITTED.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 787,
+      "sha256": "ce283ba088986e04a110db693fb9ac2ef0de0571a9f1376f014e4df434c8c32c"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_NC_VIOLATED.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 797,
+      "sha256": "1be46ae3cc567886903b8235f51f6ff399e27699ea67355ada1f666c203d0801"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_NO_KEY_CERT_SIGN.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "60d4205e032800a890768a64ee939fbe3d30b8b6e8332fa4ad004582e76d36bf"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_NOT_YET.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "35e3a470387132393676e85f1aa7ba5a33da558c157830a2fbe08fe58eefc049"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_PARENT_ONE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "5d740beae96edc0918230cba4d4405c3b8a599420b48f7e06f28a8aae3233cb5"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_PARENT_ZERO.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "bdb0555994931d0693d51940b3e6c6e1b6c71c1821fb7eb61e41c3aa9052ae16"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_POLICY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 772,
+      "sha256": "635d20c112f1b14e7dbbe40c7c90735a871a270177aabed54933c99b2fa3f70b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_UNKNOWN_CRITICAL.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 759,
+      "sha256": "8067a266d6379799c2aac3935108f7bfb9005ca36ea17aa38cbf05e0ab9ff680"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/I_UNKNOWN_NONCRITICAL.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 756,
+      "sha256": "b345874dbf801b04c1d032f7a03e1048858ae68940c4093b23622980ff4b933f"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/N_INTER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "bdb0555994931d0693d51940b3e6c6e1b6c71c1821fb7eb61e41c3aa9052ae16"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/N_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "7be94388b26dfb3b0845a4789953188e2dc457707515227adfe1fea879a232f6"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/N_TSA_BAD_ISSUER_SIGNATURE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 754,
+      "sha256": "03fbb656a53e00c52426992c472a2c9f0d17e41f191e1fe885def1eaa95d635b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/N_TSA_BAD_ISSUER_SIGNATURE.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 664,
+      "sha256": "e476aed3aee055062d2e86dbefa8e37a9b18cc7e07095624181203117c18f44a"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/N_TSA.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 754,
+      "sha256": "62a660f03ee0fe43a496182c0724448e8d874cbb794623ec64b2b0d0f8a413f5"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/N_TSA.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 664,
+      "sha256": "cbce2129dd95c443ca3cb52eae729ea9d50120aa20984d8b8e821c5de4604c5d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 2382,
+      "sha256": "74a84cad3e3f9dd67c83910183e3433d65a6e10127c878e8e5cb88e48202d7a3"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/ROOT_EXPIRED.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "25b26caa824aecd0434329a1703c906224c767daf63deacd28055c7f538978f4"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/TSA_DEEP.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 744,
+      "sha256": "30899c7ad8ce00f3c28822170169a6322962fafd2be05af0f9a73860decf732d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/TSA_DEEP.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 652,
+      "sha256": "4dbe72fc663e47cd886e4b5e193a3f4b5bb654352d10a5c5fd577d7bc11e6415"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/TSA_POLICY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 772,
+      "sha256": "20054e566986de23ddf91d7c2482f3603b67be7cdd8a556da5d98f721e1af6e0"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-signed/TSA_POLICY.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 664,
+      "sha256": "91b88a3414adda0a3fe468e1c0584f46ff621b964bb6410ba30003105371d69e"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-signed.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 18219,
+      "sha256": "359a6d8f5efd338b82bd55abc41d33ecbeebee427f3e192463910a278243d341"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_DSA_IDENTIFIER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 731,
+      "sha256": "c704a8a4722921af81c64251863c1a78061913ab453a745f512e4fc8ff060016"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_EC_OID_MISMATCH.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 547,
+      "sha256": "cd975af4859f788e92abe0916c2ee605395ee1931c2c1bdc68993e6ccdbe00d3"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P256_BAD_PARAMETERS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 551,
+      "sha256": "9095a61c703d4b04363b9bf70d97ec28744841a30982642776b862abdd2a237d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P256_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 340,
+      "sha256": "55322c778ba8a19cf458e49031fdcf16b4756bd59895653771512ad02134b81a"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P256_SHA256.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 548,
+      "sha256": "f19e49119492e64ff64a99427d8523ab55fa69e17fc7795a33dd5186ce6ff968"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P256_SHA384.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 547,
+      "sha256": "49817865c03d592e46e8f6182108af2bad8e52573cab291ed25c1d7edbc435da"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P256_SHA512.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 547,
+      "sha256": "48518dc0defb02e304be9f05862d25b8413aad41cda3db23faf1a941cc15d5ac"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P384_BAD_PARAMETERS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 584,
+      "sha256": "1bac035d93de651ad28157f22b435f48540dac4b55a4d442bf3d78a0df5637e9"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P384_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 401,
+      "sha256": "188b65294b0c55e2bc3ebbf8253980259e30d70cccea175c857cbc996ec70103"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P384_SHA256.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 579,
+      "sha256": "07789fdb3161e6caf0a87d017f73698e9168f0afd38650e6618764ab4df4256a"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P384_SHA384.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 579,
+      "sha256": "02476cc09eb9c13af8ae5ac2ddb00b3c81362140c7d2dfa0482ca19cc749e3bc"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P384_SHA512.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 578,
+      "sha256": "b3fa584d3395aaa4b9495c3cdba5d57bb112f4dd8f1b71c76c723aff002b0896"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P521_BAD_PARAMETERS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 620,
+      "sha256": "b294abefc01c24d62a93ad4d9d17ae1b7c73681f29a72df64a01645f83cde703"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P521_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 477,
+      "sha256": "2409ed4a5a686ce06d6a9474277927e7941097d9188c3e91b100f1ed44efc615"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P521_SHA256.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 616,
+      "sha256": "67ac5676d548d0c17aaae19a39d39b988d0eccd071c6fbdac4ecf79e8bddc876"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P521_SHA384.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 615,
+      "sha256": "58ddee239249e4dcc6b34882377741a79892f8015d959d5991b4aaa0ac63a9ef"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_P521_SHA512.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 614,
+      "sha256": "c0196694c3ba20142336defda4fdb09ea0121f9b5d06ddbce502f8ab709a7c69"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_EC_MISMATCH.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "ac93c41087d66ea9e5b7d1f2840c016cfb272bd8e1a49f3fbaddf0d37496032b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_MD5.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 739,
+      "sha256": "a1ce2e1d1b7ce09f1f97646575432dcc6d303e5af56584841c69a5b48430775d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_OID_MISMATCH.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 739,
+      "sha256": "0d784ab3001a8c58335134243ad2f4ecc35ca4b82aeedd657ed309472d5483cf"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_PARAMETER_MISMATCH.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "42a4dc0bedf289bdcc5e3eb3db0ff3ec754dda345a3f633b519a4d824035e1be"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_PSS_SHA256.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 843,
+      "sha256": "3cf5a29c654d05066f4d40bad65fc284f165a2c1125e4364eec9f459b328da65"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 735,
+      "sha256": "3be715aebb9d1ee0348e7a8ff65762f0e7ba64838e32419083a0d0086097ad8f"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA1.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 739,
+      "sha256": "2bfaeb8c3000730233a0931fdf2955c7fc1cb62d8cddf68b5b969f0561532475"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA256_ABSENT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 735,
+      "sha256": "62594c33ea5e0c32f758ff543e570cf45db741d8f91a662f7a3e34d7f790c084"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA256_BAD_PARAMETERS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 741,
+      "sha256": "7dbbe43708104b7998c48774d7c086cba53ba3fe075f779b31776053c6c1c1b3"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA256_NULL.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 739,
+      "sha256": "ffd7cd7c65556349acc50a054246851936f849cf13ac6cbd5c7373b47f922d5f"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA384_ABSENT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 735,
+      "sha256": "9a4d2caf686aa51493aed2add106398c36c4b01a794baa4b1ec2dc7e715c666b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA384_BAD_PARAMETERS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 741,
+      "sha256": "837c72d20dbff408f3907b29a223244b1aedad3a667615e1c344f46e95c4d7c0"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA384_NULL.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 739,
+      "sha256": "3859a187358dc1c2bc956baecfb595603a0712126c3ddf67eef3ae3ca0f69ad8"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA512_ABSENT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 735,
+      "sha256": "dad48bbfca177f1bb69343184d4a522587c260477cfdb5dd8add0b48bbce79a1"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA512_BAD_PARAMETERS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 741,
+      "sha256": "fdc711c1aa8b8689c81ff29f7fa6c2a806b3244c86649fe7db1d484cc23a3065"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_RSA_SHA512_NULL.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 739,
+      "sha256": "2cb54d2f1410a2b0ac19a9ba3f44f702b2df0b1c79f5941d310d6eb4812cdcc1"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_TSA.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 752,
+      "sha256": "140a62b90f898cc26f4766585e74c74eef71499a34819f26508221f92dbca99b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_TSA.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 668,
+      "sha256": "04b0106903a4ef90a39fcdaafb3eeebdf6d212a1253129fee36869d3dfbf411b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/A_UNKNOWN_IDENTIFIER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 725,
+      "sha256": "d704efcf325cb6b72e6c8aee8136b6bda0dd47bc73b23aee004bf676afce5638"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-algorithm/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 3254,
+      "sha256": "090b363fb03911c10388b2b4c54aea83343883f03153632fd3b567cb029fdf2e"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P256_ROOT_EMPTY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 276,
+      "sha256": "91faca1acbfcce0ae06045467d8d34bdd509b52173185382544e58c0e0954b44"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P256_ROOT_OVER_CAP.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 342,
+      "sha256": "67b6c7b534083061575236fc63993064bd93b3357a5fe9b5b5b7b35961172993"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P256_ROOT_TSA.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 556,
+      "sha256": "48da742ed6808826306a3f935e0b6baefdebc7c0adf8826a159a0fc1db9876c6"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P256_ROOT_TSA.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 662,
+      "sha256": "16daa79503ff661c5d9f8df98107ffcf8d8f509234a35f266f0753252b23f57e"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P256_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 340,
+      "sha256": "adfc48a3397a946ca4ce0dbd079f41ba3cb4ce15521db97f290faa6baac651ef"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P384_ROOT_EMPTY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 304,
+      "sha256": "b338f095d9effcd9c6b5fdd6e5dec5226552e7aaab85f9b9b24526483b9a7d04"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P384_ROOT_OVER_CAP.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 403,
+      "sha256": "7fb43ec54c7ed767f7c7549ca4a9e7e0b62e46fd4e50a7410edac03ae19cb860"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P384_ROOT_TSA.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 588,
+      "sha256": "0b5514345e980b95c08aced7ccc48e8a74cc6bc4d96dbaa2d541462e6deb9d99"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P384_ROOT_TSA.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 662,
+      "sha256": "c4e9d4440a19809dd2c492717d4b80c39d015ee89a883e6a68cce0f7246e2019"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P384_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 401,
+      "sha256": "720ed4cb98b0c57d519d4df4f5cf625edce94471b1892067c79faec987af469d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P521_ROOT_EMPTY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 339,
+      "sha256": "69117191ed747fb915437418cea0e257614db3a565beb07d534acb0f13f8d824"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P521_ROOT_OVER_CAP.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 478,
+      "sha256": "11442546a679bffec164782da2c1944201cbca7aac7665e5c8c67860047b80f2"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P521_ROOT_TSA.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 624,
+      "sha256": "50c86a4699d93a25324da311778aad25bafb13ffffe0f110e6346e03f1df7340"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P521_ROOT_TSA.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 662,
+      "sha256": "d8c41cd5159751283083d016f9b59d8e5860df9965bcaf31c76c1071f3399f88"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_P521_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 477,
+      "sha256": "500ec2256fcef4536f336400df3d13d89ebc6caeb9b2c2f9a80f0cb78a609efc"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_RSA_ROOT_INHIBIT_ANY_POLICY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 750,
+      "sha256": "bba6ab2ceecbd2dc73c31d6a13313d96b6e673bb71b0e82935430da7418fff79"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_RSA_ROOT_NAME_CONSTRAINTS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 781,
+      "sha256": "dda4ea47b5061d677019fc6a9b68db7f1e5da6b5a964fb08561a502e43221617"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_RSA_ROOT_POLICY_CONSTRAINTS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 752,
+      "sha256": "c5dc0459cf5a81ffaaac7a07cc9e9dcd3346cd1db85ffe6e1dce3a3274212164"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_RSA_ROOT_POLICY_MAPPINGS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 761,
+      "sha256": "e626e19bba5c9ed595a4c5df6ef736a305c77db21524d69274cfddcf42fd592a"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_RSA_ROOT_TSA.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 748,
+      "sha256": "e984ae0a7bb83bb6188df02201bcdacbea8b65153efa238da7c21e5ba64774c8"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_RSA_ROOT_TSA.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 660,
+      "sha256": "32f2e23a5065057d0d80b44c10b90cfca89bec74344aa6c4f795047606de99f3"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/H_RSA_ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 735,
+      "sha256": "023a4d014c0dc0a6052f79169b47e593386da62fc2c28f3e1f792ded178a80c2"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-hardening/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 2047,
+      "sha256": "dbb21713fda4f8437623aa3164dc31e7de83f433ba8cb01ecb0d59dc15ba3fd6"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-hardening.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 11752,
+      "sha256": "972a3ebab454e0f65cc933665b67ad215e3dc5d29502ec41a15d14059d822f6b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-algorithm.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 17388,
+      "sha256": "782e79e3a658ae61d4931d3b25c0d5f20eae4b11acd74ab012fd80edafce2521"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-public-boundaries-lifecycle/DEPTH_AT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 64,
+      "sha256": "4d4dc2ab57e863a38d4e8d10462001983e787306cc54c9e9ce30aabb3defd112"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-public-boundaries-lifecycle/DEPTH_OVER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 66,
+      "sha256": "ba70c7f9b2c80452ae59506c636b931901352bb5ba76494660e69f60ab51426e"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-public-boundaries-lifecycle/H071.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 1209,
+      "sha256": "244998c8482087e44edf72de099f40ec902f68429c6a14a55f72ccd6d6adb692"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-public-boundaries-lifecycle/H071.response",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 3386,
+      "sha256": "d780927269580846e26378b73eaada9c4d2406e94dd4ef613c190e734ae27d90"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-public-boundaries-lifecycle/NODES_AT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 8194,
+      "sha256": "a4c42ecd33d32f131b9fe90dfa38720dbc4aff04260e5109586227c952fa05ed"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-public-boundaries-lifecycle/NODES_OVER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 8196,
+      "sha256": "7afed235d7f00547e9983e7058c48aca374c88ed4c759bab06e83fd9bcb27dd7"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-public-boundaries-lifecycle/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 511,
+      "sha256": "bc3784558dbf3bb4edf8416a8454270486acd1b9924d5da77723572601a64976"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-public-boundaries-lifecycle.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 5878,
+      "sha256": "4c894ce6f74ecf9bd15f9bc17c6e0d2d2b577ae5d53fe502b2c0c8b63d4b5454"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-internal-contracts/EC_256_01.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 91,
+      "sha256": "8855c188fe1605de58aea315cef8ab25f47a07015b14453dd4bb4ccccb7aa616"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-internal-contracts/EC_256_02.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 91,
+      "sha256": "867339049ff3329f0b0819c97ee4b3c11b1624b701c5a7c8df662a14fcaf0af2"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-internal-contracts/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 180,
+      "sha256": "73b0a3a9f1b23d8c1d71b48ab7bdd48b55f76a8f5e09819ebbc67d27d5bde3e0"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-representation/DUPLICATED_EXTENSION_WRAPPER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 776,
+      "sha256": "87d542b17a784e6aa883b953b2d7a7020416afe233cbfcb9a0563eb3241026d3"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-representation/EXPLICIT_DEFAULT_VERSION.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "e9e7c74c440adb95d2f8eec7f6b50575d1b4cd9dce1e26b1b9cb828a94afdb6b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-representation/FRACTIONAL_GENERALIZED_VALIDITY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 740,
+      "sha256": "72bdfbcb9a0f76bb8fb3de99c9b3f2ff4d6e6d3c3bbc8e24cbe3666cc6fba16a"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-representation/GENERALIZED_FOR_UTC_RANGE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 738,
+      "sha256": "bae66d944f88e2078431fe4c1bed0f08d6663cf80e37ea89c9a9c495479a27f9"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-representation/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 616,
+      "sha256": "4c19ee1421a00677dfafbe31d80497a975b3ae792b1ff6e85d7b2b9dfb4e16e6"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-representation/UNSUPPORTED_VERSION.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "8558be83ffa7175b087ef818dfa1148cdb25e89c330be69f6a3a24a55127f641"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/pkix-representation/WRONG_EXTENSION_WRAPPER_CHILD.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 701,
+      "sha256": "0794fb56be0e2469fe103d3340ba2b22f38045ef5beb2db749143aae2479e0d3"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-representation.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 2605,
+      "sha256": "afce4decdfd86044fee4a5dddff8a314c7e66fabffad98abf683240bf3f1932d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-internal-contracts.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 30407,
+      "sha256": "4c5d812fa5753525ab6372b851599c9ae8f86ccd69a0dad86d41589a89e952a4"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/ocsp-request-sha256.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 8063,
+      "sha256": "8882b930667e65364d38732431da7889fb459bdf1472ea954240e64bcaa96049"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 1779,
+      "sha256": "aa733dcd489d819c39f102b79fa6b9cd344735b76f62972f7cd516750395c772"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/ROOT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "7be94388b26dfb3b0845a4789953188e2dc457707515227adfe1fea879a232f6"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/INTERMEDIATE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 737,
+      "sha256": "bdb0555994931d0693d51940b3e6c6e1b6c71c1821fb7eb61e41c3aa9052ae16"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/TIMESTAMP.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 754,
+      "sha256": "62a660f03ee0fe43a496182c0724448e8d874cbb794623ec64b2b0d0f8a413f5"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/ROOT_INTERMEDIATE_REQUEST.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 95,
+      "sha256": "ee270b0a4442b10146be92df8d9b8fe11d1f381063f59d78dee60c9b698a2a59"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/INTERMEDIATE_TIMESTAMP_REQUEST.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 95,
+      "sha256": "8f4bab611a24188635be7cdbd6bf05986fafb6b5edee8e421b19987cd8e210cf"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/DEPTH_AT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 64,
+      "sha256": "4d4dc2ab57e863a38d4e8d10462001983e787306cc54c9e9ce30aabb3defd112"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/DEPTH_OVER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 66,
+      "sha256": "ba70c7f9b2c80452ae59506c636b931901352bb5ba76494660e69f60ab51426e"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/NODES_AT.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 8194,
+      "sha256": "a4c42ecd33d32f131b9fe90dfa38720dbc4aff04260e5109586227c952fa05ed"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/NODES_OVER.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 8196,
+      "sha256": "7afed235d7f00547e9983e7058c48aca374c88ed4c759bab06e83fd9bcb27dd7"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/LAYOUT_V1.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 692,
+      "sha256": "36316b50c313424df81dc27d00ea507a5eeb0e3e7514654e6d0b4851cb6a7f1c"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/SERIAL_21_OCTETS.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 756,
+      "sha256": "706a1507e6db46dde64bd112142d4398daf1fd17483d2b369da3429a3a6abd98"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/SERIAL_ZERO.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "0e05104d2245497c7b3404dee071eae68f20f9b9816cfad46bc630f8adf8508a"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/SERIAL_NEGATIVE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 736,
+      "sha256": "fc3a278ef0d605f8bf2851e160105353f25f920617a4601a5a1be78040afb2bd"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/OUTER_SIGNATURE_TYPE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 478,
+      "sha256": "45b641e466e15d5960950ed60522fe9916e7113d3f7974e8a28e822e89658216"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/OUTER_ALGORITHM_TYPE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 724,
+      "sha256": "3c0b3f0ed165ee0e1e39ca057bcd467d79531b2be206112bd250d0c0e044de09"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/SPKI_EXTRA_FIELD.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 739,
+      "sha256": "ca08eeae118e68e8365e5817cb9dccfe95911f29b20db90c6f4f5dc63811654b"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/SPKI_ALGORITHM_TYPE.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 733,
+      "sha256": "d9a99eaac6f6d7972ca0889ab575f445fad9a3cd1f43b6412b02a4e70a0ecb74"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/SPKI_EMPTY_KEY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 462,
+      "sha256": "67165f9f230f3fbfc1b3e568cd6fc7bd0ecdcd3ce9a1d775dce4105242028f6d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/SPKI_PADDED_KEY.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 463,
+      "sha256": "e66b24ae5dcdf64682057ee66fab7c23b110152e6f625c0d983f2ac68510494d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-request-sha256/TRAILING_OCTET.der",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 738,
+      "sha256": "e6ae839bf46b3022dd11c879f6ac98e784ff99e9c62fe8d0f5abed081c5dbc78"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/pkix-generic-offline.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 3479,
+      "sha256": "f9092fe2de1a90d42649a36178dfaef38296dc18428b360663855b288a03e61f"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/DIRECT_COMPLETE.der",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL",
+      "bytes": 466,
+      "sha256": "cf942c31e4414a82b081b29c950391290014b391278752a1fcb5f1b727d51315"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/FOREIGN.der",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL",
+      "bytes": 754,
+      "sha256": "62a660f03ee0fe43a496182c0724448e8d874cbb794623ec64b2b0d0f8a413f5"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/ISSUER.der",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL",
+      "bytes": 804,
+      "sha256": "8326e529131232530793c005e37bd1ab046551ed1f65f8f58f8cb26758c783b0"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/LISTED.der",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL",
+      "bytes": 831,
+      "sha256": "82553333f8edc0858678f97c9cd92eb0a6d68379cb92364bafd5ecd8a070ac48"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/PUBLIC-CORPUS.tsv",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 2249,
+      "sha256": "1bcbe05c3a255d4f2ef37770ae8932ae958a73110fc0ae6d97f2674e17d07d24"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/UNLISTED.der",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL",
+      "bytes": 884,
+      "sha256": "906f5bacfb215936face2ba6a1a84f9803cfd90ea13a6af2112efd1934c30de1"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/crl-direct-offline.json",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA",
+      "bytes": 11406,
+      "sha256": "dc19f6ede5b1061348fbf384769db47bf9dd597a4ca669219297cc1b46f7cc4d"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/ocsp-response-offline.json",
+      "bytes": 9241,
+      "sha256": "a1b58b8740897050e6f72be698be4ad4e76f6af34c025cd5f85ee5dacdfb13c1",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/PUBLIC-CORPUS.tsv",
+      "bytes": 1479,
+      "sha256": "ac1806fec3572e1eeb8f1e08d7f134d7a4adbd5f736f794bf535e502452584bd",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/ISSUER.der",
+      "bytes": 804,
+      "sha256": "8326e529131232530793c005e37bd1ab046551ed1f65f8f58f8cb26758c783b0",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/TARGET.der",
+      "bytes": 831,
+      "sha256": "82553333f8edc0858678f97c9cd92eb0a6d68379cb92364bafd5ecd8a070ac48",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/DIRECT.der",
+      "bytes": 1325,
+      "sha256": "4740e573a8b9f0b8923278e5e97d899e3f80c2b86959060cc9b62967fcf28bc1",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/BY_KEY.der",
+      "bytes": 1297,
+      "sha256": "c23f9ad5c6b7cafd823f8ab556387d90a59d7ca35427b7684365f18da71cbbc9",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/DELEGATED.der",
+      "bytes": 1418,
+      "sha256": "4cc0560716b788653b2ed637eb4802ced48a1d76d14f280814d065f477d807cb",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/REVOKED.der",
+      "bytes": 1348,
+      "sha256": "fc7fc2dd9f87ccee7690f40686d7b87b50b78d2e9647cbf81e4348b2599768c5",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/UNKNOWN.der",
+      "bytes": 1325,
+      "sha256": "eee75ae4396badc14a34a29178e64112da2cf77b283a3046347abdb30763f66c",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/WITHOUT_NOCHECK.der",
+      "bytes": 1399,
+      "sha256": "03f32b4b680b18f7e0ca12c7f87963bde5c5cc1aae9072284b44b62f6c6bcc65",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/WITHOUT_OCSP_EKU.der",
+      "bytes": 1395,
+      "sha256": "3638e4a68e7dde849d51ba58fcbd8d2a56890be04d19dc2c12f8a574ad3c807e",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/TRY_LATER.der",
+      "bytes": 5,
+      "sha256": "fbd4659d4015d0c863b798196d20b58d657d12960fbc96fcf8c22e2c10d29440",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/MALFORMED_REQUEST.der",
+      "bytes": 5,
+      "sha256": "2acab1228e8935d5dfdd1756b8a19698b6c8b786c90f87993ce9799a67a96e4e",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/INTERNAL_ERROR.der",
+      "bytes": 5,
+      "sha256": "f302d17f5177f5e0f95988efe685b25a07e95687dab4d88a960ee97d40b60cce",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/SIGNATURE_REQUIRED.der",
+      "bytes": 5,
+      "sha256": "bc30baa91d05d318a8b01f814807c43ea31db78fe4148824d1c94fb47fb9a246",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/UNAUTHORIZED.der",
+      "bytes": 5,
+      "sha256": "bebe2853a3485d1c2e5c5be4249183e0ddaff9f87de71652371700a89d937128",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/WITHOUT_NEXT_UPDATE.der",
+      "bytes": 1305,
+      "sha256": "29badbbb73736c6cf579edf657f49178b8adc0ad09b1431c85073600491138f5",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/WITHOUT_REVOCATION_REASON.der",
+      "bytes": 1343,
+      "sha256": "7bd6034308819aec2bdf96473ccaf676a7e6151e38d47c9851e1da5c66c60763",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/CANONICAL_INPUT.xml",
+      "bytes": 420,
+      "sha256": "8fde4b1c2bfc8a4f4a2e3bc17aad412a1b64cf72e1acbd795104ae7b71cdf64c",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/TSA.der",
+      "bytes": 902,
+      "sha256": "bca1336c3524174933fc28b2da8fe95f97cdfcf9b8fd176ac7a8a4eef795ec5e",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/ISSUER.der",
+      "bytes": 885,
+      "sha256": "93506fe8be28a89a287bbcafc77a01d183940db29c71cf678f8c8f05421f0100",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/ROOT.der",
+      "bytes": 883,
+      "sha256": "d755955e5ef1c2d9e697d01d7f6660f17677f591e3db8f3e82b333e9c800e5e2",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/TIMESTAMP_TOKEN.der",
+      "bytes": 691,
+      "sha256": "9f1e7f39383814ee2e0e224880ed5c74f5fe7f1c7224dddb896bbbbbf125262a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/CRL_EMPTY.der",
+      "bytes": 455,
+      "sha256": "3dd5fd63eb6a6306ff7cea8cc7dcf28817aa25dd7975ff3470f5bdfe155aac56",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/INTERMEDIATE_CRL_EMPTY.der",
+      "bytes": 453,
+      "sha256": "169dbebafbe33837a917f3b9332112f4cad50e03cacf8789c501f0602759180a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/CRL_REVOKED.der",
+      "bytes": 491,
+      "sha256": "554cbe5e332fa76f0e9dd2ff023d71868ee4b6d762611c46584a120c04efc040",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-embedded-chronology/PUBLIC-CORPUS.tsv",
+      "bytes": 693,
+      "sha256": "c277503e8a7e2758d4906cfad58086053a8fd1e5947db33c66259bb051dafc5a",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/crl-embedded-chronology.json",
+      "bytes": 5999,
+      "sha256": "ca40664cea86aae4091ee49fca195a8d25aef10abed4836cb41cc9694f7dd0b0",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/CANONICAL_INPUT.xml",
+      "bytes": 420,
+      "sha256": "8fde4b1c2bfc8a4f4a2e3bc17aad412a1b64cf72e1acbd795104ae7b71cdf64c",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/TSA.der",
+      "bytes": 902,
+      "sha256": "bca1336c3524174933fc28b2da8fe95f97cdfcf9b8fd176ac7a8a4eef795ec5e",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/ISSUER.der",
+      "bytes": 885,
+      "sha256": "93506fe8be28a89a287bbcafc77a01d183940db29c71cf678f8c8f05421f0100",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/ROOT.der",
+      "bytes": 883,
+      "sha256": "d755955e5ef1c2d9e697d01d7f6660f17677f591e3db8f3e82b333e9c800e5e2",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/OCSP_GOOD.der",
+      "bytes": 1431,
+      "sha256": "f767aa643810062310033aa458092dce4ef905ba68df1e104707ae3d2c02e122",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/TIMESTAMP_TOKEN.der",
+      "bytes": 691,
+      "sha256": "9f1e7f39383814ee2e0e224880ed5c74f5fe7f1c7224dddb896bbbbbf125262a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/CRL_EMPTY.der",
+      "bytes": 455,
+      "sha256": "3dd5fd63eb6a6306ff7cea8cc7dcf28817aa25dd7975ff3470f5bdfe155aac56",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/INTERMEDIATE_CRL_EMPTY.der",
+      "bytes": 453,
+      "sha256": "169dbebafbe33837a917f3b9332112f4cad50e03cacf8789c501f0602759180a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/CRL_REVOKED.der",
+      "bytes": 491,
+      "sha256": "554cbe5e332fa76f0e9dd2ff023d71868ee4b6d762611c46584a120c04efc040",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/PUBLIC-CORPUS.tsv",
+      "bytes": 777,
+      "sha256": "58ef6d0e148dd97569047640dedd06937b20680261862e5f3c8c973981a58e89",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/embedded-revocation-offline.json",
+      "bytes": 5722,
+      "sha256": "23bb3c16d1566506dabbff835bfa0e43ae8ad9d96b02384abd0dde3142e38aa1",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/DIRECT_EMPTY.der",
+      "bytes": 430,
+      "sha256": "596ddd3bdc1cc5280887e46b7827b471c5c7f9e6da0a306e63df5896326fe6ac",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/DIRECT_REVOKED_WITHOUT_REASON.der",
+      "bytes": 452,
+      "sha256": "521dc05cc3ba11a4a37932b4bf9f5609f972dc6efcfce516841f56abaed0c63e",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/OTHER_CA.der",
+      "bytes": 736,
+      "sha256": "7be94388b26dfb3b0845a4789953188e2dc457707515227adfe1fea879a232f6",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/NO_NEXT_UPDATE_LISTED.der",
+      "bytes": 384,
+      "sha256": "e8966df7ef2847736cbf32d134f85660e04c156d781baf7b6a695ba3f1d67ccc",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/NO_NEXT_UPDATE_EMPTY.der",
+      "bytes": 362,
+      "sha256": "c0465d56a45c35844429813a3b264068ab2206cd2fdd560b4f5cccee7a9b164b",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_BOUNDARY_ISSUER.der",
+      "bytes": 861,
+      "sha256": "9b91785e3b8118b81ad8bff35854139c237337e09d67acc3684e4e55bbbf7cf3",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_BOUNDARY_TARGET.der",
+      "bytes": 857,
+      "sha256": "8dd16e518f52847f211fb461d77d6972e255473d6fad5197f1e87a53c95c11f3",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/UTC_TO_GENERALIZED.der",
+      "bytes": 390,
+      "sha256": "200d7f5d47acff4bbe3d450e59c874e7d91760692c90cd962c3db70b474d3e22",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/GENERALIZED_CRL_NUMBER.der",
+      "bytes": 412,
+      "sha256": "e1c0d97320f7366840fb0888855217055605224373917a22b6e3bccd465d213c",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-response-offline/FOREIGN_TARGET.der",
+      "bytes": 754,
+      "sha256": "62a660f03ee0fe43a496182c0724448e8d874cbb794623ec64b2b0d0f8a413f5",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/timestamp-signature-key-profiles-v1.json",
+      "bytes": 1513,
+      "sha256": "318c109fa536eeac16c45159febddce6501ce2953e46a934be8f4bc44d7fe49f",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/PUBLIC-CORPUS.tsv",
+      "bytes": 1374,
+      "sha256": "6fea8517ce2e3c671f9f0d88f52546bded1d1cbf74f5535973fe3933294523b1",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC001_CERTIFICATE.der",
+      "bytes": 2383,
+      "sha256": "5a1eaa7d7bad01b6660e7be2d592f3f5a7ee08b582592ffbd6fd5e217d1fba99",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC001_REQUEST.der",
+      "bytes": 65,
+      "sha256": "054b3d7ecd1b66f95d593d23b058708648274faac3191a42f573ee18d69e357a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC001_RESPONSE.der",
+      "bytes": 3860,
+      "sha256": "37596579ad0af502397ee2d42c93e7eccd6bf3763d1e3fb0a0a16a5c11f1f2a5",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC002_CERTIFICATE.der",
+      "bytes": 512,
+      "sha256": "6378fd3fca9a0bf49f4791bacedda6175a5718c77a19952ae9c9ab4a84845d12",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC002_REQUEST.der",
+      "bytes": 62,
+      "sha256": "f67f217ab1e6234732532a8f312826bc1c8ef0669c52d2e26762e2fc7fb27d36",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC002_RESPONSE.der",
+      "bytes": 531,
+      "sha256": "ebdf2a35bc7cff5eb3150b64ed69d648dbec39b701c0c6a7f204bae774b78108",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC003_CERTIFICATE.der",
+      "bytes": 586,
+      "sha256": "62f9210d558f7cc44e81f6ba9bac1fea0f6eef03e8667b2245f793127dcda61f",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC003_REQUEST.der",
+      "bytes": 65,
+      "sha256": "054b3d7ecd1b66f95d593d23b058708648274faac3191a42f573ee18d69e357a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC003_RESPONSE.der",
+      "bytes": 1134,
+      "sha256": "aeb8c3964550e57b3a564e9715165b95ecc0cf1ee88ed813ecdc940d776e8fd7",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC004_CERTIFICATE.der",
+      "bytes": 433,
+      "sha256": "cd6edc3ca5595d24673060ea87a0fe21b2f6833cbf9e970bcbadfbfefdd75da7",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC004_REQUEST.der",
+      "bytes": 65,
+      "sha256": "054b3d7ecd1b66f95d593d23b058708648274faac3191a42f573ee18d69e357a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC004_RESPONSE.der",
+      "bytes": 913,
+      "sha256": "63eee3a5b53c77e12ae4e3764b9eab6dd5350ba92753922cb461747df1f21dda",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC005_CERTIFICATE.der",
+      "bytes": 448,
+      "sha256": "725210291a97657687b4c88af0f17421295cbe1ec46a59f34db655950e34ce82",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC005_REQUEST.der",
+      "bytes": 65,
+      "sha256": "054b3d7ecd1b66f95d593d23b058708648274faac3191a42f573ee18d69e357a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/timestamp-signature-key-profiles-v1/TSKC005_RESPONSE.der",
+      "bytes": 934,
+      "sha256": "9e40805673adf0d9ddc1c4f01301fae5afd788b44423fa484b678a49c0f59a8a",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/matrices/ocsp-issuer-profiles-v1.json",
+      "bytes": 2750,
+      "sha256": "d249416675f0e537f13a132d255fce4817718f6ae3eba00719ec5bf0c4b52eff",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/PUBLIC-CORPUS.tsv",
+      "bytes": 1240,
+      "sha256": "aff1b1a7f6efb7e2f395f986cdaba71730906b6fde77ee6332b52dd06c51306f",
+      "origin": "PROJECT_AUTHORED_REUSABLE_CONTRACT_OR_SYNTHETIC_PUBLIC_FIXTURE_METADATA"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/ECISSUER.der",
+      "bytes": 361,
+      "sha256": "a749c206fe18cf93bd2096334a4e08e638140e34f716eaadc7d98a148fdcb4be",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/ECTARGET.der",
+      "bytes": 591,
+      "sha256": "597670d535f223d8e58805f62a671ed1bf46ae20f2755b489b1a01c47fc63770",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/ISSUER.der",
+      "bytes": 753,
+      "sha256": "1ab2780308f925cc5884a1b9ae0c4420d8dd67e30eedb3d2d17f27ecd5797474",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/NESTED.der",
+      "bytes": 818,
+      "sha256": "63e3267f00cfee9fec5740b679e2fbb2bcbae08414a8f8fddf6effa5e31864d1",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC001.der",
+      "bytes": 498,
+      "sha256": "baeae0c70bd9965c54e02ec87379f7fba4a295bccff31ead5e2427345261927f",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC002.der",
+      "bytes": 2068,
+      "sha256": "ffe30129afec2eb9ddaca7cb8d59f35a26b489dc75df78ab8c4aca2adc14f871",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC003.der",
+      "bytes": 2068,
+      "sha256": "64273672c244cee2c58c3fc8a8fc67c409f51de2bec2035c611ce3835675b915",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC004.der",
+      "bytes": 2072,
+      "sha256": "36c9ad6bda7cd1834f7b810ae4c006d0974be32be53a14d3e96c2782c1ac9c95",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC005.der",
+      "bytes": 500,
+      "sha256": "d5afa80fb98dc10ecd92a6646d8824dce021f11665564d9762aafa65f2786c22",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC006.der",
+      "bytes": 2126,
+      "sha256": "0c9de5859b385693146b96ba149b291c46a7881e6a4da0cacfb6ccdcaf4c70a7",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC007.der",
+      "bytes": 1357,
+      "sha256": "3d7742d73bd66c88dbc2e06732b8c173e73d8fa06068fdc2b83262ed55d297e7",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC008.der",
+      "bytes": 498,
+      "sha256": "e557bda7f98d78e2f18af3995d6d226cc4f0ddc38c0be7888dfefb9cd1f84b1c",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/OIC009.der",
+      "bytes": 309,
+      "sha256": "01167a38ac0ea82afbb64aaa96fb2c12b50741bb289c1da97fea87d152592c6e",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/SUBCA.der",
+      "bytes": 802,
+      "sha256": "7c39dfc0a21c22f3fedc64d7755b82591e3f9185dd168193b70ad53091d4b327",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/ocsp-issuer-profiles-v1/TARGET.der",
+      "bytes": 781,
+      "sha256": "f1fd045731c5376c4915f944c696ad0f1cedaceef532059aad60f967f083132b",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_RSA_ISSUER.der",
+      "bytes": 835,
+      "sha256": "3765903674814d03f5b50d2bbe32063cfe6f51a658066c128c8b2f0513d78e52",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_RSA_TARGET.der",
+      "bytes": 831,
+      "sha256": "f7817b604d95c6b5902e338afbf27b40ef997eb2f6964d946793b2653a859304",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_RSA_RENEWED_ISSUER.der",
+      "bytes": 835,
+      "sha256": "96af302167a98d1a4cd8dc936cf90581c96220056b7f08cdf0deae3dcde7030d",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_EC_ISSUER.der",
+      "bytes": 442,
+      "sha256": "44c52c84e8666c283fd1f56bec5e2207d0ee7cec23379d71ce3e1ac9adf58599",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_EC_TARGET.der",
+      "bytes": 440,
+      "sha256": "1085686f11037acfe81bd8f09c325983620968f6afd36991637bca534aff3ea1",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_CERTIFICATE_HOLD.der",
+      "bytes": 465,
+      "sha256": "9ca163627986b34667f5d1609c573a40a28da36c2f1de0fd84b33fb886c0eb93",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_DELTA.der",
+      "bytes": 444,
+      "sha256": "0ad962cd0d0effb2d008eaf514756c1a96fd546e531116eb80975c27a1133523",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_FRESHEST.der",
+      "bytes": 526,
+      "sha256": "73a28bcf0ca946eff409fcb585326b4e838fb57e9116eddab5fd2979b708e627",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_ONLY_USER_CERTIFICATES.der",
+      "bytes": 446,
+      "sha256": "278cf8ea8c02a874914b4d033c9fcb0f0ddeb35c8926aacefd1f11cd77dea27d",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_RSA_SHA384.der",
+      "bytes": 429,
+      "sha256": "1fb73f88d86150bcee57a907b49d3b8997472e88af78d364a5002306534e2490",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    },
+    {
+      "path": "evidence-verification/test-inputs/fixtures/crl-direct-offline/CRL_ECDSA_SHA256.der",
+      "bytes": 237,
+      "sha256": "a9a8bbe344bc4e562f79fccadd92470e3b02d56174a6461eb34b612008b20e32",
+      "origin": "SYNTHETIC_PUBLIC_DER_WITHOUT_PRIVATE_KEY_MATERIAL"
+    }
+  ]
+}

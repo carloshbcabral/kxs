@@ -1,0 +1,66 @@
+{
+  "schema": "signature-limit-constructor-contract-v1",
+  "group": "signatureLimitConstructors12",
+  "matrix": "signature-limit-constructors12-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.limits.SignatureLimitConstructorProbeKt",
+  "arguments": [],
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "source": {
+    "path": "verification/src/main/kotlin/kotlinxmlsigner/qualification/limits/SignatureLimitConstructorProbe.kt",
+    "bytes": 2201,
+    "sha256": "a92e6b1f1eb546c9cd26f3bf8f9e0b77f425e7d456b1884fe581be93f20cafb5"
+  },
+  "cases": [
+    {
+      "id": "SC001",
+      "label": "limits-zero"
+    },
+    {
+      "id": "SC002",
+      "label": "maxReferences"
+    },
+    {
+      "id": "SC003",
+      "label": "maxTransformsPerReference"
+    },
+    {
+      "id": "SC004",
+      "label": "maxSignedInfoBytes"
+    },
+    {
+      "id": "SC005",
+      "label": "maxReferenceBytes"
+    },
+    {
+      "id": "SC006",
+      "label": "maxCanonicalBytes"
+    },
+    {
+      "id": "SC007",
+      "label": "maxSignatureLexicalCharacters"
+    },
+    {
+      "id": "SC008",
+      "label": "maxSignatureBytes"
+    },
+    {
+      "id": "SC009",
+      "label": "maxDigestLexicalCharacters"
+    },
+    {
+      "id": "SC010",
+      "label": "rsa-equal-bounds"
+    },
+    {
+      "id": "SC011",
+      "label": "minimumBits"
+    },
+    {
+      "id": "SC012",
+      "label": "maximumBits"
+    }
+  ]
+}

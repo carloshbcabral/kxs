@@ -1,0 +1,515 @@
+{
+  "matrix": "timestamp-request-integration-v1",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "scope": "Public request models, configuration, DER and reduced-budget integration controls.",
+  "cases": [
+    {
+      "id": "I001",
+      "limits": {
+        "maxInputBytes": -1
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxInputBytes exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I002",
+      "limits": {
+        "maxInputBytes": 16385
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxInputBytes exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I003",
+      "limits": {
+        "maxOutputBytes": -1
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxOutputBytes exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I004",
+      "limits": {
+        "maxOutputBytes": 16385
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxOutputBytes exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I005",
+      "limits": {
+        "maxDepth": -1
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxDepth exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I006",
+      "limits": {
+        "maxDepth": 9
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxDepth exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I007",
+      "limits": {
+        "maxNonceBytes": -1
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxNonceBytes exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I008",
+      "limits": {
+        "maxNonceBytes": 33
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxNonceBytes exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I009",
+      "limits": {
+        "maxPolicyCharacters": -1
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxPolicyCharacters exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I010",
+      "limits": {
+        "maxPolicyCharacters": 129
+      },
+      "mode": "INVALID_CONFIGURATION",
+      "expected": {
+        "exception": "IllegalArgumentException",
+        "message": "maxPolicyCharacters exceeds the request profile.",
+        "notTimestampRequestException": true,
+        "noCauseOrSuppressed": true
+      }
+    },
+    {
+      "id": "I011",
+      "limits": {
+        "maxInputBytes": 0,
+        "maxOutputBytes": 0,
+        "maxDepth": 0,
+        "maxNonceBytes": 0,
+        "maxPolicyCharacters": 0
+      },
+      "mode": "ZERO_CONFIGURATION",
+      "expected": "All getters remain zero; construction accepted. No request is processed with zero input/output budget."
+    },
+    {
+      "id": "I012",
+      "derHex": "3034020101302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "algorithm": "SHA256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "certReq": false
+      },
+      "limits": {
+        "maxInputBytes": 16384,
+        "maxOutputBytes": 16384,
+        "maxDepth": 8,
+        "maxNonceBytes": 32,
+        "maxPolicyCharacters": 128
+      },
+      "mode": "CEILING_DEFAULT_MODEL",
+      "expected": "Public model defaults omit nonce/policy/certReq; encode exact minimal DER and decode exact fields."
+    },
+    {
+      "id": "I013",
+      "label": "Wrong primitive tag in version position",
+      "derHex": "3034040101302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000",
+      "limits": {},
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "INVALID_REQUEST",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I014",
+      "label": "Seven top-level fields violate request cardinality",
+      "derHex": "3043020101302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000020101020101020101020101020101",
+      "limits": {},
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "INVALID_REQUEST",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I015",
+      "label": "Empty requested-policy OID",
+      "derHex": "3036020101302f300b0609608648016503040201042000000000000000000000000000000000000000000000000000000000000000000600",
+      "limits": {},
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "INVALID_DER",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I016",
+      "label": "Actual encoded OID content exceeds reduced policy budget",
+      "derHex": "3039020101302f300b06096086480165030402010420000000000000000000000000000000000000000000000000000000000000000006032a0304",
+      "limits": {
+        "maxPolicyCharacters": 2
+      },
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "POLICY_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I017",
+      "label": "Rendered dotted policy exceeds reduced text budget",
+      "derHex": "3039020101302f300b06096086480165030402010420000000000000000000000000000000000000000000000000000000000000000006032a0304",
+      "limits": {
+        "maxPolicyCharacters": 6
+      },
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "POLICY_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I018",
+      "label": "Valid typed policy exceeds caller-reduced budget",
+      "fields": {
+        "algorithm": "SHA256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": null,
+        "certReq": false
+      },
+      "limits": {
+        "maxPolicyCharacters": 6
+      },
+      "mode": "ENCODE_REJECT",
+      "expected": {
+        "reason": "POLICY_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I019",
+      "label": "Native sign-padded nonce exceeds reduced wire bound",
+      "derHex": "3038020101302f300b06096086480165030402010420000000000000000000000000000000000000000000000000000000000000000002020080",
+      "limits": {
+        "maxNonceBytes": 0
+      },
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "NONCE_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I020",
+      "label": "Supplied zero nonce is not absence under a zero nonce budget",
+      "derHex": "3037020101302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000020100",
+      "limits": {
+        "maxNonceBytes": 0
+      },
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "NONCE_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I021",
+      "label": "Valid supplied nonce exceeds caller-reduced encoding budget",
+      "fields": {
+        "algorithm": "SHA256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": "7f",
+        "certReq": false
+      },
+      "limits": {
+        "maxNonceBytes": 0
+      },
+      "mode": "ENCODE_REJECT",
+      "expected": {
+        "reason": "NONCE_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I022",
+      "label": "Canonical positive33-byte magnitude exceeds default nonce profile",
+      "derHex": "3057020101302f300b0609608648016503040201042000000000000000000000000000000000000000000000000000000000000000000221010101010101010101010101010101010101010101010101010101010101010101",
+      "limits": {},
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "NONCE_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I023",
+      "label": "Canonical positive34-byte magnitude exceeds pre-conversion nonce wire bound",
+      "derHex": "3058020101302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000022201010101010101010101010101010101010101010101010101010101010101010101",
+      "limits": {},
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "NONCE_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I024",
+      "label": "Real request schema requires depth4 on encode and decode",
+      "derHex": "3034020101302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000",
+      "fields": {
+        "algorithm": "SHA256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "certReq": false
+      },
+      "limits": {
+        "maxDepth": 3
+      },
+      "mode": "BOTH_DEPTH_REJECT",
+      "expected": {
+        "reason": "DEPTH_LIMIT",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I025",
+      "derHex": "3034020101302f300b06096086480165030402010420301e301c301a30183016301430123010300e300c300a30083006300430020500",
+      "fields": {
+        "algorithm": "SHA256",
+        "digestHex": "301e301c301a30183016301430123010300e300c300a30083006300430020500",
+        "policy": null,
+        "nonceHex": null,
+        "certReq": false
+      },
+      "limits": {
+        "maxDepth": 4
+      },
+      "mode": "OPAQUE_EXACT_DEPTH_ACCEPT",
+      "expected": "Encode/decode exact bytes and fields; DER-looking opaque digest is not a nested request node."
+    },
+    {
+      "id": "I026",
+      "label": "Extension container followed by a nonce cannot be silently ignored",
+      "derHex": "3044020101302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000a00b300906032a030404020500020101",
+      "limits": {},
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "INVALID_REQUEST",
+        "safeStructuredRejection": true
+      }
+    },
+    {
+      "id": "I027",
+      "label": "Empty INTEGER in the required version field",
+      "derHex": "30330200302f300b060960864801650304020104200000000000000000000000000000000000000000000000000000000000000000",
+      "limits": {},
+      "mode": "DECODE_REJECT",
+      "expected": {
+        "reason": "INVALID_DER",
+        "safeStructuredRejection": true
+      }
+    }
+  ],
+  "releaseQualified": false,
+  "caseCount": 27,
+  "expectedRows": [
+    {
+      "id": "I001",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I002",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I003",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I004",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I005",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I006",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I007",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I008",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I009",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I010",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I011",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I012",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I013",
+      "observation": "INVALID_REQUEST",
+      "status": "PASS"
+    },
+    {
+      "id": "I014",
+      "observation": "INVALID_REQUEST",
+      "status": "PASS"
+    },
+    {
+      "id": "I015",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "I016",
+      "observation": "POLICY_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I017",
+      "observation": "POLICY_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I018",
+      "observation": "POLICY_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I019",
+      "observation": "NONCE_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I020",
+      "observation": "NONCE_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I021",
+      "observation": "NONCE_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I022",
+      "observation": "NONCE_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I023",
+      "observation": "NONCE_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "I024",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I025",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "I026",
+      "observation": "INVALID_REQUEST",
+      "status": "PASS"
+    },
+    {
+      "id": "I027",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    }
+  ],
+  "fixtureStorage": "SOURCE_EMBEDDED_SYNTHETIC_PUBLIC_BYTES",
+  "schema": "evidence412-corpus-contract-v1",
+  "trust": "NOT_ASSESSED",
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json"
+}

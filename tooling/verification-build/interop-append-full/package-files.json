@@ -1,0 +1,36 @@
+{
+  "positiveReceipts": 0,
+  "coreReaderPackageSha256": "07011196b029af3c14598f9ca8e2c15e05f7a1d549cb792a70d135e88e548d09",
+  "schema": "kxs-independent-public-append-full-adapter-package-v1",
+  "originalCodeLicense": "Apache-2.0",
+  "captureFiles": 0,
+  "files": [
+    {
+      "path": "Functions.ps1",
+      "bytes": 16799,
+      "sha256": "f5e9e127e17915691d06b7b90b599d9820d2b3978c93c3ceabbc1fbf62e5a67f"
+    },
+    {
+      "path": "Invoke.ps1",
+      "bytes": 3683,
+      "sha256": "9c2c8511a80389a7c6ff5e1cd1a9e1476c527799a30faf331d18dbe4587366c7"
+    },
+    {
+      "path": "Prepare.ps1",
+      "bytes": 6840,
+      "sha256": "3207fd36cafa970127e52a2a541e07d56c9c7c3cd689d4c155c7f22935347b22"
+    },
+    {
+      "path": "Read.ps1",
+      "bytes": 6326,
+      "sha256": "55feddc66ceb528f5aeea3930cca19d6618506ed810134d4eefd390a504fea92"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2473,
+      "sha256": "553e8f06ad3f42f0c653bc26ce8084bb6e396a653bd951ab18eae1d31214eb51"
+    }
+  ],
+  "nativeBinaries": 0,
+  "actualNormalParentRequired": true
+}

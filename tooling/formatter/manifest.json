@@ -1,0 +1,13 @@
+{
+  "schema": "ktfmt-native-tool-v1",
+  "version": "0.65",
+  "platform": "windows-x86_64",
+  "release": "https://github.com/Kotlin/ktfmt/releases/tag/v0.65",
+  "archiveUrl": "https://github.com/Kotlin/ktfmt/releases/download/v0.65/ktfmt-windows-x86_64-0.65.zip",
+  "archiveSha256": "3286d659fa8df6a480e3b53ca4a30d9321c372286c46b8d74556b434189bee5f",
+  "executable": "ktfmt.exe",
+  "executableSha256": "5eac8a23d5023003bbdd6a181a0353a16ac2cfea359e6459b39ca5999f19eacb",
+  "license": "Apache-2.0",
+  "licenseFile": "LICENSE",
+  "licenseSha256": "5f1521fb886be393d8afc4655ab7c6ffe84e1d4f15dfd321ceec3ce62968d058"
+}

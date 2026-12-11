@@ -1,0 +1,91 @@
+{
+  "schema": "coverage-reporting-package-v1",
+  "license": "Apache-2.0",
+  "selfExcluded": true,
+  "files": [
+    {
+      "path": "Common.ps1",
+      "bytes": 4989,
+      "sha256": "c4a3cd1bb6b581999a56c09dbdf9e4e854840aeaa2b502310b2a6cc6a1a670b4"
+    },
+    {
+      "path": "Export-OwnershipInputs.ps1",
+      "bytes": 1494,
+      "sha256": "4a81841dd3b5cdadd07888e6905999adfe542e392083bdb9217b463c287dd0b7"
+    },
+    {
+      "path": "native-integrity-matrix.json",
+      "bytes": 1031,
+      "sha256": "d531e60d3e0367a1b6d9758d1fe96dedea6d1da5c9072095760016e4cdc2da33"
+    },
+    {
+      "path": "Native-Summary.ps1",
+      "bytes": 2805,
+      "sha256": "4c93e2a2c2c07ea707d4b53ec2c59986d31b3eb1e1522af1b6f3e626a095ea7b"
+    },
+    {
+      "path": "ownership-policy.json",
+      "bytes": 813,
+      "sha256": "5e301c3b07a29be93803457ffdca6887ae6d258ca952c0731ae7d644881d7ed5"
+    },
+    {
+      "path": "Patch-Ownership.ps1",
+      "bytes": 1797,
+      "sha256": "a4d2f8a79788cf2491317ecf207e4d521c5d85d0e2f3ce1a52522c359d7a6759"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7253,
+      "sha256": "3cdfa50765605a99304723c49f29dc1399c215a2aa0a4c209933ef3154e4efcf"
+    },
+    {
+      "path": "reporter-protocol-matrix-v1.json",
+      "bytes": 4135,
+      "sha256": "a13b13dea53052e8cb1a85e44fc702823f40758152eb8b957e50e060bc19de42"
+    },
+    {
+      "path": "ReporterGuard.ps1",
+      "bytes": 5125,
+      "sha256": "737c07d5345c73e908376049463b381b67674c79e111ae18ddeb79ef7f270308"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 1019,
+      "sha256": "89357984032457129ae2d0d8f182e8f652fe9442c7a3c1623e7d9e8dcb24e963"
+    },
+    {
+      "path": "src/kxscoverageqa/NativeChecks.java",
+      "bytes": 12410,
+      "sha256": "7c16ae7c451981ce1966bb36853eeb17b57a91154b25e997c3a6562875d2d343"
+    },
+    {
+      "path": "Test-Diagnostics.ps1",
+      "bytes": 4151,
+      "sha256": "6158875ac938a7b227a457a614c5ae64f4ffbb8e30bb4aeb562b57409871b3d8"
+    },
+    {
+      "path": "Test-PatchOwnership.ps1",
+      "bytes": 3353,
+      "sha256": "239e84bb340e30935fadd220783a5b94696910bc47cf9202fb8aefd53ec7d8b8"
+    },
+    {
+      "path": "Test-ReporterProtocol.ps1",
+      "bytes": 4969,
+      "sha256": "c66106ca9301de1c26fdb20c7590eae76ab62e88bca068877b3fe6c01ea5c1df"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "../detekt-source/warnings-regex.txt",
+      "bytes": 640,
+      "sha256": "120730af2d50f927e0ac97b9df1ffbccf0c62ee68ab57a3a2a85cbd0500f23d7"
+    }
+  ],
+  "nativeSourceFiles": 1,
+  "nativeClassFilesExpected": 2,
+  "nativeControlsPerEngine": 16,
+  "reporterProtocolCases": 17,
+  "ownershipControlsPerLabel": 8,
+  "diagnosticControlsPerLabel": 8,
+  "nativeExecutionByPreparation": false
+}

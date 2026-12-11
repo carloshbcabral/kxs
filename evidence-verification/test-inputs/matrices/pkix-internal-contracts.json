@@ -1,0 +1,1313 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-internal-contracts",
+  "caseCount": 130,
+  "cases": [
+    {
+      "id": "V01-provider-agrees",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V02-start-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V03-end-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V04-inclusive-utc-era",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V05-inclusive-generalized-era",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V06-equal-endpoints",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V07-generalized-in-utc-era",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V08-reversed-endpoints",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V09-wrong-field-count",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V10-wrong-time-tag",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V11-fractional-certificate-time",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "V12-checkpoint-cancellation",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K01-sequence-shape",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K02-oid-tag",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K03-integer-tag",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K04-oid-wire-budget",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K05-oid-text-budget",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K06-rsa-without-parameters",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K07-rsa-with-null",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K08-spki-field-count",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K09-empty-algorithm",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K10-extra-algorithm-field",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K11-bit-padding",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K12-missing-curve",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K13-unknown-curve",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K14-actual-ec-spki",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K15-empty-rsa-payload",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K16-missing-rsa-integer",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K17-rsa-minimum-width",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K18-rsa-maximum-width",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K19-rsa-below-minimum",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K20-rsa-above-maximum",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K21-rsa-even-modulus",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K22-rsa-zero-integer",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K23-rsa-negative-integer",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K24-rsa-single-bit-exponent",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K25-rsa-wide-exponent",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K26-rsa-even-exponent",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K27-rsa-agreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K28-rsa-key-type-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K29-rsa-modulus-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K30-rsa-exponent-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K31-ec-agreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K32-ec-key-type-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K33-ec-point-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K34-ec-missing-provider-parameters",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "K35-ec-domain-cofactor-disagreement",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L01-existing-version-three",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L02-implicit-version-one",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L03-version-two-with-unique-ids",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L04-version-three-with-extensions",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L05-empty-tbs",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L06-primitive-version",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L07-empty-version",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L08-noninteger-version",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L09-version-out-of-range",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L10-explicit-version-one",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L11-truncated-required-fields",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L12-serial-number-tag",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L13-public-key-tag",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L14-optional-field-with-universal-tag",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L15-optional-field-number-out-of-range",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L16-repeated-unique-id",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L17-unique-id-under-version-one",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L18-extensions-under-version-two",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L19-constructed-unique-id",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L20-empty-extensions-wrapper",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L21-extensions-with-wrong-child-tag",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "L22-empty-extensions-sequence",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P01-actual-tsa-certificate",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P02-actual-tsa-directory-name",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P03-unrelated-directory-name",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P04-critical-sets-disagree",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P05-extension-presence-disagrees",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P06-native-purpose-disagrees",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P07-native-ca-disagrees",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P08-native-usage-absent",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P09-provider-usage-missing-from-native",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P10-native-usage-missing-from-provider",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P11-unknown-noncritical-extension",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P12-repeated-extension-wrapper",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P13-empty-extension-sequence",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P14-extension-field-count",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P15-whole-seconds",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P16-fraction-at-limit",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P17-fraction-over-limit",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P18-fraction-trailing-zero",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P19-negative-accuracy-seconds",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P20-accuracy-upper-and-lower-bounds",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P21-zero-milliseconds",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P22-unconsumed-accuracy-field",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P23-accuracy-seconds-outside-long",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P24-accuracy-milliseconds-outside-int",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P25-oid-wire-budget",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P26-oid-text-budget",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P27-duplicate-extension-identity",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P28-key-usage-named-bits-not-minimal",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P29-unexpected-version-value",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "P30-empty-accuracy-fields",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U01-version-one-absent-usage",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U02-version-two-absent-usage",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U03-version-three-absent-usage",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U04-version-three-empty-usage",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U05-version-three-short-usage",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U06-version-three-digital-signature-only",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U07-version-three-key-cert-sign-only",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U08-version-three-crl-sign-only",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U09-version-three-combined-usage",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "U10-version-below-one-absent-usage",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q01-future-produced-at",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q02-future-this-update",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q03-production-before-this-update",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q04-window-ends-at-this-update",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q05-window-ends-before-production",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q06-revocation-at-this-update",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q07-revocation-after-this-update",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q08-stale-at-next-update",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q09-production-before-issuer-validity",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q10-evaluation-after-issuer-validity",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q11-inclusive-issuer-validity",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q12-exact-maximum-age",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q13-beyond-maximum-age",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q14-negative-maximum-age",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "Q15-infinite-maximum-age",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "T01-whole-second-equals-assessment",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "T02-nine-decimal-digits-equal-assessment",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "T03-extra-fraction-after-projected-instant",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "T04-small-fraction-after-whole-second",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "T05-extra-fraction-before-higher-nanosecond",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    },
+    {
+      "id": "T06-exact-nanosecond-after-lower-assessment",
+      "status": "NEX",
+      "expectedObservation": "PASS"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "V01-provider-agrees",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V02-start-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V03-end-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V04-inclusive-utc-era",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V05-inclusive-generalized-era",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V06-equal-endpoints",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V07-generalized-in-utc-era",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V08-reversed-endpoints",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V09-wrong-field-count",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V10-wrong-time-tag",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V11-fractional-certificate-time",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "V12-checkpoint-cancellation",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K01-sequence-shape",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K02-oid-tag",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K03-integer-tag",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K04-oid-wire-budget",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K05-oid-text-budget",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K06-rsa-without-parameters",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K07-rsa-with-null",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K08-spki-field-count",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K09-empty-algorithm",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K10-extra-algorithm-field",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K11-bit-padding",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K12-missing-curve",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K13-unknown-curve",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K14-actual-ec-spki",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K15-empty-rsa-payload",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K16-missing-rsa-integer",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K17-rsa-minimum-width",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K18-rsa-maximum-width",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K19-rsa-below-minimum",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K20-rsa-above-maximum",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K21-rsa-even-modulus",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K22-rsa-zero-integer",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K23-rsa-negative-integer",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K24-rsa-single-bit-exponent",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K25-rsa-wide-exponent",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K26-rsa-even-exponent",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K27-rsa-agreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K28-rsa-key-type-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K29-rsa-modulus-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K30-rsa-exponent-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K31-ec-agreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K32-ec-key-type-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K33-ec-point-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K34-ec-missing-provider-parameters",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "K35-ec-domain-cofactor-disagreement",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L01-existing-version-three",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L02-implicit-version-one",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L03-version-two-with-unique-ids",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L04-version-three-with-extensions",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L05-empty-tbs",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L06-primitive-version",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L07-empty-version",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L08-noninteger-version",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L09-version-out-of-range",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L10-explicit-version-one",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L11-truncated-required-fields",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L12-serial-number-tag",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L13-public-key-tag",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L14-optional-field-with-universal-tag",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L15-optional-field-number-out-of-range",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L16-repeated-unique-id",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L17-unique-id-under-version-one",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L18-extensions-under-version-two",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L19-constructed-unique-id",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L20-empty-extensions-wrapper",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L21-extensions-with-wrong-child-tag",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "L22-empty-extensions-sequence",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P01-actual-tsa-certificate",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P02-actual-tsa-directory-name",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P03-unrelated-directory-name",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P04-critical-sets-disagree",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P05-extension-presence-disagrees",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P06-native-purpose-disagrees",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P07-native-ca-disagrees",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P08-native-usage-absent",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P09-provider-usage-missing-from-native",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P10-native-usage-missing-from-provider",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P11-unknown-noncritical-extension",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P12-repeated-extension-wrapper",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P13-empty-extension-sequence",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P14-extension-field-count",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P15-whole-seconds",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P16-fraction-at-limit",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P17-fraction-over-limit",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P18-fraction-trailing-zero",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P19-negative-accuracy-seconds",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P20-accuracy-upper-and-lower-bounds",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P21-zero-milliseconds",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P22-unconsumed-accuracy-field",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P23-accuracy-seconds-outside-long",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P24-accuracy-milliseconds-outside-int",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P25-oid-wire-budget",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P26-oid-text-budget",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P27-duplicate-extension-identity",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P28-key-usage-named-bits-not-minimal",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P29-unexpected-version-value",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "P30-empty-accuracy-fields",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U01-version-one-absent-usage",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U02-version-two-absent-usage",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U03-version-three-absent-usage",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U04-version-three-empty-usage",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U05-version-three-short-usage",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U06-version-three-digital-signature-only",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U07-version-three-key-cert-sign-only",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U08-version-three-crl-sign-only",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U09-version-three-combined-usage",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "U10-version-below-one-absent-usage",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q01-future-produced-at",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q02-future-this-update",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q03-production-before-this-update",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q04-window-ends-at-this-update",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q05-window-ends-before-production",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q06-revocation-at-this-update",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q07-revocation-after-this-update",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q08-stale-at-next-update",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q09-production-before-issuer-validity",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q10-evaluation-after-issuer-validity",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q11-inclusive-issuer-validity",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q12-exact-maximum-age",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q13-beyond-maximum-age",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q14-negative-maximum-age",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "Q15-infinite-maximum-age",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "T01-whole-second-equals-assessment",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "T02-nine-decimal-digits-equal-assessment",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "T03-extra-fraction-after-projected-instant",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "T04-small-fraction-after-whole-second",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "T05-extra-fraction-before-higher-nanosecond",
+      "status": "PASS",
+      "observation": "PASS"
+    },
+    {
+      "id": "T06-exact-nanosecond-after-lower-assessment",
+      "status": "PASS",
+      "observation": "PASS"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 130,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

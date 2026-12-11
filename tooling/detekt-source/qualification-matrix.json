@@ -1,0 +1,662 @@
+{
+  "schema": "detekt-integrated-shared-comparison-v1",
+  "status": "PREPARED_NOT_EXECUTED_ON_INTEGRATED_CLOSURE",
+  "blockedBeforeBuild": false,
+  "cases": [
+    {
+      "mode": "ANALYZER",
+      "config": "controls.yml",
+      "libraryPlugin": false,
+      "expectedFindings": 0,
+      "id": "A01",
+      "expectedNativeExit": 0,
+      "source": "clean"
+    },
+    {
+      "mode": "ANALYZER",
+      "config": "controls.yml",
+      "libraryPlugin": false,
+      "id": "A02",
+      "expectedNativeExit": 2,
+      "requiredDiagnostic": "AvoidReferentialEquality",
+      "source": "typed"
+    },
+    {
+      "mode": "ANALYZER",
+      "config": "controls.yml",
+      "libraryPlugin": false,
+      "id": "A03",
+      "expectedNativeExit": 2,
+      "requiredDiagnostic": "ThrowingExceptionFromFinally",
+      "source": "finally"
+    },
+    {
+      "requiredDiagnostic": "kotlinXmlSignerUnknownOption",
+      "libraryPlugin": false,
+      "id": "A04",
+      "source": "clean",
+      "mode": "ANALYZER",
+      "config": "invalid-control.yml",
+      "reportRequired": false,
+      "expectedNativeExit": 3
+    },
+    {
+      "requiredDiagnostic": "ForbiddenPublicDataClass",
+      "libraryPlugin": true,
+      "id": "A05",
+      "source": "ApiDefect.kt",
+      "mode": "ANALYZER",
+      "config": "api-controls.yml",
+      "expectedNativeExit": 2,
+      "explicitApiStrict": true
+    },
+    {
+      "mode": "ANALYZER",
+      "config": "style-controls.yml",
+      "libraryPlugin": false,
+      "id": "A06",
+      "expectedNativeExit": 2,
+      "requiredDiagnostic": "MagicNumber",
+      "source": "StyleComparisonPositive.kt",
+      "expectedFindings": 1,
+      "purpose": "Report an actual MagicNumber comparison literal; function-return-constant exclusion does not apply"
+    },
+    {
+      "mode": "ANALYZER",
+      "config": "style-controls.yml",
+      "libraryPlugin": false,
+      "id": "A07",
+      "expectedNativeExit": 0,
+      "source": "StyleReturnConstantNegative.kt",
+      "expectedFindings": 0,
+      "purpose": "Preserve original v4A06 source as explicit function-return-constant negative per both selected rules"
+    },
+    {
+      "mode": "SHARED_GUARD",
+      "input": "Empty source scope",
+      "id": "G01",
+      "expected": "REJECTED_BEFORE_ANALYSIS"
+    },
+    {
+      "mode": "SHARED_GUARD",
+      "input": "Missing report",
+      "id": "G02",
+      "expected": "REJECTED"
+    },
+    {
+      "mode": "SHARED_GUARD",
+      "input": "Empty report",
+      "id": "G03",
+      "expected": "REJECTED"
+    },
+    {
+      "mode": "SHARED_GUARD",
+      "input": "Malformed Checkstyle XML",
+      "id": "G04",
+      "expected": "REJECTED"
+    },
+    {
+      "mode": "SHARED_GUARD",
+      "input": "Unknown WARNING with expected successful exit",
+      "id": "G05",
+      "expected": "WARN_BLOCKED"
+    },
+    {
+      "mode": "SHARED_GUARD",
+      "input": "compiler errors found during analysis even with empty diagnostics/native0",
+      "id": "G06",
+      "expected": "RESOLUTION_BLOCKED"
+    },
+    {
+      "mode": "PROJECT_ANALYZER",
+      "expectedRuntimeWarnings": 0,
+      "module": "core",
+      "expectedResolutionErrors": 0,
+      "expectedFindings": 0,
+      "id": "P01",
+      "expectedNativeExit": 0
+    },
+    {
+      "mode": "PROJECT_ANALYZER",
+      "expectedRuntimeWarnings": 0,
+      "module": "verification",
+      "expectedResolutionErrors": 0,
+      "expectedFindings": 0,
+      "id": "P02",
+      "expectedNativeExit": 0
+    },
+    {
+      "mode": "PROJECT_ANALYZER",
+      "expectedRuntimeWarnings": 0,
+      "module": "evidence-core",
+      "expectedResolutionErrors": 0,
+      "expectedFindings": 0,
+      "id": "P03",
+      "expectedNativeExit": 0
+    },
+    {
+      "mode": "PROJECT_ANALYZER",
+      "expectedRuntimeWarnings": 0,
+      "module": "evidence-verification",
+      "expectedResolutionErrors": 0,
+      "expectedFindings": 0,
+      "id": "P04",
+      "expectedNativeExit": 0
+    },
+    {
+      "expectedNativeExit": 2,
+      "source": "semantic-regressions/R001.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "requiredDiagnostic": "MultilineLambdaItParameter",
+      "expectedFindings": 1,
+      "purpose": "Implicit it symbol reference is detected",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R001.yml",
+      "id": "R001"
+    },
+    {
+      "expectedNativeExit": 0,
+      "source": "semantic-regressions/R002.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "expectedFindings": 0,
+      "purpose": "Multiline lambda without implicit parameter reference is not reported",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R002.yml",
+      "id": "R002"
+    },
+    {
+      "expectedNativeExit": 2,
+      "source": "semantic-regressions/R003.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "requiredDiagnostic": "UseRequire",
+      "expectedFindings": 1,
+      "purpose": "Nonliteral String argument is recognized",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R003.yml",
+      "id": "R003",
+      "configByProfile": {
+        "selected-alpha6-baseline": "configs/selected-alpha6-baseline/semantic-regressions/R003.yml",
+        "private-pr9738-official-aa-mr": "configs/private-pr9738-official-aa-mr/semantic-regressions/R003.yml"
+      },
+      "canonicalLogicalRule": "UseRequire",
+      "profileAdaptation": "Map only exact selected provider group path; preserve values and outputs"
+    },
+    {
+      "expectedNativeExit": 2,
+      "source": "semantic-regressions/R004.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "requiredDiagnostic": "UseRequire",
+      "expectedFindings": 1,
+      "purpose": "String nullable class identity follows the original published predicate",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R004.yml",
+      "id": "R004",
+      "configByProfile": {
+        "selected-alpha6-baseline": "configs/selected-alpha6-baseline/semantic-regressions/R004.yml",
+        "private-pr9738-official-aa-mr": "configs/private-pr9738-official-aa-mr/semantic-regressions/R004.yml"
+      },
+      "canonicalLogicalRule": "UseRequire",
+      "profileAdaptation": "Map only exact selected provider group path; preserve values and outputs"
+    },
+    {
+      "expectedNativeExit": 2,
+      "source": "semantic-regressions/R005.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "requiredDiagnostic": "UseRequire",
+      "expectedFindings": 1,
+      "purpose": "String typealias is expanded for class identity",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R005.yml",
+      "id": "R005",
+      "configByProfile": {
+        "selected-alpha6-baseline": "configs/selected-alpha6-baseline/semantic-regressions/R005.yml",
+        "private-pr9738-official-aa-mr": "configs/private-pr9738-official-aa-mr/semantic-regressions/R005.yml"
+      },
+      "canonicalLogicalRule": "UseRequire",
+      "profileAdaptation": "Map only exact selected provider group path; preserve values and outputs"
+    },
+    {
+      "expectedNativeExit": 0,
+      "source": "semantic-regressions/R006.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "expectedFindings": 0,
+      "purpose": "Throwable argument does not match String predicate",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R006.yml",
+      "id": "R006",
+      "configByProfile": {
+        "selected-alpha6-baseline": "configs/selected-alpha6-baseline/semantic-regressions/R006.yml",
+        "private-pr9738-official-aa-mr": "configs/private-pr9738-official-aa-mr/semantic-regressions/R006.yml"
+      },
+      "canonicalLogicalRule": "UseRequire",
+      "profileAdaptation": "Map only exact selected provider group path; preserve values and outputs"
+    },
+    {
+      "expectedNativeExit": 2,
+      "source": "semantic-regressions/R007.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "requiredDiagnostic": "ImplicitUnitReturnType",
+      "expectedFindings": 1,
+      "purpose": "Implicit Unit expression result is detected",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R007.yml",
+      "id": "R007"
+    },
+    {
+      "expectedNativeExit": 2,
+      "source": "semantic-regressions/R008.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "requiredDiagnostic": "ImplicitUnitReturnType",
+      "expectedFindings": 1,
+      "purpose": "Published Unit predicate compares class identity, including nullable Unit",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R008.yml",
+      "id": "R008"
+    },
+    {
+      "expectedNativeExit": 0,
+      "source": "semantic-regressions/R009.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "expectedFindings": 0,
+      "purpose": "Preserve existing KaClassType predicate: observed Java platform Unit result is KaFlexibleType and isUnitType=false in both profiles",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R009.yml",
+      "id": "R009"
+    },
+    {
+      "expectedNativeExit": 0,
+      "source": "semantic-regressions/R010.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "expectedFindings": 0,
+      "purpose": "Non-Unit expression result is not reported",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R010.yml",
+      "id": "R010"
+    },
+    {
+      "expectedNativeExit": 0,
+      "source": "semantic-regressions/R011.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "expectedFindings": 0,
+      "purpose": "Block body retains the original early return",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R011.yml",
+      "id": "R011"
+    },
+    {
+      "expectedNativeExit": 2,
+      "source": "semantic-regressions/R012.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "requiredDiagnostic": "NullableToStringCall",
+      "expectedFindings": 1,
+      "purpose": "Necessary safe-call interpolation is recognized as nullable",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R012.yml",
+      "id": "R012"
+    },
+    {
+      "expectedNativeExit": 0,
+      "source": "semantic-regressions/R013.kt",
+      "libraryPlugin": false,
+      "reportRequired": true,
+      "expectedFindings": 0,
+      "purpose": "Unnecessary safe-call diagnostic preserves nonnullable classification",
+      "mode": "ANALYZER",
+      "config": "semantic-regressions/R013.yml",
+      "id": "R013"
+    }
+  ],
+  "caseCount": 16,
+  "projectGroups": [
+    {
+      "config": "production.yml",
+      "libraryPlugin": true,
+      "module": "core",
+      "compileClasspath": ":verification",
+      "id": "P01",
+      "explicitApiStrict": true,
+      "friendClasspath": null,
+      "configByProfile": {
+        "selected-alpha6-baseline": "CURRENT_STOCK_CONFIG",
+        "private-pr9738-official-aa-mr": "CURRENT_DERIVED_CONFIG"
+      }
+    },
+    {
+      "config": "harness.yml",
+      "libraryPlugin": false,
+      "module": "verification",
+      "compileClasspath": ":verification",
+      "id": "P02",
+      "explicitApiStrict": true,
+      "friendClasspath": ":core",
+      "configByProfile": {
+        "selected-alpha6-baseline": "CURRENT_STOCK_CONFIG",
+        "private-pr9738-official-aa-mr": "CURRENT_DERIVED_CONFIG"
+      }
+    },
+    {
+      "config": "production.yml",
+      "libraryPlugin": true,
+      "module": "evidence-core",
+      "compileClasspath": ":evidence-verification",
+      "id": "P03",
+      "explicitApiStrict": true,
+      "friendClasspath": null,
+      "configByProfile": {
+        "selected-alpha6-baseline": "CURRENT_STOCK_CONFIG",
+        "private-pr9738-official-aa-mr": "CURRENT_DERIVED_CONFIG"
+      }
+    },
+    {
+      "config": "harness.yml",
+      "libraryPlugin": false,
+      "module": "evidence-verification",
+      "compileClasspath": ":evidence-verification",
+      "id": "P04",
+      "explicitApiStrict": false,
+      "friendClasspath": ":evidence-core",
+      "configByProfile": {
+        "selected-alpha6-baseline": "CURRENT_STOCK_CONFIG",
+        "private-pr9738-official-aa-mr": "CURRENT_DERIVED_CONFIG"
+      }
+    }
+  ],
+  "fixedInputFiles": [
+    {
+      "sha256": "d8c801710e328b3855a3462b061118cfd02aab217b7ee9aadd8e736749e20bce",
+      "file": "api-controls.yml"
+    },
+    {
+      "sha256": "6013121a912e4a21bbf3b745b77bd4cedf488bd60d1d29542843475b579e03f1",
+      "file": "ApiDefect.kt"
+    },
+    {
+      "sha256": "90cc27fec709b06795382273943138ce5c688de6e346d03c75e51bab26c4c119",
+      "file": "controls.yml"
+    },
+    {
+      "sha256": "042da5c99db5846998978b5ad9a5a5789109582c1bea9f80c739805ef074c18f",
+      "file": "harness.yml"
+    },
+    {
+      "sha256": "27bd1dbf8f575399072fde2a4fdd8f88dcaef0d8d955dd7158c77e021f84b470",
+      "file": "invalid-control.yml"
+    },
+    {
+      "sha256": "6a866bf8b3ccef0ba6f575b2dd3418b0b01076c3823ee9863d038b37fbff3d6f",
+      "file": "production.yml"
+    },
+    {
+      "sha256": "b5c04adbad07b1f1bd9037bb8ed73e41a667945632b7341a8078ed206b8d0488",
+      "file": "style-controls.yml"
+    },
+    {
+      "sha256": "ccd0f682d8eb1739f696223ed5e46c9819d29401f32002c8766333b392c4a10c",
+      "file": "StyleComparisonPositive.kt"
+    },
+    {
+      "sha256": "9d237cfd19bfd9c67750af2ce11812525af7b5031ffb3c746ddabc278d912b98",
+      "file": "StyleDefect.kt"
+    },
+    {
+      "sha256": "9d237cfd19bfd9c67750af2ce11812525af7b5031ffb3c746ddabc278d912b98",
+      "file": "StyleReturnConstantNegative.kt"
+    },
+    {
+      "sha256": "97228f901ee1e31841a782a1781c539ca9f34834e947a757fc369a2527816e1f",
+      "file": "clean/Clean.kt"
+    },
+    {
+      "sha256": "e84bf199185549aaa572e352bfcca5ba43ca830eb922a7001113956235c308f6",
+      "file": "configs/private-pr9738-official-aa-mr/harness.yml"
+    },
+    {
+      "sha256": "4b59fa26162d831e70eb64907bee1457a15db8715f5c64da5c6a5354479b1c36",
+      "file": "configs/private-pr9738-official-aa-mr/production.yml"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "configs/private-pr9738-official-aa-mr/semantic-regressions/R003.yml"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "configs/private-pr9738-official-aa-mr/semantic-regressions/R004.yml"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "configs/private-pr9738-official-aa-mr/semantic-regressions/R005.yml"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "configs/private-pr9738-official-aa-mr/semantic-regressions/R006.yml"
+    },
+    {
+      "sha256": "042da5c99db5846998978b5ad9a5a5789109582c1bea9f80c739805ef074c18f",
+      "file": "configs/selected-alpha6-baseline/harness.yml"
+    },
+    {
+      "sha256": "6a866bf8b3ccef0ba6f575b2dd3418b0b01076c3823ee9863d038b37fbff3d6f",
+      "file": "configs/selected-alpha6-baseline/production.yml"
+    },
+    {
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1",
+      "file": "configs/selected-alpha6-baseline/semantic-regressions/R003.yml"
+    },
+    {
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1",
+      "file": "configs/selected-alpha6-baseline/semantic-regressions/R004.yml"
+    },
+    {
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1",
+      "file": "configs/selected-alpha6-baseline/semantic-regressions/R005.yml"
+    },
+    {
+      "sha256": "3d23b6f767fa5fdf7ef8d10e3df1faea50c07bb59ebb4d0607162bd8071b6ab1",
+      "file": "configs/selected-alpha6-baseline/semantic-regressions/R006.yml"
+    },
+    {
+      "sha256": "cbdfbe8a934c8d619ccdf5d08292845d2ea87f0b7f23a8f2f8566b4bc1fef1c5",
+      "file": "finally/FinallyFailure.kt"
+    },
+    {
+      "sha256": "f5d59cfd60c0e5a1485405eb24497bfb4d8a4d9a23e7c14847b0258f35219b61",
+      "file": "semantic-regressions/R001.kt"
+    },
+    {
+      "sha256": "20f38cd4ae355fdd400fc18afe1c2fca4122d2fe8dcd18a7f78fc4efe8ad816e",
+      "file": "semantic-regressions/R001.yml"
+    },
+    {
+      "sha256": "eb4b7ad057c47e377f4e1649cfcfcbc24e59b0182fdf0af6cb86c36dbec9b8aa",
+      "file": "semantic-regressions/R002.kt"
+    },
+    {
+      "sha256": "20f38cd4ae355fdd400fc18afe1c2fca4122d2fe8dcd18a7f78fc4efe8ad816e",
+      "file": "semantic-regressions/R002.yml"
+    },
+    {
+      "sha256": "04aed0ea0a6286774be22616f07534e480843066f4adf792c9902f2a04fa4e24",
+      "file": "semantic-regressions/R003.kt"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "semantic-regressions/R003.yml"
+    },
+    {
+      "sha256": "8208b38a386b83b2acab3474ccfec2d32467edeae446256c3a557353b4dc42ad",
+      "file": "semantic-regressions/R004.kt"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "semantic-regressions/R004.yml"
+    },
+    {
+      "sha256": "5f97b6b064ab17127fa10ff11a2ff3fbd22f3683f4eab0208f1533c1bd368150",
+      "file": "semantic-regressions/R005.kt"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "semantic-regressions/R005.yml"
+    },
+    {
+      "sha256": "3fa6ac59f7b4df31381a8104cd52091d78d117846220edfb7003451270af495d",
+      "file": "semantic-regressions/R006.kt"
+    },
+    {
+      "sha256": "aaa699a89a47453abaa096d5bfb5d6f9b03fde9edcfdaad03da7916ab8757e34",
+      "file": "semantic-regressions/R006.yml"
+    },
+    {
+      "sha256": "706d904a10e6b1968f00e5e28216eb61ce56cbc73694a6a1bfc06029d2d12252",
+      "file": "semantic-regressions/R007.kt"
+    },
+    {
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025",
+      "file": "semantic-regressions/R007.yml"
+    },
+    {
+      "sha256": "d09dca092b06ed6112644f385390480b7ec2dc487d2685857f7a6576af5cfcee",
+      "file": "semantic-regressions/R008.kt"
+    },
+    {
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025",
+      "file": "semantic-regressions/R008.yml"
+    },
+    {
+      "sha256": "7f12efc3684fcd01092a2ec016ecb9a5573d8b46c8de4adbaee0cef5ff836277",
+      "file": "semantic-regressions/R009.kt"
+    },
+    {
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025",
+      "file": "semantic-regressions/R009.yml"
+    },
+    {
+      "sha256": "75ead1a2406f6cddbe8accb872f22a047b2dc0edf37e21ef6593c3b29c83f69c",
+      "file": "semantic-regressions/R010.kt"
+    },
+    {
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025",
+      "file": "semantic-regressions/R010.yml"
+    },
+    {
+      "sha256": "8cf6bf6d0c8d43840e0bfc8f3383dd3b2814387a34755fadf39662920dbd1813",
+      "file": "semantic-regressions/R011.kt"
+    },
+    {
+      "sha256": "42eabd0b4c688827719a3313cb0d7520d846380ff4f1547f58bb1bb72a631025",
+      "file": "semantic-regressions/R011.yml"
+    },
+    {
+      "sha256": "04b40ec01661041090555203866f652b67cd3c32fb4652c8b2c118027b5b5725",
+      "file": "semantic-regressions/R012.kt"
+    },
+    {
+      "sha256": "e4c97353b2500c8fc80e46889db29a40807415b4591a987876ca13d304f82ad2",
+      "file": "semantic-regressions/R012.yml"
+    },
+    {
+      "sha256": "c3e490e65f61ca58a5ee93c54cc2104990edadb17274bf86be59557f3ff6b943",
+      "file": "semantic-regressions/R013.kt"
+    },
+    {
+      "sha256": "e4c97353b2500c8fc80e46889db29a40807415b4591a987876ca13d304f82ad2",
+      "file": "semantic-regressions/R013.yml"
+    },
+    {
+      "sha256": "dffe276f6358b95aed186cd5bf0e9bdfb5ef9dd321f7c2046a35f66dd80edfa4",
+      "file": "typed/TypedFailure.kt"
+    }
+  ],
+  "commonFlags": [
+    "--analysis-mode",
+    "full",
+    "--language-version",
+    "2.4",
+    "--api-version",
+    "2.4",
+    "--jvm-target",
+    "17",
+    "--jdk-home",
+    "${JAVA_HOME}",
+    "--fail-on-severity",
+    "Info",
+    "--report",
+    "checkstyle:<unique fresh build path>"
+  ],
+  "perGroupFlags": "Library groups use the matching libraries plugin and explicit API strict. Verification callers use explicit API strict together with their exact friend artifact; other harness groups use their declared compiler policy. Both candidates receive identical source/configuration bytes and analysis classpaths.",
+  "candidates": [
+    {
+      "id": "selected-alpha6-baseline",
+      "role": "Locked stock comparison"
+    },
+    {
+      "id": "private-pr9738-official-aa-mr",
+      "role": "Locally constructed maintained analyzer"
+    }
+  ],
+  "rules": "Exact existing production/harness YAML for all four groups, same dedicated negative configs for both candidates; no all-rules flag, broad exclusions, or warning filters.",
+  "parserGuards": "Require nonempty fresh Checkstyle XML with DTD/external entities disabled. Expected negative findings/native exits do not waive runtime warnings or resolution errors.",
+  "selectedToolScope": "CLI plus libraries plugin; ktlint/formatting wrapper absent in both profiles, ktfmt remains separate.",
+  "resultPolicy": "PASS, WARN, FAIL, BLOCKED and NOT_EXECUTED remain distinct. Source inputs are not execution results; every declared case requires its own actual result.",
+  "warningControlInputs": [
+    "WARNING: synthetic unknown runtime diagnostic",
+    "w: file:///private/Fixture.kt: Kotlin diagnostic",
+    "[WARN] unexpected runtime warning",
+    "WARN ordinary runtime diagnostic",
+    "WARNING | runtime diagnostic",
+    "2026-10-28T19:00:00Z WARN timed runtime diagnostic",
+    "[KOTLIN] w: compiler diagnostic",
+    "OpenJDK 64-Bit Server VM warning: synthetic VM diagnostic",
+    "Specifying 'org.gradle.java.installations.paths' as a project property on the command line has been deprecated.",
+    "The Configuration.setVisible(boolean) method has been deprecated.",
+    "Kotlin does not yet support 27 JDK target, falling back to Kotlin JVM_26 JVM target",
+    "Deprecated Gradle features were used in this build, making it incompatible with Gradle 10",
+    "Dependency lock state for configuration classpath contains changing modules: [example:pinned:main-SNAPSHOT]."
+  ],
+  "warningPolicy": "All enabled warnings including plain Gradle deprecations and Kotlin target fallback block both profiles; exact known raw warning families are covered symmetrically.",
+  "caseCountPerCandidate": 30,
+  "semanticRegressions": {
+    "newIds": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008",
+      "R009",
+      "R010",
+      "R011",
+      "R012",
+      "R013"
+    ],
+    "newCases": 13,
+    "expectedPredicateBasis": "Original published dev10 alias/getter/diagnostic-bridge semantics plus rule contracts. Nullable String/Unit preserve class identity predicates; unexpected differences are failures, not adjusted goldens.",
+    "sameInputDataOperationsExpectedOutputAndGatesForBothCandidates": true,
+    "invalidErrorType": {
+      "criterion": "Resolution error must fail the existing strict analysis-quality guard; no zero-finding successful analysis claim is accepted.",
+      "coveredQualityGuard": "G06",
+      "directKaErrorTypeHelperOutcome": "NOT_EXECUTED",
+      "reason": "The selected public CLI matrix observes resolution rejection, not a direct private PSI helper call. No direct error-type helper proof is claimed."
+    }
+  },
+  "executable": true,
+  "nativeAnalyzerRowsPerCandidate": 24,
+  "sharedGuardRowsPerCandidate": 6,
+  "canonicalGroupMapSha256": "a2c8e907d35ffeca165178e25602bf9ab907a0c08556fabd5306588926f1f3a1",
+  "totalRows": 60,
+  "currentProjectSnapshotPolicy": "Bind fresh current project source files and resolved classpaths before either profile; both profiles receive the same exact bytes."
+}

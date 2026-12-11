@@ -1,0 +1,3505 @@
+{
+  "matrix": "timestamp-response-authentication-v3",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "scope": "Offline CMS authentication and request binding; UNTRUSTED; path, revocation and trusted time are NOT_ASSESSED.",
+  "cases": [
+    {
+      "id": "V001",
+      "label": "Synthetic timestamp seed F001",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COPY_EXACT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V002",
+      "label": "Synthetic timestamp seed F002",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COPY_EXACT",
+      "request": {
+        "algorithm": "SHA_384",
+        "digestHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "03",
+        "instant": "2026-10-28T18:35:16.94684Z",
+        "fractionalSeconds": "94684",
+        "algorithm": "SHA_384",
+        "digestHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V003",
+      "label": "Synthetic timestamp seed F003",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COPY_EXACT",
+      "request": {
+        "algorithm": "SHA_512",
+        "digestHex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "04",
+        "instant": "2026-10-28T18:35:17.13193Z",
+        "fractionalSeconds": "13193",
+        "algorithm": "SHA_512",
+        "digestHex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V004",
+      "label": "Synthetic timestamp seed F004",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COPY_EXACT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": "00",
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "05",
+        "instant": "2026-10-28T18:35:17.321541Z",
+        "fractionalSeconds": "321541",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "00",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V005",
+      "label": "Synthetic timestamp seed F005",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COPY_EXACT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V006",
+      "label": "Synthetic timestamp seed F006",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COPY_EXACT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "07",
+        "instant": "2026-10-28T18:35:17.718539Z",
+        "fractionalSeconds": "718539",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V007",
+      "label": "Granted with modifications",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "STATUS_ONE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED_WITH_MODIFICATIONS",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V008",
+      "label": "Valid signed CMSAlgorithmProtection",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "VALID_ALGORITHM_PROTECTION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V009",
+      "label": "Opaque DER-looking message imprint",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "OPAQUE_IMPRINT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "301e301c301a30183016301430123010300e300c300a30083006300430020500",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "301e301c301a30183016301430123010300e300c300a30083006300430020500",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V010",
+      "label": "CMS SHA384 independent of SHA256 imprint",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "CMS_SHA384",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V011",
+      "label": "Combined SHA256 RSA with NULL",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COMBINED_RSA_NULL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V012",
+      "label": "Combined SHA256 RSA absent parameters",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "COMBINED_RSA_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V013",
+      "label": "ESS explicit SHA384 full-certificate hash",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "ESS_SHA384",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V014",
+      "label": "ESS exact issuerSerial",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "ESS_ISSUER_SERIAL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V015",
+      "label": "Positive160-bit serial",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "SERIAL_160",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "ffffffffffffffffffffffffffffffffffffffff",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V016",
+      "label": "Remote rejection badAlgorithm",
+      "expected": "REJECTION",
+      "kind": "REMOTE",
+      "mutation": "REMOTE_REJECTION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "REJECTION",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [
+          "BAD_ALGORITHM"
+        ],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V017",
+      "label": "Remote waiting",
+      "expected": "WAITING",
+      "kind": "REMOTE",
+      "mutation": "REMOTE_WAITING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "WAITING",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V018",
+      "label": "Remote revocation warning",
+      "expected": "REVOCATION_WARNING",
+      "kind": "REMOTE",
+      "mutation": "REMOTE_WARNING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "REVOCATION_WARNING",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V019",
+      "label": "Remote revocation notification",
+      "expected": "REVOCATION_NOTIFICATION",
+      "kind": "REMOTE",
+      "mutation": "REMOTE_NOTIFICATION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "REVOCATION_NOTIFICATION",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V020",
+      "label": "Empty response",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V021",
+      "label": "Truncated response",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "TRUNCATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V022",
+      "label": "Trailing byte",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "TRAILING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V023",
+      "label": "Concatenated responses",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "CONCATENATED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V024",
+      "label": "SET is not TimeStampResp",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "WRONG_RESPONSE_TAG",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V025",
+      "label": "Unknown status6",
+      "expected": "UNKNOWN_STATUS",
+      "kind": "REJECT",
+      "mutation": "UNKNOWN_STATUS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V026",
+      "label": "Granted missing token",
+      "expected": "STATUS_TOKEN_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "GRANTED_MISSING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V027",
+      "label": "GrantedWithMods missing token",
+      "expected": "STATUS_TOKEN_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "MODIFIED_MISSING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V028",
+      "label": "Rejected response has token",
+      "expected": "STATUS_TOKEN_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "REJECTION_WITH_TOKEN",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V029",
+      "label": "Unknown failure bit1",
+      "expected": "UNKNOWN_FAILURE_INFO",
+      "kind": "REJECT",
+      "mutation": "UNKNOWN_FAILURE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V030",
+      "label": "Wrong CMS content type",
+      "expected": "UNSUPPORTED_CONTENT_TYPE",
+      "kind": "REJECT",
+      "mutation": "WRONG_CMS_TYPE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V031",
+      "label": "Wrong SignedData version",
+      "expected": "UNSUPPORTED_VERSION",
+      "kind": "REJECT",
+      "mutation": "WRONG_SIGNED_DATA_VERSION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V032",
+      "label": "Wrong encapsulated content type with valid signed attribute",
+      "expected": "UNSUPPORTED_CONTENT_TYPE",
+      "kind": "REJECT",
+      "mutation": "WRONG_ENCAPSULATED_TYPE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V033",
+      "label": "Detached token",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "MISSING_CONTENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V034",
+      "label": "Missing TSA signer",
+      "expected": "UNSUPPORTED_SIGNER_COUNT",
+      "kind": "REJECT",
+      "mutation": "EMPTY_SIGNERS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V035",
+      "label": "Multiple signerInfos",
+      "expected": "UNSUPPORTED_SIGNER_COUNT",
+      "kind": "REJECT",
+      "mutation": "MULTIPLE_SIGNERS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V036",
+      "label": "Wrong issuer SID signer version",
+      "expected": "UNSUPPORTED_VERSION",
+      "kind": "REJECT",
+      "mutation": "WRONG_SIGNER_VERSION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V037",
+      "label": "No signer certificate candidate",
+      "expected": "MISSING_SIGNER_CERTIFICATE",
+      "kind": "REJECT",
+      "mutation": "NO_SIGNER_CERTIFICATE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V038",
+      "label": "Missing signedAttrs, valid signature over raw content",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "MISSING_ATTRIBUTES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V039",
+      "label": "Unsorted received attrs with valid canonical-set signature",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "UNSORTED_ATTRIBUTES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V040",
+      "label": "Missing contentType signed attr",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "MISSING_CONTENT_TYPE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V041",
+      "label": "Duplicate contentType signed attr",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "DUPLICATE_CONTENT_TYPE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V042",
+      "label": "Wrong signed contentType",
+      "expected": "CONTENT_TYPE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "WRONG_CONTENT_TYPE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V043",
+      "label": "Missing messageDigest",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "MISSING_MESSAGE_DIGEST",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V044",
+      "label": "Duplicate messageDigest",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "DUPLICATE_MESSAGE_DIGEST",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V045",
+      "label": "Wrong messageDigest validly resigned",
+      "expected": "CONTENT_DIGEST_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "WRONG_MESSAGE_DIGEST",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V046",
+      "label": "Digest over complete OCTET TLV validly resigned",
+      "expected": "CONTENT_DIGEST_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "DIGEST_OVER_TLV",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V047",
+      "label": "Missing signed ESS",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "MISSING_ESS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V048",
+      "label": "Duplicate ESS",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "DUPLICATE_ESS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V049",
+      "label": "Wrong ESS certificate hash validly resigned",
+      "expected": "ESS_CERTIFICATE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "WRONG_ESS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V050",
+      "label": "Explicit ESS default SHA256 absent parameters",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "EXPLICIT_ESS_DEFAULT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V051",
+      "label": "Unknown signed attr validly resigned",
+      "expected": "UNSUPPORTED_SIGNED_ATTRIBUTE",
+      "kind": "REJECT",
+      "mutation": "UNKNOWN_ATTRIBUTE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V052",
+      "label": "Corrupt signature octet",
+      "expected": "INVALID_SIGNATURE",
+      "kind": "REJECT",
+      "mutation": "BAD_SIGNATURE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V053",
+      "label": "Signature uses implicit A0 bytes",
+      "expected": "INVALID_SIGNATURE",
+      "kind": "REJECT",
+      "mutation": "SIGN_IMPLICIT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V054",
+      "label": "Signed changed imprint with consistent CMS hash and signature",
+      "expected": "IMPRINT_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "SIGNED_IMPRINT_MISMATCH",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V055",
+      "label": "Exact native N001 alternate expected imprint",
+      "expected": "IMPRINT_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "NATIVE_N001",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V056",
+      "label": "Different expected imprint algorithm",
+      "expected": "IMPRINT_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "EXPECTED_ALGORITHM_MISMATCH",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "03",
+        "instant": "2026-10-28T18:35:16.94684Z",
+        "fractionalSeconds": "94684",
+        "algorithm": "SHA_384",
+        "digestHex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V057",
+      "label": "Expected nonce missing from authenticated token",
+      "expected": "NONCE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "EXPECTED_NONCE_MISSING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "07",
+        "instant": "2026-10-28T18:35:17.718539Z",
+        "fractionalSeconds": "718539",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V058",
+      "label": "Exact native N002 nonce mismatch",
+      "expected": "NONCE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "NATIVE_N002",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": "7f",
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "05",
+        "instant": "2026-10-28T18:35:17.321541Z",
+        "fractionalSeconds": "321541",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "00",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V059",
+      "label": "Signed policy mismatch with consistent CMS hash and signature",
+      "expected": "POLICY_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "SIGNED_POLICY_MISMATCH",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V060",
+      "label": "Exact native N003 compound policy/certReq mismatch",
+      "expected": "POLICY_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "NATIVE_N003",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "0.39.0",
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V061",
+      "label": "No requested policy and different accepted policy",
+      "expected": "POLICY_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "UNACCEPTED_POLICY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.5"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V062",
+      "label": "Requested certificate absent despite supplied signer",
+      "expected": "CERTREQ_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "REQUESTED_CERTIFICATE_MISSING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V063",
+      "label": "Exact retained native X001 unrequested certificates",
+      "expected": "CERTREQ_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "NATIVE_X001",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": "80",
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V064",
+      "label": "Input response/certificate/policy snapshots",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "INPUT_OWNERSHIP",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER",
+      "operationParameters": {
+        "assertions": [
+          "mutate caller response bytes, certificate bytes/list and policy set at actual worker dispatch",
+          "authenticate snapshot unchanged"
+        ]
+      }
+    },
+    {
+      "id": "V065",
+      "label": "All authenticated getter arrays detached",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "OUTPUT_OWNERSHIP",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null,
+      "operationParameters": {
+        "assertions": [
+          "mutate all seven returned array properties including nonce/serial",
+          "re-read same model and authenticate again unchanged"
+        ]
+      }
+    },
+    {
+      "id": "V066",
+      "label": "Exact response byte cap and oversized preflight",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "RESPONSE_BUDGET",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER",
+      "operationParameters": {
+        "maxResponseBytes": "exact original byte length passes; original length minus1 rejects INPUT_LIMIT",
+        "oversizeBytes": 131073,
+        "oversizeExpectation": "INPUT_LIMIT before worker dispatch"
+      }
+    },
+    {
+      "id": "V067",
+      "label": "Candidate count/per-item/aggregate certificate budgets",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "CERTIFICATE_BUDGET",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER",
+      "operationParameters": {
+        "candidateCount8": "PASS",
+        "candidateCount9": "CERTIFICATE_LIMIT",
+        "individualBytes": "exact leaf size PASS; size-1 CERTIFICATE_LIMIT",
+        "aggregateBytes": "exact leaf size PASS; size-1 CERTIFICATE_LIMIT",
+        "candidates": "one leaf plus seven exact unrelated public root duplicates"
+      }
+    },
+    {
+      "id": "V068",
+      "label": "Injected worker and concurrent calls/provider stability",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "WORKER_CONCURRENCY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER",
+      "operationParameters": {
+        "inputs": [
+          "V001",
+          "V002"
+        ],
+        "assertions": [
+          "same authenticator concurrent independent outcomes",
+          "injected worker >=2dispatches",
+          "JCA provider registry unchanged"
+        ]
+      }
+    },
+    {
+      "id": "V069",
+      "label": "Pre-canceled real authenticate call",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "PRE_CANCELLATION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER",
+      "operationParameters": {
+        "assertions": [
+          "cancel actual operation job then call authenticate",
+          "no output",
+          "cancellation propagates"
+        ]
+      }
+    },
+    {
+      "id": "V070",
+      "label": "Worker-entry cancellation boundary",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "WORKER_CANCELLATION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER",
+      "operationParameters": {
+        "assertions": [
+          "cancel actual operation job at injected worker entry",
+          "callback observed",
+          "no output"
+        ],
+        "limitation": "Does not claim cancellation during native materialization or after native signature verification."
+      }
+    },
+    {
+      "id": "V071",
+      "label": "Request leading nonce zeroes preserve unsigned integer value",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "LEADING_ZERO_NONCE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "0080",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V072",
+      "label": "No requested policy and empty accepted set fails closed",
+      "expected": "POLICY_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "NO_ACCEPTED_POLICY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V073",
+      "label": "Signed attr and value-count budgets",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "ATTRIBUTE_BUDGET",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null,
+      "operationParameters": {
+        "attributes4": "PASS",
+        "attributes3": "ATTRIBUTE_LIMIT",
+        "values1": "PASS",
+        "values0": "ATTRIBUTE_LIMIT"
+      }
+    },
+    {
+      "id": "V074",
+      "label": "Token and TSTInfo exact byte budgets",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "COMPONENT_BUDGET",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null,
+      "operationParameters": {
+        "tokenBytes": "exact token size PASS; size-1 TOKEN_LIMIT",
+        "contentBytes": "exact TSTInfo size PASS; size-1 TSTINFO_LIMIT"
+      }
+    },
+    {
+      "id": "V075",
+      "label": "Reduced structure budgets and native nested33 input",
+      "expected": "PASS",
+      "kind": "OPERATION",
+      "mutation": "STRUCTURE_BUDGET",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER",
+      "operationParameters": {
+        "maxDepth0": "DEPTH_LIMIT",
+        "maxNodes0": "NODE_LIMIT",
+        "nested33": "DEPTH_LIMIT",
+        "limitation": "Not an exact valid signed depth32/node4096 boundary test."
+      }
+    },
+    {
+      "id": "V076",
+      "label": "Signed CMSAlgorithmProtection digest mismatch",
+      "expected": "ALGORITHM_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "WRONG_ALGORITHM_PROTECTION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V077",
+      "label": "Signed CMSAlgorithmProtection MAC choice",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "MAC_ALGORITHM_PROTECTION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V078",
+      "label": "Unknown declared signature algorithm with valid RSA signature math",
+      "expected": "UNSUPPORTED_ALGORITHM",
+      "kind": "REJECT",
+      "mutation": "UNKNOWN_SIGNATURE_ALGORITHM",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V079",
+      "label": "Legacy ESSv1 presence cannot hide behind valid v2",
+      "expected": "UNSUPPORTED_ESS",
+      "kind": "REJECT",
+      "mutation": "LEGACY_ESS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V080",
+      "label": "Embedded unassessed revocation field rejected",
+      "expected": "UNSUPPORTED_REVOCATION_INFO",
+      "kind": "REJECT",
+      "mutation": "REVOCATION_FIELD",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V081",
+      "label": "Legitimate replacement character in bounded remote text",
+      "expected": "REJECTION",
+      "kind": "REMOTE",
+      "mutation": "REMOTE_REPLACEMENT_TEXT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "REJECTION",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [
+          "�"
+        ],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V082",
+      "label": "Invalid fixed UTF8 payload in remote status string",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "REMOTE_INVALID_UTF8",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V083",
+      "label": "Unknown noncritical extension preserved without interpretation",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "NONCRITICAL_EXTENSION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": true
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V084",
+      "label": "Unknown critical extension cannot be authenticated as evidence",
+      "expected": "UNSUPPORTED_CRITICAL_EXTENSION",
+      "kind": "REJECT",
+      "mutation": "CRITICAL_EXTENSION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V085",
+      "label": "Legitimate 1000 replacement characters exceed 2048 UTF8 bytes but fit text units",
+      "expected": "REJECTION",
+      "kind": "REMOTE",
+      "mutation": "REMOTE_WIDE_VALID_TEXT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "REJECTION",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [
+          "����������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������"
+        ],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V086",
+      "label": "2049 UTF16 status units exceed aggregate text budget",
+      "expected": "STATUS_LIMIT",
+      "kind": "REJECT",
+      "mutation": "REMOTE_LONG_TEXT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": false
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "02",
+        "instant": "2026-10-28T18:35:16.706762Z",
+        "fractionalSeconds": "706762",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": "SEALED_SYNTHETIC_TSA_DER"
+    },
+    {
+      "id": "V087",
+      "label": "Negative native RSA modulus cannot be normalized into a positive accepted key",
+      "expected": "DISALLOWED_KEY",
+      "kind": "REJECT",
+      "mutation": "NEGATIVE_RSA_MODULUS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V088",
+      "label": "Lowercase UTC signingTime rejected despite valid CMS signature",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "LOWERCASE_SIGNING_TIME",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V089",
+      "label": "Present malformed noncritical KeyUsage cannot become absent",
+      "expected": "INVALID_TSA_KEY_USAGE",
+      "kind": "REJECT",
+      "mutation": "MALFORMED_KEY_USAGE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V090",
+      "label": "Present malformed noncritical BasicConstraints cannot become absent",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "MALFORMED_BASIC_CONSTRAINTS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V091",
+      "label": "Duplicate certificate extension OID rejected before factory interpretation",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "DUPLICATE_CERTIFICATE_EXTENSION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V092",
+      "label": "Synthetic timestamp seed F005 unsorted CertificateSet",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "ORIGINAL_UNSORTED_CERTIFICATE_SET_F005",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V093",
+      "label": "Synthetic timestamp seed F006 unsorted CertificateSet",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "ORIGINAL_UNSORTED_CERTIFICATE_SET_F006",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": null,
+        "nonceHex": null,
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "07",
+        "instant": "2026-10-28T18:35:17.718539Z",
+        "fractionalSeconds": "718539",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": null,
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V094",
+      "label": "Exact previous malformed implicit-extension fixture V083",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "OLD_FLATTENED_EXTENSION_V083",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    },
+    {
+      "id": "V095",
+      "label": "Exact previous malformed implicit-extension fixture V084",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "OLD_FLATTENED_EXTENSION_V084",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "serialHex": "06",
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "nonceHex": "80",
+        "policy": "1.2.3.4",
+        "messages": [],
+        "failures": [],
+        "hasUnassessedExtension": false
+      },
+      "suppliedCertificate": null
+    }
+  ],
+  "releaseQualified": false,
+  "caseCount": 95,
+  "expectedRows": [
+    {
+      "id": "V001",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V002",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V003",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V004",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V005",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V006",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V007",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V008",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V009",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V010",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V011",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V012",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V013",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V014",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V015",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V016",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V017",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V018",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V019",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V020",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V021",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V022",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V023",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V024",
+      "observation": "INVALID_RESPONSE",
+      "status": "PASS"
+    },
+    {
+      "id": "V025",
+      "observation": "UNKNOWN_STATUS",
+      "status": "PASS"
+    },
+    {
+      "id": "V026",
+      "observation": "STATUS_TOKEN_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V027",
+      "observation": "STATUS_TOKEN_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V028",
+      "observation": "STATUS_TOKEN_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V029",
+      "observation": "UNKNOWN_FAILURE_INFO",
+      "status": "PASS"
+    },
+    {
+      "id": "V030",
+      "observation": "UNSUPPORTED_CONTENT_TYPE",
+      "status": "PASS"
+    },
+    {
+      "id": "V031",
+      "observation": "UNSUPPORTED_VERSION",
+      "status": "PASS"
+    },
+    {
+      "id": "V032",
+      "observation": "UNSUPPORTED_CONTENT_TYPE",
+      "status": "PASS"
+    },
+    {
+      "id": "V033",
+      "observation": "INVALID_RESPONSE",
+      "status": "PASS"
+    },
+    {
+      "id": "V034",
+      "observation": "UNSUPPORTED_SIGNER_COUNT",
+      "status": "PASS"
+    },
+    {
+      "id": "V035",
+      "observation": "UNSUPPORTED_SIGNER_COUNT",
+      "status": "PASS"
+    },
+    {
+      "id": "V036",
+      "observation": "UNSUPPORTED_VERSION",
+      "status": "PASS"
+    },
+    {
+      "id": "V037",
+      "observation": "MISSING_SIGNER_CERTIFICATE",
+      "status": "PASS"
+    },
+    {
+      "id": "V038",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V039",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V040",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V041",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V042",
+      "observation": "CONTENT_TYPE_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V043",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V044",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V045",
+      "observation": "CONTENT_DIGEST_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V046",
+      "observation": "CONTENT_DIGEST_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V047",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V048",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V049",
+      "observation": "ESS_CERTIFICATE_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V050",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V051",
+      "observation": "UNSUPPORTED_SIGNED_ATTRIBUTE",
+      "status": "PASS"
+    },
+    {
+      "id": "V052",
+      "observation": "INVALID_SIGNATURE",
+      "status": "PASS"
+    },
+    {
+      "id": "V053",
+      "observation": "INVALID_SIGNATURE",
+      "status": "PASS"
+    },
+    {
+      "id": "V054",
+      "observation": "IMPRINT_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V055",
+      "observation": "IMPRINT_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V056",
+      "observation": "IMPRINT_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V057",
+      "observation": "NONCE_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V058",
+      "observation": "NONCE_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V059",
+      "observation": "POLICY_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V060",
+      "observation": "POLICY_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V061",
+      "observation": "POLICY_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V062",
+      "observation": "CERTREQ_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V063",
+      "observation": "CERTREQ_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V064",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V065",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V066",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V067",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V068",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V069",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V070",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V071",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V072",
+      "observation": "POLICY_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V073",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V074",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V075",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V076",
+      "observation": "ALGORITHM_MISMATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V077",
+      "observation": "INVALID_SIGNED_ATTRIBUTES",
+      "status": "PASS"
+    },
+    {
+      "id": "V078",
+      "observation": "UNSUPPORTED_ALGORITHM",
+      "status": "PASS"
+    },
+    {
+      "id": "V079",
+      "observation": "UNSUPPORTED_ESS",
+      "status": "PASS"
+    },
+    {
+      "id": "V080",
+      "observation": "UNSUPPORTED_REVOCATION_INFO",
+      "status": "PASS"
+    },
+    {
+      "id": "V081",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V082",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V083",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V084",
+      "observation": "UNSUPPORTED_CRITICAL_EXTENSION",
+      "status": "PASS"
+    },
+    {
+      "id": "V085",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "V086",
+      "observation": "STATUS_LIMIT",
+      "status": "PASS"
+    },
+    {
+      "id": "V087",
+      "observation": "DISALLOWED_KEY",
+      "status": "PASS"
+    },
+    {
+      "id": "V088",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V089",
+      "observation": "INVALID_TSA_KEY_USAGE",
+      "status": "PASS"
+    },
+    {
+      "id": "V090",
+      "observation": "INVALID_TSA_PURPOSE",
+      "status": "PASS"
+    },
+    {
+      "id": "V091",
+      "observation": "INVALID_RESPONSE",
+      "status": "PASS"
+    },
+    {
+      "id": "V092",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V093",
+      "observation": "INVALID_DER",
+      "status": "PASS"
+    },
+    {
+      "id": "V094",
+      "observation": "INVALID_RESPONSE",
+      "status": "PASS"
+    },
+    {
+      "id": "V095",
+      "observation": "INVALID_RESPONSE",
+      "status": "PASS"
+    }
+  ],
+  "fixtureStorage": "SOURCE_EMBEDDED_SYNTHETIC_PUBLIC_BYTES",
+  "schema": "evidence412-corpus-contract-v1",
+  "trust": "NOT_ASSESSED",
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json"
+}

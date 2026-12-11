@@ -1,0 +1,1517 @@
+{
+  "schema": "same-document-multireference-behavior-matrix-v1",
+  "scope": "One new Signature; multiple explicit distinct nonoverlapping same-document descendant subtrees; existing verifier all-valid and one-reference/no-union admission",
+  "fixture": {
+    "xml": "<e:Envelope xmlns:e=\"urn:envelope\" xmlns:p=\"urn:payload\" Id=\"R\" tenant=\"unsigned\"><e:Body stamp=\"unsigned\"><p:A Id=\"A\"><p:Value Id=\"D\">alpha</p:Value><!--comment--></p:A><p:B Id=\"B\"><p:Value>beta</p:Value></p:B><p:Other Id=\"C\">unsigned</p:Other></e:Body></e:Envelope>",
+    "idPolicy": {
+      "registrations": [
+        {
+          "namespaceUri": "",
+          "localName": "Id"
+        }
+      ],
+      "isXmlIdProcessing": false
+    },
+    "locations": {
+      "R": [],
+      "Body": [
+        0
+      ],
+      "A": [
+        0,
+        0
+      ],
+      "B": [
+        0,
+        1
+      ],
+      "D": [
+        0,
+        0,
+        0
+      ],
+      "C": [
+        0,
+        2
+      ]
+    },
+    "defaultRecipe": "RSA_2048_SHA256",
+    "defaultTargets": [
+      "A",
+      "B"
+    ],
+    "referenceDigest": "SHA256",
+    "referenceTransform": "ExclusiveC14N1.0WithoutComments",
+    "signedInfoCanonicalization": "ExclusiveC14N1.0WithoutComments",
+    "signaturePlacement": "root final child, outside every selected subtree",
+    "keys": "Explicit public fixture declaration generated before creation; common synthetic data for compared candidates; no old runtime approval transfer",
+    "additionalFixturePrerequisite": "Exact flat16/flat17 and per-case source variants, canonical goldens and template bytes must be frozen in a future shared implementation before any execution"
+  },
+  "sharedTotals": {
+    "rows": 88,
+    "creationCalls": 70,
+    "verificationCalls": 73,
+    "constructorChecks": 2,
+    "positiveCaptureDocuments": 29,
+    "publicSignatureCallAttempts": 143,
+    "constructorChecksAreNotSignatureCalls": true,
+    "portableReferenceCount": 71
+  },
+  "androidTotalsPerCell": {
+    "rows": 89,
+    "creationCalls": 71,
+    "verificationCalls": 75,
+    "publicSignatureCallAttempts": 146,
+    "constructorChecks": 2,
+    "opaqueSupplementRows": 1
+  },
+  "groups": [
+    {
+      "group": "positive",
+      "rows": 22,
+      "creationCalls": 22,
+      "verificationCalls": 43,
+      "constructorChecks": 0
+    },
+    {
+      "group": "mutation_and_admission",
+      "rows": 14,
+      "creationCalls": 0,
+      "verificationCalls": 14,
+      "constructorChecks": 0
+    },
+    {
+      "group": "prekey_guard",
+      "rows": 24,
+      "creationCalls": 24,
+      "verificationCalls": 0,
+      "constructorChecks": 0
+    },
+    {
+      "group": "constructor",
+      "rows": 2,
+      "creationCalls": 0,
+      "verificationCalls": 0,
+      "constructorChecks": 2
+    },
+    {
+      "group": "budget",
+      "rows": 12,
+      "creationCalls": 9,
+      "verificationCalls": 4,
+      "constructorChecks": 0
+    },
+    {
+      "group": "lifecycle",
+      "rows": 14,
+      "creationCalls": 15,
+      "verificationCalls": 12,
+      "constructorChecks": 0
+    }
+  ],
+  "executionCells": [
+    "HOST_INTELLIJ",
+    "HOST_JACOCO",
+    "ANDROID_API30_DEBUG",
+    "ANDROID_API30_R8",
+    "ANDROID_API37_DEBUG",
+    "ANDROID_API37_R8"
+  ],
+  "observations": "Report every public C/V invocation separately from matrix labels, constructor checks, native crypto and payload reads; retries/helper crypto cannot silently add operations. No numeric callback/delivery budget exists in this profile.",
+  "requiredUniversalAssertions": [
+    "No private getEncoded/getFormat access by product",
+    "No implicit signer trust/time/path/revocation/profile",
+    "No partial XML or authenticated payload on rejected/cancelled creation",
+    "Same matrix, data, expected outcomes and applicable negative quality controls in all cells",
+    "Exact reason/state verification; ERROR/FAIL/BLOCKED/NOT_EXECUTED remain distinct"
+  ],
+  "independentInterop": {
+    "status": "NOT_EXECUTED_REQUIRES_PREDECLARED_NATIVE_ADAPTER",
+    "perPortableDataset": {
+      "documents": 29,
+      "directReferences": 71,
+      "multiReferenceDocuments": 28,
+      "singleReferenceDocuments": 1,
+      "scenarioRows": 115,
+      "booleanChecks": 513
+    },
+    "scenarioRules": [
+      "Original",
+      "Mutate first selected target text only",
+      "Mutate last selected target text only, omit this duplicate scenario for the one-reference document",
+      "Add Id to SignedInfo only"
+    ],
+    "booleanCheckOrder": "SignatureValue-only, each direct Reference separately in declared order, full signature",
+    "twoReferenceExpectedVectors": {
+      "original": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "firstTargetTamper": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "lastTargetTamper": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "signedInfoTamper": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    "publicVerifierDifference": "Invalid SignatureValue leaves product public Reference states NOT_EVALUATED; independent reference-only checks deliberately evaluate the same captured source separately",
+    "boundary": "All portable successful outputs per cell, before-capture public recipe/target declaration and ID policy; no global providers/resolvers; no inference of expected recipe from XML; no automatic resource fetching",
+    "diagnostics": "Positive warnings must be zero. Exact native negative diagnostic contexts/counts require separate preexecution multi-reference qualification; old single-reference totals are not transferred.",
+    "opaqueSupplement": "K01 original/first/last/SignedInfo =>4 rows/16 booleans per Android cell, separate from portable key equality and key-origin evidence"
+  },
+  "limitations": [
+    "No deterministic public hook after initSign; public pre-cancel/post-metadata cases do not prove every instruction boundary",
+    "Replay selection/namespace/ID quotas may fail after private-key use; no universal prekey reservation claim",
+    "No private/friend/reflection tests or synthetic huge allocations to force defensive unreachable branches",
+    "No coverage gain, comparative superiority, complete profile or release approval follows from this plan"
+  ],
+  "cases": [
+    {
+      "id": "A01",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "RSA_2048_SHA256; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "RSA_2048_SHA256",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A02",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "RSA_2048_SHA256; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "RSA_2048_SHA256",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A03",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P256_SHA256; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P256_SHA256",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A04",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P256_SHA256; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P256_SHA256",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A05",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P256_SHA384; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P256_SHA384",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A06",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P256_SHA384; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P256_SHA384",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A07",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P256_SHA512; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P256_SHA512",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A08",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P256_SHA512; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P256_SHA512",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A09",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P384_SHA256; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P384_SHA256",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A10",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P384_SHA256; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P384_SHA256",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A11",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P384_SHA384; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P384_SHA384",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A12",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P384_SHA384; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P384_SHA384",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A13",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P384_SHA512; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P384_SHA512",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A14",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P384_SHA512; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P384_SHA512",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A15",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P521_SHA256; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P521_SHA256",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A16",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P521_SHA256; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P521_SHA256",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A17",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P521_SHA384; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P521_SHA384",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A18",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P521_SHA384; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P521_SHA384",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A19",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P521_SHA512; ordered targets A,B; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P521_SHA512",
+      "orderedTargets": [
+        "A",
+        "B"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A20",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "EC_P521_SHA512; ordered targets B,A; verify A then B with their explicit witness indices",
+      "expected": "Created; SignatureValue and every direct Reference VALID; both independent requirements MATCH; no trust assertion",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "recipe": "EC_P521_SHA512",
+      "orderedTargets": [
+        "B",
+        "A"
+      ],
+      "captures": 1
+    },
+    {
+      "id": "A21",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "16 distinct flat targets T00..T15; exact maxReferences=16 and maximumTargets=16; verify first and last",
+      "expected": "Created; exactly 16 ordered direct References; both MATCH",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 1
+    },
+    {
+      "id": "A22",
+      "group": "positive",
+      "creationCalls": 1,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "One target A; degenerate lower valid count",
+      "expected": "Created; one direct Reference; A MATCH",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 1
+    },
+    {
+      "id": "B01",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Mutate A text; require A with witness0",
+      "expected": "SignatureValue VALID; RefA INVALID, RefB VALID; aggregate INVALID; coverage NOT_EVALUATED; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B02",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Mutate B text; require unchanged A with witness0",
+      "expected": "SignatureValue VALID; RefA VALID, RefB INVALID; aggregate INVALID; coverage NOT_EVALUATED; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B03",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Add Id='changed' to SignedInfo only",
+      "expected": "SignatureValue INVALID; public direct Reference states NOT_EVALUATED; coverage NOT_EVALUATED; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B04",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Replace A01 SignatureValue by valid same-key RSA SignatureValue from A02 (different SignedInfo)",
+      "expected": "SignatureValue INVALID; public References NOT_EVALUATED; payload null; no malformed RSA value",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B05",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Change unsigned Body stamp attribute only",
+      "expected": "All integrity VALID; A MATCH; protected A exposes no ancestor attribute or trust",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B06",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Change unsigned parent's expanded QName Body to Renamed, preserving namespaces and target bytes; retain expected parent Body",
+      "expected": "All integrity VALID; coverage LOCATION_MISMATCH; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B07",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Require common parent Body using witness0",
+      "expected": "All integrity VALID; coverage CONTENT_NOT_INCLUDED; payload null; no union",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B08",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Require common parent Body using witness1",
+      "expected": "All integrity VALID; coverage CONTENT_NOT_INCLUDED; payload null; no union",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B09",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Require A using witness1 belonging to B",
+      "expected": "All integrity VALID; coverage CONTENT_NOT_INCLUDED; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B10",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Swap sibling positions A and B without changing their subtrees; require A at original independent path",
+      "expected": "All integrity VALID; coverage LOCATION_MISMATCH; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B11",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Give unsigned Other the registered ID A",
+      "expected": "REFERENCE.DUPLICATE_ID; no payload",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B12",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Swap text values of A and B while retaining IDs and topology",
+      "expected": "SignatureValue VALID; both References INVALID; aggregate INVALID; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B13",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Change only A's comment; comments requirement EXCLUDE",
+      "expected": "All integrity VALID; A MATCH; application projection contains no comments",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "B14",
+      "group": "mutation_and_admission",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Original A comment retained; XmlPayloadComments.REQUIRE",
+      "expected": "All integrity VALID; coverage COMMENTS_NOT_COMMITTED; payload null",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01"
+    },
+    {
+      "id": "C01",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Empty targets",
+      "expected": "SIGNATURE.REFERENCE_COUNT_LIMIT",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C02",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "17 distinct flat targets; DTO maximumTargets=17; operation maxReferences=16",
+      "expected": "SIGNATURE.REFERENCE_COUNT_LIMIT",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C03",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "maxTransformsPerReference=0",
+      "expected": "SIGNATURE.TRANSFORM_COUNT_LIMIT",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C04",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "maxDigestLexicalCharacters=43 (SHA256 needs 44)",
+      "expected": "SIGNATURE.VALUE_LIMIT",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C05",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Duplicate target URI #A twice",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C06",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Overlapping targets A then descendant D",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C07",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Overlapping targets D then ancestor A",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C08",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Root target #R with correct independent root location",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C09",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Existing ds:Signature anywhere in input",
+      "expected": "SIGNATURE.SIGNATURE_SELECTION",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C10",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Duplicate registered ID anywhere in source",
+      "expected": "REFERENCE.DUPLICATE_ID",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C11",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Missing registered #M with otherwise valid A location",
+      "expected": "REFERENCE.UNRESOLVED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C12",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "#A but independent B path/QName",
+      "expected": "REFERENCE.LOCATION_MISMATCH",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C13",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "#A and correct path but incorrect expanded target QName",
+      "expected": "REFERENCE.LOCATION_MISMATCH",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C14",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "#A and correct path/QName but incorrect parent expanded QName",
+      "expected": "REFERENCE.LOCATION_MISMATCH",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C15",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Use empty ID registrations with isXmlIdProcessing=false on unqualified Id source",
+      "expected": "REFERENCE.UNRESOLVED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C16",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Direct ds:Manifest target with registered ID and matching location",
+      "expected": "SIGNATURE.UNSUPPORTED_MANIFEST",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C17",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "External https://example.invalid/A URI",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C18",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "#xpointer(id('A'))",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C19",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Percent alias #%41",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C20",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Whitespace alias ' #A '",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C21",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Empty document-reference URI",
+      "expected": "REFERENCE.UNSUPPORTED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C22",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Malformed escape #%GG",
+      "expected": "REFERENCE.MALFORMED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C23",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Fragment containing an unpaired UTF16 high surrogate",
+      "expected": "REFERENCE.MALFORMED_REFERENCE",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "C24",
+      "group": "prekey_guard",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "maxUriUtf8Bytes=1 on #A",
+      "expected": "REFERENCE.REFERENCE_LIMIT",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "privateAlgorithmReads": 0,
+      "privateFormatReads": 0,
+      "privateEncodingReads": 0,
+      "outputIssued": false,
+      "networkCalls": 0
+    },
+    {
+      "id": "D01",
+      "group": "constructor",
+      "creationCalls": 0,
+      "verificationCalls": 0,
+      "constructorChecks": 1,
+      "probe": "Construct options with 17 targets and default maximumTargets=16",
+      "expected": "IllegalArgumentException",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED"
+    },
+    {
+      "id": "D02",
+      "group": "constructor",
+      "creationCalls": 0,
+      "verificationCalls": 0,
+      "constructorChecks": 1,
+      "probe": "Construct options with maximumTargets=-1",
+      "expected": "IllegalArgumentException",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED"
+    },
+    {
+      "id": "E01",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Exact independently frozen I input, O placeholder/final output, maxRi component, S SignedInfo and 2*(R+S) cumulative capacities",
+      "expected": "Created and A MATCH; no per-reference budget reset",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 1,
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "E02",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "maxCanonicalBytes=2*(R+S)-1",
+      "expected": "SIGNATURE.CANONICAL_BYTES_LIMIT before private metadata",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E03",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "maxCanonicalBytes=2*(maxRi+S), less than 2*(sumRi+S)",
+      "expected": "SIGNATURE.CANONICAL_BYTES_LIMIT before private metadata; cumulative reservation proved",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E04",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "maxReferenceBytes=maxRi-1",
+      "expected": "SIGNATURE.REFERENCE_BYTES_LIMIT before private metadata",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E05",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "maxSignedInfoBytes=S-1",
+      "expected": "SIGNATURE.SIGNED_INFO_LIMIT before private metadata",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E06",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "XML maximum input UTF8 bytes=I-1",
+      "expected": "XML.INPUT_LIMIT before private metadata",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E07",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "XML maximum output UTF8 bytes=O-1",
+      "expected": "XML.OUTPUT_LIMIT before private metadata",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E08",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "RSA2048 maxSignatureBytes=255",
+      "expected": "SIGNATURE.VALUE_LIMIT before private metadata",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E09",
+      "group": "budget",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "RSA2048 maxSignatureLexicalCharacters=343",
+      "expected": "SIGNATURE.VALUE_LIMIT before private metadata",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "executionPrerequisite": "Independent exact fixture/canonical/template bytes and literal I/O/Ri/S counters must be frozen before execution; not derived from product output",
+      "privateEncodingReads": 0,
+      "privateAlgorithmReads": 0,
+      "outputIssued": false
+    },
+    {
+      "id": "E10",
+      "group": "budget",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Verification of A01 with maxReferences=1",
+      "expected": "SIGNATURE.REFERENCE_COUNT_LIMIT; no payload",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01",
+      "executionPrerequisite": "Freeze independent canonical byte literals R and S before execution; do not calibrate from product output"
+    },
+    {
+      "id": "E11",
+      "group": "budget",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Verification of A01 with maxCanonicalBytes=(R+S)-1",
+      "expected": "SIGNATURE.CANONICAL_BYTES_LIMIT; no payload; independent verification cumulative budget includes every Reference",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01",
+      "executionPrerequisite": "Freeze independent canonical byte literals R and S before execution; do not calibrate from product output",
+      "expectedStates": {
+        "signature": "VALID",
+        "integrity": "NOT_EVALUATED",
+        "references": [
+          {
+            "state": "VALID",
+            "failure": null,
+            "index": 0,
+            "canonicalization": "http://www.w3.org/2001/10/xml-exc-c14n#"
+          },
+          {
+            "state": "NOT_EVALUATED",
+            "failure": "SIGNATURE.CANONICAL_BYTES_LIMIT",
+            "index": 1,
+            "canonicalization": null
+          }
+        ],
+        "coverage": "NOT_EVALUATED",
+        "payload": null,
+        "coverageWitness": null,
+        "coverageFailure": null
+      }
+    },
+    {
+      "id": "E12",
+      "group": "budget",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Verification of A01 with maxTransformsPerReference=0",
+      "expected": "SIGNATURE.TRANSFORM_COUNT_LIMIT; no payload",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "sourceCapture": "A01",
+      "executionPrerequisite": "Freeze independent canonical byte literals R and S before execution; do not calibrate from product output"
+    },
+    {
+      "id": "F01",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "EC private key family with RSA method/public key",
+      "expected": "SIGNATURE.KEY_TYPE; no created XML",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F02",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Different RSA private key paired with declared RSA public key",
+      "expected": "SIGNATURE.SIGNATURE_PROCESSING_FAILURE from final self-verification; no created XML",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F03",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Public PrivateKey.algorithm getter throws ordinary synthetic exception",
+      "expected": "SIGNATURE.KEY_UNUSABLE; no native/source exception message retained",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F04",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Main entry; private algorithm getter observes borrowed worker, then throws original CancellationException before JCA; Main resumes",
+      "expected": "Same CancellationException identity, privateReads1/exportReads0 and six exact measured witnesses; no created XML",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0,
+      "privateCancellationWitnesses": [
+        "ENTRY_MAIN=true",
+        "PRIVATE_METADATA_WORKER=true",
+        "RESUMED_MAIN=true",
+        "PRIVATE_READS=1",
+        "EXPORT_READS=0",
+        "SAME_CANCELLATION=true"
+      ]
+    },
+    {
+      "id": "F05",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Invoke creation from already cancelled coroutine",
+      "expected": "Cancellation propagates; private metadata/format/encoding reads0; no created XML",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F06",
+      "group": "lifecycle",
+      "creationCalls": 0,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Invoke verification from already cancelled coroutine",
+      "expected": "Cancellation propagates; no issued authenticated payload",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F07",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Public PrivateKey.algorithm getter cancels current job then returns RSA",
+      "expected": "Post-metadata checkpoint propagates cancellation; no created XML",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F08",
+      "group": "lifecycle",
+      "creationCalls": 2,
+      "verificationCalls": 4,
+      "constructorChecks": 0,
+      "probe": "Concurrent calls on shared creator/verifier facades for independently different signed A texts; verify A and B for each",
+      "expected": "Both creations succeed; all four payloads match their own document; no cross-operation receipt/state reuse",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 2,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F09",
+      "group": "lifecycle",
+      "creationCalls": 2,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "Reject duplicate-target creation then valid creation using same facade; verify A and B from the latter",
+      "expected": "First exact guard rejection with private algorithm reads0; recovery succeeds and both payloads MATCH",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 1,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F10",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "Construct targets/options/location from mutable caller lists, then alter original target/path lists before operation",
+      "expected": "Owned descriptors remain original; A and B MATCH; no mutable-list cast or private access",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 1,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F11",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 1,
+      "constructorChecks": 0,
+      "probe": "Main entry/resumption; observe stable public RSA modulus on borrowed worker while passing actual original private key; read admitted payload through borrowed worker",
+      "expected": "Successful creation and A MATCH, positive public metadata reads, actual borrowed-worker payload read and Main resumption. Independent private worker proof remains F04.",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 1,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F12",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "Source binds kxsds to a foreign namespace outside new Signature",
+      "expected": "Namespace-correct Signature/References; A and B MATCH; foreign prefix binding cannot create a ds:Signature match",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 1,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F13",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Public PrivateKey.algorithm getter throws a specific harmless synthetic AssertionError",
+      "expected": "Same Error identity propagates; no created XML; never inject OOM/VM termination",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    },
+    {
+      "id": "F14",
+      "group": "lifecycle",
+      "creationCalls": 1,
+      "verificationCalls": 0,
+      "constructorChecks": 0,
+      "probe": "Public PrivateKey.algorithm getter throws RuntimeException caused by a specific CancellationException",
+      "expected": "Original nested CancellationException identity propagates; no created XML",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "captures": 0,
+      "privateEncodingReads": 0
+    }
+  ],
+  "supplements": [
+    {
+      "id": "K01",
+      "group": "android_opaque_key",
+      "status": "PLANNED_NOT_ADOPTED_NOT_EXECUTED",
+      "creationCalls": 1,
+      "verificationCalls": 2,
+      "constructorChecks": 0,
+      "probe": "AndroidKeyStore RSA2048 borrowed opaque key, encoded=null; targets A/B; verify each explicit witness",
+      "expected": "Created and both MATCH; source/key-origin proof remains separate; no hardware/biometric/trust claim",
+      "hostState": "NOT_EXECUTED_PLATFORM_CAPABILITY",
+      "captures": 1
+    }
+  ],
+  "successfulPrivateKeyObservationBoundary": "Native private handles are not wrapped on successful signing. Existing privateEncodingReads0 fields express the direct-library non-export policy, not a fabricated dynamic transitive-provider measurement. Measured getter/export counters exist only on pre-JCA spies.",
+  "predeclaredFixtures": [
+    {
+      "bytes": 267,
+      "sha256": "3fbe69cef14d9b1abd80f0fc38507347c6ff8ec643c09c3a1744667859be62f2",
+      "path": "assets/concurrent-first.xml"
+    },
+    {
+      "bytes": 268,
+      "sha256": "241a10f4a7379b7a692068a3f738babc5a6f3461cc291a586c7dbcabdb49f4d8",
+      "path": "assets/concurrent-second.xml"
+    },
+    {
+      "bytes": 267,
+      "sha256": "11658954ff60d77dac2a48b61402e324f3c31ed7c7e1ccfaf8d7713f97617184",
+      "path": "assets/default.xml"
+    },
+    {
+      "bytes": 267,
+      "sha256": "d4b6f9f0e503a351353f71933d42f5dd8ccda91afd423be9e7fbfbfc443bf3bc",
+      "path": "assets/duplicate-id.xml"
+    },
+    {
+      "bytes": 339,
+      "sha256": "653054d9c12788da1f30c47783a628f5de44fd9b627a0d57fb35a8a3c7b9115f",
+      "path": "assets/existing-signature.xml"
+    },
+    {
+      "bytes": 766,
+      "sha256": "ef836114606c4832f0b6a5a928d2044d381435e0a7fb7d8fafef1dd74621ff5e",
+      "path": "assets/flat16.xml"
+    },
+    {
+      "bytes": 808,
+      "sha256": "666207fb678917408b3e6be95330a340a6bcb1b68be1aaa6c8428a56f08a5143",
+      "path": "assets/flat17.xml"
+    },
+    {
+      "bytes": 328,
+      "sha256": "f0b55b059692370ad96da72a94f36c04763b02caf05edc08eec013cb14550044",
+      "path": "assets/foreign-prefix.xml"
+    },
+    {
+      "bytes": 310,
+      "sha256": "16b070183257f08417db38d9f4b43134202a1538f07398e326bf42cd60719963",
+      "path": "assets/manifest.xml"
+    }
+  ],
+  "independentGoldens": {
+    "bytes": 1984,
+    "sha256": "2b3cd678a2737e34247a657dd3b0e91dd15cd30253873ee7e49e05971bee6973",
+    "path": "goldens/manifest.json"
+  },
+  "captureIds": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20",
+    "A21",
+    "A22",
+    "E01",
+    "F08-1",
+    "F08-2",
+    "F09",
+    "F10",
+    "F11",
+    "F12"
+  ]
+}

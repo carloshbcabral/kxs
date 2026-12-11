@@ -1,0 +1,54 @@
+{
+  "productOutputsRead": false,
+  "digestB": "ksoKVAMYy88XJDGUSnX6QjXBfAh/nYhNq73DRhJLB1U=",
+  "status": "PREDECLARED_SOURCE_ONLY_NOT_EXECUTED",
+  "creationCanonicalBytes": 2260.0,
+  "files": [
+    {
+      "bytes": 267,
+      "sha256": "11658954ff60d77dac2a48b61402e324f3c31ed7c7e1ccfaf8d7713f97617184",
+      "path": "assets/default.xml"
+    },
+    {
+      "bytes": 71,
+      "sha256": "84a2a66a4be8de35d024978b4520e77f33898c6db39af41ee5225b0e6a19b2f3",
+      "path": "goldens/reference-A.xml"
+    },
+    {
+      "bytes": 63,
+      "sha256": "92ca0a540318cbcf172431944a75fa4235c17c087f9d884dabbdc346124b0755",
+      "path": "goldens/reference-B.xml"
+    },
+    {
+      "bytes": 996,
+      "sha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "path": "goldens/signed-info.xml"
+    },
+    {
+      "bytes": 1687,
+      "sha256": "7c3e4880b71650ca1ac12902c25962e023d6fbdd95f646ccbd4f0edfafb9bb49",
+      "path": "goldens/output-placeholder.xml"
+    }
+  ],
+  "rsaSignatureBytes": 256,
+  "sumReferenceBytes": 134.0,
+  "digestLexicalCharacters": 44,
+  "rsaSignatureLexicalCharacters": 344,
+  "namespaceRule": "Only visibly used p or kxsds declaration at each canonical apex; no InclusiveNamespaces list; comments omitted from References, retained in whole-document serialization",
+  "largestOnlyCreationCanonicalBytes": 2134.0,
+  "outputBytes": 1687,
+  "schema": "multireference-independent-literal-goldens-v1",
+  "cryptoSigningPerformed": false,
+  "signedInfoBytes": 996,
+  "digestA": "hKKmakvo3jXQJJeLRSDnfzOJjG2zmvQe5SJbDmoZsvM=",
+  "origin": "Hand-authored complete XML/canonical literals; only platform UTF8 lengths and SHA256 applied, no product output calibration",
+  "referenceBytes": [
+    71,
+    63
+  ],
+  "maxReferenceBytes": 71.0,
+  "normative": "https://www.w3.org/TR/xml-exc-c14n/#sec-Specification",
+  "inputBytes": 267,
+  "verificationCanonicalBytes": 1130.0,
+  "nativeExecuted": false
+}

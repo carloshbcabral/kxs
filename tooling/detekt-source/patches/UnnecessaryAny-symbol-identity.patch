@@ -1,0 +1,15 @@
+diff --git a/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryAny.kt b/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryAny.kt
+--- a/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryAny.kt
++++ b/detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryAny.kt
+@@ -187,8 +187,10 @@ class UnnecessaryAny(config: Config) :
+             }
+ 
+             itRefCountInLeft == 1 -> {
++                val itSymbol = (leftExpression as? KtResolvable)?.resolveSuccessfulSymbol()
++                if (itSymbol != parameter) return null
+                 val itExpressionType =
+-                    ((leftExpression as? KtResolvable)?.resolveSuccessfulSymbol() as? KaVariableSymbol)
++                    (itSymbol as? KaVariableSymbol)
+                         ?.returnType
+                         ?: return null
+                 val valueExpressionType =

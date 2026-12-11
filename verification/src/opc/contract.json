@@ -1,0 +1,83 @@
+{
+  "schema": "opc-core-focused-contract-v1",
+  "matrix": "opc-public-package-v1",
+  "scope": "Synthetic host corpus against the Android release AAR, using public Kotlin APIs.",
+  "entrypoint": "kotlinxmlsigner.verification.opc.OpcPackageProbe",
+  "arguments": [
+    "FRESH_OWNED_OUTPUT_DIRECTORY"
+  ],
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "cases": [
+    {
+      "id": "OPC001",
+      "status": "PASS",
+      "observation": "Unsigned OPC admits the expected parts and discovers no signature."
+    },
+    {
+      "id": "OPC002",
+      "status": "PASS",
+      "observation": "Signing writes one owned archive and preserves the original file."
+    },
+    {
+      "id": "OPC003",
+      "status": "PASS",
+      "observation": "Explicit-key verification returns owned whole-part bytes and leaves signer trust unassessed."
+    },
+    {
+      "id": "OPC004",
+      "status": "PASS",
+      "observation": "Relationship-selection coverage grants no whole-part access, and an unreferenced part remains unavailable."
+    },
+    {
+      "id": "OPC005",
+      "status": "PASS",
+      "observation": "A candidate from a different snapshot is rejected."
+    },
+    {
+      "id": "OPC006",
+      "status": "PASS",
+      "observation": "A wrong public key yields an integrity mismatch without a receipt."
+    },
+    {
+      "id": "OPC007",
+      "status": "PASS",
+      "observation": "Embedded-certificate verification rejects a signature with no certificate."
+    },
+    {
+      "id": "OPC008",
+      "status": "PASS",
+      "observation": "Adding another signature preserves the original signature bytes and both signatures verify independently."
+    },
+    {
+      "id": "OPC009",
+      "status": "PASS",
+      "observation": "Missing preservation keys prevent writing any result."
+    },
+    {
+      "id": "OPC010",
+      "status": "PASS",
+      "observation": "Part selection requires the exact name reported by the snapshot."
+    },
+    {
+      "id": "OPC011",
+      "status": "PASS",
+      "observation": "Signing above the compressed-output budget leaves no committed archive."
+    },
+    {
+      "id": "OPC012",
+      "status": "PASS",
+      "observation": "Opening an archive above the configured size budget returns the typed resource rejection."
+    },
+    {
+      "id": "OPC013",
+      "status": "PASS",
+      "observation": "Cancellation propagates before an opened snapshot can reach the caller."
+    }
+  ],
+  "androidExecution": "NEX",
+  "normalCollectionIntegrated": false,
+  "releaseQualified": false
+}

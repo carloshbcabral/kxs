@@ -1,0 +1,270 @@
+{
+  "count": 33,
+  "schema": "detekt-canonical-rule-group-map-v1",
+  "mapping": [
+    {
+      "rule": "AlsoCouldBeApply",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "ArrayPrimitive",
+      "baselineGroup": "performance",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "8c1ead872ad012d2a3674b0a5201b2d4ca232a8dfe4f20153b8ad71f09ec0cee",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "CharArrayToStringCall",
+      "baselineGroup": "potential-bugs",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "1b1da8dd2df037bfe37fb7bdc5ce0a1f704cb6fdb949b9f916a211314578234e",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "CouldBeSequence",
+      "baselineGroup": "performance",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "8c1ead872ad012d2a3674b0a5201b2d4ca232a8dfe4f20153b8ad71f09ec0cee",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "DontDowncastCollectionTypes",
+      "baselineGroup": "potential-bugs",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "1b1da8dd2df037bfe37fb7bdc5ce0a1f704cb6fdb949b9f916a211314578234e",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "DoubleMutabilityForCollection",
+      "baselineGroup": "potential-bugs",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "1b1da8dd2df037bfe37fb7bdc5ce0a1f704cb6fdb949b9f916a211314578234e",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "ForEachOnRange",
+      "baselineGroup": "performance",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "8c1ead872ad012d2a3674b0a5201b2d4ca232a8dfe4f20153b8ad71f09ec0cee",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "IteratorHasNextCallsNextMethod",
+      "baselineGroup": "potential-bugs",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "1b1da8dd2df037bfe37fb7bdc5ce0a1f704cb6fdb949b9f916a211314578234e",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "IteratorNotThrowingNoSuchElementException",
+      "baselineGroup": "potential-bugs",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "1b1da8dd2df037bfe37fb7bdc5ce0a1f704cb6fdb949b9f916a211314578234e",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "MapGetWithNotNullAssertionOperator",
+      "baselineGroup": "potential-bugs",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "1b1da8dd2df037bfe37fb7bdc5ce0a1f704cb6fdb949b9f916a211314578234e",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "MissingUseCall",
+      "baselineGroup": "potential-bugs",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "1b1da8dd2df037bfe37fb7bdc5ce0a1f704cb6fdb949b9f916a211314578234e",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "MultilineRawStringIndentation",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "NestedScopeFunctions",
+      "baselineGroup": "complexity",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "f5bececa9fb73efa8354273c5b5700d06d291daef0fb3c19a84c39219bca1ce1",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "RedundantHigherOrderMapUsage",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "ReplaceSafeCallChainWithRun",
+      "baselineGroup": "complexity",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "f5bececa9fb73efa8354273c5b5700d06d291daef0fb3c19a84c39219bca1ce1",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "TrimMultilineRawString",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UnnecessaryAny",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UnnecessaryApply",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UnnecessaryFilter",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UnnecessaryLet",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UnnecessaryReversed",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseAnyOrNoneInsteadOfFind",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseCheckNotNull",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseCheckOrError",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseEmptyCounterpart",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseIfEmptyOrIfBlank",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseIsNullOrEmpty",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UselessCallOnNotNull",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseLet",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseOrEmpty",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseRequire",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseRequireNotNull",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    },
+    {
+      "rule": "UseSumOfInsteadOfFlatMapSize",
+      "baselineGroup": "style",
+      "candidateGroup": "standard-library",
+      "baselineProviderSha256": "946b41cc929b94c9e53a220b137b705dbd5c1f7d299663c182b71edbf2fcdda8",
+      "candidateProviderSha256": "19cf1ba2445d15607017fcd9e8f693c929c1e0957ee22cea55b47ce0c28f63c0",
+      "optionsAndSeverityMustRemainUnchanged": true
+    }
+  ]
+}

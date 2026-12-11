@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><d:Bundle xmlns:d="urn:kxs:synthetic"><d:Payload Id="p">AP8Bg
+	A0Kf0IAP6A=</d:Payload><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#p"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#base64"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>3TFZJxPiuqIL86JIKDuCvHm0HQt2ONTCPOzgAvPsFPc=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>nOePkkTpoQSCdpA2xQuIzY3SVlDcK5nAMgUU2q0RF42pQMpdH1QD489R40l/4krzH2pFmOxjtBNC&#13;
+3IcXgCJYL38CTSylAGmhU+GZBlMjlg9HdSErn+Dycc9bm1AeTk0H2sLckf9hTIGD9I3KTibAa+3O&#13;
+RpkYGCh6JlhGJ8e0/xIMOO/8Ruq6hXOzuCkdel5rSO0oSVTzU9PBA9I0tSGtxddoM8ONo/4WFoKt&#13;
+x/U68/iw7Era5PBFBBiiWLpcYVV7nr5DNIC9vcFBbz4g+aEKKPEoQxzmAvn1YWNLqr+C51WRDNCM&#13;
+7RKd7chtaBYCTU0WagbuZbxPStr5b8vfoiXeqA==</ds:SignatureValue></ds:Signature></d:Bundle>

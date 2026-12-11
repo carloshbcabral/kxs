@@ -1,0 +1,2012 @@
+{
+  "schema": "public-test-input-manifest-v1",
+  "files": [
+    {
+      "path": "verification/test-inputs/signatures/controls/supplement/BASE_A2048-bitflip.xml",
+      "sha256": "84a78b744640e99c0d607c4bc0a2fa02ab96ce1a294defb96581bc8c6bc4e507",
+      "bytes": 1147,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/A2048.public.x509",
+      "sha256": "2128ab72a6cbbc2de09828bf307dea9d657b55b56bfbd77f80a637b094d01ff4",
+      "bytes": 294,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/A3072.public.x509",
+      "sha256": "7af1a9a5191d3852a1833af442d9d13362e1a7634445b3f420cb30bb88e0a3be",
+      "bytes": 422,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/A4096.public.x509",
+      "sha256": "2a4e926b7bbb25d2f57f1925a9b2be7a31019016cc602627232b7acfc2ea916e",
+      "bytes": 550,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/B2048.public.x509",
+      "sha256": "77899bb39840ccc6b3e7d704b31fc27cef153657028af2a880ee5fa40ab17397",
+      "bytes": 294,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/signature.bin",
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_A2048/source.xml",
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "bytes": 1175,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/signature.bin",
+      "sha256": "a6ede2242a26f44a1e5a4522a744a4086a710cd95bfa6004420745a6acc1bfc3",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/BASE_B2048/source.xml",
+      "sha256": "6b2bf1192ea18bcdedfebe32105d6f1b36bfa3344b35655451fb8744117bf080",
+      "bytes": 1175,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/reference-0.c14n",
+      "sha256": "472164cfaccd6d27c185ee78c5d4225e47f784870053933c9aea62f6294c17cc",
+      "bytes": 237,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/reference-0.digest",
+      "sha256": "5b2cafedf6866c5a7b109d18ca248747e9cd3924d463c99fc64880a003bc2b09",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/signature.bin",
+      "sha256": "714dc719cc134243e42df107a19f623dc6758f562949993db6f7b4ca712146ac",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/signedinfo.c14n",
+      "sha256": "ccb1c4b204a1f99421c454b1170d0db4e124fc8b3a19062a21e058305a7523ac",
+      "bytes": 742,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_DOCUMENT/source.xml",
+      "sha256": "dbdab8954e45c2b655fc4377cdb6049e53f7748f97fff80be20d9ae6060be9f5",
+      "bytes": 1253,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/reference-0.c14n",
+      "sha256": "3c67b017c450596364350a8d7ab93ce0dd307aee2c4fed6338094b81859dd3c2",
+      "bytes": 1101,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/reference-0.digest",
+      "sha256": "c113f1e1770f218bde07ab0d86fbe1eab37a02b77055d7b70d34b0f10cf93f99",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/signature.bin",
+      "sha256": "a0aaa244a12933774c2e74f8933f7167aae25f9052ec071b2c22379d341517fd",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/signedinfo.c14n",
+      "sha256": "dbeb53cc125bea68ea04d3f06e024db39230c81348b189bd0cfa86eefd672bc5",
+      "bytes": 742,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/ENVELOPED_WITH_OTHER/source.xml",
+      "sha256": "397719430f42cd0b5509780b12c5dd67aa98f6d852882e977390df1710cb66cc",
+      "bytes": 2053,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/reference-0.c14n",
+      "sha256": "472164cfaccd6d27c185ee78c5d4225e47f784870053933c9aea62f6294c17cc",
+      "bytes": 237,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/reference-0.digest",
+      "sha256": "5b2cafedf6866c5a7b109d18ca248747e9cd3924d463c99fc64880a003bc2b09",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/signature.bin",
+      "sha256": "d0068b64713686f49616629b69f2627fcf8e9a7a6870d63dd6d3ebc54b6a03e5",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/signedinfo.c14n",
+      "sha256": "e6c338eeb81d1c3448b5697009f8a8b6f5ae4cf1282e90c0b83f0c385d112577",
+      "bytes": 664,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_ENVELOPED_C10/source.xml",
+      "sha256": "817d62df484b03b40e1848d0737590da8f5ac725eec749fac71164afa2111840",
+      "bytes": 1189,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/signature.bin",
+      "sha256": "ff283146985e8b53b5356352c394cb09fe4ca08777d634c236a3cd9c345dbed4",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/signedinfo.c14n",
+      "sha256": "f3eabd6d2c4e0e8a0808c9f25791666489e7d69da61f5930e18c6bfc203aa0fa",
+      "bytes": 541,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/IMPLICIT_REFERENCE_C10/source.xml",
+      "sha256": "7d3c1a061f275a0751938b6b26d3bc17275413a7ea6e6f779c57f96b57ad54cf",
+      "bytes": 1080,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/signature.bin",
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_B/source.xml",
+      "sha256": "ced91150ade319aa28c92ea45c470f60574512610b6594b9307fe47677d99e80",
+      "bytes": 1688,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/signature.bin",
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/KEYINFO_RETRIEVAL/source.xml",
+      "sha256": "c245f29bfa93d89bac81b059691108fcb6dd10d23c25f283f95b1138f07b4e8c",
+      "bytes": 1255,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/signature.bin",
+      "sha256": "003412a5ac6f2ea036d5e37f91fc813c1691fa5dfc1515c4b7ca5234251b8d72",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/signedinfo.c14n",
+      "sha256": "37e47cd951a1c5b1b9897c97da563e23807d528415649639f45f346b7c15149e",
+      "bytes": 698,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10_COMMENTS/source.xml",
+      "sha256": "2e7cdbda311a5405b94e645bd57d6a65b4239a478248475a54e4141a56fb3b87",
+      "bytes": 1223,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/signature.bin",
+      "sha256": "d3adf7290128e9b496fcbac2eef48952a867ab088e6229afeb6f258984bdbef7",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/signedinfo.c14n",
+      "sha256": "8ab84ca20c1276b282521ef4de4bc506834778f6aba6050fac579abe1ea9c7f7",
+      "bytes": 672,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C10/source.xml",
+      "sha256": "ca3b0ceac989445e67e140276cba07ffb6175545b97204890ccd6f575ba78788",
+      "bytes": 1197,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/signature.bin",
+      "sha256": "9a5fa3e568f7af2c932bc317a7a38d69f969d219d3d34efe9905fe0e8f759361",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/signedinfo.c14n",
+      "sha256": "91df9003660902211060145f7302b745a393f0ad6c8b7592a601eb9e60df6674",
+      "bytes": 676,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11_COMMENTS/source.xml",
+      "sha256": "21a5f897c555858740857381d5500fbf652c93b69a66a89fae8b5689dfccdbfd",
+      "bytes": 1201,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/signature.bin",
+      "sha256": "5f94eaad56f26eadcfa5c43de9dea5c7ecc5b232f01e49544899b348f1419153",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_C11/source.xml",
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "bytes": 1175,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/reference-0.c14n",
+      "sha256": "55f3ff63dd6ef1d1253a76f489f507bf2048a35ce393060d11e11f3da801bb8a",
+      "bytes": 89,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/reference-0.digest",
+      "sha256": "b8a4a3377a0e2517c02f1e56c9b2387a4cd80f099550ee00c67192938e8d63c7",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/signature.bin",
+      "sha256": "b9bf05d476cab946fd18644d3a6c365d9b0dbb13d0cab860aa2af228994f0a40",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/signedinfo.c14n",
+      "sha256": "432900cebbb071cb855bf4b0d3176d95b0a2e7c55e3a42c31171dc8ddd740c60",
+      "bytes": 626,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_COMMENTS/source.xml",
+      "sha256": "1208c71f8da0ca65de1c7f5fa4a930c560a536410d81eadce53e85f1e2496526",
+      "bytes": 1205,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/reference-0.c14n",
+      "sha256": "55f3ff63dd6ef1d1253a76f489f507bf2048a35ce393060d11e11f3da801bb8a",
+      "bytes": 89,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/reference-0.digest",
+      "sha256": "b8a4a3377a0e2517c02f1e56c9b2387a4cd80f099550ee00c67192938e8d63c7",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/signature.bin",
+      "sha256": "d3c3e56cd1c8afa310091d918f820376302578310c81623a2883f0d0b04bbffb",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/signedinfo.c14n",
+      "sha256": "3711408a6b6f00933e76787462cc6a4772f143f87e443de4093712ed37471dbf",
+      "bytes": 872,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE_PREFIXES/source.xml",
+      "sha256": "75058e6029fb914017f61f540b56fee72be75eb788cd9639211b3b4d51c01f0f",
+      "bytes": 1422,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/reference-0.c14n",
+      "sha256": "55f3ff63dd6ef1d1253a76f489f507bf2048a35ce393060d11e11f3da801bb8a",
+      "bytes": 89,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/reference-0.digest",
+      "sha256": "b8a4a3377a0e2517c02f1e56c9b2387a4cd80f099550ee00c67192938e8d63c7",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/signature.bin",
+      "sha256": "817aba6e45155bea2d129a10af5528b11b4a75f85d99eba56cd3e0a32bfaf89d",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/signedinfo.c14n",
+      "sha256": "a4a2014e136dd0fae41d4ca32ad43cab09197a56a1bddf7e4f4d9a368fecfbc6",
+      "bytes": 602,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/METHOD_EXCLUSIVE/source.xml",
+      "sha256": "1c95b39d89204c2f92820c37b9e436b995d92303254ab54f4524d20dcac61ea8",
+      "bytes": 1181,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-1.c14n",
+      "sha256": "ea34ca9069e08c2212efac0b46a14f73c28f017f2381e69327c26e9444ca33a0",
+      "bytes": 137,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-1.digest",
+      "sha256": "30d662d93a988c6ff393d1ff1ad50ebb5985b545eb2543c95383321973bf787e",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-2.c14n",
+      "sha256": "1718c09a8de0e9d6d7347f5552b5be9fd462d76a44e8af0beea689671971fc0d",
+      "bytes": 136,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/reference-2.digest",
+      "sha256": "505086418af488761f735c9299ccf22fa956be31b15ab9cd8918b0281bf16ffb",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/signature.bin",
+      "sha256": "6148447ad0a00e7ebbd461bab5f42a5c640ffcc506bb26bfeb1a9600f3841999",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/signedinfo.c14n",
+      "sha256": "033f17ccee40309d64ce86f899612811365c4edec73915df6db8b0623fba6e4f",
+      "bytes": 1274,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/OBJECT_THIRD/source.xml",
+      "sha256": "77e425d6ecebcf222b02a9af73eb3b0be661d40f8e14e78854735feaf9759818",
+      "bytes": 1773,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-0.c14n",
+      "sha256": "ea34ca9069e08c2212efac0b46a14f73c28f017f2381e69327c26e9444ca33a0",
+      "bytes": 137,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-0.digest",
+      "sha256": "30d662d93a988c6ff393d1ff1ad50ebb5985b545eb2543c95383321973bf787e",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-1.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/reference-1.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/signature.bin",
+      "sha256": "d95d0bd2e4fe441ffee9110eacad5a297e2c5d88e26beb9203e82144f78e976e",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/signedinfo.c14n",
+      "sha256": "b3c3251f6d402bc0ac0279f971e682558ec74d47c64c8d52f5b9a03e20f3fcbc",
+      "bytes": 962,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/REVERSED_REFERENCES/source.xml",
+      "sha256": "240bdba97e48bdb74eba718954f2ec1314940bc887c2f0c6ff8fd5d59cb624e9",
+      "bytes": 1456,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/signature.bin",
+      "sha256": "1a0bcb720626dc33c573b8100ddff185f810845385110ec66470bd6b2485e02d",
+      "bytes": 128,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA1024/source.xml",
+      "sha256": "3aa1e38565c236f1430aff76e83a09723737d7d39eb5f41a967349f423275944",
+      "bytes": 989,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/signature.bin",
+      "sha256": "ad4fdd4d6fdb184c1db4a0ecb8bb80a6a435e2fb49bb8bc6ee18953d34f12b5f",
+      "bytes": 384,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA3072/source.xml",
+      "sha256": "93ac69415710249baa833ac554aa904fe713157cdd4d47a7ad10230a69b14472",
+      "bytes": 1357,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/signature.bin",
+      "sha256": "c667d6ae5afe405a4b8602ab629876ab1657d72c33c6418279a6648010399424",
+      "bytes": 512,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/RSA4096/source.xml",
+      "sha256": "2e51415c616cdaf5fd792f883db9ae573f1ce7173a9b74c44344d11794c22959",
+      "bytes": 1543,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/signature.bin",
+      "sha256": "1cdd2af10224a0ac3499a4cb7fed571221bc47b760cd146bc43f109ce39ca38d",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/signedinfo.c14n",
+      "sha256": "281c9aff32f588243e8e25ecd0eb51abcd7a28b61fa2affdb03ddd93dc9257dd",
+      "bytes": 663,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/SHORTHAND_COMMENTS/source.xml",
+      "sha256": "45b19511a3a1793d943b8ca13721a6c51d88523136d3ecf7ae48016152eb7fe6",
+      "bytes": 1188,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-1.c14n",
+      "sha256": "ea34ca9069e08c2212efac0b46a14f73c28f017f2381e69327c26e9444ca33a0",
+      "bytes": 137,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/reference-1.digest",
+      "sha256": "30d662d93a988c6ff393d1ff1ad50ebb5985b545eb2543c95383321973bf787e",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/signature.bin",
+      "sha256": "0d877ffdc57077b5b5f2f3a27598e45c6f4f95f1d879e057e9f3493d4fc4d5ff",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/signedinfo.c14n",
+      "sha256": "f5f85d343cbfcfdf56a083a675a5fd282e18445ee4c98f510e4f6ad7f63e9f76",
+      "bytes": 962,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/TWO_REFERENCES/source.xml",
+      "sha256": "0a9067516d3cfe559cc527fe9c8a3f5df09acaa764b35eeac48608a178d1aa4d",
+      "bytes": 1456,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/reference-0.c14n",
+      "sha256": "f12a4b0457165ad7a0bd2e8eb37eb0efd07e0dcc96f66ac327ced69b8c8e5362",
+      "bytes": 170,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/reference-0.digest",
+      "sha256": "14eb1dff26fab3c2e742be63e2cf249f9348f07560a93c078c75fa7599e966b9",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/signature.bin",
+      "sha256": "120263dbda0ab396ca3eef7f0f8480eff4392f97b4861704ff4f1e8ca1a1836c",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/signedinfo.c14n",
+      "sha256": "94c20bb06d4676c7552734a0c81e5b944b5f11516ef19fbd42a8f94c260faa64",
+      "bytes": 657,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/UNICODE_ID/source.xml",
+      "sha256": "05ae0b307a443b5951ced39ad7ace2eafd1e441d42c90fe49af896f6819601db",
+      "bytes": 1185,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/WEAK1024.public.x509",
+      "sha256": "08c43724b1e6fb5687912d7ba1ddf732485d1fd1c6219d16d2400985d74a2b29",
+      "bytes": 162,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/reference-0.c14n",
+      "sha256": "49412117a655220cc93a3a7d41d2cdf6b4039684e1d55138014cf8505592d6ed",
+      "bytes": 178,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/reference-0.digest",
+      "sha256": "6bbe746950f9dfdbea2738db387bc2a718539634dffb6e385a6f333155cc620d",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/signature.bin",
+      "sha256": "3acb2d39b13a717afda71b5ba32e1cf7b90c8cd7255c9bef7d165685eb093d14",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/signedinfo.c14n",
+      "sha256": "e90fb7bd8349fecd3162f2236f312e5acd9083e1dc9e96ff9490c08a0f957712",
+      "bytes": 679,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ID_COMMENTS/source.xml",
+      "sha256": "e7fbbd08e82a1797f4ea00fc1aadda5a89782ef3d2af8c76fc1249c8054b6cb0",
+      "bytes": 1204,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/reference-0.c14n",
+      "sha256": "51d08f5fe37d12ff03042f9a099e3c914ca3d2b905fb9abfdc0f424a26ce3a49",
+      "bytes": 248,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/reference-0.digest",
+      "sha256": "ccbdb23814b59e08a7f77d4a9304c93e0932507445fe7411a16cded240996417",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/signature.bin",
+      "sha256": "d8b6d1a4bcc24588039124af860a7511e72bf8bbc66247cebffcf21ef392153c",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/signedinfo.c14n",
+      "sha256": "0253bca4e3cec3d28abe7d5abc4e750d2deea5fbfea2c2ebf6e399ef99e45f83",
+      "bytes": 767,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XPOINTER_ROOT_COMMENTS/source.xml",
+      "sha256": "c7d48d22138e88bf001b98deed7218e2829a79b12b9b07a3e74a830f37213c86",
+      "bytes": 1278,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/reference-0.digest",
+      "sha256": "14eb1dff26fab3c2e742be63e2cf249f9348f07560a93c078c75fa7599e966b9",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/reference-0.origin-id.txt",
+      "sha256": "750fc2026aaacdcdea04c8911028b6ad2bc4abd4cda84fe6b558046b58c8fb44",
+      "bytes": 11,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/reference-0.origin-input.c14n",
+      "sha256": "f12a4b0457165ad7a0bd2e8eb37eb0efd07e0dcc96f66ac327ced69b8c8e5362",
+      "bytes": 170,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/signature.bin",
+      "sha256": "d5e7f57bc0476d24de20613eb535a698873904e0065b2a8b604da3db43a15970",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/signedinfo.c14n",
+      "sha256": "f1dd4b356d7ae40694bb71f838837b6389abc749f47276767b8dbb7277738029",
+      "bytes": 661,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_DOUBLE_ENCODED/source.xml",
+      "sha256": "2f52ee839c0ee12ef06ae90ee7a5153f778d2c77e36d34793e95cf6c70e579b0",
+      "bytes": 1189,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/reference-0.digest",
+      "sha256": "14eb1dff26fab3c2e742be63e2cf249f9348f07560a93c078c75fa7599e966b9",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/reference-0.origin-id.txt",
+      "sha256": "750fc2026aaacdcdea04c8911028b6ad2bc4abd4cda84fe6b558046b58c8fb44",
+      "bytes": 11,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/reference-0.origin-input.c14n",
+      "sha256": "f12a4b0457165ad7a0bd2e8eb37eb0efd07e0dcc96f66ac327ced69b8c8e5362",
+      "bytes": 170,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/signature.bin",
+      "sha256": "995805717946ec5363df9806804c68ba593f19c1a21a1641509e9d2ff0df9598",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/signedinfo.c14n",
+      "sha256": "b54d302f3e88198a251028bf7a081bae9d2da0288c9e7b924dff88945e22e909",
+      "bytes": 657,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV006_MALFORMED_UTF8/source.xml",
+      "sha256": "98c42cbc5c59715905aa2c8eaf950703c3bb53dd4a2a6ae5b317d52bfae151bb",
+      "bytes": 1185,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/reference-0.digest",
+      "sha256": "42a79d313b70c8b702021c451c901fa64fc1d556aaf0d8f098a8c6974dff8676",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/reference-0.origin-id.txt",
+      "sha256": "6ec8d183764afc65074e29ea561e8ceee925ffd4efd8f6a8c1e0b363412411bf",
+      "bytes": 11,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/reference-0.origin-input.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/signature.bin",
+      "sha256": "9a6b09c5e530d682cd28ca901fa12ff14d4ae595ff846d1e570f7a14348455b9",
+      "bytes": 256,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/signedinfo.c14n",
+      "sha256": "724544179cc17919315038c7b096886d7d6f7def47d5ecda7de16a973d9d1c93",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/fixtures/XV012_BAD_DIGEST/source.xml",
+      "sha256": "b12afb16cb05808f64be71bca9057971d8454d34f9d36a05c7f970a5141be8dd",
+      "bytes": 1175,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/A2048.public.x509",
+      "sha256": "2128ab72a6cbbc2de09828bf307dea9d657b55b56bfbd77f80a637b094d01ff4",
+      "bytes": 294,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG001.xml",
+      "sha256": "c00689f3751c422972be5b89fb509453ed1da5ccb5c2870d472274a268e407d3",
+      "bytes": 1126,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG002.xml",
+      "sha256": "e735c06aa7a0dceb03aabca9908a404aecd939a5aef0b4422bb6356f54868712",
+      "bytes": 1171,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG003.xml",
+      "sha256": "245b13099b393e7553f44be7c7a3fc8cd1cb4dd736d7b18f04d1096ab42dba75",
+      "bytes": 1387,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG004.xml",
+      "sha256": "80f4571b2549ef89e34a26f2b43406bd5c8456b9d9eb63fbd76b92ad4c79f0f9",
+      "bytes": 1335,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG005.xml",
+      "sha256": "af06144226bee8a18b7c9e03be9348024e7368736c56227cafa71fbe8281995d",
+      "bytes": 764,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG006.xml",
+      "sha256": "ef43bf51e3f6ebba57c52d5b89fd96afebcc802dfbb75ce0499e4c452f64d02f",
+      "bytes": 894,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG007.xml",
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "bytes": 1175,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG008.xml",
+      "sha256": "94a63d4f80d661c53aed0d350bb9ed08afa4474a3e5aac7dce52307267b52ac3",
+      "bytes": 807,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/focused-preflight/cases/NG009.xml",
+      "sha256": "6cb2cb44e41cad5a419fed59d2d0a98190e7663f34efc0b08ddfe80a93d07ef0",
+      "bytes": 1113,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/rsa-input-closure.tsv",
+      "sha256": "4ae2427eb30c99dca9ae5f4357b2e782b58b1a45ddaef470e51c96779689bcc5",
+      "bytes": 11286,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/base/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/base/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/base/source.xml",
+      "sha256": "5033c6ea95a764873dd99eb8ef1f3bdffa34a2f5935f5e058ba20ccb5ae8be04",
+      "bytes": 1175,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/reference-0.c14n",
+      "sha256": "a7e8f384b1fd3f878708c5c8601468106e83f71392fcaa0eaa358d53bfabc694",
+      "bytes": 167,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/reference-0.digest",
+      "sha256": "a72224bf3bf4b7352d9d983f7829b901619f1b4df68fb49444180536b7a9a18f",
+      "bytes": 32,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/RSA8192.public.x509",
+      "sha256": "c8b15b2551a1f0ab783f7084ca047d4c4240cc5ad09981539c77cadde2e0f857",
+      "bytes": 1062,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/signedinfo.c14n",
+      "sha256": "feb01b04f35d0ebb50dddacad3a4c104251a36eb568eb6f045a9c779b0d43629",
+      "bytes": 650,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/security-boundaries/rsa8192/source.xml",
+      "sha256": "894e2ef9364633dbee54dccee04cebcb802c71ca9d746ffd707dc2d540be454c",
+      "bytes": 2290,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/smoke-cases.tsv",
+      "sha256": "b1e0a02b8ffe7b37b86960e29af102231cd9961cf55097a92ddd53816d2cc72a",
+      "bytes": 6686,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/A2048.public.x509",
+      "sha256": "c311764ae4880fa463f7140219fe418dd2a66323f4d3e93ed5a08edc47f400b3",
+      "bytes": 294,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD019_ELIGIBLE_NO_COMMENTS/reference-0.c14n",
+      "sha256": "97cf31750b3f16ff41112056ce94d8ceb55faca315b226c92c3d32fa49a7f441",
+      "bytes": 122,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD019_ELIGIBLE_NO_COMMENTS/signedinfo.c14n",
+      "sha256": "81ff19c5fe17d8e18c4bebf28fc1e39027e4bbfd2be5db81363a6e65cfcd7383",
+      "bytes": 652,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD019_ELIGIBLE_NO_COMMENTS/source.xml",
+      "sha256": "4eef2b0b2eadd7c1b18213a192617683b427ad415b88648640f2dc6dc6f5c8ef",
+      "bytes": 1104,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD030_PREFIXLIST_UNUSED/reference-0.c14n",
+      "sha256": "48f6169b539d1fbbcb131356c4d28383832c186c9057bcaf2504425a36bdec35",
+      "bytes": 81,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD030_PREFIXLIST_UNUSED/signedinfo.c14n",
+      "sha256": "701efcca8341a7382a295097160e4a93a66df1524f95d3d4fe8c70472d9e0828",
+      "bytes": 717,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD030_PREFIXLIST_UNUSED/source.xml",
+      "sha256": "07248a07993af41fc52ae02f6f201697611ba199d41a756779310c54b117c4cb",
+      "bytes": 1211,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD032_SOURCE_SHADOW/reference-0.c14n",
+      "sha256": "c70b022c6769383a2fbac1a2434d7594cd4a564e778e8175486912fdf8eba044",
+      "bytes": 114,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD032_SOURCE_SHADOW/signedinfo.c14n",
+      "sha256": "4285066f825d91b560fcdb2f83ae0e094780795f3a4018242447ede0c917843e",
+      "bytes": 694,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD032_SOURCE_SHADOW/source.xml",
+      "sha256": "0bb2cd3c8c08dfe76ac734a60028452e3f11d41f0b6f9eeee1e44fab3ff781d3",
+      "bytes": 1185,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD033_SIGNEDINFO_ONLY/reference-0.c14n",
+      "sha256": "4065e3fb2b92f39273bf936030e7012448ec7949f16c4fef1eefbe87dc3d64a4",
+      "bytes": 60,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD033_SIGNEDINFO_ONLY/signedinfo.c14n",
+      "sha256": "a0aef5e247dc074bfc1a0988c829be6cb957fc9ef305a29bb8b67bbdd98f3b67",
+      "bytes": 738,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/AD033_SIGNEDINFO_ONLY/source.xml",
+      "sha256": "224e3c40696c4d4fb091f5e97ad2deb52e7ecc0bff031423617ee57507338458",
+      "bytes": 1224,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/signatures/inputs/supplement/independent-serialized-checks.tsv",
+      "sha256": "d19bafea4e65487b0c047dfa93f9b53ede13ce9dc77d3f56114f125b23c649e6",
+      "bytes": 613,
+      "origin": "PROJECT_SYNTHETIC_XML_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/creation/BASE.xml",
+      "sha256": "5849574d2a6823c555052123b74a1ec9e0714163c50867f824b074cf0c3605de",
+      "bytes": 230,
+      "origin": "PROJECT_SYNTHETIC_UNSIGNED_XML"
+    },
+    {
+      "path": "verification/test-inputs/creation/PREFIX_SHADOW.xml",
+      "sha256": "e1c44b7cc8ba7513c60596177136fc58fdf624431e5ce11af4aac20957472421",
+      "bytes": 264,
+      "origin": "PROJECT_SYNTHETIC_UNSIGNED_XML"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha256_c14n.xml",
+      "sha256": "7be4b3986a66cfe9bd15a1e3347ce654e7f6681206cbeee2f12f0635c82b91f0",
+      "bytes": 1097,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/signedinfo.c14n",
+      "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995",
+      "bytes": 572,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/public-key.x509",
+      "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a",
+      "bytes": 91,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/signature.xml-raw",
+      "sha256": "3f0bc324660b4818f62a5849a196180a85a8fc15c863ea921fb4efe412934a0f",
+      "bytes": 64,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR001/signature.der",
+      "sha256": "d319503d78ce36dcefdb94c0d38bfde0058d7b869df9c3dd16a344b9f2c5e028",
+      "bytes": 72,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha384_c14n.xml",
+      "sha256": "887eea4dfe4b0bc5e1b9d1c16dd2151ad6b3e5ade76547f36afc90cfb6a2d52e",
+      "bytes": 1123,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/signedinfo.c14n",
+      "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e",
+      "bytes": 598,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/public-key.x509",
+      "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a",
+      "bytes": 91,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/signature.xml-raw",
+      "sha256": "adc144b6266fe1a480fed8ae3fe4582f7dac4fc157f3719cd79dd8ee82cdbae4",
+      "bytes": 64,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR002/signature.der",
+      "sha256": "8848833a38d8d553fc5c9125bc40e83bfe8d1f3838b096e336c29947f214c020",
+      "bytes": 72,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha512_c14n.xml",
+      "sha256": "cb42f7d06d5baee401887099893bca6d91ecfc3366eeb6d01b3e8f98c876e496",
+      "bytes": 1141,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/signedinfo.c14n",
+      "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc",
+      "bytes": 616,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/public-key.x509",
+      "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a",
+      "bytes": 91,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/signature.xml-raw",
+      "sha256": "6efa3fc4ad5d2a6ecc28218915377d036d66019e608c275a82c2f9a677099240",
+      "bytes": 64,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR003/signature.der",
+      "sha256": "05ebf87315011b518d5254123e0e51327de62b9a45175601eed494d49b34e76c",
+      "bytes": 71,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha256_c14n.xml",
+      "sha256": "973a6110825134a26f474b952463a42151ee96f0a0dc8ce8bd573243a9fdd016",
+      "bytes": 1207,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/signedinfo.c14n",
+      "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995",
+      "bytes": 572,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/public-key.x509",
+      "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25",
+      "bytes": 120,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/signature.xml-raw",
+      "sha256": "a627320c347aa373ba9a54f699f518ceb45e1820505a4be709d091a4996e7453",
+      "bytes": 96,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR004/signature.der",
+      "sha256": "6c5e9ab6696cffd781596a3e9798fa10cea0dcf38a0bc28f43106b8f0591607a",
+      "bytes": 102,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha384_c14n.xml",
+      "sha256": "46b170646b984f29ff3dee95b88b0b41dbc919c0f9234d69bf56659726496435",
+      "bytes": 1233,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/signedinfo.c14n",
+      "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e",
+      "bytes": 598,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/public-key.x509",
+      "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25",
+      "bytes": 120,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/signature.xml-raw",
+      "sha256": "1f2d76a8fd08ba79a64cecc5064eca8baea351a33bac2512c8fa2e3aee8ca55f",
+      "bytes": 96,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR005/signature.der",
+      "sha256": "7de7828f55b57b8e4639716dc5d1a87d4d4819cd1aa8a6e4f8745ebfcb732ddd",
+      "bytes": 102,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha512_c14n.xml",
+      "sha256": "71f97b008f021b504b663033698d06f4d4d3c6225b6811d0bccb4d27732298cf",
+      "bytes": 1251,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/signedinfo.c14n",
+      "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc",
+      "bytes": 616,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/public-key.x509",
+      "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25",
+      "bytes": 120,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/signature.xml-raw",
+      "sha256": "e2f44f7c297f5fda52aa659e360095fb907532799ca5799c6be0bc314ce8b789",
+      "bytes": 96,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR006/signature.der",
+      "sha256": "5100370bd5f866b27c36bc5774016dc25ad31e686c020d58a8cf3a09e2ff1592",
+      "bytes": 104,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha256_c14n.xml",
+      "sha256": "3d34dce16934f983f8a6043c1ea61bc6d004286318a2e7cb0416b64428e91639",
+      "bytes": 1338,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/signedinfo.c14n",
+      "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995",
+      "bytes": 572,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/public-key.x509",
+      "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9",
+      "bytes": 158,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/signature.xml-raw",
+      "sha256": "3404f5498912ca0938f5d6fbf53c6757a2dd7e78eb284e34b67c10c9ef87a3e5",
+      "bytes": 132,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR007/signature.der",
+      "sha256": "eca04cd3f5ac4eb44ef5dfe0c22872f059b80d8edcded7cc18622c76816657df",
+      "bytes": 139,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha384_c14n.xml",
+      "sha256": "535b0a916e10de3ee3d9271407583e12bc64b83967ecf53906d345c806c47cde",
+      "bytes": 1364,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/signedinfo.c14n",
+      "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e",
+      "bytes": 598,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/public-key.x509",
+      "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9",
+      "bytes": 158,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/signature.xml-raw",
+      "sha256": "c30b894a10e554b07fe5022dec2bf484105042fcf2c9925b1dbb5a0429fabb4d",
+      "bytes": 132,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR008/signature.der",
+      "sha256": "3fc7adeaea95a7482c4896460f16c94b5931852564a4d1ac23939e38af0289dd",
+      "bytes": 139,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha512_c14n.xml",
+      "sha256": "e6bd195b642fab069da3090814be446189de54c288ee159e1f44d43a61e2b591",
+      "bytes": 1382,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/signedinfo.c14n",
+      "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc",
+      "bytes": 616,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/public-key.x509",
+      "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9",
+      "bytes": 158,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/signature.xml-raw",
+      "sha256": "b10ddc07c43767728ab283adebc1e8d90b6fba61c990d6d846f3128c5a68ee9b",
+      "bytes": 132,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR009/signature.der",
+      "sha256": "2627b8bbf627e7138036559e403df04377c20992edac6e95aaa57fd2c20629e7",
+      "bytes": 137,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha256.xml",
+      "sha256": "9f6622702dffc1532cc8aa94f5fb6c65ec272f1a39cd3076db68271ca3d7e0b5",
+      "bytes": 1055,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/signedinfo.c14n",
+      "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f",
+      "bytes": 585,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/public-key.x509",
+      "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69",
+      "bytes": 91,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/signature.xml-raw",
+      "sha256": "44a3d24433cd9980524f63c01355cd5451a505900e540b04bd02857767c22bcb",
+      "bytes": 64,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR010/signature.der",
+      "sha256": "3ca62a6504d442a2aa142cd192aa279599d9a312ca4fd00e53a2c2eeab6eef84",
+      "bytes": 71,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha384.xml",
+      "sha256": "cb13a35b1a2d97d25c8b3b35d2ddcf643cc5e5f9fd20d6e9f1e77c69e44315cf",
+      "bytes": 1081,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/signedinfo.c14n",
+      "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe",
+      "bytes": 611,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/public-key.x509",
+      "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69",
+      "bytes": 91,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/signature.xml-raw",
+      "sha256": "7ba419cecf78504ed6f955d7a1b35e563b0083338de8f6f70effd942cb408b14",
+      "bytes": 64,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR011/signature.der",
+      "sha256": "072e8c5e0fde9d8f9d602e1e8346de9cdf22c4ee9149343b1537e9f22df71d58",
+      "bytes": 70,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha512.xml",
+      "sha256": "267776d7718306d66278426208088aaf96bace5a2592ca8b43c47b4eb7cb4016",
+      "bytes": 1099,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/signedinfo.c14n",
+      "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d",
+      "bytes": 629,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/public-key.x509",
+      "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69",
+      "bytes": 91,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/signature.xml-raw",
+      "sha256": "293ea570c8b726f17014256568d475a96c4d67fa484b53e26ea1e67f4123f977",
+      "bytes": 64,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR012/signature.der",
+      "sha256": "0552131ad20472ec6c3f1d3ec646af3aabaf53db8831922f8e4963db404561da",
+      "bytes": 71,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha256.xml",
+      "sha256": "9c44aa380a9c257718842fbe403d881cf726039a665811a60aeecd1a6822b1cf",
+      "bytes": 1132,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/signedinfo.c14n",
+      "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f",
+      "bytes": 585,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/public-key.x509",
+      "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64",
+      "bytes": 120,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/signature.xml-raw",
+      "sha256": "4cd9e71ebd60478062ed5e18bf8069ebabedc4ccca334dc713e937e545682423",
+      "bytes": 96,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR013/signature.der",
+      "sha256": "92ebb850c85b405c29f4a8ca69d06e89b8db674accc3c71fab097e8dd837a677",
+      "bytes": 103,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha384.xml",
+      "sha256": "a8ce19a25f5b31f8376c69e3c7ebe0ae71656610c3c6eabb9965855bcea75281",
+      "bytes": 1158,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/signedinfo.c14n",
+      "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe",
+      "bytes": 611,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/public-key.x509",
+      "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64",
+      "bytes": 120,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/signature.xml-raw",
+      "sha256": "627278b833a1227411591891fb524281554b41345b6f87e7b31a5e3df450b0ca",
+      "bytes": 96,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR014/signature.der",
+      "sha256": "0ce5432e66951e14096976f043dc9a613b2689b737a2adab0a32de3d935f375d",
+      "bytes": 103,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha512.xml",
+      "sha256": "39f01a3a824b9fd2b57177fef1f8de1e6374cc9828b6e94b60816d971dfe55f1",
+      "bytes": 1176,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/signedinfo.c14n",
+      "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d",
+      "bytes": 629,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/public-key.x509",
+      "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64",
+      "bytes": 120,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/signature.xml-raw",
+      "sha256": "996cc05dad4af00a04dd8d7f249172d12fc9dc69061611ef5295ca3363c4fffc",
+      "bytes": 96,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR015/signature.der",
+      "sha256": "60679afd0a65b09602b92b39d85fe973be13aeb7173f5b759b5e43d09a5f71c9",
+      "bytes": 102,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha256.xml",
+      "sha256": "d6f2609bc53675b335b2334643aa1075829de9a093ad9ca653964bc76021ac33",
+      "bytes": 1228,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/signedinfo.c14n",
+      "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f",
+      "bytes": 585,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/public-key.x509",
+      "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1",
+      "bytes": 158,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/signature.xml-raw",
+      "sha256": "1ce67debbe75fed813e8a3192a616eb1bfb956d71dfa3c305c3f83730437f144",
+      "bytes": 132,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR016/signature.der",
+      "sha256": "157c81e3d930911576a919585c4d5b4c1b507da82d44f5ab40d9317109c45465",
+      "bytes": 139,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha384.xml",
+      "sha256": "ddc2672ff0b8560a83d14938e9c7d456c193ded4ed417878d75685472fa43aaf",
+      "bytes": 1254,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/signedinfo.c14n",
+      "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe",
+      "bytes": 611,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/public-key.x509",
+      "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1",
+      "bytes": 158,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/signature.xml-raw",
+      "sha256": "d2965da4274c3885e17cd645e3cdf4337dcd23d7c79cc782ae8ef04cd465626b",
+      "bytes": 132,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR017/signature.der",
+      "sha256": "3efa62a6809900913bbee83023235a5d60bcbecbf97910801f6650a5f23ee1dd",
+      "bytes": 138,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha512.xml",
+      "sha256": "0310b0d202cfdd5e56d683e2760ea27c3a65315e33b2951c83284ef17ce88c9d",
+      "bytes": 1272,
+      "origin": "APACHE_SANTUARIO_XMLSEC_4_0_4_PUBLISHED_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/signedinfo.c14n",
+      "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d",
+      "bytes": 629,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/public-key.x509",
+      "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1",
+      "bytes": 158,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/signature.xml-raw",
+      "sha256": "74108021c3831bfaab2f5667bc851bb79333c7dfc8b40c79b7c34ee090f6e019",
+      "bytes": 132,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/IR018/signature.der",
+      "sha256": "8fb32fe3047137f29c6177a79e93f7ddd60447bf4ba184ab68f456f0360be2fe",
+      "bytes": 139,
+      "origin": "DERIVED_PUBLIC_SIGNEDINFO_SIGNATURE_AND_PUBLIC_KEY_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "origin": "APACHE_SANTUARIO_UPSTREAM_LICENSE_AND_NOTICE"
+    },
+    {
+      "path": "verification/test-inputs/ecdsa-interop/NOTICE.txt",
+      "sha256": "dcaf1463fb859335d772376e4da0a0a21ff151fcc0e8b6f657327a724eece44d",
+      "bytes": 558,
+      "origin": "APACHE_SANTUARIO_UPSTREAM_LICENSE_AND_NOTICE"
+    },
+    {
+      "origin": "PROJECT_SYNTHETIC_ENVELOPING_XML_FIXTURE",
+      "bytes": 181,
+      "sha256": "1633fccd7d22ac2aae96c724e01954dda46098562ac288e24ca3d1bcfb749cba",
+      "path": "verification/test-inputs/enveloping/a.xml"
+    },
+    {
+      "origin": "PROJECT_SYNTHETIC_ENVELOPING_XML_FIXTURE",
+      "bytes": 166,
+      "sha256": "af9aea5342be6b43937cc086083f8038668ccf976ef285cf694443e2ffcce2bd",
+      "path": "verification/test-inputs/enveloping/b.xml"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/all256.bin",
+      "bytes": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "origin": "PROJECT_SYNTHETIC_DETACHED_RAW_OCTET_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/bom-crlf.bin",
+      "bytes": 28,
+      "sha256": "08b9aca6f6f46239a564847730c66e28cbda8568250ec0a7892b0fa863ea9f37",
+      "origin": "PROJECT_SYNTHETIC_DETACHED_RAW_OCTET_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/empty.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "origin": "PROJECT_SYNTHETIC_DETACHED_RAW_OCTET_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/detached/assets/detached/opaque-xml.bin",
+      "bytes": 209,
+      "sha256": "67688d8ac82a32a7010e55148e411cc6ba459d447c5b11651106b1b3c70b0d67",
+      "origin": "PROJECT_SYNTHETIC_DETACHED_RAW_OCTET_FIXTURE"
+    },
+    {
+      "path": "verification/test-inputs/detached/fixtures/canonical-signed-info.xml",
+      "bytes": 550,
+      "sha256": "cab48f9f650d3996e63e1582df2832b4a0ac9727da6f4b65032f4d7a4ba8a32b",
+      "origin": "PROJECT_SYNTHETIC_DETACHED_XML_TEMPLATE"
+    },
+    {
+      "path": "verification/test-inputs/detached/fixtures/placeholder-document.xml",
+      "bytes": 974,
+      "sha256": "e5df93f2218972bfce6fa8da85fad5af09605cea8ae9cccf36561327ed9eb434",
+      "origin": "PROJECT_SYNTHETIC_DETACHED_XML_TEMPLATE"
+    },
+    {
+      "bytes": 267,
+      "sha256": "3fbe69cef14d9b1abd80f0fc38507347c6ff8ec643c09c3a1744667859be62f2",
+      "path": "verification/test-inputs/multireference/assets/concurrent-first.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 268,
+      "sha256": "241a10f4a7379b7a692068a3f738babc5a6f3461cc291a586c7dbcabdb49f4d8",
+      "path": "verification/test-inputs/multireference/assets/concurrent-second.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 267,
+      "sha256": "11658954ff60d77dac2a48b61402e324f3c31ed7c7e1ccfaf8d7713f97617184",
+      "path": "verification/test-inputs/multireference/assets/default.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 267,
+      "sha256": "d4b6f9f0e503a351353f71933d42f5dd8ccda91afd423be9e7fbfbfc443bf3bc",
+      "path": "verification/test-inputs/multireference/assets/duplicate-id.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 339,
+      "sha256": "653054d9c12788da1f30c47783a628f5de44fd9b627a0d57fb35a8a3c7b9115f",
+      "path": "verification/test-inputs/multireference/assets/existing-signature.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 766,
+      "sha256": "ef836114606c4832f0b6a5a928d2044d381435e0a7fb7d8fafef1dd74621ff5e",
+      "path": "verification/test-inputs/multireference/assets/flat16.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 808,
+      "sha256": "666207fb678917408b3e6be95330a340a6bcb1b68be1aaa6c8428a56f08a5143",
+      "path": "verification/test-inputs/multireference/assets/flat17.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 328,
+      "sha256": "f0b55b059692370ad96da72a94f36c04763b02caf05edc08eec013cb14550044",
+      "path": "verification/test-inputs/multireference/assets/foreign-prefix.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 310,
+      "sha256": "16b070183257f08417db38d9f4b43134202a1538f07398e326bf42cd60719963",
+      "path": "verification/test-inputs/multireference/assets/manifest.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 1984,
+      "sha256": "2b3cd678a2737e34247a657dd3b0e91dd15cd30253873ee7e49e05971bee6973",
+      "path": "verification/test-inputs/multireference/goldens/manifest.json",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 1687,
+      "sha256": "7c3e4880b71650ca1ac12902c25962e023d6fbdd95f646ccbd4f0edfafb9bb49",
+      "path": "verification/test-inputs/multireference/goldens/output-placeholder.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 71,
+      "sha256": "84a2a66a4be8de35d024978b4520e77f33898c6db39af41ee5225b0e6a19b2f3",
+      "path": "verification/test-inputs/multireference/goldens/reference-A.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 63,
+      "sha256": "92ca0a540318cbcf172431944a75fa4235c17c087f9d884dabbdc346124b0755",
+      "path": "verification/test-inputs/multireference/goldens/reference-B.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 996,
+      "sha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623",
+      "path": "verification/test-inputs/multireference/goldens/signed-info.xml",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "bytes": 54348,
+      "sha256": "f69ea90c3f4dcbdc7bd675276d8418bed6416e3cb62f99dd89b8159f14802277",
+      "path": "verification/test-inputs/multireference/matrix.json",
+      "origin": "PROJECT_ORIGINAL_PREDECLARED_MULTIREFERENCE_DATA"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/matrix.json",
+      "bytes": 17527,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "b07a0f2c99d58ad52947f8c28b242927955caaddbf4ca5ff09be2cd991e2f98c"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/public-fixture-declaration.tsv",
+      "bytes": 2328,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "5d21938f89a5995452a848ba8b00646d1f8457569919d4c2e264a738a2269820"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/wire-contract.json",
+      "bytes": 44234,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "1b69110aca874a9e95c9011b117ba8c2171cf203c5e33c5956801f0bd2079830"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/manifest.json",
+      "bytes": 2022,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "dbff503512ac338a908c7f55b0e1734f6e794cdc32c46e08ba2ab5f730c78d33"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/new-signature-placeholder.xml",
+      "bytes": 1420,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "1da6d16e6b2ee903590462fb9bb08c748b7bf14f6f9138f1bd9e19c2bfc47d2c"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/new-signed-info.xml",
+      "bytes": 996,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "a3542ea89e7d201e2d76503e861d491c35d31e6ea4f2bb2a74e7729a7e405623"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/output-placeholder.xml",
+      "bytes": 3107,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "3b3e04b850b0a68a13433df1e7ea6a7a9c53542310773ef419f499b0d48b8e51"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/reference-a.xml",
+      "bytes": 71,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "84a2a66a4be8de35d024978b4520e77f33898c6db39af41ee5225b0e6a19b2f3"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/goldens/reference-b.xml",
+      "bytes": 63,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "92ca0a540318cbcf172431944a75fa4235c17c087f9d884dabbdc346124b0755"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A01.public.x509",
+      "bytes": 294,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A01.targets.tsv",
+      "bytes": 191,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "12d62e8ce75ce8a6b14a0874a24137e863f512e653a328875b6c2b6b88b08a3e"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A01.xml",
+      "bytes": 1687,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "c539a2eb975573545920ddd561c77a597ed8319d5332fcf1e1a36b146f63f96a"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A03.public.x509",
+      "bytes": 91,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "8855c188fe1605de58aea315cef8ab25f47a07015b14453dd4bb4ccccb7aa616"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A03.targets.tsv",
+      "bytes": 193,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "c16329fb4dd40f27d118cc59f5ec2b0b330c8ecfecb04c036e35945bab4e3b3e"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A03.xml",
+      "bytes": 1433,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "e934ae2aa425561112f6cf50920ae4ee88a1b77d2c426032cfde427eebbd8426"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A11.public.x509",
+      "bytes": 120,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "cb9253b614c15febdd6d4b21ac37d68a4e8613f098cd6224a2b9f5f6348112be"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A11.targets.tsv",
+      "bytes": 193,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "d26f3f268f6b1bef1c9d2e9540bed5cedf8f466237ea7e9ce6bb4659aef74a65"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A11.xml",
+      "bytes": 1473,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "aa066f397be7dfa4e943f4cfe61c3bd1e9045d52f18398b5d699ad26523112c3"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A19.public.x509",
+      "bytes": 158,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "5a8de40ac40383a89b33d57b0ee91cad5e152786ace099a2dc83334790877a9d"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A19.targets.tsv",
+      "bytes": 193,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "6bc60720a41875edf329a8bd24a0248b6b98b0815333ddece08a4ecbece9292c"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A19.xml",
+      "bytes": 1521,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "93fdb085205b5053421f59ad7ae20020efde2d09e12417e3f73d5c20ab25fbe1"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A22.public.x509",
+      "bytes": 294,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A22.targets.tsv",
+      "bytes": 150,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "e4f677213345bdb1ac7859b0623db6c9f681016c62e3efb0c65c590ba8803c50"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/A22.xml",
+      "bytes": 1343,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "bf3eb40db6a4daf30f6e840dfa2424eb5a4b05665141776ea35950e622dc6193"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/N05.public.x509",
+      "bytes": 294,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "d3ffe4ca311172e696d6ec6264b55a25280aeb004408a76da9ff18ee942ee699"
+    },
+    {
+      "path": "verification/test-inputs/multisignature/old/N05.xml",
+      "bytes": 1442,
+      "origin": "PROJECT_ORIGINAL_APPEND_SYNTHETIC_PUBLIC_FIXTURE_AND_PREDECLARED_CONTRACT",
+      "sha256": "3ddbe1726b06a162f6b6b50033b85ba8b031523d981660a3cc9feaeb2e7208d7"
+    }
+  ],
+  "license": "Original synthetic fixtures: Apache-2.0. Imported interop material: see ecdsa-interop/LICENSE.txt and NOTICE.txt.",
+  "privateKeysIncluded": false,
+  "reportsIncluded": false
+}

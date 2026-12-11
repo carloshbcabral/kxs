@@ -1,0 +1,216 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "embedded-revocation-offline",
+  "caseCount": 20,
+  "cases": [
+    {
+      "id": "ECRV001",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_BINDS_ORDERED_CERTIFICATE_AND_ISSUER"
+    },
+    {
+      "id": "ECRV002",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_RETAINS_BOUND_SOURCE_RESULTS"
+    },
+    {
+      "id": "ECRV003",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_CERTIFICATE_COPIES_ARE_DETACHED"
+    },
+    {
+      "id": "ECRV004",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_RETAINS_MISSING_SOURCE"
+    },
+    {
+      "id": "ECRV005",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_RETAINS_UNASSESSED_PATH"
+    },
+    {
+      "id": "ECRV006",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_RETAINS_OVERLAPPING_SIGNED_OBSERVATIONS"
+    },
+    {
+      "id": "ECRV007",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_SOURCE_LIMIT_IS_LOCAL"
+    },
+    {
+      "id": "ECRV008",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_REQUIRES_VALID_AGE"
+    },
+    {
+      "id": "ECRV009",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_MIXED_REQUIREMENTS_ARE_EXPLICIT"
+    },
+    {
+      "id": "ECRV010",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_BOTH_SOURCES_RETURNS_MISSING_INTERMEDIATE_OCSP"
+    },
+    {
+      "id": "ECRV011",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REQUIREMENTS_RETAIN_UNASSESSED_PATH"
+    },
+    {
+      "id": "ECRV012",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REQUIREMENTS_RETAIN_APPLICABLE_REVOCATION"
+    },
+    {
+      "id": "ECRV013",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_EITHER_SATISFIED_WITH_OCSP_ONLY"
+    },
+    {
+      "id": "ECRV014",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_EITHER_SATISFIED_WITH_CRL_ONLY"
+    },
+    {
+      "id": "ECRV015",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_EITHER_INSUFFICIENT_WITHOUT_EVIDENCE"
+    },
+    {
+      "id": "ECRV016",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REQUIREMENTS_REJECT_WRONG_COUNT"
+    },
+    {
+      "id": "ECRV017",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REQUIREMENTS_REPORT_CLAIM_AFTER_ASSESSMENT"
+    },
+    {
+      "id": "ECRV018",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_REJECTS_DUPLICATE_POSITION"
+    },
+    {
+      "id": "ECRV019",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_REJECTS_OUT_OF_RANGE_POSITION"
+    },
+    {
+      "id": "ECRV020",
+      "status": "NEX",
+      "expectedObservation": "PUBLIC_REVOCATION_REJECTS_TOO_MANY_SOURCE_ENTRIES"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "ECRV001",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_BINDS_ORDERED_CERTIFICATE_AND_ISSUER"
+    },
+    {
+      "id": "ECRV002",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_RETAINS_BOUND_SOURCE_RESULTS"
+    },
+    {
+      "id": "ECRV003",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_CERTIFICATE_COPIES_ARE_DETACHED"
+    },
+    {
+      "id": "ECRV004",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_RETAINS_MISSING_SOURCE"
+    },
+    {
+      "id": "ECRV005",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_RETAINS_UNASSESSED_PATH"
+    },
+    {
+      "id": "ECRV006",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_RETAINS_OVERLAPPING_SIGNED_OBSERVATIONS"
+    },
+    {
+      "id": "ECRV007",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_SOURCE_LIMIT_IS_LOCAL"
+    },
+    {
+      "id": "ECRV008",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_REQUIRES_VALID_AGE"
+    },
+    {
+      "id": "ECRV009",
+      "status": "PASS",
+      "observation": "PUBLIC_MIXED_REQUIREMENTS_ARE_EXPLICIT"
+    },
+    {
+      "id": "ECRV010",
+      "status": "PASS",
+      "observation": "PUBLIC_BOTH_SOURCES_RETURNS_MISSING_INTERMEDIATE_OCSP"
+    },
+    {
+      "id": "ECRV011",
+      "status": "PASS",
+      "observation": "PUBLIC_REQUIREMENTS_RETAIN_UNASSESSED_PATH"
+    },
+    {
+      "id": "ECRV012",
+      "status": "PASS",
+      "observation": "PUBLIC_REQUIREMENTS_RETAIN_APPLICABLE_REVOCATION"
+    },
+    {
+      "id": "ECRV013",
+      "status": "PASS",
+      "observation": "PUBLIC_EITHER_SATISFIED_WITH_OCSP_ONLY"
+    },
+    {
+      "id": "ECRV014",
+      "status": "PASS",
+      "observation": "PUBLIC_EITHER_SATISFIED_WITH_CRL_ONLY"
+    },
+    {
+      "id": "ECRV015",
+      "status": "PASS",
+      "observation": "PUBLIC_EITHER_INSUFFICIENT_WITHOUT_EVIDENCE"
+    },
+    {
+      "id": "ECRV016",
+      "status": "PASS",
+      "observation": "PUBLIC_REQUIREMENTS_REJECT_WRONG_COUNT"
+    },
+    {
+      "id": "ECRV017",
+      "status": "PASS",
+      "observation": "PUBLIC_REQUIREMENTS_REPORT_CLAIM_AFTER_ASSESSMENT"
+    },
+    {
+      "id": "ECRV018",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_REJECTS_DUPLICATE_POSITION"
+    },
+    {
+      "id": "ECRV019",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_REJECTS_OUT_OF_RANGE_POSITION"
+    },
+    {
+      "id": "ECRV020",
+      "status": "PASS",
+      "observation": "PUBLIC_REVOCATION_REJECTS_TOO_MANY_SOURCE_ENTRIES"
+    }
+  ],
+  "publicCorpusManifest": {
+    "path": "evidence-verification/test-inputs/fixtures/embedded-revocation-offline/PUBLIC-CORPUS.tsv",
+    "bytes": 777,
+    "sha256": "58ef6d0e148dd97569047640dedd06937b20680261862e5f3c8c973981a58e89"
+  },
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

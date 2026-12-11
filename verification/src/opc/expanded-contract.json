@@ -1,0 +1,183 @@
+{
+  "schema": "opc-core-focused-contract-v1",
+  "matrix": "opc-public-package-v2",
+  "scope": "Synthetic host corpus against the Android release AAR, using public Kotlin APIs.",
+  "entrypoint": "kotlinxmlsigner.verification.opc.OpcExpandedPackageProbe",
+  "arguments": [
+    "FRESH_OWNED_OUTPUT_DIRECTORY"
+  ],
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "cases": [
+    {
+      "id": "OPC001",
+      "status": "PASS",
+      "observation": "Unsigned OPC admits the expected parts and discovers no signature."
+    },
+    {
+      "id": "OPC002",
+      "status": "PASS",
+      "observation": "Signing writes one owned archive and preserves the original file."
+    },
+    {
+      "id": "OPC003",
+      "status": "PASS",
+      "observation": "Explicit-key verification returns owned whole-part bytes and leaves signer trust unassessed."
+    },
+    {
+      "id": "OPC004",
+      "status": "PASS",
+      "observation": "Relationship-selection coverage grants no whole-part access, and an unreferenced part remains unavailable."
+    },
+    {
+      "id": "OPC005",
+      "status": "PASS",
+      "observation": "A candidate from a different snapshot is rejected."
+    },
+    {
+      "id": "OPC006",
+      "status": "PASS",
+      "observation": "A wrong public key yields an integrity mismatch without a receipt."
+    },
+    {
+      "id": "OPC007",
+      "status": "PASS",
+      "observation": "Embedded-certificate verification rejects a signature with no certificate."
+    },
+    {
+      "id": "OPC008",
+      "status": "PASS",
+      "observation": "Adding another signature preserves the original signature bytes and both signatures verify independently."
+    },
+    {
+      "id": "OPC009",
+      "status": "PASS",
+      "observation": "Missing preservation keys prevent writing any result."
+    },
+    {
+      "id": "OPC010",
+      "status": "PASS",
+      "observation": "Part selection requires the exact name reported by the snapshot."
+    },
+    {
+      "id": "OPC011",
+      "status": "PASS",
+      "observation": "Signing above the compressed-output budget leaves no committed archive."
+    },
+    {
+      "id": "OPC012",
+      "status": "PASS",
+      "observation": "Opening an archive above the configured size budget returns the typed resource rejection."
+    },
+    {
+      "id": "OPC013",
+      "status": "PASS",
+      "observation": "Cancellation propagates before an opened snapshot can reach the caller."
+    },
+    {
+      "id": "OPC014",
+      "status": "PASS",
+      "observation": "Admits a synthetic word-processing package with a main-part content-type override."
+    },
+    {
+      "id": "OPC015",
+      "status": "PASS",
+      "observation": "Admits a synthetic spreadsheet package with a main-part content-type override."
+    },
+    {
+      "id": "OPC016",
+      "status": "PASS",
+      "observation": "Admits a synthetic presentation package with a main-part content-type override."
+    },
+    {
+      "id": "OPC017",
+      "status": "PASS",
+      "observation": "Admits the expected part of a package with UTF-16 content types."
+    },
+    {
+      "id": "OPC018",
+      "status": "PASS",
+      "observation": "Rejects an unexpected content-types child."
+    },
+    {
+      "id": "OPC019",
+      "status": "PASS",
+      "observation": "Rejects an empty content-types declaration."
+    },
+    {
+      "id": "OPC020",
+      "status": "PASS",
+      "observation": "Rejects a default declaration without a content type."
+    },
+    {
+      "id": "OPC021",
+      "status": "PASS",
+      "observation": "Rejects an invalid media type."
+    },
+    {
+      "id": "OPC022",
+      "status": "PASS",
+      "observation": "Rejects a default declaration without an extension."
+    },
+    {
+      "id": "OPC023",
+      "status": "PASS",
+      "observation": "Rejects case-equivalent default extensions."
+    },
+    {
+      "id": "OPC024",
+      "status": "PASS",
+      "observation": "Rejects case-equivalent part overrides."
+    },
+    {
+      "id": "OPC025",
+      "status": "PASS",
+      "observation": "Rejects an override naming a missing part."
+    },
+    {
+      "id": "OPC026",
+      "status": "PASS",
+      "observation": "Rejects an override without a part name."
+    },
+    {
+      "id": "OPC027",
+      "status": "PASS",
+      "observation": "Rejects an unsupported default-declaration attribute."
+    },
+    {
+      "id": "OPC028",
+      "status": "PASS",
+      "observation": "Rejects a part without a resolved media type."
+    },
+    {
+      "id": "OPC029",
+      "status": "PASS",
+      "observation": "Rejects malformed content-types XML."
+    },
+    {
+      "id": "OPC030",
+      "status": "PASS",
+      "observation": "Rejects duplicate relationship identifiers."
+    },
+    {
+      "id": "OPC031",
+      "status": "PASS",
+      "observation": "Rejects a missing internal relationship target."
+    },
+    {
+      "id": "OPC032",
+      "status": "PASS",
+      "observation": "Rejects an unknown relationship target mode."
+    },
+    {
+      "id": "OPC033",
+      "status": "PASS",
+      "observation": "Rejects a relationship part whose source is missing."
+    }
+  ],
+  "androidExecution": "NEX",
+  "normalCollectionIntegrated": false,
+  "releaseQualified": false
+}

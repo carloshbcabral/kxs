@@ -1,0 +1,87 @@
+{
+  "expectedFAIL": 14,
+  "observationSha256": "ba92cb1cc5173e0f996d6837b631362ce62bc1e4a6c2135fccfa1c3722422372",
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "schema": "raw150-terminal-protocol-matrix-v3",
+  "source": "Fresh current dev9 collection actual per-engine raw150 JSON/stderr/native1, with source-preserved frame line54. Only transport paths adapted; all12 cases/expectations unchanged.",
+  "cases": [
+    {
+      "mutation": "NONE",
+      "accepted": true,
+      "nativeExit": 1,
+      "id": "RW001"
+    },
+    {
+      "mutation": "EMPTY_STDERR",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW002"
+    },
+    {
+      "mutation": "OTHER_MESSAGE",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW003"
+    },
+    {
+      "mutation": "OTHER_FRAME",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW004"
+    },
+    {
+      "mutation": "EXTRA_CAUSE",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW005"
+    },
+    {
+      "mutation": "WARNING",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW006"
+    },
+    {
+      "mutation": "OTHER_EXCEPTION",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW007"
+    },
+    {
+      "mutation": "NONE",
+      "accepted": false,
+      "nativeExit": 0,
+      "id": "RW008"
+    },
+    {
+      "mutation": "HIDDEN_FAILURE",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW009"
+    },
+    {
+      "mutation": "MISSING_ROW",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW010"
+    },
+    {
+      "mutation": "ALL_PASSED",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW011"
+    },
+    {
+      "mutation": "WRONG_DIGEST",
+      "accepted": false,
+      "nativeExit": 1,
+      "id": "RW012"
+    }
+  ],
+  "expectedPASS": 136,
+  "observations": 150,
+  "sameCasesEachEngine": true
+}

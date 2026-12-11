@@ -1,0 +1,647 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-existing-der",
+  "caseCount": 28,
+  "cases": [
+    {
+      "id": "P001.direct",
+      "input": "DIRECT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P003.matching-and-unrelated",
+      "input": "ROOT_AND_UNRELATED",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P004.root-first",
+      "input": "ROOT_AND_UNRELATED",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P004.root-last",
+      "input": "UNRELATED_AND_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P006.historical-valid",
+      "input": "DIRECT",
+      "validationTime": "2026-01-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P006.historical-not-yet-valid",
+      "input": "DIRECT",
+      "validationTime": "2025-06-01T00:00:00Z",
+      "expectedPath": "NOT_YET_VALID_AT_CALLER_DATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P007.not-before-inclusive",
+      "input": "DIRECT",
+      "validationTime": "2026-01-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P008.not-after-inclusive",
+      "input": "DIRECT",
+      "validationTime": "2026-12-31T23:59:59Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P009.not-before-plus-1ns",
+      "input": "DIRECT",
+      "validationTime": "2026-01-01T00:00:00.000000001Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P010.not-after-minus-1ns",
+      "input": "DIRECT",
+      "validationTime": "2026-12-31T23:59:58.999999999Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P011.not-before-minus-1ns",
+      "input": "DIRECT",
+      "validationTime": "2025-12-31T23:59:59.999999999Z",
+      "expectedPath": "NOT_YET_VALID_AT_CALLER_DATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P012.not-after-plus-1ns",
+      "input": "DIRECT",
+      "validationTime": "2026-12-31T23:59:59.000000001Z",
+      "expectedPath": "EXPIRED_AT_CALLER_DATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P015.platform-date-overflow",
+      "input": "DIRECT",
+      "validationTime": "+1000000000-12-31T23:59:59.999999999Z",
+      "expectedPath": "DATE_OUT_OF_RANGE",
+      "status": "NEX"
+    },
+    {
+      "id": "P016.no-anchors",
+      "input": "NO_ANCHORS",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "NO_ANCHORS",
+      "status": "NEX"
+    },
+    {
+      "id": "P017.empty-path",
+      "input": "EMPTY_PATH",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "EMPTY_PATH",
+      "status": "NEX"
+    },
+    {
+      "id": "P018.unrelated-anchor",
+      "input": "UNRELATED_ONLY",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNRESOLVED_ISSUER",
+      "status": "NEX"
+    },
+    {
+      "id": "P019.different-leaf",
+      "input": "DIFFERENT_LEAF",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "LEAF_MISMATCH",
+      "status": "NEX"
+    },
+    {
+      "id": "P020.leaf-as-anchor",
+      "input": "LEAF_ANCHOR",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "LEAF_AS_ANCHOR",
+      "status": "NEX"
+    },
+    {
+      "id": "P021.anchor-in-path",
+      "input": "ANCHOR_IN_PATH",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "ANCHOR_IN_PATH",
+      "status": "NEX"
+    },
+    {
+      "id": "P022.duplicate-path",
+      "input": "DUPLICATE_PATH",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DUPLICATE_PATH_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P023.duplicate-anchor",
+      "input": "DUPLICATE_ANCHOR",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "DUPLICATE_ANCHOR",
+      "status": "NEX"
+    },
+    {
+      "id": "P052.empty-anchor-bytes",
+      "input": "EMPTY_ANCHOR",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INPUT_LIMIT",
+      "status": "NEX"
+    },
+    {
+      "id": "P052.empty-path-bytes",
+      "input": "EMPTY_LEAF",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INPUT_LIMIT",
+      "status": "NEX"
+    },
+    {
+      "id": "P053.trailing-anchor-bytes",
+      "input": "TRAILING_ANCHOR",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P053.noncanonical-anchor-length",
+      "input": "NONCANONICAL_ANCHOR",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P059.detached-result-arrays",
+      "input": "DETACHED_RESULT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P064.provider-identities",
+      "input": "PROVIDER_IDENTITIES",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P071.unassessed-trust-axes",
+      "input": "UNASSESSED_AXES",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "P001.direct",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P003.matching-and-unrelated",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P004.root-first",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P004.root-last",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P006.historical-valid",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P006.historical-not-yet-valid",
+      "status": "PASS",
+      "observation": "NOT_YET_VALID_AT_CALLER_DATE"
+    },
+    {
+      "id": "P007.not-before-inclusive",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P008.not-after-inclusive",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P009.not-before-plus-1ns",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P010.not-after-minus-1ns",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P011.not-before-minus-1ns",
+      "status": "PASS",
+      "observation": "NOT_YET_VALID_AT_CALLER_DATE"
+    },
+    {
+      "id": "P012.not-after-plus-1ns",
+      "status": "PASS",
+      "observation": "EXPIRED_AT_CALLER_DATE"
+    },
+    {
+      "id": "P015.platform-date-overflow",
+      "status": "PASS",
+      "observation": "DATE_OUT_OF_RANGE"
+    },
+    {
+      "id": "P016.no-anchors",
+      "status": "PASS",
+      "observation": "NO_ANCHORS"
+    },
+    {
+      "id": "P017.empty-path",
+      "status": "PASS",
+      "observation": "EMPTY_PATH"
+    },
+    {
+      "id": "P018.unrelated-anchor",
+      "status": "PASS",
+      "observation": "UNRESOLVED_ISSUER"
+    },
+    {
+      "id": "P019.different-leaf",
+      "status": "PASS",
+      "observation": "LEAF_MISMATCH"
+    },
+    {
+      "id": "P020.leaf-as-anchor",
+      "status": "PASS",
+      "observation": "LEAF_AS_ANCHOR"
+    },
+    {
+      "id": "P021.anchor-in-path",
+      "status": "PASS",
+      "observation": "ANCHOR_IN_PATH"
+    },
+    {
+      "id": "P022.duplicate-path",
+      "status": "PASS",
+      "observation": "DUPLICATE_PATH_CERTIFICATE"
+    },
+    {
+      "id": "P023.duplicate-anchor",
+      "status": "PASS",
+      "observation": "DUPLICATE_ANCHOR"
+    },
+    {
+      "id": "P052.empty-anchor-bytes",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P052.empty-path-bytes",
+      "status": "PASS",
+      "observation": "INPUT_LIMIT"
+    },
+    {
+      "id": "P053.trailing-anchor-bytes",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P053.noncanonical-anchor-length",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P059.detached-result-arrays",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P064.provider-identities",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P071.unassessed-trust-axes",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    }
+  ],
+  "expectedParents": [
+    {
+      "id": "P001",
+      "status": "PASS"
+    },
+    {
+      "id": "P002",
+      "status": "NEX"
+    },
+    {
+      "id": "P003",
+      "status": "PASS"
+    },
+    {
+      "id": "P004",
+      "status": "PASS"
+    },
+    {
+      "id": "P005",
+      "status": "NEX"
+    },
+    {
+      "id": "P006",
+      "status": "PASS"
+    },
+    {
+      "id": "P007",
+      "status": "PASS"
+    },
+    {
+      "id": "P008",
+      "status": "PASS"
+    },
+    {
+      "id": "P009",
+      "status": "PASS"
+    },
+    {
+      "id": "P010",
+      "status": "PASS"
+    },
+    {
+      "id": "P011",
+      "status": "PASS"
+    },
+    {
+      "id": "P012",
+      "status": "PASS"
+    },
+    {
+      "id": "P013",
+      "status": "NEX"
+    },
+    {
+      "id": "P014",
+      "status": "NEX"
+    },
+    {
+      "id": "P015",
+      "status": "PASS"
+    },
+    {
+      "id": "P016",
+      "status": "PASS"
+    },
+    {
+      "id": "P017",
+      "status": "PASS"
+    },
+    {
+      "id": "P018",
+      "status": "PASS"
+    },
+    {
+      "id": "P019",
+      "status": "PASS"
+    },
+    {
+      "id": "P020",
+      "status": "PASS"
+    },
+    {
+      "id": "P021",
+      "status": "PASS"
+    },
+    {
+      "id": "P022",
+      "status": "PASS"
+    },
+    {
+      "id": "P023",
+      "status": "PASS"
+    },
+    {
+      "id": "P024",
+      "status": "NEX"
+    },
+    {
+      "id": "P025",
+      "status": "NEX"
+    },
+    {
+      "id": "P026",
+      "status": "NEX"
+    },
+    {
+      "id": "P027",
+      "status": "NEX"
+    },
+    {
+      "id": "P028",
+      "status": "NEX"
+    },
+    {
+      "id": "P029",
+      "status": "NEX"
+    },
+    {
+      "id": "P030",
+      "status": "NEX"
+    },
+    {
+      "id": "P031",
+      "status": "NEX"
+    },
+    {
+      "id": "P032",
+      "status": "NEX"
+    },
+    {
+      "id": "P033",
+      "status": "NEX"
+    },
+    {
+      "id": "P034",
+      "status": "NEX"
+    },
+    {
+      "id": "P035",
+      "status": "NEX"
+    },
+    {
+      "id": "P036",
+      "status": "NEX"
+    },
+    {
+      "id": "P037",
+      "status": "NEX"
+    },
+    {
+      "id": "P038",
+      "status": "NEX"
+    },
+    {
+      "id": "P039",
+      "status": "NEX"
+    },
+    {
+      "id": "P040",
+      "status": "NEX"
+    },
+    {
+      "id": "P041",
+      "status": "NEX"
+    },
+    {
+      "id": "P042",
+      "status": "NEX"
+    },
+    {
+      "id": "P043",
+      "status": "NEX"
+    },
+    {
+      "id": "P044",
+      "status": "NEX"
+    },
+    {
+      "id": "P045",
+      "status": "NEX"
+    },
+    {
+      "id": "P046",
+      "status": "NEX"
+    },
+    {
+      "id": "P047",
+      "status": "NEX"
+    },
+    {
+      "id": "P048",
+      "status": "NEX"
+    },
+    {
+      "id": "P049",
+      "status": "NEX"
+    },
+    {
+      "id": "P050",
+      "status": "NEX"
+    },
+    {
+      "id": "P051",
+      "status": "NEX"
+    },
+    {
+      "id": "P052",
+      "status": "PASS"
+    },
+    {
+      "id": "P053",
+      "status": "PASS"
+    },
+    {
+      "id": "P054",
+      "status": "NEX"
+    },
+    {
+      "id": "P055",
+      "status": "NEX"
+    },
+    {
+      "id": "P056",
+      "status": "NEX"
+    },
+    {
+      "id": "P057",
+      "status": "NEX"
+    },
+    {
+      "id": "P058",
+      "status": "NEX"
+    },
+    {
+      "id": "P059",
+      "status": "PASS"
+    },
+    {
+      "id": "P060",
+      "status": "NEX"
+    },
+    {
+      "id": "P061",
+      "status": "NEX"
+    },
+    {
+      "id": "P062",
+      "status": "NEX"
+    },
+    {
+      "id": "P063",
+      "status": "NEX"
+    },
+    {
+      "id": "P064",
+      "status": "PASS"
+    },
+    {
+      "id": "P065",
+      "status": "NEX"
+    },
+    {
+      "id": "P066",
+      "status": "NEX"
+    },
+    {
+      "id": "P067",
+      "status": "NEX"
+    },
+    {
+      "id": "P068",
+      "status": "NEX"
+    },
+    {
+      "id": "P069",
+      "status": "NEX"
+    },
+    {
+      "id": "P070",
+      "status": "NEX"
+    },
+    {
+      "id": "P071",
+      "status": "PASS"
+    },
+    {
+      "id": "P072",
+      "status": "NEX"
+    },
+    {
+      "id": "P073",
+      "status": "NEX"
+    },
+    {
+      "id": "P074",
+      "status": "NEX"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 28,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

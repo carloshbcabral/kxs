@@ -1,0 +1,470 @@
+{
+  "schema": "opc-core-focused-contract-v1",
+  "matrix": "opc-public-package-v3",
+  "scope": "Synthetic host corpus against the Android release AAR, using public Kotlin APIs.",
+  "entrypoint": "kotlinxmlsigner.verification.opc.OpcSupplementalPackageProbe",
+  "arguments": [
+    "FRESH_OWNED_OUTPUT_DIRECTORY"
+  ],
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "cases": [
+    {
+      "id": "OPC001",
+      "status": "PASS",
+      "observation": "Unsigned OPC admits the expected parts and discovers no signature."
+    },
+    {
+      "id": "OPC002",
+      "status": "PASS",
+      "observation": "Signing writes one owned archive and preserves the original file."
+    },
+    {
+      "id": "OPC003",
+      "status": "PASS",
+      "observation": "Explicit-key verification returns owned whole-part bytes and leaves signer trust unassessed."
+    },
+    {
+      "id": "OPC004",
+      "status": "PASS",
+      "observation": "Relationship-selection coverage grants no whole-part access, and an unreferenced part remains unavailable."
+    },
+    {
+      "id": "OPC005",
+      "status": "PASS",
+      "observation": "A candidate from a different snapshot is rejected."
+    },
+    {
+      "id": "OPC006",
+      "status": "PASS",
+      "observation": "A wrong public key yields an integrity mismatch without a receipt."
+    },
+    {
+      "id": "OPC007",
+      "status": "PASS",
+      "observation": "Embedded-certificate verification rejects a signature with no certificate."
+    },
+    {
+      "id": "OPC008",
+      "status": "PASS",
+      "observation": "Adding another signature preserves the original signature bytes and both signatures verify independently."
+    },
+    {
+      "id": "OPC009",
+      "status": "PASS",
+      "observation": "Missing preservation keys prevent writing any result."
+    },
+    {
+      "id": "OPC010",
+      "status": "PASS",
+      "observation": "Part selection requires the exact name reported by the snapshot."
+    },
+    {
+      "id": "OPC011",
+      "status": "PASS",
+      "observation": "Signing above the compressed-output budget leaves no committed archive."
+    },
+    {
+      "id": "OPC012",
+      "status": "PASS",
+      "observation": "Opening an archive above the configured size budget returns the typed resource rejection."
+    },
+    {
+      "id": "OPC013",
+      "status": "PASS",
+      "observation": "Cancellation propagates before an opened snapshot can reach the caller."
+    },
+    {
+      "id": "OPC014",
+      "status": "PASS",
+      "observation": "Admits a synthetic word-processing package with a main-part content-type override."
+    },
+    {
+      "id": "OPC015",
+      "status": "PASS",
+      "observation": "Admits a synthetic spreadsheet package with a main-part content-type override."
+    },
+    {
+      "id": "OPC016",
+      "status": "PASS",
+      "observation": "Admits a synthetic presentation package with a main-part content-type override."
+    },
+    {
+      "id": "OPC017",
+      "status": "PASS",
+      "observation": "Admits the expected part of a package with UTF-16 content types."
+    },
+    {
+      "id": "OPC018",
+      "status": "PASS",
+      "observation": "Rejects an unexpected content-types child."
+    },
+    {
+      "id": "OPC019",
+      "status": "PASS",
+      "observation": "Rejects an empty content-types declaration."
+    },
+    {
+      "id": "OPC020",
+      "status": "PASS",
+      "observation": "Rejects a default declaration without a content type."
+    },
+    {
+      "id": "OPC021",
+      "status": "PASS",
+      "observation": "Rejects an invalid media type."
+    },
+    {
+      "id": "OPC022",
+      "status": "PASS",
+      "observation": "Rejects a default declaration without an extension."
+    },
+    {
+      "id": "OPC023",
+      "status": "PASS",
+      "observation": "Rejects case-equivalent default extensions."
+    },
+    {
+      "id": "OPC024",
+      "status": "PASS",
+      "observation": "Rejects case-equivalent part overrides."
+    },
+    {
+      "id": "OPC025",
+      "status": "PASS",
+      "observation": "Rejects an override naming a missing part."
+    },
+    {
+      "id": "OPC026",
+      "status": "PASS",
+      "observation": "Rejects an override without a part name."
+    },
+    {
+      "id": "OPC027",
+      "status": "PASS",
+      "observation": "Rejects an unsupported default-declaration attribute."
+    },
+    {
+      "id": "OPC028",
+      "status": "PASS",
+      "observation": "Rejects a part without a resolved media type."
+    },
+    {
+      "id": "OPC029",
+      "status": "PASS",
+      "observation": "Rejects malformed content-types XML."
+    },
+    {
+      "id": "OPC030",
+      "status": "PASS",
+      "observation": "Rejects duplicate relationship identifiers."
+    },
+    {
+      "id": "OPC031",
+      "status": "PASS",
+      "observation": "Rejects a missing internal relationship target."
+    },
+    {
+      "id": "OPC032",
+      "status": "PASS",
+      "observation": "Rejects an unknown relationship target mode."
+    },
+    {
+      "id": "OPC033",
+      "status": "PASS",
+      "observation": "Rejects a relationship part whose source is missing."
+    },
+    {
+      "id": "opc-public-archive-exact-directory-stored-deflated",
+      "status": "PASS",
+      "observation": "Exact directory stored deflated."
+    },
+    {
+      "id": "opc-public-archive-compressed-byte-limit",
+      "status": "PASS",
+      "observation": "Compressed byte limit."
+    },
+    {
+      "id": "opc-public-archive-entry-count-limit",
+      "status": "PASS",
+      "observation": "Entry count limit."
+    },
+    {
+      "id": "opc-public-archive-part-byte-limit",
+      "status": "PASS",
+      "observation": "Part byte limit."
+    },
+    {
+      "id": "opc-public-archive-expanded-byte-limit",
+      "status": "PASS",
+      "observation": "Expanded byte limit."
+    },
+    {
+      "id": "opc-public-archive-missing-media-types",
+      "status": "PASS",
+      "observation": "Missing media types."
+    },
+    {
+      "id": "opc-public-archive-equivalent-part-names",
+      "status": "PASS",
+      "observation": "Equivalent part names."
+    },
+    {
+      "id": "opc-public-archive-part-prefix-conflict",
+      "status": "PASS",
+      "observation": "Part prefix conflict."
+    },
+    {
+      "id": "opc-public-archive-nonempty-directory",
+      "status": "PASS",
+      "observation": "Nonempty directory."
+    },
+    {
+      "id": "opc-public-archive-trailing-dot-segment",
+      "status": "PASS",
+      "observation": "Trailing dot segment."
+    },
+    {
+      "id": "opc-public-archive-incomplete-percent-encoding",
+      "status": "PASS",
+      "observation": "Incomplete percent encoding."
+    },
+    {
+      "id": "opc-public-archive-noncanonical-percent-encoding",
+      "status": "PASS",
+      "observation": "Noncanonical percent encoding."
+    },
+    {
+      "id": "opc-public-archive-international-part-outside-profile",
+      "status": "PASS",
+      "observation": "International part outside profile."
+    },
+    {
+      "id": "opc-public-archive-interleaving-outside-profile",
+      "status": "PASS",
+      "observation": "Interleaving outside profile."
+    },
+    {
+      "id": "opc-public-archive-plain-text",
+      "status": "PASS",
+      "observation": "Plain text."
+    },
+    {
+      "id": "opc-public-media-token-parameters",
+      "status": "PASS",
+      "observation": "Token parameters."
+    },
+    {
+      "id": "opc-public-media-quoted-parameters",
+      "status": "PASS",
+      "observation": "Quoted parameters."
+    },
+    {
+      "id": "opc-public-media-escaped-parameters",
+      "status": "PASS",
+      "observation": "Escaped parameters."
+    },
+    {
+      "id": "opc-public-media-latin1-quoted",
+      "status": "PASS",
+      "observation": "Latin1 quoted."
+    },
+    {
+      "id": "opc-public-media-tab-separators",
+      "status": "PASS",
+      "observation": "Tab separators."
+    },
+    {
+      "id": "opc-public-media-missing-subtype",
+      "status": "PASS",
+      "observation": "Missing subtype."
+    },
+    {
+      "id": "opc-public-media-non-token-type",
+      "status": "PASS",
+      "observation": "Non token type."
+    },
+    {
+      "id": "opc-public-media-missing-semicolon",
+      "status": "PASS",
+      "observation": "Missing semicolon."
+    },
+    {
+      "id": "opc-public-media-missing-parameter-name",
+      "status": "PASS",
+      "observation": "Missing parameter name."
+    },
+    {
+      "id": "opc-public-media-missing-equals",
+      "status": "PASS",
+      "observation": "Missing equals."
+    },
+    {
+      "id": "opc-public-media-missing-parameter-value",
+      "status": "PASS",
+      "observation": "Missing parameter value."
+    },
+    {
+      "id": "opc-public-media-duplicate-parameter",
+      "status": "PASS",
+      "observation": "Duplicate parameter."
+    },
+    {
+      "id": "opc-public-media-unterminated-quoted",
+      "status": "PASS",
+      "observation": "Unterminated quoted."
+    },
+    {
+      "id": "opc-public-media-dangling-escape",
+      "status": "PASS",
+      "observation": "Dangling escape."
+    },
+    {
+      "id": "opc-public-media-outside-quoted-profile",
+      "status": "PASS",
+      "observation": "Outside quoted profile."
+    },
+    {
+      "id": "opc-public-media-outside-escaped-profile",
+      "status": "PASS",
+      "observation": "Outside escaped profile."
+    },
+    {
+      "id": "opc-public-media-trailing-parameter-delimiter",
+      "status": "PASS",
+      "observation": "Trailing parameter delimiter."
+    },
+    {
+      "id": "opc-public-media-relationship-type-on-document",
+      "status": "PASS",
+      "observation": "Relationship type on document."
+    },
+    {
+      "id": "opc-public-media-relationship-type-with-parameter",
+      "status": "PASS",
+      "observation": "Relationship type with parameter."
+    },
+    {
+      "id": "opc-public-selection-type-only",
+      "status": "PASS",
+      "observation": "Type only."
+    },
+    {
+      "id": "opc-public-selection-combined-selectors-and-owned-options",
+      "status": "PASS",
+      "observation": "Combined selectors and owned options."
+    },
+    {
+      "id": "opc-public-selection-empty-manifest",
+      "status": "PASS",
+      "observation": "Empty manifest."
+    },
+    {
+      "id": "opc-public-selection-empty-relationship-selector",
+      "status": "PASS",
+      "observation": "Empty relationship selector."
+    },
+    {
+      "id": "opc-public-selection-duplicate-relationship-id",
+      "status": "PASS",
+      "observation": "Duplicate relationship id."
+    },
+    {
+      "id": "opc-public-selection-unknown-relationship-id",
+      "status": "PASS",
+      "observation": "Unknown relationship id."
+    },
+    {
+      "id": "opc-public-selection-unknown-relationship-type",
+      "status": "PASS",
+      "observation": "Unknown relationship type."
+    },
+    {
+      "id": "opc-public-selection-non-relationship-part",
+      "status": "PASS",
+      "observation": "Non relationship part."
+    },
+    {
+      "id": "opc-public-selection-duplicate-relationship-part",
+      "status": "PASS",
+      "observation": "Duplicate relationship part."
+    },
+    {
+      "id": "opc-public-selection-too-many-relationship-selectors",
+      "status": "PASS",
+      "observation": "Too many relationship selectors."
+    },
+    {
+      "id": "opc-public-selection-too-many-manifest-entries",
+      "status": "PASS",
+      "observation": "Too many manifest entries."
+    },
+    {
+      "id": "opc-public-selection-original-input-preserved",
+      "status": "PASS",
+      "observation": "Original input preserved."
+    }
+  ],
+  "androidExecution": "NEX",
+  "normalCollectionIntegrated": false,
+  "releaseQualified": false,
+  "deterministicInputs": [
+    "unsigned.package",
+    "signer-public-key.der",
+    "second-public-key.der",
+    "metadata/OPC014.package",
+    "metadata/OPC015.package",
+    "metadata/OPC016.package",
+    "metadata/OPC017.package",
+    "metadata/OPC018.package",
+    "metadata/OPC019.package",
+    "metadata/OPC020.package",
+    "metadata/OPC021.package",
+    "metadata/OPC022.package",
+    "metadata/OPC023.package",
+    "metadata/OPC024.package",
+    "metadata/OPC025.package",
+    "metadata/OPC026.package",
+    "metadata/OPC027.package",
+    "metadata/OPC028.package",
+    "metadata/OPC029.package",
+    "metadata/OPC030.package",
+    "metadata/OPC031.package",
+    "metadata/OPC032.package",
+    "metadata/OPC033.package",
+    "archive/equivalent-part-names.package",
+    "archive/incomplete-percent-encoding.package",
+    "archive/interleaving-outside-profile.package",
+    "archive/international-part-outside-profile.package",
+    "archive/missing-media-types.package",
+    "archive/noncanonical-percent-encoding.package",
+    "archive/nonempty-directory.package",
+    "archive/part-prefix-conflict.package",
+    "archive/plain-text.package",
+    "archive/stored-and-deflated.package",
+    "archive/trailing-dot-segment.package",
+    "media/dangling-escape.package",
+    "media/duplicate-parameter.package",
+    "media/escaped-parameters.package",
+    "media/latin1-quoted.package",
+    "media/missing-equals.package",
+    "media/missing-parameter-name.package",
+    "media/missing-parameter-value.package",
+    "media/missing-semicolon.package",
+    "media/missing-subtype.package",
+    "media/non-token-type.package",
+    "media/outside-escaped-profile.package",
+    "media/outside-quoted-profile.package",
+    "media/quoted-parameters.package",
+    "media/relationship-type-on-document.package",
+    "media/relationship-type-with-parameter.package",
+    "media/tab-separators.package",
+    "media/token-parameters.package",
+    "media/trailing-parameter-delimiter.package",
+    "media/unterminated-quoted.package",
+    "selection/signer.spki.der",
+    "selection/unsigned.package"
+  ]
+}

@@ -1,0 +1,1 @@
+<?before retained?><a:payload xmlns:a="urn:enveloping:a" xmlns:unused="urn:unused:a"><a:value>payload-value</a:value><!--retained-not-authenticated--></a:payload><?after retained?>

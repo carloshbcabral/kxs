@@ -1,0 +1,122 @@
+{
+  "schema": "public-xades-collector-contract-v1",
+  "matrix": "xadesSigningCertificateDigest12-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.xades.SigningCertificateProbeKt",
+  "cases": [
+    {
+      "id": "XCD001",
+      "nativeLabel": "EXACT_CERTIFICATE_DIGEST_ADMITS_SIGNED_PAYLOAD"
+    },
+    {
+      "id": "XCD002",
+      "nativeLabel": "VALID_SIGNATURE_WITH_SAME_KEY_CANNOT_SUBSTITUTE_CERTIFICATE"
+    },
+    {
+      "id": "XCD003",
+      "nativeLabel": "SUPPLIED_CERTIFICATE_PUBLIC_KEY_VERIFIES_SIGNATURE"
+    },
+    {
+      "id": "XCD004",
+      "nativeLabel": "DER_CERTIFICATE_REQUIRES_COMPLETE_EXACT_ENCODING"
+    },
+    {
+      "id": "XCD005",
+      "nativeLabel": "CERTIFICATE_INPUT_LIMIT_PRECEDES_DECODING"
+    },
+    {
+      "id": "XCD006",
+      "nativeLabel": "SIGNED_CERTIFICATE_CANNOT_RESTORE_UNVERIFIED_PAYLOAD"
+    },
+    {
+      "id": "XCD007",
+      "nativeLabel": "SHA384_EXACT_CERTIFICATE_DIGEST_ADMITS_PAYLOAD"
+    },
+    {
+      "id": "XCD008",
+      "nativeLabel": "SHA384_SAME_KEY_CERTIFICATE_MISMATCH"
+    },
+    {
+      "id": "XCD009",
+      "nativeLabel": "SHA384_SHORT_SIGNED_DIGEST_IS_REJECTED"
+    },
+    {
+      "id": "XCD010",
+      "nativeLabel": "SHA512_EXACT_CERTIFICATE_DIGEST_ADMITS_PAYLOAD"
+    },
+    {
+      "id": "XCD011",
+      "nativeLabel": "SHA512_SAME_KEY_CERTIFICATE_MISMATCH"
+    },
+    {
+      "id": "XCD012",
+      "nativeLabel": "SHA512_SHORT_SIGNED_DIGEST_IS_REJECTED"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "binding-base/signed.xml",
+      "bytes": 3161,
+      "sha256": "b6555589bb392a68cea44a1135076a55858675e58016b051c32e71a54e0ff212"
+    },
+    {
+      "path": "binding-base/xml-signer.der",
+      "bytes": 784,
+      "sha256": "a3f42297294402461d0ca3520842c897f4895a13277b296de26d27be9bccfd80"
+    },
+    {
+      "path": "binding-base/xml-signer.spki.der",
+      "bytes": 294,
+      "sha256": "381aa78d723ced944cbd8c2455fd777f6c4344b41d465002767f4d14e3c89b7e"
+    },
+    {
+      "path": "binding-base/alternate-same-key.der",
+      "bytes": 785,
+      "sha256": "90991fe95a6fed315757770acdae632e0629b94637acd2cee0daf639e0c49ed8"
+    },
+    {
+      "path": "timestamp-validation-material/signed-xades.xml",
+      "bytes": 4429,
+      "sha256": "24399f6b58466553df94aed7e7e44ad62bfc846a444c238dce4527e51b0aa121"
+    },
+    {
+      "path": "timestamp-validation-material/xml-signer.der",
+      "bytes": 785,
+      "sha256": "6969ea7505adfab9d2d1c3cd24240e432560362e1d13efe38d2f7c143cf4f3c3"
+    },
+    {
+      "path": "timestamp-validation-material/tsa.der",
+      "bytes": 902,
+      "sha256": "bca1336c3524174933fc28b2da8fe95f97cdfcf9b8fd176ac7a8a4eef795ec5e"
+    },
+    {
+      "path": "binding-digests/xml-signer.der",
+      "bytes": 784,
+      "sha256": "ca7a96b821c5a05861fcb03af37be58c1f4787ece631e133768dcbbd03360cac"
+    },
+    {
+      "path": "binding-digests/alternate-same-key.der",
+      "bytes": 784,
+      "sha256": "ed36b2ebe236cddf741f6848db9b2eb8a11a24a2b6d40c70f17faf9181dc0f52"
+    },
+    {
+      "path": "binding-digests/sha384-exact.xml",
+      "bytes": 3187,
+      "sha256": "6f3d07f418fee9a2c4ce3daf2c9332569d9162e56cbdc0eb4dcece36d6f1417d"
+    },
+    {
+      "path": "binding-digests/sha384-short.xml",
+      "bytes": 3187,
+      "sha256": "20d7f9ea2df239fa6b7fb8047ae62a99aa4cdd4c26eaa2d304d8ea4e3628be4c"
+    },
+    {
+      "path": "binding-digests/sha512-exact.xml",
+      "bytes": 3205,
+      "sha256": "6010e469f72f579a4dfef82f830c430f514d25d837cd8c3cef489dc9eee044a8"
+    },
+    {
+      "path": "binding-digests/sha512-short.xml",
+      "bytes": 3201,
+      "sha256": "a489c88f333c66d8347d724c01f32e610ddee135bb4f6276e75c1d661933dcc9"
+    }
+  ]
+}

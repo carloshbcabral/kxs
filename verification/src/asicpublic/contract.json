@@ -1,0 +1,137 @@
+{
+  "schema": "asic-public-host-contract-v1",
+  "group": "asicPublicHost13",
+  "matrix": "asic-public-host13-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.asic.ReplayFrozenAsicCasesKt",
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "argumentMode": "CURATED_ASIC_ASSET_ROOT_AND_FRESH_DIRECTORY",
+  "collectionProtocol": "ASIC_PUBLIC_ORDERED_NATIVE_ROWS",
+  "fixtureRoot": "verification/test-inputs/public-asic",
+  "fixtures": [
+    {
+      "path": "verification/test-inputs/public-asic/extended.asice",
+      "bytes": 2164,
+      "sha256": "0484bdc394826ddc95f28eb9e556048ffd652a38617b8e985c8cb245eb5ebda7"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/first-key.spki",
+      "bytes": 294,
+      "sha256": "d00e8a16702412572be9d4ce181a61413a792b1ce1f9643d56e81c0681c36540"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/manifest.asice",
+      "bytes": 1588,
+      "sha256": "e5f11d121d25e81d13c8a6cb642b46ae823c5f8a26aa5c33c205f1af4f736f3f"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/second-key.spki",
+      "bytes": 294,
+      "sha256": "0ad4818909cc06950fc7be5f521d1cf08b83c353a3410aa700a1a69f98aa2ff8"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/simple.asics",
+      "bytes": 1111,
+      "sha256": "9ebc3890e363109d81be94c35ee248a4bd27463f3e55f1b0c5c97be1df1dedf3"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/unreadable.asice",
+      "bytes": 1287,
+      "sha256": "8b056cdd715480310c621f130244f17db203455ccc826a91a674ce7ec7687784"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/AMIME001.asics",
+      "bytes": 2037,
+      "sha256": "387c0f701dcd906d6d8a3806646b1a70b47607431368c37625224cc428323522"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/AMIME002.asics",
+      "bytes": 1286,
+      "sha256": "edd6a3970cff38bc914398b827388d2094fd2e6fd2da2ad628fc18279f3e9691"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/AMIME003.asice",
+      "bytes": 2377,
+      "sha256": "cf4b1a3d13ef1365600558f4d31bb6e614b63fc9f545094b4db3c24143b1e714"
+    },
+    {
+      "path": "verification/test-inputs/public-asic/AMIME004.asice",
+      "bytes": 5178,
+      "sha256": "4c87dfa5c29f2d9959ceef973d2d1a621255f4bcbc94a52cb699f169eaaabf60"
+    }
+  ],
+  "callers": [
+    {
+      "path": "verification/src/asicpublic/kotlin/kotlinxmlsigner/qualification/asic/AsicAndroidCases.kt",
+      "bytes": 11421,
+      "sha256": "9ba9edce62d84c27f3d5565b9166153d8445c9bc7ea0d5cf975231e6d299d035"
+    },
+    {
+      "path": "verification/src/asicpublic/kotlin/kotlinxmlsigner/qualification/asicfixture/AsicPublicFixtures.kt",
+      "bytes": 2028,
+      "sha256": "79ee8feb744954f9287b8cb66d38af165e467276373e51bae1c486dde7e53d70"
+    },
+    {
+      "path": "verification/src/asicpublic/kotlin/kotlinxmlsigner/qualification/asic/ReplayFrozenAsicCases.kt",
+      "bytes": 2791,
+      "sha256": "b96e2b8b4849795bf8bfd9308d67b74971689fb1e328ec8937007f80d2ea4713"
+    }
+  ],
+  "androidCasesSha256": "0f10c09fc176cae0b00daad888f37061189fbf2adeb9dc7af3487d2f9b933bab",
+  "cases": [
+    {
+      "id": "AC001",
+      "stdout": "PASS P01 owned File admission and distinct borrowed dispatchers"
+    },
+    {
+      "id": "AC002",
+      "stdout": "PASS P02 incorrect caller key gives an integrity mismatch"
+    },
+    {
+      "id": "AC003",
+      "stdout": "PASS P03 independently configured sibling keys preserve exact per-signature coverage"
+    },
+    {
+      "id": "AC004",
+      "stdout": "PASS P04 key lookup uses an exact signature document path"
+    },
+    {
+      "id": "AC005",
+      "stdout": "PASS P05 general E Manifest yields nested reference indices and baseline-layout rejection"
+    },
+    {
+      "id": "AC006",
+      "stdout": "PASS P06 rejected document remains distinct from a valid sibling document"
+    },
+    {
+      "id": "AC007",
+      "stdout": "PASS P07 archive limit gives sanitized typed admission failure"
+    },
+    {
+      "id": "AC008",
+      "stdout": "PASS P08 global signature and assignment limits return no partial result"
+    },
+    {
+      "id": "AC009",
+      "stdout": "PASS P09 coroutine cancellation propagates before work"
+    },
+    {
+      "id": "AMIME001",
+      "stdout": "PASS AMIME001"
+    },
+    {
+      "id": "AMIME002",
+      "stdout": "PASS AMIME002"
+    },
+    {
+      "id": "AMIME003",
+      "stdout": "PASS AMIME003"
+    },
+    {
+      "id": "AMIME004",
+      "stdout": "PASS AMIME004"
+    }
+  ]
+}

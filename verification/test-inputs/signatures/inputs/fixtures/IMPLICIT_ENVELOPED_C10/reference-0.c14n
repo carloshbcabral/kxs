@@ -1,0 +1,1 @@
+<e:Envelope xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:e="urn:env" xmlns:p="urn:payload" Id="e1" xml:lang="en"><p:Payload Id="p1">café😀<p:Value a="1">42</p:Value></p:Payload><p:Payload Id="p2">second</p:Payload></e:Envelope>

@@ -1,0 +1,21 @@
+{
+  "frozenDataReusedWithoutPrivateKeys": true,
+  "productProvidersChanged": false,
+  "sourceKind": "PROJECT_AUTHORED_SYNTHETIC_TESTS_AND_PUBLIC_PROTOCOL_FIXTURES",
+  "license": "Apache-2.0",
+  "certificateSubjects": "SYNTHETIC_TEST_IDENTITIES",
+  "privateKeysDistributed": false,
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "signedFixtureDates": "SYNTHETIC_FIXED_TEST_VALUES_NOT_EXECUTION_TIMESTAMPS",
+  "licenseFile": "evidence-verification/test-inputs/LICENSE",
+  "author": "KotlinXmlSigner contributors",
+  "schema": "evidence412-public-fixture-provenance-v1",
+  "protocolReferences": [
+    "https://www.rfc-editor.org/rfc/rfc3161",
+    "https://www.rfc-editor.org/rfc/rfc5652",
+    "https://www.rfc-editor.org/rfc/rfc5035"
+  ],
+  "separateUpstreamGeneratorOrBinaryCodeCopied": false,
+  "executionOrApprovalReceiptsDistributed": false
+}

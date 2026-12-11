@@ -1,0 +1,57 @@
+{
+  "schema": "verification-audit-source-package-v1",
+  "purpose": "LOCAL_DEVELOPMENT_VERIFICATION_ADMISSION",
+  "license": "Apache-2.0",
+  "runtimeAndroidDependency": false,
+  "networkAccess": false,
+  "toolchain": {
+    "jdk": "27+35",
+    "powerShell": "7.6",
+    "additionalLibraries": []
+  },
+  "auditor": {
+    "source": "src/ResolverClosureAudit.java",
+    "compiledClasses": 4,
+    "api": "Stable JDK Class-File API",
+    "applicationClassesLoaded": false,
+    "originalSourceSha256": "5ba34f35f651dd9795525c7f4b7756859d34ce5e4b6ccdad79c07182c441688f",
+    "curation": "Neutral helper description only; algorithm retained; fresh local compilation and controls required"
+  },
+  "policy": {
+    "path": "policy/resolver-leaves.tsv",
+    "methodLeaves": 84,
+    "typeLeaves": 9,
+    "bootstrapLeaves": 2,
+    "checkpointSites": 7,
+    "seedPath": "policy/resolver-seeds.tsv",
+    "seedCount": 5,
+    "controlCases": 21,
+    "controlMatrices": [
+      "controls/original-matrix.json",
+      "controls/primitive-matrix.json",
+      "controls/scalar-matrix.json"
+    ],
+    "policyExpansion": true
+  },
+  "fixture": {
+    "path": "verification/test-inputs/matrices/reference-engine70.json",
+    "sha256": "bcd222f0e383132106730a91cb0966b0454cacf72ec6cae5eaf2b3edd1c34d15",
+    "license": "Apache-2.0",
+    "origin": "Original synthetic project fixtures",
+    "keysIncluded": false
+  },
+  "fingerprintAlgorithm": "SHA256(UTF8(ordinalSorted(canonicalRelativeName + TAB + lowercaseSHA256(rawBytes) + LF))); no byte normalization",
+  "originScope": {
+    "productClasses": 342,
+    "parserClasses": 8,
+    "resourceCount": 350,
+    "measuredWorkload": "SEPARATE_LOCAL_PREMAIN_RECEIPT_REQUIRED"
+  },
+  "reportPolicies": {
+    "raw150": "EXACT_SEMANTIC_FINGERPRINT_136_PASS_14_FAIL_NATIVE1",
+    "protectedProduct": "EXACT_DECLARED_ALL_PASS_AND_EXPLICIT_NEX",
+    "privateMachineReportsVendored": false
+  },
+  "localQualification": "NOT_SUPPLIED_BY_SOURCE_PACKAGE",
+  "releaseQualified": false
+}

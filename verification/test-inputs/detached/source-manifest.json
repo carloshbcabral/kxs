@@ -1,0 +1,132 @@
+{
+  "sources": [
+    {
+      "sha256": "ad49e89d7a990424ea8adef90dd13805e79700fa905d7e750fb97d5c1285a2b3",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedAssertions.kt",
+      "bytes": 6218
+    },
+    {
+      "sha256": "4e0f5227ffa978f3d1dde28204671f9947b0f6da3bf4e113eaf6be3da1bf719a",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedBudgetSupport.kt",
+      "bytes": 3664
+    },
+    {
+      "sha256": "afb6abb5c9005b6a9617afd0c87d0e36e2f739d4fd8660edb537452cd6fe54b8",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCancellationCases.kt",
+      "bytes": 7447
+    },
+    {
+      "sha256": "5cac527f715906799c7ec2395ed4513fb42ae791b87ea83387e1f0627b27bf95",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCanonicalBudgetCases.kt",
+      "bytes": 6203
+    },
+    {
+      "sha256": "c746e878f1f9ced1b458b7919659083d3a1fc8ccaa08f976ba0eb9e4663a400d",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCases.kt",
+      "bytes": 2709
+    },
+    {
+      "sha256": "3bbb502d3aa0acd57c715e2b2ed06b2fc60a47f7755ffb5557a4c4536c439f61",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedData.kt",
+      "bytes": 1559
+    },
+    {
+      "sha256": "2c5b342e4a554b3ef6672b5555503dcd03a60d0eee51592dfd41c9c1170a502a",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedFixture.kt",
+      "bytes": 5359
+    },
+    {
+      "sha256": "c2b12e80d5a3f294e102e70c49843918e1f7bef1f8647fdfd6a1509f582a62c1",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedHostProbe.kt",
+      "bytes": 5536
+    },
+    {
+      "sha256": "46149400f5252b77ecf2a53199595a43eedcc0460e4a59500323105b25dd0e00",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedHostRecorder.kt",
+      "bytes": 1746
+    },
+    {
+      "sha256": "35d21ee10e1cc4d4de5bf8ea34ffbaff1ee8b635eb00439f7c7c9b23979177e4",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedKeyAdapters.kt",
+      "bytes": 2590
+    },
+    {
+      "sha256": "4c700094df9fffea77c185fb82c32dcf174a5eee8298d68019826723e1568d5d",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedKeyCases.kt",
+      "bytes": 2832
+    },
+    {
+      "sha256": "f727bf9ed43724de44f78eadc55acca8fc76277fcf40e9b99ad33e604cba17e0",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedMainCases.kt",
+      "bytes": 4424
+    },
+    {
+      "sha256": "09bbe2e7c52afd9b991f789ceaeac984b5ab42dcc1163b03f82c9b1adbe41cea",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedModels.kt",
+      "bytes": 3865
+    },
+    {
+      "sha256": "5b92a61a6d6199ea08a7b0be408992e587c6ec1a05c1bb3d51d31d38ad2ff6e4",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedOwnershipCases.kt",
+      "bytes": 4885
+    },
+    {
+      "sha256": "dbd0a804cb85ff3c5e2c2985e3d39dfa571728515ab4a666b27e8deb19d6fcab",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedPositiveCases.kt",
+      "bytes": 3279
+    },
+    {
+      "sha256": "c8f1f4d2f88c5c4a7748b2e774bf12c84671d56281b66574a289382955155c7b",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedResolver.kt",
+      "bytes": 1165
+    },
+    {
+      "sha256": "aba2247db6c3302f59130a26db2038d28253f8c4b8a2ac148e48d12618c93e0d",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedResourceBudgetCases.kt",
+      "bytes": 6999
+    },
+    {
+      "sha256": "ca25b78dfe9f6e1d37cc097049f4023edf9a4f0586cf0617e0c570deb268b06e",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedReuseCases.kt",
+      "bytes": 2916
+    },
+    {
+      "sha256": "40b1060f2f157df6d78eef4687b35097da2f2edae13d60d886f94aac67f38f76",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedSerializationBudgetCases.kt",
+      "bytes": 7935
+    },
+    {
+      "sha256": "833bbd31973c0baaa4d2c263c27ce70d6e40055e1d7021099c1a711f25597d0d",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriIdentityCases.kt",
+      "bytes": 2484
+    },
+    {
+      "sha256": "f195a7daa4d606991a3d54010ca395ad5abdb53aedec4415e078bf060186cd6b",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriProfileCases.kt",
+      "bytes": 14437
+    },
+    {
+      "sha256": "f4d8f4707379d473f4a67aca2e618e735d309410b3deb7d48fe63e302809993a",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriResourceCases.kt",
+      "bytes": 7973
+    },
+    {
+      "sha256": "12ea7b966f75f0407fd518dad3f1614803a7ed7bf0c58017e6f63a5a76e8fe2c",
+      "path": "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/UnavailableDetachedKey.kt",
+      "bytes": 657
+    },
+    {
+      "sha256": "2c62dab79924651bb81cabcd5fdb2a4fd1b8399d95ae10dc576e73a465fc1085",
+      "path": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/PairedFixtureKeys.kt",
+      "bytes": 3998
+    }
+  ],
+  "schema": "detached-public-source-inputs-v1",
+  "newSharedOrHostSources": 23,
+  "friendCoreAllowed": false,
+  "scope": "STANDALONE_PUBLIC_ANDROID_AAR_BEHAVIOR_PROBE",
+  "sourceCount": 24,
+  "license": "Apache-2.0",
+  "fullPipelineIntegrated": false,
+  "matrixSha256": "30e9e61a631b1afa5badbcddc381ce4411f6e4e14da98c5842ee036efba67c4b"
+}

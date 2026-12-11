@@ -1,0 +1,51 @@
+{
+  "schema": "kxs-android-source-selection-v1",
+  "profile": "Detached",
+  "expectedCount": 29,
+  "compileNoFriend": true,
+  "sharedSources": [
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedAssertions.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedBudgetSupport.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCancellationCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCanonicalBudgetCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedData.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedFixture.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedKeyAdapters.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedKeyCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedMainCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedModels.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedOwnershipCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedPositiveCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedResolver.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedResourceBudgetCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedReuseCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedSerializationBudgetCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriIdentityCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriProfileCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/DetachedUriResourceCases.kt",
+    "verification/src/detached/kotlin/kotlinxmlsigner/privatefixtures/detached/UnavailableDetachedKey.kt"
+  ],
+  "consumerSources": [
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/creationandroid/AndroidFixtureDispatchers.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/AndroidDetachedAssets.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/AndroidDetachedCaptures.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/AndroidDetachedExpectations.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/AndroidDetachedKey.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/AndroidDetachedKeys.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/AndroidDetachedReports.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/DetachedInstrumentation.kt"
+  ],
+  "excludedHostEntryPoints": [
+    "DetachedHostProbe.kt",
+    "DetachedHostRecorder.kt",
+    "PairedFixtureKeys.kt"
+  ],
+  "platformAdapters": [
+    {
+      "reason": "Bound AssetManager bytes replace host-only file paths; the exact seven existing synthetic pairs are loaded once.",
+      "source": "development/android-verification/src/main/kotlin/kotlinxmlsigner/detachedandroid/AndroidDetachedKeys.kt",
+      "replaces": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/PairedFixtureKeys.kt"
+    }
+  ]
+}

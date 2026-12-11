@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "nativeLabel": "METADATA_GOLDEN_AGGREGATE_INHERITED",
+      "id": "SAML001"
+    },
+    {
+      "nativeLabel": "METADATA_GOLDEN_EXPIRY_BOUNDARY",
+      "id": "SAML002"
+    },
+    {
+      "nativeLabel": "METADATA_GOLDEN_UNKNOWN_ENTITY",
+      "id": "SAML003"
+    },
+    {
+      "nativeLabel": "METADATA_GOLDEN_DIRECT_CHILD",
+      "id": "SAML004"
+    },
+    {
+      "nativeLabel": "METADATA_UNSIGNED_NO_ENTITY",
+      "id": "SAML005"
+    },
+    {
+      "nativeLabel": "METADATA_RSA_CREATE_VERIFY_SELECT",
+      "id": "SAML006"
+    },
+    {
+      "nativeLabel": "METADATA_ECDSA_CREATE_VERIFY_SELECT",
+      "id": "SAML007"
+    },
+    {
+      "nativeLabel": "METADATA_AMBIGUOUS_ENTITY",
+      "id": "SAML008"
+    },
+    {
+      "nativeLabel": "METADATA_INVALID_VALIDITY",
+      "id": "SAML009"
+    },
+    {
+      "nativeLabel": "RESPONSE_ECDSA_CREATE_VERIFY",
+      "id": "SAML010"
+    },
+    {
+      "nativeLabel": "ASSERTION_RSA_CREATE_VERIFY",
+      "id": "SAML011"
+    }
+  ],
+  "schema": "public-saml-collector-contract-v1",
+  "fixtures": [
+    {
+      "bytes": 748,
+      "path": "functional/metadata-signer.der",
+      "sha256": "d3fb098b5ead2356151f97f2a949999e22bd8af2334de6189b14b3b217c98615"
+    },
+    {
+      "bytes": 4423,
+      "path": "functional/signed-aggregate.xml",
+      "sha256": "645fbe5a152d4c4c18eb667db6f771e05b9c16c81cc50149f38d3cb29443d07c"
+    },
+    {
+      "bytes": 4312,
+      "path": "functional/signed-child.xml",
+      "sha256": "a8e2b26da115e53d8b1e5b8c91f11148c527d1e9103853d8825ba8d0f98269dd"
+    },
+    {
+      "bytes": 1625,
+      "path": "functional/unsigned-entity.xml",
+      "sha256": "fa233e05c6c6fc3eb63ac620cb92b43c7a20b05cd48086fd1caaa662355d60ba"
+    },
+    {
+      "bytes": 722,
+      "path": "functional/response-with-issuer.xml",
+      "sha256": "b59f544f1d4248fa891f6b2f695618604d0eeca66be419b5ab7ba68e90073768"
+    },
+    {
+      "bytes": 293,
+      "path": "functional/unsigned-assertion.xml",
+      "sha256": "4e6df1f7f7759e7ce9c0bd4a50815d09e3c82c80f215e8557f363d9034c44bce"
+    }
+  ],
+  "matrix": "samlFunctional11-v1",
+  "entrypoint": "kotlinxmlsigner.qualification.saml.SamlCoverageProbe"
+}

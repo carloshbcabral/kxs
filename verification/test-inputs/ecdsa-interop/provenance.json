@@ -1,0 +1,790 @@
+{
+  "schema": "public-ecdsa-interop-fixtures-v1",
+  "repository": "apache/santuario-xml-security-java",
+  "ref": "xmlsec-4.0.4",
+  "license": "Apache-2.0",
+  "notices": [
+    "LICENSE.txt",
+    "NOTICE.txt"
+  ],
+  "fixtures": [
+    {
+      "id": "IR001",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha256_c14n.xml",
+        "family": "microsoft",
+        "curve": 256,
+        "digest": 256,
+        "sha256": "7be4b3986a66cfe9bd15a1e3347ce654e7f6681206cbeee2f12f0635c82b91f0",
+        "gitBlobSha1": "61d89b6ae3e87dda6f860018de502de8b25eeb7d",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p256_sha256_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p256_sha256_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995",
+          "bytes": 572
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a",
+          "bytes": 91
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "3f0bc324660b4818f62a5849a196180a85a8fc15c863ea921fb4efe412934a0f",
+          "bytes": 64
+        },
+        {
+          "name": "signature.der",
+          "sha256": "d319503d78ce36dcefdb94c0d38bfde0058d7b869df9c3dd16a344b9f2c5e028",
+          "bytes": 72
+        }
+      ]
+    },
+    {
+      "id": "IR002",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha384_c14n.xml",
+        "family": "microsoft",
+        "curve": 256,
+        "digest": 384,
+        "sha256": "887eea4dfe4b0bc5e1b9d1c16dd2151ad6b3e5ade76547f36afc90cfb6a2d52e",
+        "gitBlobSha1": "f04272cbf46dacc351fc968616b06c46c6c0795f",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p256_sha384_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p256_sha384_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e",
+          "bytes": 598
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a",
+          "bytes": 91
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "adc144b6266fe1a480fed8ae3fe4582f7dac4fc157f3719cd79dd8ee82cdbae4",
+          "bytes": 64
+        },
+        {
+          "name": "signature.der",
+          "sha256": "8848833a38d8d553fc5c9125bc40e83bfe8d1f3838b096e336c29947f214c020",
+          "bytes": 72
+        }
+      ]
+    },
+    {
+      "id": "IR003",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p256_sha512_c14n.xml",
+        "family": "microsoft",
+        "curve": 256,
+        "digest": 512,
+        "sha256": "cb42f7d06d5baee401887099893bca6d91ecfc3366eeb6d01b3e8f98c876e496",
+        "gitBlobSha1": "016f83453e4f3ee89125c5812c5ca9c8ece1a387",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p256_sha512_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p256_sha512_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc",
+          "bytes": 616
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "1403897b418fb87ca0c73dbeb20bbdfbbf6d3d1188648d09a34eb32aac765e1a",
+          "bytes": 91
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "6efa3fc4ad5d2a6ecc28218915377d036d66019e608c275a82c2f9a677099240",
+          "bytes": 64
+        },
+        {
+          "name": "signature.der",
+          "sha256": "05ebf87315011b518d5254123e0e51327de62b9a45175601eed494d49b34e76c",
+          "bytes": 71
+        }
+      ]
+    },
+    {
+      "id": "IR004",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha256_c14n.xml",
+        "family": "microsoft",
+        "curve": 384,
+        "digest": 256,
+        "sha256": "973a6110825134a26f474b952463a42151ee96f0a0dc8ce8bd573243a9fdd016",
+        "gitBlobSha1": "8167ce7fc4a18d63e6bfe0c08d5a47525af2d9d4",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p384_sha256_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p384_sha256_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995",
+          "bytes": 572
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25",
+          "bytes": 120
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "a627320c347aa373ba9a54f699f518ceb45e1820505a4be709d091a4996e7453",
+          "bytes": 96
+        },
+        {
+          "name": "signature.der",
+          "sha256": "6c5e9ab6696cffd781596a3e9798fa10cea0dcf38a0bc28f43106b8f0591607a",
+          "bytes": 102
+        }
+      ]
+    },
+    {
+      "id": "IR005",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha384_c14n.xml",
+        "family": "microsoft",
+        "curve": 384,
+        "digest": 384,
+        "sha256": "46b170646b984f29ff3dee95b88b0b41dbc919c0f9234d69bf56659726496435",
+        "gitBlobSha1": "4ab2e4cbccf8551a1032a7ed104571156d5a5e9d",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p384_sha384_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p384_sha384_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e",
+          "bytes": 598
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25",
+          "bytes": 120
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "1f2d76a8fd08ba79a64cecc5064eca8baea351a33bac2512c8fa2e3aee8ca55f",
+          "bytes": 96
+        },
+        {
+          "name": "signature.der",
+          "sha256": "7de7828f55b57b8e4639716dc5d1a87d4d4819cd1aa8a6e4f8745ebfcb732ddd",
+          "bytes": 102
+        }
+      ]
+    },
+    {
+      "id": "IR006",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p384_sha512_c14n.xml",
+        "family": "microsoft",
+        "curve": 384,
+        "digest": 512,
+        "sha256": "71f97b008f021b504b663033698d06f4d4d3c6225b6811d0bccb4d27732298cf",
+        "gitBlobSha1": "3e1089cedae4f4b8e8054fa1ab918d986b1706f7",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p384_sha512_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p384_sha512_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc",
+          "bytes": 616
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "b7f1fed69727886e113bf74d6a0e9c01ac1f4075d3073274dd3dd2bafa0d3c25",
+          "bytes": 120
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "e2f44f7c297f5fda52aa659e360095fb907532799ca5799c6be0bc314ce8b789",
+          "bytes": 96
+        },
+        {
+          "name": "signature.der",
+          "sha256": "5100370bd5f866b27c36bc5774016dc25ad31e686c020d58a8cf3a09e2ff1592",
+          "bytes": 104
+        }
+      ]
+    },
+    {
+      "id": "IR007",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha256_c14n.xml",
+        "family": "microsoft",
+        "curve": 521,
+        "digest": 256,
+        "sha256": "3d34dce16934f983f8a6043c1ea61bc6d004286318a2e7cb0416b64428e91639",
+        "gitBlobSha1": "02696191ad5dc07a82321938bd032d0167d4333c",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p521_sha256_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p521_sha256_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "79bf19476b248f6cec1549e9e540e1813319b2523bf1beaa08a49b4010945995",
+          "bytes": 572
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9",
+          "bytes": 158
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "3404f5498912ca0938f5d6fbf53c6757a2dd7e78eb284e34b67c10c9ef87a3e5",
+          "bytes": 132
+        },
+        {
+          "name": "signature.der",
+          "sha256": "eca04cd3f5ac4eb44ef5dfe0c22872f059b80d8edcded7cc18622c76816657df",
+          "bytes": 139
+        }
+      ]
+    },
+    {
+      "id": "IR008",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha384_c14n.xml",
+        "family": "microsoft",
+        "curve": 521,
+        "digest": 384,
+        "sha256": "535b0a916e10de3ee3d9271407583e12bc64b83967ecf53906d345c806c47cde",
+        "gitBlobSha1": "5875f973fa9a976521268ea9619d6fd5475ca08c",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p521_sha384_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p521_sha384_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "0919d423ede4968980f22c4299f2fe3394c0d51fddad24ac6f862240e016bd7e",
+          "bytes": 598
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9",
+          "bytes": 158
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "c30b894a10e554b07fe5022dec2bf484105042fcf2c9925b1dbb5a0429fabb4d",
+          "bytes": 132
+        },
+        {
+          "name": "signature.der",
+          "sha256": "3fc7adeaea95a7482c4896460f16c94b5931852564a4d1ac23939e38af0289dd",
+          "bytes": 139
+        }
+      ]
+    },
+    {
+      "id": "IR009",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/microsoft/ecc_p521_sha512_c14n.xml",
+        "family": "microsoft",
+        "curve": 521,
+        "digest": 512,
+        "sha256": "e6bd195b642fab069da3090814be446189de54c288ee159e1f44d43a61e2b591",
+        "gitBlobSha1": "bcc909439dfdb3b51e7f622e880c38887231afb2",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p521_sha512_c14n.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/microsoft/ecc_p521_sha512_c14n.xml"
+      },
+      "publicKeyRoute": "PUBLIC_JCA_LEGACY_XML_EC_COORDINATES",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "47581bdd4433fbe5023237fe00c71489d4b0cfa156f0f7b111b0d3fd3d00d4bc",
+          "bytes": 616
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "321868d407f80cc0cb3a8c3872dbe372b701b9c8cb4b2ac9b157927b34e641d9",
+          "bytes": 158
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "b10ddc07c43767728ab283adebc1e8d90b6fba61c990d6d846f3128c5a68ee9b",
+          "bytes": 132
+        },
+        {
+          "name": "signature.der",
+          "sha256": "2627b8bbf627e7138036559e403df04377c20992edac6e95aaa57fd2c20629e7",
+          "bytes": 137
+        }
+      ]
+    },
+    {
+      "id": "IR010",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha256.xml",
+        "family": "oracle",
+        "curve": 256,
+        "digest": 256,
+        "sha256": "9f6622702dffc1532cc8aa94f5fb6c65ec272f1a39cd3076db68271ca3d7e0b5",
+        "gitBlobSha1": "02a9750e3e719230a9e94a1b3882d3706e649337",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p256_sha256.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p256_sha256.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f",
+          "bytes": 585
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69",
+          "bytes": 91
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "44a3d24433cd9980524f63c01355cd5451a505900e540b04bd02857767c22bcb",
+          "bytes": 64
+        },
+        {
+          "name": "signature.der",
+          "sha256": "3ca62a6504d442a2aa142cd192aa279599d9a312ca4fd00e53a2c2eeab6eef84",
+          "bytes": 71
+        }
+      ]
+    },
+    {
+      "id": "IR011",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha384.xml",
+        "family": "oracle",
+        "curve": 256,
+        "digest": 384,
+        "sha256": "cb13a35b1a2d97d25c8b3b35d2ddcf643cc5e5f9fd20d6e9f1e77c69e44315cf",
+        "gitBlobSha1": "e71db265281e23215786aaf1f0a7cea7d74492b9",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p256_sha384.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p256_sha384.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe",
+          "bytes": 611
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69",
+          "bytes": 91
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "7ba419cecf78504ed6f955d7a1b35e563b0083338de8f6f70effd942cb408b14",
+          "bytes": 64
+        },
+        {
+          "name": "signature.der",
+          "sha256": "072e8c5e0fde9d8f9d602e1e8346de9cdf22c4ee9149343b1537e9f22df71d58",
+          "bytes": 70
+        }
+      ]
+    },
+    {
+      "id": "IR012",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p256_sha512.xml",
+        "family": "oracle",
+        "curve": 256,
+        "digest": 512,
+        "sha256": "267776d7718306d66278426208088aaf96bace5a2592ca8b43c47b4eb7cb4016",
+        "gitBlobSha1": "36493e369940ad387db2482e6dd1cdf879d9e3ad",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p256_sha512.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p256_sha512.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d",
+          "bytes": 629
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "4e463936761018d703cbb966b61837d6ccc40db57c0366b5c73e48cad8810a69",
+          "bytes": 91
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "293ea570c8b726f17014256568d475a96c4d67fa484b53e26ea1e67f4123f977",
+          "bytes": 64
+        },
+        {
+          "name": "signature.der",
+          "sha256": "0552131ad20472ec6c3f1d3ec646af3aabaf53db8831922f8e4963db404561da",
+          "bytes": 71
+        }
+      ]
+    },
+    {
+      "id": "IR013",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha256.xml",
+        "family": "oracle",
+        "curve": 384,
+        "digest": 256,
+        "sha256": "9c44aa380a9c257718842fbe403d881cf726039a665811a60aeecd1a6822b1cf",
+        "gitBlobSha1": "749198c3e605bedf07431f474fe55587ec7dd34b",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p384_sha256.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p384_sha256.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f",
+          "bytes": 585
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64",
+          "bytes": 120
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "4cd9e71ebd60478062ed5e18bf8069ebabedc4ccca334dc713e937e545682423",
+          "bytes": 96
+        },
+        {
+          "name": "signature.der",
+          "sha256": "92ebb850c85b405c29f4a8ca69d06e89b8db674accc3c71fab097e8dd837a677",
+          "bytes": 103
+        }
+      ]
+    },
+    {
+      "id": "IR014",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha384.xml",
+        "family": "oracle",
+        "curve": 384,
+        "digest": 384,
+        "sha256": "a8ce19a25f5b31f8376c69e3c7ebe0ae71656610c3c6eabb9965855bcea75281",
+        "gitBlobSha1": "310b77f77662418898fa60a8985c7082c13b4496",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p384_sha384.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p384_sha384.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe",
+          "bytes": 611
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64",
+          "bytes": 120
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "627278b833a1227411591891fb524281554b41345b6f87e7b31a5e3df450b0ca",
+          "bytes": 96
+        },
+        {
+          "name": "signature.der",
+          "sha256": "0ce5432e66951e14096976f043dc9a613b2689b737a2adab0a32de3d935f375d",
+          "bytes": 103
+        }
+      ]
+    },
+    {
+      "id": "IR015",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p384_sha512.xml",
+        "family": "oracle",
+        "curve": 384,
+        "digest": 512,
+        "sha256": "39f01a3a824b9fd2b57177fef1f8de1e6374cc9828b6e94b60816d971dfe55f1",
+        "gitBlobSha1": "8215b292f2bb9fdb2ce66a817979df27bbf2d4f6",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p384_sha512.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p384_sha512.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d",
+          "bytes": 629
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "f4a9c825c20e620539197c2cc8b7984d1adf68e8f3a60b3d34128e30cbb1af64",
+          "bytes": 120
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "996cc05dad4af00a04dd8d7f249172d12fc9dc69061611ef5295ca3363c4fffc",
+          "bytes": 96
+        },
+        {
+          "name": "signature.der",
+          "sha256": "60679afd0a65b09602b92b39d85fe973be13aeb7173f5b759b5e43d09a5f71c9",
+          "bytes": 102
+        }
+      ]
+    },
+    {
+      "id": "IR016",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha256.xml",
+        "family": "oracle",
+        "curve": 521,
+        "digest": 256,
+        "sha256": "d6f2609bc53675b335b2334643aa1075829de9a093ad9ca653964bc76021ac33",
+        "gitBlobSha1": "3224d666aed8c1da06e89fd311cd2bab0b55d015",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p521_sha256.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p521_sha256.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "08bce40b1ea6459c5798829a5cb0800cd22f456edab8189a72f865ffaeff054f",
+          "bytes": 585
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1",
+          "bytes": 158
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "1ce67debbe75fed813e8a3192a616eb1bfb956d71dfa3c305c3f83730437f144",
+          "bytes": 132
+        },
+        {
+          "name": "signature.der",
+          "sha256": "157c81e3d930911576a919585c4d5b4c1b507da82d44f5ab40d9317109c45465",
+          "bytes": 139
+        }
+      ]
+    },
+    {
+      "id": "IR017",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha384.xml",
+        "family": "oracle",
+        "curve": 521,
+        "digest": 384,
+        "sha256": "ddc2672ff0b8560a83d14938e9c7d456c193ded4ed417878d75685472fa43aaf",
+        "gitBlobSha1": "bcb2f55cff55ad6f8bd385905c67f8a98f7eb852",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p521_sha384.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p521_sha384.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "e88c80cfb728719dd6412c534e981719304af89c9e373b843126af5830247ebe",
+          "bytes": 611
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1",
+          "bytes": 158
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "d2965da4274c3885e17cd645e3cdf4337dcd23d7c79cc782ae8ef04cd465626b",
+          "bytes": 132
+        },
+        {
+          "name": "signature.der",
+          "sha256": "3efa62a6809900913bbee83023235a5d60bcbecbf97910801f6650a5f23ee1dd",
+          "bytes": 138
+        }
+      ]
+    },
+    {
+      "id": "IR018",
+      "fixture": {
+        "path": "verification/test-inputs/ecdsa-interop/original-fixtures/oracle/signature-enveloping-p521_sha512.xml",
+        "family": "oracle",
+        "curve": 521,
+        "digest": 512,
+        "sha256": "0310b0d202cfdd5e56d683e2760ea27c3a65315e33b2951c83284ef17ce88c9d",
+        "gitBlobSha1": "30a0ea8373528066260da77aa114790dc9c509b5",
+        "url": "https://github.com/apache/santuario-xml-security-java/blob/xmlsec-4.0.4/src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p521_sha512.xml",
+        "ref": "xmlsec-4.0.4",
+        "sourcePath": "src/test/resources/org/w3c/www/interop/xmldsig11/oracle/signature-enveloping-p521_sha512.xml"
+      },
+      "publicKeyRoute": "SANTUARIO_KEYINFO",
+      "canonicalization": "Apache Santuario 4.0.4 public Canonicalizer over unchanged SignedInfo",
+      "expectedSignatureValueValid": true,
+      "expectedModifiedCanonicalBytesValid": false,
+      "mutation": "CANONICAL_BYTES_FIRST_OCTET_XOR_1",
+      "references": "NOT_ASSESSED",
+      "signerTrust": "NOT_ASSESSED",
+      "blobs": [
+        {
+          "name": "signedinfo.c14n",
+          "sha256": "2a1aab03002982eb1b66d1c6036c6dd8e935c07d412ee814db72c28aef292c2d",
+          "bytes": 629
+        },
+        {
+          "name": "public-key.x509",
+          "sha256": "4da95e79c896d34b738c4e35da5d85c9a032375b7a227fd8ac786ef7dbffd7e1",
+          "bytes": 158
+        },
+        {
+          "name": "signature.xml-raw",
+          "sha256": "74108021c3831bfaab2f5667bc851bb79333c7dfc8b40c79b7c34ee090f6e019",
+          "bytes": 132
+        },
+        {
+          "name": "signature.der",
+          "sha256": "8fb32fe3047137f29c6177a79e93f7ddd60447bf4ba184ab68f456f0360be2fe",
+          "bytes": 139
+        }
+      ]
+    }
+  ],
+  "originalXmlUnmodified": true,
+  "microsoftPublicKeyAdaptation": "NamedCurve URN allowlist to public JCA domain parameters; bounded decimal public X/Y to ECPublicKeySpec. No XML rewrite.",
+  "fixturePrivateKeysIncluded": false,
+  "scope": "SignedInfo SignatureValue and changed canonical input only; no full XMLDSig/reference/trust approval."
+}

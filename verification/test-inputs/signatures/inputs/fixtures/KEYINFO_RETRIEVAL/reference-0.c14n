@@ -1,0 +1,1 @@
+<p:Payload xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:e="urn:env" xmlns:p="urn:payload" Id="p1" xml:lang="en">café😀<p:Value a="1">42</p:Value></p:Payload>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules"
+    android:fullBackupContent="false" android:icon="@drawable/probe_icon"
+    android:label="ECDSA AAR verification" android:supportsRtl="true"
+    android:usesCleartextTraffic="false" />
+  <instrumentation android:name="${probeInstrumentation}"
+    android:functionalTest="true" android:handleProfiling="false"
+    android:targetPackage="kotlinxmlsigner.ecengineconsumer" />
+</manifest>

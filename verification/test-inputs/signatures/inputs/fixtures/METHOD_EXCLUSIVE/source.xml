@@ -1,0 +1,5 @@
+<e:Envelope xmlns:e="urn:env" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="urn:payload" Id="e1" xml:lang="en"><p:Payload Id="p1">café&#128512;<p:Value a="1">42</p:Value><!--keep--></p:Payload><p:Payload Id="p2">second</p:Payload><ds:Signature Id="sig1"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#p1"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>VfP/Y91u8dElOnb0ifUHvyBIo1zjkwYNEeEfPagBu4o=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>iI18yBvfX1l2OJZWr+AGbyvVgmALoP7GguPsb7s+uXKXmNSce/0mhR4vfpc9pl7DhW2ACJfHTLvk&#13;
+mxp6j952olf3QEmAM7nHgxCDfi5bD3JV9sEnqfjncOxBLY5sSdTbY4CEPhztoRIw8LL7VST5oebr&#13;
+9YcO7l7IsXbzg0RtxlJnCgt4W/IW6CZNBgsMS2NR1bOtKQq9t0eCDtETCrZ0w85E340wSOwpSbB6&#13;
+50SrP8SUPcNuNErkshIekfjZyq5ssuIka5UG4HSbckLnuqdzx2EppaSJRoiB+0kCfdwHhWhWBUOU&#13;
+vl3OUbI+bmecVtb2M9k3xC/TIwdaLHvjf4aSKQ==</ds:SignatureValue></ds:Signature></e:Envelope>

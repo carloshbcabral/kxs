@@ -1,0 +1,38 @@
+[
+  {
+    "expectedExit": 0,
+    "id": "primitive-byte-hash",
+    "method": "byteHash",
+    "expectedEdge": "TRUSTED_LEAF \\| java/util/Arrays.hashCode\\(\\[B\\)I",
+    "expectedDiagnostic": "RESULT \\| PASS",
+    "descriptor": "(Ljava/lang/String;)I",
+    "state": "NEX"
+  },
+  {
+    "expectedExit": 0,
+    "id": "primitive-byte-text",
+    "method": "byteText",
+    "expectedEdge": "TRUSTED_LEAF \\| java/util/Arrays.toString\\(\\[B\\)Ljava/lang/String;",
+    "expectedDiagnostic": "RESULT \\| PASS",
+    "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+    "state": "NEX"
+  },
+  {
+    "expectedExit": 1,
+    "id": "object-overload-hash",
+    "method": "objectHash",
+    "expectedEdge": "INVOKESTATIC",
+    "expectedDiagnostic": "Unreviewed external method: java/util/Arrays.hashCode\\(\\[Ljava/lang/Object;\\)I",
+    "descriptor": "(Ljava/lang/String;)I",
+    "state": "NEX"
+  },
+  {
+    "expectedExit": 1,
+    "id": "object-overload-text",
+    "method": "objectText",
+    "expectedEdge": "INVOKESTATIC",
+    "expectedDiagnostic": "Unreviewed external method: java/util/Arrays.toString\\(\\[Ljava/lang/Object;\\)Ljava/lang/String;",
+    "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+    "state": "NEX"
+  }
+]

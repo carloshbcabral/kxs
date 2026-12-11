@@ -1,0 +1,747 @@
+{
+  "matrix": "timestamp-response-boundaries-v2",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "scope": "Public response limits, accepted policies and finite resource boundaries; UNTRUSTED.",
+  "cases": [
+    {
+      "id": "B001",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxResponseBytes",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B002",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxResponseBytes",
+      "variant": "inclusive-ceiling",
+      "value": 131072
+    },
+    {
+      "id": "B003",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxResponseBytes",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B004",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxResponseBytes",
+      "variant": "above-ceiling",
+      "value": 131073
+    },
+    {
+      "id": "B005",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTokenBytes",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B006",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTokenBytes",
+      "variant": "inclusive-ceiling",
+      "value": 65536
+    },
+    {
+      "id": "B007",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTokenBytes",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B008",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTokenBytes",
+      "variant": "above-ceiling",
+      "value": 65537
+    },
+    {
+      "id": "B009",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTstInfoBytes",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B010",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTstInfoBytes",
+      "variant": "inclusive-ceiling",
+      "value": 8192
+    },
+    {
+      "id": "B011",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTstInfoBytes",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B012",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "response.maxTstInfoBytes",
+      "variant": "above-ceiling",
+      "value": 8193
+    },
+    {
+      "id": "B013",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxDepth",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B014",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxDepth",
+      "variant": "inclusive-ceiling",
+      "value": 32
+    },
+    {
+      "id": "B015",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxDepth",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B016",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxDepth",
+      "variant": "above-ceiling",
+      "value": 33
+    },
+    {
+      "id": "B017",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxNodes",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B018",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxNodes",
+      "variant": "inclusive-ceiling",
+      "value": 4096
+    },
+    {
+      "id": "B019",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxNodes",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B020",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "structure.maxNodes",
+      "variant": "above-ceiling",
+      "value": 4097
+    },
+    {
+      "id": "B021",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificateBytes",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B022",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificateBytes",
+      "variant": "inclusive-ceiling",
+      "value": 16384
+    },
+    {
+      "id": "B023",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificateBytes",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B024",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificateBytes",
+      "variant": "above-ceiling",
+      "value": 16385
+    },
+    {
+      "id": "B025",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificates",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B026",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificates",
+      "variant": "inclusive-ceiling",
+      "value": 8
+    },
+    {
+      "id": "B027",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificates",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B028",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxCertificates",
+      "variant": "above-ceiling",
+      "value": 9
+    },
+    {
+      "id": "B029",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxTotalCertificateBytes",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B030",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxTotalCertificateBytes",
+      "variant": "inclusive-ceiling",
+      "value": 65536
+    },
+    {
+      "id": "B031",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxTotalCertificateBytes",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B032",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "certificates.maxTotalCertificateBytes",
+      "variant": "above-ceiling",
+      "value": 65537
+    },
+    {
+      "id": "B033",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxSignedAttributes",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B034",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxSignedAttributes",
+      "variant": "inclusive-ceiling",
+      "value": 64
+    },
+    {
+      "id": "B035",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxSignedAttributes",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B036",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxSignedAttributes",
+      "variant": "above-ceiling",
+      "value": 65
+    },
+    {
+      "id": "B037",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxAttributeValues",
+      "variant": "zero",
+      "value": 0
+    },
+    {
+      "id": "B038",
+      "expected": "MATCH",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxAttributeValues",
+      "variant": "inclusive-ceiling",
+      "value": 16
+    },
+    {
+      "id": "B039",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxAttributeValues",
+      "variant": "below-zero",
+      "value": -1
+    },
+    {
+      "id": "B040",
+      "expected": "ILLEGAL_ARGUMENT",
+      "kind": "PUBLIC_LIMIT_CONSTRUCTOR",
+      "expectedObservation": "MATCH",
+      "field": "attributes.maxAttributeValues",
+      "variant": "above-ceiling",
+      "value": 17
+    },
+    {
+      "id": "B041",
+      "expected": "MATCH",
+      "kind": "ACCEPTED_POLICIES",
+      "expectedObservation": "MATCH",
+      "recipe": "16 valid distinct policies including actual1.2.3.4"
+    },
+    {
+      "id": "B042",
+      "expected": "POLICY_LIMIT",
+      "kind": "ACCEPTED_POLICIES",
+      "expectedObservation": "MATCH",
+      "recipe": "17 valid distinct policies; reject before worker dispatch"
+    },
+    {
+      "id": "B043",
+      "expected": "MATCH",
+      "kind": "ACCEPTED_POLICIES",
+      "expectedObservation": "MATCH",
+      "recipe": "Valid128-character OID plus matching actual policy; 1.2. + 61 repetitions of 1. + 11"
+    },
+    {
+      "id": "B044",
+      "expected": "POLICY_LIMIT",
+      "kind": "ACCEPTED_POLICIES",
+      "expectedObservation": "MATCH",
+      "recipe": "129-character OID plus matching actual policy; reject before worker dispatch"
+    },
+    {
+      "id": "B045",
+      "expected": "POLICY_LIMIT",
+      "kind": "HOSTILE_POLICY_COLLECTION",
+      "expectedObservation": "MATCH",
+      "recipe": "Set reports size16 but iterator yields17 distinct valid policies; actual capture count must reject before worker dispatch"
+    },
+    {
+      "id": "B046",
+      "expected": "CERTIFICATE_LIMIT",
+      "kind": "HOSTILE_CERTIFICATE_COLLECTION",
+      "expectedObservation": "MATCH",
+      "recipe": "List reports size8 but iterator yields9 identical valid external TSA certificate byte arrays; actual reference capture rejects before copying candidates or worker dispatch"
+    },
+    {
+      "id": "B047",
+      "expected": [
+        "REMOTE_REJECTION",
+        "DEPTH_LIMIT"
+      ],
+      "kind": "NATIVE_RESOURCE",
+      "expectedObservation": "MATCH",
+      "recipe": "Remote REJECTION, one empty native UTF8 status string, exactly5 actual wire nodes/depth4; same DER maxDepth4 then3"
+    },
+    {
+      "id": "B048",
+      "expected": [
+        "DEPTH_LIMIT"
+      ],
+      "kind": "NATIVE_RESOURCE",
+      "expectedObservation": "MATCH",
+      "recipe": "10000 constructed native SEQUENCE nodes, outer/root depth1, final leaf empty SEQUENCE, full native DER below131072"
+    },
+    {
+      "id": "B049",
+      "expected": [
+        "REMOTE_REJECTION"
+      ],
+      "kind": "NATIVE_RESOURCE",
+      "expectedObservation": "MATCH",
+      "recipe": "Remote REJECTION with4092 empty native UTF8 strings; no failInfo; exactly4096 actual wire nodes"
+    },
+    {
+      "id": "B050",
+      "expected": [
+        "NODE_LIMIT"
+      ],
+      "kind": "NATIVE_RESOURCE",
+      "expectedObservation": "MATCH",
+      "recipe": "RR03 shape with4093 empty UTF8 strings; exactly4097 actual wire nodes"
+    },
+    {
+      "id": "B051",
+      "expected": [
+        "INVALID_RESPONSE"
+      ],
+      "kind": "NATIVE_RESOURCE",
+      "expectedObservation": "MATCH",
+      "recipe": "10000 native encapsulated primitive OCTET STRING layers, innermost empty primitive OCTET; actual wire root remains primitive; below131072"
+    },
+    {
+      "id": "B052",
+      "expected": [
+        "NODE_LIMIT"
+      ],
+      "kind": "NATIVE_RESOURCE",
+      "expectedObservation": "MATCH",
+      "recipe": "Exact RR05 bytes with maxNodes0"
+    },
+    {
+      "id": "B053",
+      "expected": [
+        "INVALID_RESPONSE",
+        "INPUT_LIMIT"
+      ],
+      "kind": "NATIVE_RESOURCE",
+      "expectedObservation": "MATCH",
+      "recipe": "Separate native-generated primitive OCTET roots with total DER131072 and131073 bytes; fill opaque payload withFF; native encoder determines overhead"
+    }
+  ],
+  "releaseQualified": false,
+  "caseCount": 53,
+  "expectedRows": [
+    {
+      "id": "B001",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B002",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B003",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B004",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B005",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B006",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B007",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B008",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B009",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B010",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B011",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B012",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B013",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B014",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B015",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B016",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B017",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B018",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B019",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B020",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B021",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B022",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B023",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B024",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B025",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B026",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B027",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B028",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B029",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B030",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B031",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B032",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B033",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B034",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B035",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B036",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B037",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B038",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B039",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B040",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B041",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B042",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B043",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B044",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B045",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B046",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B047",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B048",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B049",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B050",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B051",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B052",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "B053",
+      "observation": "MATCH",
+      "status": "PASS"
+    }
+  ],
+  "fixtureStorage": "SOURCE_EMBEDDED_SYNTHETIC_PUBLIC_BYTES",
+  "schema": "evidence412-corpus-contract-v1",
+  "trust": "NOT_ASSESSED",
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json"
+}

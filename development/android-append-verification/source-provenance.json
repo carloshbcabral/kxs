@@ -1,0 +1,49 @@
+{
+  "schema": "append-public-android-source-provenance-v1",
+  "license": "Apache-2.0",
+  "borrowedAtPreparation": [
+    "gradlew",
+    "gradlew.bat",
+    "gradle/wrapper/gradle-wrapper.jar",
+    "gradle/wrapper/gradle-wrapper.properties",
+    "gradle/libs.versions.toml",
+    "development/android-verification/gradle/verification-metadata.xml",
+    "development/android-verification/bridge/gradle.lockfile",
+    "development/android-verification/app/gradle.lockfile",
+    "development/android-verification/app/src/main/res"
+  ],
+  "existingPublicBaselines": [
+    {
+      "sha256": "087f39707423024ced720e61bb5dd50eb0fd0c67c1cc921bbb722f926f9957f2",
+      "source": "development/android-verification/bridge/build.gradle.kts",
+      "adaptation": "Append-only exact25 sources; sourceRoots; actual external consumer-inputs.json; no-friend compileOnly AAR classes; standalone strict lock; public Append typed schema.",
+      "output": "templates/bridge/build.gradle.kts"
+    },
+    {
+      "sha256": "dcd06889432cfb3765b9af77c009461e8365efb254f4296485a4f1a09c6a9e16",
+      "source": "development/android-verification/app/build.gradle.kts",
+      "adaptation": "Append instrumentation; standalone inputs and lock; public Append runtime schema; ordinary actual AAR runtime dependency and R8 export unchanged.",
+      "output": "templates/app/build.gradle.kts"
+    },
+    {
+      "sha256": "dd61a169d53aff64a03c5bff0aed4d9c0c7f3a842544b7ca3925c287b48b545e",
+      "source": "development/android-verification/gradle.properties",
+      "adaptation": "Retain strict defaults and explicitly disable incremental compilation for the qualified Windows staged-source contract.",
+      "output": "templates/gradle.properties"
+    },
+    {
+      "sha256": "ca3a1a86903ee1911041a04e1e42fd262d8886627f4f16246873d0fd9b1a1296",
+      "source": "development/android-verification/app/src/main/AndroidManifest.xml",
+      "adaptation": "Append verification label; existing instrumentation placeholder retained.",
+      "output": "templates/app/src/main/AndroidManifest.xml"
+    },
+    {
+      "sha256": "571f2735faf5e857752ee057ac8ef63425576a721616c60b86ee5d4c0a2d682f",
+      "source": "development/android-verification/bridge/src/main/AndroidManifest.xml",
+      "adaptation": "Unchanged manifest.",
+      "output": "templates/bridge/src/main/AndroidManifest.xml"
+    }
+  ],
+  "existingSharedSelection": "source-selection.json",
+  "projectOwned": true
+}

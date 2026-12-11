@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"><soap:Header><wsse:Security><wsse:BinarySecurityToken ValueType="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-x509-token-profile-1.0#X509v3" wsu:Id="certificate">MIIC5jCCAc6gAwIBAgIJAKPjAYFE42wHMA0GCSqGSIb3DQEBDAUAMCExHzAdBgNVBAMTFlN5bnRo&#13;
+ZXRpYyBTQU1MIGN1cnJlbnQwHhcNMjYxMTI0MTMxOTEyWhcNMjYxMjI0MTMxOTEyWjAhMR8wHQYD&#13;
+VQQDExZTeW50aGV0aWMgU0FNTCBjdXJyZW50MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC&#13;
+AQEAwKVnKJvNWP96t/vwvrzGzslGQcNqT2aMpGvpIbncH/P6IvUqGG3m4Ckq1AT9ITJos+uSaFlI&#13;
+YYHt0HNNMIWk/KUX7N8mCOQ84N6ovgXYy0DkNCNuGpR3ysaxiLlntoj1rBej/UQGhN423TWPOSxT&#13;
+9srEsE3ErVooL6wSsZJO3g6jEw4oBvERtPTXVTJ2RRWdiR8odmDsOTNmTN4C+M7w+xEq0jguOZnj&#13;
+WAk69z8PVjdU9hUSszyvLPTFb0ZdEojw2XueFc7d+B33nJWy6xBk4+/V/RSMGDRzBIs3ktK9hXjl&#13;
+QCrm6ndFR9bx7fHy0Zt4QL97t6K5P2xf6LceLWuV1wIDAQABoyEwHzAdBgNVHQ4EFgQUNnQf08JP&#13;
+2iNmigBTmzzZLTKQxHkwDQYJKoZIhvcNAQEMBQADggEBAGEZCR2Z0TclOPTONXtnKJl380Fl9GOA&#13;
++NC6lSVxuHvrhYxZB2LbTryI6ME9YhQP7/Tu/bcF9U/kW+czXzkd/Gn5PYfdYcG2d49RK5xBPjhI&#13;
+a6R39po6BbB1H6GcHyqCs6zeIiEQEyw6N3aBO4vxMc/pKPyycnzLS/34FUff1Q6pH8uLc26TOpcL&#13;
+IveW+4fHtLPy1O786+Tj6Ij4X/auzn5JhGov/NtaGCYFIaUluntppu+pjzlhD0fPk2Rn9dpbvOVt&#13;
+3KK9tBs7TCwe4kZWJnTTdFL6qcyoa9DHDdGXFOJmFixBjx0Bwh0FF3dCyDk+oT7jd0p0ADIiyQZI&#13;
+EGWWJrA=</wsse:BinarySecurityToken><ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#body"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>FjVxa3/bNegH7iNFg3Nq5dQJptduLwm5uXuX8WOBrfU=</ds:DigestValue></ds:Reference><ds:Reference URI="#certificate"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>/aunZnFh2exC+vdyAM597WpG6Vt8s1TWh2UTxdDtQfw=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>mrP2AuxIHY0SX3M8FdMAN/r/DKvv6w/GQNjM7aeaBAvvI3/qws7j2Fp8fwpn+QxUmkBWMjgsnVHo&#13;
+iDDOZPk3jdaeJ2iii8zLZF5rtrwPytK2TmRoZrkdNnk5rj5no3/Z3ERsGzRAoArzTlsoYFw9gE0k&#13;
+bXM62w9jrqqK1OyyDZKXANVOkvYT/2zG7MHqTZoeGAoPBAIElwvuT05nVKUR0KlxK+dPl1sPzQ46&#13;
+5oNrqrDKMEf/8+ved8AInRX8QVHw8ZGSb2t+XL/f7T1S3j+RJlfNelr8xtjX+LOVyb1wri4pHsdp&#13;
+imLRPasrt/atubCbf31pkCHuppwQcjI8g1dr/A==</ds:SignatureValue><ds:KeyInfo><wsse:SecurityTokenReference xmlns:wsse11="http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd" wsse11:TokenType="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-x509-token-profile-1.0#X509v3"><wsse:Reference URI="#certificate" ValueType="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-x509-token-profile-1.0#X509v3"/></wsse:SecurityTokenReference></ds:KeyInfo></ds:Signature></wsse:Security></soap:Header><soap:Body wsu:Id="body"><m:GetStatus xmlns:m="urn:kotlinxmlsigner:synthetic:soap"/></soap:Body></soap:Envelope>

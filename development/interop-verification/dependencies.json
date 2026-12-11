@@ -1,0 +1,21 @@
+{
+  "schema": "kxs-independent-interop-dependencies-v1",
+  "runtime": [
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.21",
+      "sha256": "bd8250210584cb659847dce9cda660f8e9906e5def7fbebcea93dc6dcb6a88a3",
+      "license": "Apache-2.0",
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.21/kotlin-stdlib-2.4.21.jar"
+    },
+    {
+      "coordinate": "org.apache.santuario:xmlsec:4.0.4",
+      "sha256": "8b2f8483b662ba5462126074dadf4d4f33966d8e8244889c6a81d53789da5402",
+      "license": "Apache-2.0",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/santuario/xmlsec/4.0.4/xmlsec-4.0.4.jar"
+    }
+  ],
+  "productDependency": false,
+  "friendFlags": [],
+  "providerRegistration": false,
+  "downloadByDefault": false
+}

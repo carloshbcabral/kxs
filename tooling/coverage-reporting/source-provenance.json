@@ -1,0 +1,25 @@
+{
+  "schema": "coverage-reporting-source-provenance-v1",
+  "license": "Apache-2.0 original project code",
+  "nativeSource": {
+    "path": "src/kxscoverageqa/NativeChecks.java",
+    "sha256": "7c16ae7c451981ce1966bb36853eeb17b57a91154b25e997c3a6562875d2d343",
+    "sourcePayloadUnchanged": true,
+    "expectedClassResources": [
+      "kxscoverageqa/NativeChecks.class",
+      "kxscoverageqa/NativeChecks$Operation.class"
+    ]
+  },
+  "adapters": [
+    "Explicit current identity/ownership paths replace local installation assumptions.",
+    "Filesystem spelling is canonicalized only for input path comparison.",
+    "The original 17 reporter cases and eight ownership cases per label are retained.",
+    "Warning and exact selected socket-option controls apply to both engine labels.",
+    "No native data, class output, observed counter or execution approval is distributed."
+  ],
+  "toolVersions": {
+    "intellij": "1.0.777",
+    "jacoco": "0.8.16"
+  },
+  "runtimeDependenciesAdded": false
+}

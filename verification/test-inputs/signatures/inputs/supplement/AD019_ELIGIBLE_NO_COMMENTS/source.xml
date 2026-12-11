@@ -1,0 +1,5 @@
+<e:Envelope xmlns:e="urn:env" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:p="urn:payload" Id="e1"><p:Payload Id="p1">value<!--keep--></p:Payload><ds:Signature Id="sig1"><ds:SignedInfo><ds:CanonicalizationMethod Algorithm="http://www.w3.org/2006/12/xml-c14n11"/><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/><ds:Reference URI="#xpointer(id('p1'))"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2006/12/xml-c14n11"/></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/><ds:DigestValue>l88xdQs/Fv9BESBWzpTYzrVfrKMVsibJLD0y+kmn9EE=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue>NIP439Ki7AA5a/SvDruHQd2jvQumIFI0JNCRz2/KGpckiknfGvbcYJtSDu71FifwujGn9teSso3s&#13;
++fW9uVcpzc8HdoenrML6gEjRRo3XCPdUmwCiHB8q3NFX/kgtpR0Fl6sqHXn7ef/eh0F26UcbPu0Y&#13;
++RIGm8uX5eRrE4xru2nst4eQxJyXlqirkq7EWtAObI7TF4fsjj36M/Q+EkvPkhWmq0em2233vks2&#13;
+vSgDoBEyYnD+nxZfstB0OTVdpT550Ww5a5z4biSq3p+XQI8EmeKLCUJygO6uAVO8slrJvvfTiHv6&#13;
+anA3A5rfNTMSQ30YBLWAg8Ic11Hed6EtijkdRA==</ds:SignatureValue></ds:Signature></e:Envelope>

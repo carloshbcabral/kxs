@@ -1,0 +1,821 @@
+{
+  "schema": "evidence-json-case-contract-v1",
+  "matrix": "pkix-algorithm",
+  "caseCount": 30,
+  "cases": [
+    {
+      "id": "P039.rsa-sha256-null",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA256_NULL"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P039.rsa-sha256-absent",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA256_ABSENT"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P039.rsa-sha384-null",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA384_NULL"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P039.rsa-sha384-absent",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA384_ABSENT"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P039.rsa-sha512-null",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA512_NULL"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P039.rsa-sha512-absent",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA512_ABSENT"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p256-sha256",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P256_SHA256"
+      ],
+      "anchor": "A_P256_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p256-sha384",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P256_SHA384"
+      ],
+      "anchor": "A_P256_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p256-sha512",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P256_SHA512"
+      ],
+      "anchor": "A_P256_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p384-sha256",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P384_SHA256"
+      ],
+      "anchor": "A_P384_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p384-sha384",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P384_SHA384"
+      ],
+      "anchor": "A_P384_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p384-sha512",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P384_SHA512"
+      ],
+      "anchor": "A_P384_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p521-sha256",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P521_SHA256"
+      ],
+      "anchor": "A_P521_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p521-sha384",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P521_SHA384"
+      ],
+      "anchor": "A_P521_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P040.p521-sha512",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P521_SHA512"
+      ],
+      "anchor": "A_P521_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "PATH_ACCEPTED",
+      "status": "NEX"
+    },
+    {
+      "id": "P041.sha1-rsa",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA1"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_ALGORITHM",
+      "status": "NEX"
+    },
+    {
+      "id": "P041.md5-rsa",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_MD5"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_ALGORITHM",
+      "status": "NEX"
+    },
+    {
+      "id": "P041.dsa-identifier",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_DSA_IDENTIFIER"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_ALGORITHM",
+      "status": "NEX"
+    },
+    {
+      "id": "P041.unknown-identifier",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_UNKNOWN_IDENTIFIER"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_ALGORITHM",
+      "status": "NEX"
+    },
+    {
+      "id": "P042.pss-sha256",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_PSS_SHA256"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "UNSUPPORTED_ALGORITHM",
+      "status": "NEX"
+    },
+    {
+      "id": "P046.rsa-oid-disagreement",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_OID_MISMATCH"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P046.ec-oid-disagreement",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_EC_OID_MISMATCH"
+      ],
+      "anchor": "A_P256_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P046.rsa-null-absent-disagreement",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_PARAMETER_MISMATCH"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P046.cross-family-disagreement",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_EC_MISMATCH"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_CERTIFICATE",
+      "status": "NEX"
+    },
+    {
+      "id": "P047.rsa-sha256-integer-parameters",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA256_BAD_PARAMETERS"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_ALGORITHM_PARAMETERS",
+      "status": "NEX"
+    },
+    {
+      "id": "P047.rsa-sha384-integer-parameters",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA384_BAD_PARAMETERS"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_ALGORITHM_PARAMETERS",
+      "status": "NEX"
+    },
+    {
+      "id": "P047.rsa-sha512-integer-parameters",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_RSA_SHA512_BAD_PARAMETERS"
+      ],
+      "anchor": "A_RSA_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_ALGORITHM_PARAMETERS",
+      "status": "NEX"
+    },
+    {
+      "id": "P047.p256-null-parameters",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P256_BAD_PARAMETERS"
+      ],
+      "anchor": "A_P256_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_ALGORITHM_PARAMETERS",
+      "status": "NEX"
+    },
+    {
+      "id": "P047.p384-null-parameters",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P384_BAD_PARAMETERS"
+      ],
+      "anchor": "A_P384_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_ALGORITHM_PARAMETERS",
+      "status": "NEX"
+    },
+    {
+      "id": "P047.p521-null-parameters",
+      "signer": "A_TSA",
+      "path": [
+        "A_TSA",
+        "A_P521_BAD_PARAMETERS"
+      ],
+      "anchor": "A_P521_ROOT",
+      "validationTime": "2026-06-01T00:00:00Z",
+      "expectedPath": "INVALID_ALGORITHM_PARAMETERS",
+      "status": "NEX"
+    }
+  ],
+  "expectedRows": [
+    {
+      "id": "P039.rsa-sha256-null",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P039.rsa-sha256-absent",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P039.rsa-sha384-null",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P039.rsa-sha384-absent",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P039.rsa-sha512-null",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P039.rsa-sha512-absent",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p256-sha256",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p256-sha384",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p256-sha512",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p384-sha256",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p384-sha384",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p384-sha512",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p521-sha256",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p521-sha384",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P040.p521-sha512",
+      "status": "PASS",
+      "observation": "PATH_ACCEPTED"
+    },
+    {
+      "id": "P041.sha1-rsa",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "P041.md5-rsa",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "P041.dsa-identifier",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "P041.unknown-identifier",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "P042.pss-sha256",
+      "status": "PASS",
+      "observation": "UNSUPPORTED_ALGORITHM"
+    },
+    {
+      "id": "P046.rsa-oid-disagreement",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P046.ec-oid-disagreement",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P046.rsa-null-absent-disagreement",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P046.cross-family-disagreement",
+      "status": "PASS",
+      "observation": "INVALID_CERTIFICATE"
+    },
+    {
+      "id": "P047.rsa-sha256-integer-parameters",
+      "status": "PASS",
+      "observation": "INVALID_ALGORITHM_PARAMETERS"
+    },
+    {
+      "id": "P047.rsa-sha384-integer-parameters",
+      "status": "PASS",
+      "observation": "INVALID_ALGORITHM_PARAMETERS"
+    },
+    {
+      "id": "P047.rsa-sha512-integer-parameters",
+      "status": "PASS",
+      "observation": "INVALID_ALGORITHM_PARAMETERS"
+    },
+    {
+      "id": "P047.p256-null-parameters",
+      "status": "PASS",
+      "observation": "INVALID_ALGORITHM_PARAMETERS"
+    },
+    {
+      "id": "P047.p384-null-parameters",
+      "status": "PASS",
+      "observation": "INVALID_ALGORITHM_PARAMETERS"
+    },
+    {
+      "id": "P047.p521-null-parameters",
+      "status": "PASS",
+      "observation": "INVALID_ALGORITHM_PARAMETERS"
+    }
+  ],
+  "expectedParents": [
+    {
+      "id": "P001",
+      "status": "NEX"
+    },
+    {
+      "id": "P002",
+      "status": "NEX"
+    },
+    {
+      "id": "P003",
+      "status": "NEX"
+    },
+    {
+      "id": "P004",
+      "status": "NEX"
+    },
+    {
+      "id": "P005",
+      "status": "NEX"
+    },
+    {
+      "id": "P006",
+      "status": "NEX"
+    },
+    {
+      "id": "P007",
+      "status": "NEX"
+    },
+    {
+      "id": "P008",
+      "status": "NEX"
+    },
+    {
+      "id": "P009",
+      "status": "NEX"
+    },
+    {
+      "id": "P010",
+      "status": "NEX"
+    },
+    {
+      "id": "P011",
+      "status": "NEX"
+    },
+    {
+      "id": "P012",
+      "status": "NEX"
+    },
+    {
+      "id": "P013",
+      "status": "NEX"
+    },
+    {
+      "id": "P014",
+      "status": "NEX"
+    },
+    {
+      "id": "P015",
+      "status": "NEX"
+    },
+    {
+      "id": "P016",
+      "status": "NEX"
+    },
+    {
+      "id": "P017",
+      "status": "NEX"
+    },
+    {
+      "id": "P018",
+      "status": "NEX"
+    },
+    {
+      "id": "P019",
+      "status": "NEX"
+    },
+    {
+      "id": "P020",
+      "status": "NEX"
+    },
+    {
+      "id": "P021",
+      "status": "NEX"
+    },
+    {
+      "id": "P022",
+      "status": "NEX"
+    },
+    {
+      "id": "P023",
+      "status": "NEX"
+    },
+    {
+      "id": "P024",
+      "status": "NEX"
+    },
+    {
+      "id": "P025",
+      "status": "NEX"
+    },
+    {
+      "id": "P026",
+      "status": "NEX"
+    },
+    {
+      "id": "P027",
+      "status": "NEX"
+    },
+    {
+      "id": "P028",
+      "status": "NEX"
+    },
+    {
+      "id": "P029",
+      "status": "NEX"
+    },
+    {
+      "id": "P030",
+      "status": "NEX"
+    },
+    {
+      "id": "P031",
+      "status": "NEX"
+    },
+    {
+      "id": "P032",
+      "status": "NEX"
+    },
+    {
+      "id": "P033",
+      "status": "NEX"
+    },
+    {
+      "id": "P034",
+      "status": "NEX"
+    },
+    {
+      "id": "P035",
+      "status": "NEX"
+    },
+    {
+      "id": "P036",
+      "status": "NEX"
+    },
+    {
+      "id": "P037",
+      "status": "NEX"
+    },
+    {
+      "id": "P038",
+      "status": "NEX"
+    },
+    {
+      "id": "P039",
+      "status": "PASS"
+    },
+    {
+      "id": "P040",
+      "status": "PASS"
+    },
+    {
+      "id": "P041",
+      "status": "PASS"
+    },
+    {
+      "id": "P042",
+      "status": "PASS"
+    },
+    {
+      "id": "P043",
+      "status": "NEX"
+    },
+    {
+      "id": "P044",
+      "status": "NEX"
+    },
+    {
+      "id": "P045",
+      "status": "NEX"
+    },
+    {
+      "id": "P046",
+      "status": "PASS"
+    },
+    {
+      "id": "P047",
+      "status": "PASS"
+    },
+    {
+      "id": "P048",
+      "status": "NEX"
+    },
+    {
+      "id": "P049",
+      "status": "NEX"
+    },
+    {
+      "id": "P050",
+      "status": "NEX"
+    },
+    {
+      "id": "P051",
+      "status": "NEX"
+    },
+    {
+      "id": "P052",
+      "status": "NEX"
+    },
+    {
+      "id": "P053",
+      "status": "NEX"
+    },
+    {
+      "id": "P054",
+      "status": "NEX"
+    },
+    {
+      "id": "P055",
+      "status": "NEX"
+    },
+    {
+      "id": "P056",
+      "status": "NEX"
+    },
+    {
+      "id": "P057",
+      "status": "NEX"
+    },
+    {
+      "id": "P058",
+      "status": "NEX"
+    },
+    {
+      "id": "P059",
+      "status": "NEX"
+    },
+    {
+      "id": "P060",
+      "status": "NEX"
+    },
+    {
+      "id": "P061",
+      "status": "NEX"
+    },
+    {
+      "id": "P062",
+      "status": "NEX"
+    },
+    {
+      "id": "P063",
+      "status": "NEX"
+    },
+    {
+      "id": "P064",
+      "status": "NEX"
+    },
+    {
+      "id": "P065",
+      "status": "NEX"
+    },
+    {
+      "id": "P066",
+      "status": "NEX"
+    },
+    {
+      "id": "P067",
+      "status": "NEX"
+    },
+    {
+      "id": "P068",
+      "status": "NEX"
+    },
+    {
+      "id": "P069",
+      "status": "NEX"
+    },
+    {
+      "id": "P070",
+      "status": "NEX"
+    },
+    {
+      "id": "P071",
+      "status": "NEX"
+    },
+    {
+      "id": "P072",
+      "status": "NEX"
+    },
+    {
+      "id": "P073",
+      "status": "NEX"
+    },
+    {
+      "id": "P074",
+      "status": "NEX"
+    }
+  ],
+  "expectedMatrixComplete": false,
+  "expectedExecutedSubcases": 30,
+  "androidExecution": "NEX",
+  "releaseQualified": false
+}

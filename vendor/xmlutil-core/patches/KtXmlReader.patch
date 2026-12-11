@@ -1,0 +1,141 @@
+--- a/commonMain/nl/adaptivity/xmlutil/core/KtXmlReader.kt
++++ b/commonMain/nl/adaptivity/xmlutil/core/KtXmlReader.kt
+@@ -688,7 +688,7 @@ public class KtXmlReader(
+                 }
+ 
+                 else -> when {
+-                    isNameStartChar(c.toChar()) -> {
++                    nameCharWidth(isStart = true) != 0 -> {
+                         resetOutputBuffer()
+                         val s = parseNCName().toString()
+                         val aLocalName: String?
+@@ -876,27 +876,70 @@ public class KtXmlReader(
+         else -> isNameChar10(this)
+     }
+ 
++    // Modified by KotlinXmlSigner: consume Unicode scalars in XML names.
++    private fun nameCharWidth(isStart: Boolean, offset: Int = 0): Int {
++        val first = inOutBuffer.peek(offset)
++        if (first < 0) return 0
++        return when {
++            first in Char.MIN_HIGH_SURROGATE.code..Char.MAX_HIGH_SURROGATE.code -> {
++                val second = inOutBuffer.peek(offset + 1)
++                if (second !in Char.MIN_LOW_SURROGATE.code..Char.MAX_LOW_SURROGATE.code) {
++                    exception("Invalid surrogate pair in XML name")
++                }
++                val codepoint =
++                    MIN_SUPPLEMENTARY_CODE_POINT +
++                        ((first - Char.MIN_HIGH_SURROGATE.code) shl SURROGATE_SHIFT) +
++                        second - Char.MIN_LOW_SURROGATE.code
++                if (codepoint > MAX_XML_NAME_CODE_POINT) {
++                    exception("Supplementary character is outside the XML name range")
++                }
++                2
++            }
++            first in Char.MIN_LOW_SURROGATE.code..Char.MAX_LOW_SURROGATE.code -> {
++                exception("Unpaired low surrogate in XML name")
++            }
++            else -> {
++                val isAccepted =
++                    if (isStart) isNameStartChar(first.toChar()) else first.toChar().isNameChar()
++                if (isAccepted) 1 else 0
++            }
++        }
++    }
++
++    private fun isNameCodepointAhead(offset: Int): Boolean {
++        val next = inOutBuffer.peek(offset)
++        return if (next in Char.MIN_HIGH_SURROGATE.code..Char.MAX_LOW_SURROGATE.code) {
++            nameCharWidth(isStart = false, offset = offset) != 0
++        } else {
++            isNameCodepoint(next)
++        }
++    }
++
+     private fun pushNCName() {
+-        if (! isNameStartChar(inOutBuffer.readChar())) {
++        val firstWidth = nameCharWidth(isStart = true)
++        if (firstWidth == 0 || inOutBuffer.peek() == ':'.code) {
+             error("NCName must start with a letter or underscore: '${inOutBuffer.peekChar()}'")
+         }
++        inOutBuffer.skip(firstWidth)
+ 
+-        var c = inOutBuffer.peek()
+-        while (c >= 0 && c != ':'.code && c.toChar().isNameChar()) {
+-            inOutBuffer.skip(1) // no newlines in names
+-            c = inOutBuffer.peek()
++        while (inOutBuffer.peek() != ':'.code) {
++            val width = nameCharWidth(isStart = false)
++            if (width == 0) break
++            inOutBuffer.skip(width) // no newlines in names
+         }
+     }
+ 
+     private fun pushName() {
+-        if (! isNameStartChar(inOutBuffer.readChar())) {
++        val firstWidth = nameCharWidth(isStart = true)
++        if (firstWidth == 0) {
+             error("NCName must start with a letter or underscore: '${inOutBuffer.peekChar()}'")
+         }
++        inOutBuffer.skip(firstWidth)
+ 
+-        var c = inOutBuffer.peek()
+-        while (c >= 0 && c.toChar().isNameChar()) {
+-            inOutBuffer.skip(1)
+-            c = inOutBuffer.peek()
++        while (true) {
++            val width = nameCharWidth(isStart = false)
++            if (width == 0) break
++            inOutBuffer.skip(width)
+         }
+     }
+ 
+@@ -907,15 +950,20 @@ public class KtXmlReader(
+     private fun parseName(): CharSequence {
+         val startBuffer = inOutBuffer.offset
+ 
+-        inOutBuffer.peekChar().let { first ->
+-            if (!isNameStartChar(first)) {
+-                throw XmlException("Entity reference does not start with name char &${getOutputString()}${first}", inOutBuffer.locationInfo)
+-            }
++        val firstWidth = nameCharWidth(isStart = true)
++        if (firstWidth == 0) {
++            val first = inOutBuffer.peekChar()
++            throw XmlException(
++                "Entity reference does not start with name char &${getOutputString()}${first}",
++                inOutBuffer.locationInfo,
++            )
+         }
+ 
+-        var offset = 1
+-        while (inOutBuffer.peek(offset).let { c -> c >= 0 /*&& c != ':'.code*/ && c.toChar().isNameChar() }) {
+-            offset += 1
++        var offset = firstWidth
++        while (true) {
++            val width = nameCharWidth(isStart = false, offset = offset)
++            if (width == 0) break
++            offset += width
+         }
+ 
+         val code = inOutBuffer.readSubRange(startBuffer, startBuffer + offset).toString()
+@@ -1350,7 +1398,8 @@ public class KtXmlReader(
+                 '/'.code -> END_ELEMENT
+                 '?'.code -> when {
+                     // order backwards to ensure
+-                    inOutBuffer.peek(2, "xml") && !isNameCodepoint(inOutBuffer.peek(5)) ->
++                    // Preserve the original BMP predicate for XML declaration lookahead.
++                    inOutBuffer.peek(2, "xml") && !isNameCodepointAhead(offset = 5) ->
+                         START_DOCUMENT
+ 
+                     else -> PROCESSING_INSTRUCTION
+@@ -1454,6 +1503,10 @@ public class KtXmlReader(
+     }
+ 
+     private companion object {
++        private const val MIN_SUPPLEMENTARY_CODE_POINT: Int = 0x10000
++        private const val MAX_XML_NAME_CODE_POINT: Int = 0xeffff
++        private const val SURROGATE_SHIFT: Int = 10
++
+         const val PROCESS_NAMESPACES = true
+ 
+         const val UNEXPECTED_EOF = "Unexpected EOF"

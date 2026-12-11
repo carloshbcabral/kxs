@@ -1,0 +1,29 @@
+package kotlinxmlsigner.verification
+
+internal enum class XmlReferenceAuditStatus {
+    PENDING,
+    HASH_BOUND,
+}
+
+internal data class XmlReferenceAuditEvidence(
+    val status: XmlReferenceAuditStatus,
+    val sha256: String?,
+    val sourceSha256: String? = null,
+    val androidClassesSha256: String? = null,
+    val hostClassesSha256: String? = null,
+    val dependenciesSha256: String? = null,
+)
+
+// Generated from this checkout's actual local static proof. Native R70 remains a separate gate.
+internal object XmlReferenceProbeAudit {
+    val evidence: XmlReferenceAuditEvidence =
+        XmlReferenceAuditEvidence(
+            status = XmlReferenceAuditStatus.HASH_BOUND,
+            sha256 = "__PROOF__",
+            sourceSha256 = "__SOURCE__",
+            androidClassesSha256 =
+                "__ANDROID__",
+            hostClassesSha256 = "__HOST__",
+            dependenciesSha256 = "__DEPENDENCIES__",
+        )
+}

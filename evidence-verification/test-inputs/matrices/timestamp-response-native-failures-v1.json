@@ -1,0 +1,95 @@
+{
+  "matrix": "timestamp-response-native-failures-v1",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "scope": "Host-only internal native/JCA response failure-boundary injection; no ART equivalence.",
+  "cases": [
+    {
+      "id": "Q001",
+      "expected": "MATCH",
+      "operation": "ordinary wrapped diagnostics map to safe structured rejection"
+    },
+    {
+      "id": "Q002",
+      "expected": "MATCH",
+      "operation": "existing structured rejection preserves identity and category"
+    },
+    {
+      "id": "Q003",
+      "expected": "MATCH",
+      "operation": "direct and wrapped fatal error preserve identity"
+    },
+    {
+      "id": "Q004",
+      "expected": "MATCH",
+      "operation": "direct and wrapped cancellation preserve identity"
+    },
+    {
+      "id": "Q005",
+      "expected": "MATCH",
+      "operation": "cyclic native or JCA cause chain fails without diagnostic exposure"
+    },
+    {
+      "id": "Q006",
+      "expected": "MATCH",
+      "operation": "64-node chain maps safely while 65-node chain fails closed"
+    },
+    {
+      "id": "Q007",
+      "expected": "MATCH",
+      "operation": "unhandled application exception is not converted into protocol rejection"
+    },
+    {
+      "id": "Q008",
+      "expected": "MATCH",
+      "operation": "fatal error or cancellation nested behind structured rejection takes precedence"
+    }
+  ],
+  "releaseQualified": false,
+  "caseCount": 8,
+  "expectedRows": [
+    {
+      "id": "Q001",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "Q002",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "Q003",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "Q004",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "Q005",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "Q006",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "Q007",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "Q008",
+      "observation": "MATCH",
+      "status": "PASS"
+    }
+  ],
+  "fixtureStorage": "SOURCE_EMBEDDED_SYNTHETIC_PUBLIC_BYTES",
+  "schema": "evidence412-corpus-contract-v1",
+  "trust": "NOT_ASSESSED",
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json"
+}

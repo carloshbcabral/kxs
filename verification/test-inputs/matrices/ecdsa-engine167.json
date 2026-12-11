@@ -1,0 +1,2256 @@
+{
+  "schema": "ecdsa-engine-integration-matrix-v1",
+  "definedBeforeExecution": true,
+  "count": 167,
+  "rows": [
+    {
+      "id": "EI001",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI002",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI003",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI004",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI005",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI006",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI007",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI008",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI009",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI010",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI011",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI012",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI013",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI014",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI015",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI016",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI017",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI018",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI019",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI020",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI021",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI022",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI023",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI024",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI025",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI026",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI027",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI028",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI029",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI030",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI031",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI032",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI033",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI034",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI035",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI036",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI037",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI038",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI039",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI040",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI041",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI042",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI043",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI044",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI045",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI046",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI047",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI048",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI049",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI050",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI051",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI052",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI053",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI054",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI055",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI056",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI057",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI058",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI059",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI060",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI061",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI062",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI063",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI064",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI065",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI066",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI067",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI068",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI069",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI070",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI071",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI072",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI073",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI074",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI075",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI076",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI077",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI078",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI079",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI080",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI081",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI082",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI083",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI084",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI085",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI086",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI087",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI088",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI089",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI090",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI091",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI092",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI093",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI094",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI095",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI096",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI097",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI098",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI099",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI100",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI101",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI102",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI103",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI104",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI105",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI106",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI107",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI108",
+      "family": "PUBLIC_CREATE_VERIFY",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_COMPLETE_INTEGRITY_AND_REQUIRED_PAYLOAD",
+      "controls": [
+        "EXPLICIT_SIGNATURE_METHOD",
+        "SHA256_REFERENCE_DIGEST",
+        "RAW_WIDTH",
+        "SOURCE_COMMENT_RETAINED",
+        "TRUST_NOT_ASSESSED"
+      ]
+    },
+    {
+      "id": "EI109",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI110",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI111",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI112",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI113",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "EMPTY",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI114",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI115",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI116",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI117",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "EMPTY",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI118",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI119",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "EMPTY",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI120",
+      "family": "RSA_DEFAULT_REGRESSION",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "reference": "XPOINTER_ROOT",
+      "expected": "PASS_DEFAULT_RSA_COMPLETE_INTEGRITY"
+    },
+    {
+      "id": "EI121",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "WRONG_PUBLIC_KEY",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI122",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "WRONG_KEY_FAMILY",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI123",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "TRUNCATED_RAW",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI124",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "DER_IN_XML",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI125",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "ZERO_RAW",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI126",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "UNSUPPORTED_METHOD",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI127",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "METHOD_PARAMETERS",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI128",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "SIGNATURE_RAW_LIMIT",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI129",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "WRONG_PRIVATE_PUBLIC_PAIR",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI130",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "XML_PREFLIGHT_NO_PRIVATE_ACCESS",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI131",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "CANONICAL_PREFLIGHT_NO_PRIVATE_ACCESS",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI132",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_ALTERED_ORDER",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI133",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_ALTERED_COFACTOR",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI134",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_ALTERED_GENERATOR",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI135",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_ALTERED_A",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI136",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_ALTERED_B",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI137",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_INFINITY",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI138",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_COORDINATE_OUTSIDE_FIELD",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI139",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_PARAMETER_RUNTIME_FAILURE",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI140",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_PARAMETER_CANCEL",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI141",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_PARAMETER_WRAPPED_CANCEL",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI142",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_PARAMETER_ERROR",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI143",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "EC_PARAMETER_WRAPPED_ERROR",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI144",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "INDEPENDENT_JCA_INVALID_KEY",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI145",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "RAW64_DER72_BOUNDARY",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI146",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "LAST_CHECKPOINT_NO_XML",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI147",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "CONCURRENT_OPERATIONS",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI148",
+      "family": "SECURITY_AND_LIFECYCLE",
+      "operation": "CANCEL_BEFORE_START",
+      "curve": 256,
+      "hash": 256,
+      "expected": "EXACT_TYPED_OUTCOME_OR_SAME_ABORT",
+      "sameMatrixForAndroid": true
+    },
+    {
+      "id": "EI149",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR001",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI150",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR002",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI151",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR003",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI152",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR004",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI153",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR005",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI154",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR006",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI155",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR007",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI156",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR008",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI157",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR009",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI158",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR010",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI159",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR011",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI160",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR012",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI161",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR013",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI162",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR014",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI163",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR015",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI164",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR016",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI165",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR017",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI166",
+      "family": "INDEPENDENT_SIGNEDINFO",
+      "receipt": "IR018",
+      "expected": "ORIGINAL_TRUE_MUTATION_FALSE_PRODUCT_DER_CONVERSION",
+      "referenceProcessing": "NOT_ASSESSED",
+      "trust": "NOT_ASSESSED"
+    },
+    {
+      "id": "EI167",
+      "family": "ANDROID_OPAQUE_KEY",
+      "expected": "NEX_HOST_REQUIRES_REAL_ANDROID_KEYSTORE",
+      "host": "NEX",
+      "android": "REQUIRED"
+    }
+  ],
+  "scope": "NEW_CURRENT_PRODUCT_ENGINE_PUBLIC_AND_INTERNAL_BEHAVIOR",
+  "androidCells": [
+    "API30_DEBUG",
+    "API30_R8",
+    "API37_DEBUG",
+    "API37_R8"
+  ],
+  "hostEvidenceNotAndroid": true,
+  "coverage": "SEPARATE_NATIVE_COUNTER_GATE",
+  "releaseQualified": false
+}

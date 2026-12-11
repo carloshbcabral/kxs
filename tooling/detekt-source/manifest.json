@@ -1,0 +1,247 @@
+{
+  "schema": "detekt-local-derivation-integration-proposal-v1",
+  "status": "DEVELOPMENT_CI_SOURCE_DERIVATION_REQUIRES_LOCAL_CONSTRUCTION_AND_QUALIFICATION",
+  "upstream": {
+    "base": "9dc75a6e08f7e81fa4d6c5056ccd63ded4f4fe2c",
+    "state": "Pinned experimental source snapshot; no supported upstream release or current PR-status claim",
+    "repository": "https://github.com/detekt/detekt",
+    "head": "13a226a4981b72ec2978b4f413becad169d70a6c",
+    "pullRequest": "https://github.com/detekt/detekt/pull/9738"
+  },
+  "privateVersion": "2.0.0-alpha.6-local-aa25-mr.2",
+  "analysisApi": {
+    "originalImplementationSha256": "7eebdd4f2612cdecdf58d93d0246eff09de20d0d03b07b8d2b856a92089572be",
+    "embeddedCompiler": "2.5.0-uranus-26",
+    "officialRepository": "https://packages.jetbrains.team/maven/p/ij/intellij-dependencies",
+    "version": "0.1.0.0-dev-10",
+    "implementationPackaging": "Distinct derivative coordinate, manifest-only Multi-Release:true; preserve all other ZIP entries/payloads",
+    "derivedImplementationSha256": "addf30cf9ae37827e760c6503a1b696530dddcd47a7a0a35bc50366a6e1a7a53"
+  },
+  "build": {
+    "gradle": "9.8.2",
+    "bootstrapCoordinate": "dev.detekt:detekt-gradle-plugin:main-SNAPSHOT",
+    "kotlin": "2.4.21",
+    "warningFlagsToHideDiagnostics": [],
+    "bootstrapTimestamp": "main-20261026.201120-816",
+    "jdk": "27+35",
+    "verificationMetadataSha256": "934a596d2c203fbc0efc6d921cb10d82c84fd0537fcbd1a1805380c074dab0b7",
+    "bootstrapPolicy": "Exclusive project-relative immutable file repository of exact publisher bytes; no moving remote snapshot resolution",
+    "jvmTarget": "17",
+    "caffeine": "3.3.1",
+    "strictVerification": true
+  },
+  "sourceLicense": {
+    "spdx": "Apache-2.0",
+    "localChangeProvenance": "Retain upstream copyright and license; mark local modifications; preserve dependency notices/license records separately",
+    "upstreamLicenseSha256": "73441d2a64885018e2adb6e2b6dddc324c2aaa8c4e3db74e12ae220d216e17a5"
+  },
+  "overrides": [
+    {
+      "overrideSha256": "11721906e187e9e67e7e3431dbf885d35e4b9e6a4d1d8e7641122d2812880c9d",
+      "file": "detekt-core/src/main/kotlin/dev/detekt/core/settings/EnvironmentAware.kt",
+      "originalUpstreamSha256": "b1b8d1fb32f1e26665ba67700e70e32369d29b7cccb126f7a9fb9312dcae05bc"
+    },
+    {
+      "overrideSha256": "1cb2c82cf3b8d6f880d0191ba53697cd5e9fcfee61f49d5d872e5ae0570099eb",
+      "file": "detekt-psi-utils/src/main/kotlin/dev/detekt/psi/KtLambdaExpression.kt",
+      "originalUpstreamSha256": "578cd5368e876dd16328e977cd6fa0e3435f2190e9d2e114970b87b60340d555"
+    },
+    {
+      "overrideSha256": "b7d6d9961e7fec7362c037bab03aa51353d18b7fdc057951a13b157d326b88e9",
+      "file": "detekt-psi-utils/src/main/kotlin/dev/detekt/psi/KtValueArgument.kt",
+      "originalUpstreamSha256": "b175491a2c4205d321781b671b09c7cb6a19f542a408da5255aa26d2f7355c8b"
+    },
+    {
+      "overrideSha256": "4249227c2d453a13a672edd4256d64a3b966b96d7f553b99b1a0b2fea81aefce",
+      "file": "detekt-psi-utils/src/main/kotlin/dev/detekt/psi/MethodSignature.kt",
+      "originalUpstreamSha256": "295f12ea1ae66493dcc498920d3fd7405010edf79bfdb80718ffdad155ec837f"
+    },
+    {
+      "overrideSha256": "58d4928a528be7229c9438ba257cef0eef2e268ec969356cc5dbd820b28fda6d",
+      "file": "detekt-psi-utils/src/main/kotlin/dev/detekt/psi/TypeUtils.kt",
+      "originalUpstreamSha256": "90ac53881965a6906e669512a3a516b5ec00fbbc5d9327b387b73c0a097ece1b"
+    },
+    {
+      "overrideSha256": "c15e1a34fa0cc134d5f2d3040790bd9540c529828d2b80ad2bc62787aa89d0b7",
+      "file": "detekt-rules-coroutines/src/main/kotlin/dev/detekt/rules/coroutines/RedundantSuspendModifier.kt",
+      "originalUpstreamSha256": "9e004dc6cdea486d531ff1997c19836823699cbfd0f02037890597679cb65140"
+    },
+    {
+      "overrideSha256": "5be7c1bb38e991bb0438b425a91049b2223db75395229288161a1f66acca915a",
+      "file": "detekt-rules-coroutines/src/main/kotlin/dev/detekt/rules/coroutines/SuspendFunSwallowedCancellation.kt",
+      "originalUpstreamSha256": "d4e73c4ca3019a82cb1b809fa05cdc4d109955d00485c50f20899a6df8c6a41d"
+    },
+    {
+      "overrideSha256": "bc5deb3d7e3b409f0cbfa333e3fc781428c45513209e849954549d4bb41bfd54",
+      "file": "detekt-rules-exceptions/src/main/kotlin/dev/detekt/rules/exceptions/ErrorUsageWithThrowable.kt",
+      "originalUpstreamSha256": "1cb38f3f67296f3864ea0a5ff9ed2e2fc8666b1a81e04699c59c88bd744d2ec8"
+    },
+    {
+      "overrideSha256": "8de591aaba90f9009f4d164fa28d597261a3df4c868d14535469b1482102d296",
+      "file": "detekt-rules-exceptions/src/main/kotlin/dev/detekt/rules/exceptions/ReturnFromFinally.kt",
+      "originalUpstreamSha256": "4f4ea7c9b2a80bf665296967266ee96b4d3c3b8f93c3afee14a9f1313394bda9"
+    },
+    {
+      "overrideSha256": "5e62e90679c95efba61963c8ae6df7db39650bba809ced79aa6340bddb83d9c4",
+      "file": "detekt-rules-exceptions/src/main/kotlin/dev/detekt/rules/exceptions/TooGenericExceptionThrown.kt",
+      "originalUpstreamSha256": "9380ff6f01a5df170bf34416ba53da7d199755796142c070c3dbad8c15ec21e7"
+    },
+    {
+      "overrideSha256": "33805880a34a0e74ecec9b086595742dca6e6b438339a07849c04afc5282f6ff",
+      "file": "detekt-rules-libraries/src/main/kotlin/dev/detekt/rules/libraries/LibraryCodeMustSpecifyReturnType.kt",
+      "originalUpstreamSha256": "52cae95c125ddb32bd28577e942d3e3b1f10d61e2c59260c33f9570e6fdc4a3d"
+    },
+    {
+      "overrideSha256": "1d1239e496c6927666f7af1939fe72b7b7ddb3ea606a16cbae8e24aee156cc25",
+      "file": "detekt-rules-naming/src/main/kotlin/dev/detekt/rules/naming/BooleanPropertyNaming.kt",
+      "originalUpstreamSha256": "0c5183f559fc70b06fb8baa980c55bb976a97ee67fe0de14800918a3141dbd27"
+    },
+    {
+      "overrideSha256": "890bc9692d0bdb78ce0d85f6b8b322d06780ca5cafd93df753153659f0039f73",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/Deprecation.kt",
+      "originalUpstreamSha256": "c38b854d9c2cab2d43491d5e137b9338b119c085eda39d809d7c5ce34f894c6e"
+    },
+    {
+      "overrideSha256": "70a0b9faa95d30244d447cafe57656970503214b4f84ab6b79de4620b1cd9668",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/ElseCaseInsteadOfExhaustiveWhen.kt",
+      "originalUpstreamSha256": "68971f6303ada98d76abf26f76bd07d6f3aea0bb420a247ad17a8a58d60cc11f"
+    },
+    {
+      "overrideSha256": "f749eece67a586390b7d751b8540112683fdc875fcf7a437000da54a98381fdd",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/IgnoredReturnValue.kt",
+      "originalUpstreamSha256": "99977c2331a272a13e1d33f424faf5a2f0819c4d21712987900ad17601eb3dc1"
+    },
+    {
+      "overrideSha256": "14ca659b7091a668f30e1e0de442d8d554846acb4e01f47bdf1f8eecf11533ae",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnnecessaryNotNullOperator.kt",
+      "originalUpstreamSha256": "5f9b58912d868251248a3909410975710fefe8d370952923ad009a13387db200"
+    },
+    {
+      "overrideSha256": "6a4b0484bdb258c6259506e38938746e572e7468f268d5168dcf192a7b4eaa01",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnnecessarySafeCall.kt",
+      "originalUpstreamSha256": "833c903547cd7fc79e84c1fc373444d4f0bb5e445fbdfac5c620af10401e8300"
+    },
+    {
+      "overrideSha256": "93592c8927cb5b14b7be204709f5e23029a68a26eb942659a742bab12bd0b99f",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnreachableCode.kt",
+      "originalUpstreamSha256": "629b00c4fe4a207871f71597eb2a6dbc34f50c3e3a54afa5d8b9397088a1b4d0"
+    },
+    {
+      "overrideSha256": "709bc8d0bb8b5e0d955c39626f0b9fdf047fd208d5eb81a26950a54562f78236",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnsafeCast.kt",
+      "originalUpstreamSha256": "3c9da93b898e1b2102399968d06ef3fb3082188366aa00a8ac71b168901dd051"
+    },
+    {
+      "overrideSha256": "d99d988be7ca65088e3ab380fb307e33449ab557bb31068af264e7bc6f91ab90",
+      "file": "detekt-rules-potential-bugs/src/main/kotlin/dev/detekt/rules/potentialbugs/UnusedUnaryOperator.kt",
+      "originalUpstreamSha256": "11970ad05fd8375eb5afe6c9aab4fe91f771326ed65cf12502ba50bf64e0c5af"
+    },
+    {
+      "overrideSha256": "babcfbb730cdcba389c49eb6d938f7a5fb93a9f5144ff44aea697b9dc0ae3a45",
+      "file": "detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/ArrayPrimitive.kt",
+      "originalUpstreamSha256": "d93dcc3ea43b1f021e205c150d0d7750aebac4464ae321d902a0ba53068300e6"
+    },
+    {
+      "overrideSha256": "2e766673856071d6121e659666dc3ce4289481d495fa16d22a9f511e5827c08c",
+      "file": "detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryAny.kt",
+      "originalUpstreamSha256": "5ef28567373c29712e00d32afc842c598502c6bb5c7cc9e4a249457264c91bde"
+    },
+    {
+      "overrideSha256": "a30a771de2c5d7e1366e8a255ebaddf73f7eaa1808aa3cb58e5ba5e367024992",
+      "file": "detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryFilter.kt",
+      "originalUpstreamSha256": "3d5b84f7bb998f3698e9b5108538e19c7633aff8800be7aa55348a76fb440a35"
+    },
+    {
+      "overrideSha256": "8415494ed01d1ce935f102661d98d87d3a8727865c3ad8f52cf5167a0ad6564f",
+      "file": "detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryLet.kt",
+      "originalUpstreamSha256": "e766d98beac431279ff94878fa6c0452c0fef88137be4d57f2c3a9a94951c39b"
+    },
+    {
+      "overrideSha256": "15efd74be4454d4808e0531ba0eb8ec2bac84bb02d84e92a05ad6ed7b083847f",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/AbstractClassCanBeInterface.kt",
+      "originalUpstreamSha256": "54901c38f5f3ba2f882fc6dcb4e7210650e7a48515992b6a0deab7551618cbb3"
+    },
+    {
+      "overrideSha256": "add4dd7f7a0a2ada467e51f3da6ad233fd486d39459bfb50c976cb92c4d1ac82",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/CanBeNonNullable.kt",
+      "originalUpstreamSha256": "4a61f3b4619635df4d40f9fdadac862b25bad3ab5284263f04fec947236f44c0"
+    },
+    {
+      "overrideSha256": "c0eb5691f1cfa5c08015a5c65c99614a8365f2bc4e8cb0670ed83f72aff8885c",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/CascadingCallWrapping.kt",
+      "originalUpstreamSha256": "89bdb53cde7df0e1c8b963e350c8ccf9ebbf6bc5253a10a4f0042474a1c4ee57"
+    },
+    {
+      "overrideSha256": "f69e833dfd5e67219af45a600e7fa4925caca67c6b15dce7530f7befa46a54ff",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/ExplicitCollectionElementAccessMethod.kt",
+      "originalUpstreamSha256": "8b2cae516f376a1d62bc6c5c6d1953e724d1a93055cb5e11d9b50e8d9efe8c16"
+    },
+    {
+      "overrideSha256": "dd3830b590c4a26a78388cf20935d1a047a4679fc0553c57827d1723d5a1fa60",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/NullableBooleanCheck.kt",
+      "originalUpstreamSha256": "296ed13562b028ca743673a75b540ccba8eb64fdedcdbeba44f5a22cdf9e7f85"
+    },
+    {
+      "overrideSha256": "f8e7713ea85e7c1f7a8bc909966de1846cf696c935d6cf8e4baf9e5e0b3c16fe",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/RedundantExplicitType.kt",
+      "originalUpstreamSha256": "06ad96d11678f7565f51cf2d187c3f940a6d45d197111cdc0a0f476b5d5d5017"
+    },
+    {
+      "overrideSha256": "8f9f35ca553401ec7cf46df5e879f78673e72e91621eb77f8bbb271d66b4185f",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/UnnecessaryCompanionObjectAccess.kt",
+      "originalUpstreamSha256": "3c9c950e453db90ee062e456505b76c616a6c28db932d757d6c20ba673ad347c"
+    },
+    {
+      "overrideSha256": "45c92152871fc460fc22d241ada59dfe02f8fe9b68c08318ebdc7face9341423",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/UnusedPrivateFunction.kt",
+      "originalUpstreamSha256": "a65c4b34cca679771cbea4fec308a9021b946bf8ea5c4f9afdc49c5c7dfffb5b"
+    },
+    {
+      "overrideSha256": "42e2b20d83bf59c6251b55e4e83ee4f647a4d03183c21ec33ed9971febac5630",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/UnusedPrivateProperty.kt",
+      "originalUpstreamSha256": "a1f62e9f9c6b1db3dc377417f4af8b44f69eba7e1a30fca3f7fbd0c67e08309c"
+    },
+    {
+      "overrideSha256": "d7d2faa38dd038f16f4f88e60663743c2378986395cc36ced4a08574146dfd10",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/VarCouldBeVal.kt",
+      "originalUpstreamSha256": "eff09c177d1e8d117a3dc14f21360660a81a9daa0cb54e31b5118a728861faa3"
+    },
+    {
+      "overrideSha256": "c8d97272045867029ffa7c072e02fef1095f503c46965c994905045a73848591",
+      "file": "detekt-rules-style/src/main/kotlin/dev/detekt/rules/style/optional/OptionalUnit.kt",
+      "originalUpstreamSha256": "1b5b3a1aa9f412296dfc59bfb51dc705895c1bc606f440e87b18a585b8446b49"
+    }
+  ],
+  "selectedMainSourceCount": 642,
+  "adaptedMainSourceCount": 35,
+  "unmodifiedSelectedSources": 607,
+  "intendedRuleAlgorithmChanges": false,
+  "checkoutLayout": [
+    "tooling/detekt-source/manifest.json",
+    "tooling/detekt-source/source-overrides/",
+    "tooling/detekt-source/build-profile.patch",
+    "tooling/detekt-source/locks/",
+    "tooling/detekt-source/verification-metadata.xml",
+    "tooling/detekt-source/licenses/",
+    "tooling/detekt-source/prepare.ps1",
+    ".tools/detekt-source/"
+  ],
+  "checkoutAbsolutePrivatePathsAllowed": false,
+  "runtimeAndroidDependencyChanges": [],
+  "qualifiedRuntimeOrderSha256": "a5460f8d33b80088c58680d1d69c7ad098b766ab66d05b3b5ee4d1faa770295a",
+  "runtimeLaunchPolicy": "Validate exact68 unique names and69 raw identities against the source-construction snapshot, with45 immutable external pins. Only canonical runtime-lock order is used; generated launcher is unused diagnostic.",
+  "semanticCorrection": {
+    "adaptedFilesRemain": 35,
+    "file": "detekt-rules-standard-library/src/main/kotlin/dev/detekt/rules/standardlibrary/UnnecessaryAny.kt",
+    "contract": "Resolved operand symbol must equal the lambda parameter before recommending contains",
+    "newAdaptedFileAdded": false,
+    "patch": "patches/UnnecessaryAny-symbol-identity.patch",
+    "patchSha256": "bc666aaff0378d7f58de0f29c50d5b8dde209ce02035f9d4e65027ebf5496841"
+  },
+  "toolCacheLayout": {
+    "previousPreserved": ".tools/detekt-source",
+    "sharedImmutableInputs": ".tools/detekt-source/cache, bootstrap-repository and private-maven-dev10",
+    "currentInstall": "NOT_BUILT",
+    "active": ".tools/detekt-source-v2"
+  }
+}

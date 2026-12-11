@@ -1,0 +1,3280 @@
+{
+  "matrix": "timestamp-response-schema-v1",
+  "embeddedFixtureManifest": "evidence-verification/test-inputs/embedded-fixture-manifest.json",
+  "scope": "CMS, ESS, TSTInfo and TSA-purpose schema controls; UNTRUSTED; path, revocation and trusted time are NOT_ASSESSED.",
+  "cases": [
+    {
+      "id": "H001",
+      "label": "Granted status carries a recognized failure flag",
+      "expected": "STATUS_TOKEN_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "GRANTED_WITH_FAILURE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H002",
+      "label": "Empty TimeStampResp sequence",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EMPTY_RESPONSE_SEQUENCE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H003",
+      "label": "Three TimeStampResp fields",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EXTRA_RESPONSE_FIELD",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H004",
+      "label": "Empty PKIStatusInfo sequence",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EMPTY_STATUS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H005",
+      "label": "Four PKIStatusInfo fields",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EXTRA_STATUS_FIELD",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H006",
+      "label": "Status integer 4294967298 cannot truncate to rejection2",
+      "expected": "UNKNOWN_STATUS",
+      "kind": "REJECT",
+      "mutation": "WIDE_STATUS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H007",
+      "label": "Present PKIFreeText sequence has zero members",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EMPTY_FREE_TEXT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H008",
+      "label": "PKIFreeText contains INTEGER instead of UTF8String",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "WRONG_FREE_TEXT_TAG",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H009",
+      "label": "Named failure bit26 exceeds the fixed response profile",
+      "expected": "UNKNOWN_FAILURE_INFO",
+      "kind": "REJECT",
+      "mutation": "FAILURE_TOO_WIDE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H010",
+      "label": "Failure named-bit-list encodes a trailing zero bit",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "FAILURE_TRAILING_ZERO",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H011",
+      "label": "Failure bits precede a freeText optional field",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "STATUS_OPTIONAL_ORDER",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "STATUS",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H012",
+      "label": "ContentInfo omits signedData wrapper",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CONTENT_INFO_MISSING",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H013",
+      "label": "ContentInfo contains a third field",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CONTENT_INFO_EXTRA",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H014",
+      "label": "signedData explicit wrapper uses context1",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SIGNED_WRAPPER_TAG",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H015",
+      "label": "signedData explicit wrapper has no child",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SIGNED_WRAPPER_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H016",
+      "label": "signedData explicit wrapper has two children",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SIGNED_WRAPPER_MULTIPLE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H017",
+      "label": "SignedData has three fields",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SIGNED_DATA_SHORT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H018",
+      "label": "SignedData has seven fields",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SIGNED_DATA_LONG",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H019",
+      "label": "digestAlgorithms is an empty SET",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "DIGESTS_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H020",
+      "label": "digestAlgorithms repeats the same SHA256 identifier",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "DIGESTS_DUPLICATE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H021",
+      "label": "SignerInfo SHA256 is absent from declared SHA384 digest set",
+      "expected": "ALGORITHM_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "DIGEST_NOT_DECLARED",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H022",
+      "label": "Digest AlgorithmIdentifier is empty",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "ALGORITHM_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H023",
+      "label": "Digest AlgorithmIdentifier has three fields",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "ALGORITHM_EXTRA",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H024",
+      "label": "Digest AlgorithmIdentifier selects unsupported SHA1",
+      "expected": "UNSUPPORTED_ALGORITHM",
+      "kind": "REJECT",
+      "mutation": "DIGEST_SHA1",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H025",
+      "label": "Digest parameters are INTEGER instead of NULL or absent",
+      "expected": "UNSUPPORTED_ALGORITHM",
+      "kind": "REJECT",
+      "mutation": "DIGEST_INTEGER_PARAMETERS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H026",
+      "label": "Encapsulated eContent wrapper uses context1",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CONTENT_WRAPPER_TAG",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H027",
+      "label": "Encapsulated eContent wrapper has no child",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CONTENT_WRAPPER_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H028",
+      "label": "Encapsulated eContent wrapper has two children",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CONTENT_WRAPPER_MULTIPLE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H029",
+      "label": "Encapsulated eContent is INTEGER",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CONTENT_NOT_OCTETS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H030",
+      "label": "Requested signer supplied externally but embedded CertificateSet is empty",
+      "expected": "CERTREQ_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "EMPTY_CERTIFICATES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": true
+    },
+    {
+      "id": "H031",
+      "label": "Embedded CertificateChoices uses unsupported attribute-certificate tag",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CERTIFICATE_CHOICE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H032",
+      "label": "Unknown field precedes signerInfos",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SIGNED_DATA_EXTRA_CHOICE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H033",
+      "label": "SignerInfo contains only four fields",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SIGNER_SHORT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H034",
+      "label": "IssuerAndSerialNumber contains only issuer",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SID_FIELDS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H035",
+      "label": "IssuerAndSerialNumber refers to another serial",
+      "expected": "MISSING_SIGNER_CERTIFICATE",
+      "kind": "REJECT",
+      "mutation": "SID_WRONG_SERIAL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H036",
+      "label": "SignerIdentifier uses context5",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "SID_UNKNOWN_CHOICE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H037",
+      "label": "Present unsignedAttrs is explicitly unsupported",
+      "expected": "UNSUPPORTED_UNSIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "UNSIGNED_ATTRIBUTES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CMS",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-5.1",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H038",
+      "label": "Signed Attribute contains only its OID",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "ATTRIBUTE_FIELDS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H039",
+      "label": "contentType has zero attribute values",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "CONTENT_TYPE_EMPTY_VALUES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H040",
+      "label": "contentType has two attribute values",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "CONTENT_TYPE_MULTIPLE_VALUES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H041",
+      "label": "SigningCertificateV2 certs is empty",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "ESS_EMPTY_CERTS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H042",
+      "label": "SigningCertificateV2 has two ESSCertIDv2 entries",
+      "expected": "UNSUPPORTED_ESS",
+      "kind": "REJECT",
+      "mutation": "ESS_MULTIPLE_CERTS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H043",
+      "label": "SigningCertificateV2 has additional unassessed policies",
+      "expected": "UNSUPPORTED_ESS",
+      "kind": "REJECT",
+      "mutation": "ESS_POLICIES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H044",
+      "label": "ESSCertIDv2 is empty",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "ESS_ID_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H045",
+      "label": "ESSCertIDv2 contains four fields",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "ESS_ID_EXTRA",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H046",
+      "label": "ESS SHA256 certHash is31bytes",
+      "expected": "ESS_CERTIFICATE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "ESS_HASH_LENGTH",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H047",
+      "label": "Initial closed profile keeps explicit SHA256-NULL ESS default unsupported",
+      "expected": "UNSUPPORTED_ESS",
+      "kind": "REJECT",
+      "mutation": "ESS_EXPLICIT_DEFAULT_NULL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H048",
+      "label": "Explicit ESS SHA512 binds the complete same certificate",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "ESS_SHA512",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H049",
+      "label": "ESS issuerSerial contains only issuer",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "ESS_ISSUER_FIELDS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H050",
+      "label": "ESS issuerSerial GeneralNames is empty",
+      "expected": "ESS_CERTIFICATE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "ESS_ISSUER_EMPTY_NAMES",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H051",
+      "label": "ESS issuerSerial names another directoryName issuer",
+      "expected": "ESS_CERTIFICATE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "ESS_WRONG_ISSUER",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H052",
+      "label": "ESS issuerSerial names another serial",
+      "expected": "ESS_CERTIFICATE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "ESS_WRONG_SERIAL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H053",
+      "label": "Two signingTime attributes are present",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "SIGNING_TIME_DUPLICATE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H054",
+      "label": "signingTime value is OCTET STRING",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "SIGNING_TIME_WRONG_TYPE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H055",
+      "label": "Year2026 signingTime uses GeneralizedTime instead of UTCTime",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "SIGNING_TIME_GENERALIZED_2026",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H056",
+      "label": "Year2050 signingTime contains a fractional second",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "SIGNING_TIME_FRACTION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H057",
+      "label": "Year2050 GeneralizedTime signingTime is accepted without trusting it",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "SIGNING_TIME_2050",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H058",
+      "label": "Year1949 GeneralizedTime signingTime is accepted without trusting it",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "SIGNING_TIME_1949",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H059",
+      "label": "CMSAlgorithmProtection signature identifier contradicts SignerInfo",
+      "expected": "ALGORITHM_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "PROTECTION_SIGNATURE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H060",
+      "label": "CMSAlgorithmProtection RSA parameters are INTEGER",
+      "expected": "UNSUPPORTED_ALGORITHM",
+      "kind": "REJECT",
+      "mutation": "PROTECTION_PARAMETERS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H061",
+      "label": "CMSAlgorithmProtection contains three fields",
+      "expected": "INVALID_SIGNED_ATTRIBUTES",
+      "kind": "REJECT",
+      "mutation": "PROTECTION_FIELDS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "ATTRIBUTES",
+      "source": "https://www.rfc-editor.org/rfc/rfc5652.html#section-11",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H062",
+      "label": "TSTInfo has four mandatory fields",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "TST_SHORT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H063",
+      "label": "TSTInfo version2 is unsupported",
+      "expected": "UNSUPPORTED_VERSION",
+      "kind": "REJECT",
+      "mutation": "TST_VERSION",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H064",
+      "label": "SHA256 messageImprint contains31bytes",
+      "expected": "IMPRINT_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "IMPRINT_LENGTH",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H065",
+      "label": "TSTInfo nonce magnitude exceeds32bytes",
+      "expected": "NONCE_LIMIT",
+      "kind": "REJECT",
+      "mutation": "NONCE_LIMIT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H066",
+      "label": "TSTInfo nonce is negative",
+      "expected": "NONCE_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "NONCE_NEGATIVE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H067",
+      "label": "Explicit DEFAULT ordering false is rejected as non-DER",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "ORDERING_FALSE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H068",
+      "label": "Two nonce optional fields are present",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "OPTIONAL_DUPLICATE_NONCE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H069",
+      "label": "Unknown context2 optional field is present",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "OPTIONAL_UNKNOWN",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H070",
+      "label": "GeneralizedTime genTime has no fractional part",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "TIME_INTEGRAL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17Z",
+        "fractionalSeconds": null,
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H071",
+      "label": "genTime retains13fraction digits and the explicitly truncated Instant projection",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "TIME_EXACT_13",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.123456789Z",
+        "fractionalSeconds": "1234567891234",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H072",
+      "label": "genTime uses UTCTime instead of required GeneralizedTime",
+      "expected": "INVALID_TIME",
+      "kind": "REJECT",
+      "mutation": "TIME_UTC",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H073",
+      "label": "genTime contains129fraction digits",
+      "expected": "TIME_LIMIT",
+      "kind": "REJECT",
+      "mutation": "TIME_FRACTION_LIMIT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H074",
+      "label": "genTime fractional seconds end in a zero",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "TIME_TRAILING_ZERO",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H075",
+      "label": "Accuracy seconds is negative",
+      "expected": "INVALID_ACCURACY",
+      "kind": "REJECT",
+      "mutation": "ACCURACY_NEGATIVE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H076",
+      "label": "Accuracy seconds exceeds signed Long profile",
+      "expected": "INVALID_ACCURACY",
+      "kind": "REJECT",
+      "mutation": "ACCURACY_OVERFLOW",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H077",
+      "label": "Accuracy millis equals0",
+      "expected": "INVALID_ACCURACY",
+      "kind": "REJECT",
+      "mutation": "ACCURACY_MILLIS_ZERO",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H078",
+      "label": "Accuracy millis equals1000",
+      "expected": "INVALID_ACCURACY",
+      "kind": "REJECT",
+      "mutation": "ACCURACY_MILLIS_1000",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H079",
+      "label": "Accuracy micros equals0",
+      "expected": "INVALID_ACCURACY",
+      "kind": "REJECT",
+      "mutation": "ACCURACY_MICROS_ZERO",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H080",
+      "label": "Accuracy micros equals1000",
+      "expected": "INVALID_ACCURACY",
+      "kind": "REJECT",
+      "mutation": "ACCURACY_MICROS_1000",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H081",
+      "label": "Accuracy has an extra unexpected field",
+      "expected": "INVALID_ACCURACY",
+      "kind": "REJECT",
+      "mutation": "ACCURACY_EXTRA",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H082",
+      "label": "Accuracy absent remains null",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "ACCURACY_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": null,
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H083",
+      "label": "Accuracy millis1/micros1 without seconds preserves zero seconds",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "ACCURACY_NO_SECONDS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 0,
+          "milliseconds": 1,
+          "microseconds": 1
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H084",
+      "label": "Absent ordering retains false",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "ORDERING_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": false,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H085",
+      "label": "Unrequested absent nonce remains absent",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "NONCE_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": null,
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": null,
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H086",
+      "label": "Absent optional TSA name does not fabricate a name requirement",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "TSA_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H087",
+      "label": "Present implicit extensions contains zero extensions",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EXTENSIONS_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H088",
+      "label": "TSTInfo repeats an extension OID",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EXTENSIONS_DUPLICATE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H089",
+      "label": "TSTInfo extension explicitly encodes critical false",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "EXTENSION_FALSE_DEFAULT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H090",
+      "label": "TSTInfo extension has only its OID",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EXTENSION_FIELDS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H091",
+      "label": "TSTInfo extension value is INTEGER",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "EXTENSION_NOT_OCTETS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H092",
+      "label": "TSA GeneralName uses DNS instead of initial directoryName profile",
+      "expected": "UNSUPPORTED_TSA_NAME",
+      "kind": "REJECT",
+      "mutation": "TSA_UNSUPPORTED_NAME",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H093",
+      "label": "TSA directoryName differs from signer and absent SAN",
+      "expected": "TSA_NAME_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "TSA_WRONG_NAME",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "TSTINFO",
+      "source": "https://www.rfc-editor.org/rfc/rfc3161.html#section-2.4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H094",
+      "label": "Signer has no EKU extension",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EKU_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H095",
+      "label": "Sole timestamping EKU is not critical",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EKU_NONCRITICAL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H096",
+      "label": "Timestamping EKU also contains codeSigning",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EKU_ADDITIONAL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H097",
+      "label": "EKU native sequence is empty",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EKU_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H098",
+      "label": "EKU repeats the timestamping purpose",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EKU_DUPLICATE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H099",
+      "label": "EKU inner encoding is NULL",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EKU_NULL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H100",
+      "label": "Signer carries an unknown critical extension",
+      "expected": "UNSUPPORTED_CRITICAL_EXTENSION",
+      "kind": "REJECT",
+      "mutation": "CERT_UNKNOWN_CRITICAL",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H101",
+      "label": "Absent KU leaves timestamping EKU as the purpose restriction",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "CERT_KU_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H102",
+      "label": "KU contains only contentCommitment/nonRepudiation",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "CERT_KU_COMMITMENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H103",
+      "label": "KU permits only keyEncipherment",
+      "expected": "INVALID_TSA_KEY_USAGE",
+      "kind": "REJECT",
+      "mutation": "CERT_KU_ENCIPHERMENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H104",
+      "label": "KU named-bit-list contains no permitted signature bit",
+      "expected": "INVALID_TSA_KEY_USAGE",
+      "kind": "REJECT",
+      "mutation": "CERT_KU_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H105",
+      "label": "KU contains ten bits",
+      "expected": "INVALID_TSA_KEY_USAGE",
+      "kind": "REJECT",
+      "mutation": "CERT_KU_TOO_WIDE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H106",
+      "label": "BasicConstraints explicitly encodes DEFAULT cA=false",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "CERT_BC_FALSE_DEFAULT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H107",
+      "label": "BasicConstraints has pathLen with cA omitted/false",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_BC_PATH_WITHOUT_CA",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H108",
+      "label": "BasicConstraints has cA=true and negative pathLen",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_BC_NEGATIVE_PATH",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H109",
+      "label": "BasicConstraints has three fields",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_BC_EXTRA",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H110",
+      "label": "TSA directoryName matches noncritical SAN after an unrelated DNS entry",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "CERT_SAN_MATCH",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H111",
+      "label": "TSA directoryName differs from subject and SAN directoryName",
+      "expected": "TSA_NAME_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "CERT_SAN_DIFFERENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H112",
+      "label": "TSA directoryName differs from subject and only DNS SAN is present",
+      "expected": "TSA_NAME_MISMATCH",
+      "kind": "REJECT",
+      "mutation": "CERT_SAN_DNS_ONLY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H113",
+      "label": "TBSCertificate repeats its explicit extensions wrapper",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EXTENSION_WRAPPER_DUPLICATE",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H114",
+      "label": "Present certificate extensions sequence is empty",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EXTENSIONS_EMPTY",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H115",
+      "label": "Certificate extension explicitly encodes DEFAULT critical=false",
+      "expected": "INVALID_DER",
+      "kind": "REJECT",
+      "mutation": "CERT_EXTENSION_FALSE_DEFAULT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H116",
+      "label": "Certificate extension value is INTEGER",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EXTENSION_NOT_OCTETS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H117",
+      "label": "Certificate extension has only its OID",
+      "expected": "INVALID_RESPONSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EXTENSION_FIELDS",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H118",
+      "label": "Certificate has no extensions including required EKU",
+      "expected": "INVALID_TSA_PURPOSE",
+      "kind": "REJECT",
+      "mutation": "CERT_EXTENSIONS_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    },
+    {
+      "id": "H119",
+      "label": "Absent BasicConstraints on a leaf with sole critical timestamping EKU",
+      "expected": "AUTHENTICATED_UNTRUSTED",
+      "kind": "AUTHENTICATED",
+      "mutation": "CERT_BC_ABSENT",
+      "request": {
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "isCertificateRequested": true
+      },
+      "acceptedPolicies": [
+        "1.2.3.4"
+      ],
+      "fieldsExpected": {
+        "status": "GRANTED",
+        "algorithm": "SHA_256",
+        "digestHex": "0000000000000000000000000000000000000000000000000000000000000000",
+        "policy": "1.2.3.4",
+        "nonceHex": "80",
+        "serialHex": "06",
+        "isSerialNegative": false,
+        "instant": "2026-10-28T18:35:17.528276Z",
+        "fractionalSeconds": "528276",
+        "accuracy": {
+          "seconds": 1,
+          "milliseconds": 1,
+          "microseconds": 999
+        },
+        "isOrdered": true,
+        "unassessedExtensionCount": 0,
+        "pathAssessment": "NOT_ASSESSED",
+        "revocationAssessment": "NOT_ASSESSED",
+        "timeAssessment": "NOT_ASSESSED"
+      },
+      "family": "CERTIFICATE",
+      "source": "https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2",
+      "hasSuppliedCertificate": false
+    }
+  ],
+  "releaseQualified": false,
+  "caseCount": 119,
+  "expectedRows": [
+    {
+      "id": "H001",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H002",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H003",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H004",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H005",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H006",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H007",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H008",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H009",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H010",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H011",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H012",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H013",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H014",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H015",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H016",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H017",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H018",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H019",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H020",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H021",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H022",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H023",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H024",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H025",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H026",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H027",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H028",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H029",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H030",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H031",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H032",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H033",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H034",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H035",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H036",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H037",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H038",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H039",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H040",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H041",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H042",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H043",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H044",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H045",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H046",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H047",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H048",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H049",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H050",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H051",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H052",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H053",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H054",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H055",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H056",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H057",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H058",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H059",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H060",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H061",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H062",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H063",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H064",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H065",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H066",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H067",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H068",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H069",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H070",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H071",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H072",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H073",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H074",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H075",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H076",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H077",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H078",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H079",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H080",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H081",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H082",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H083",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H084",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H085",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H086",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H087",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H088",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H089",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H090",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H091",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H092",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H093",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H094",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H095",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H096",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H097",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H098",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H099",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H100",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H101",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H102",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H103",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H104",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H105",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H106",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H107",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H108",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H109",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H110",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H111",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H112",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H113",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H114",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H115",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H116",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H117",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H118",
+      "observation": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "id": "H119",
+      "observation": "MATCH",
+      "status": "PASS"
+    }
+  ],
+  "fixtureStorage": "SOURCE_EMBEDDED_SYNTHETIC_PUBLIC_BYTES",
+  "schema": "evidence412-corpus-contract-v1",
+  "trust": "NOT_ASSESSED",
+  "sourceManifest": "evidence-verification/test-inputs/source-manifest.json"
+}

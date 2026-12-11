@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "mutation": "NONE",
+      "group": "ecdsa-codec165",
+      "accept": true,
+      "id": "EC001"
+    },
+    {
+      "mutation": "MISSING",
+      "group": "ecdsa-codec165",
+      "accept": false,
+      "id": "EC002"
+    },
+    {
+      "mutation": "DUPLICATE",
+      "group": "ecdsa-codec165",
+      "accept": false,
+      "id": "EC003"
+    },
+    {
+      "mutation": "CODEC147_NEX",
+      "group": "ecdsa-codec165",
+      "accept": false,
+      "id": "EC004"
+    },
+    {
+      "mutation": "PROVIDER_CHANGED",
+      "group": "ecdsa-codec165",
+      "accept": false,
+      "id": "EC005"
+    },
+    {
+      "mutation": "TRUST_PROMOTED",
+      "group": "ecdsa-codec165",
+      "accept": false,
+      "id": "EC006"
+    },
+    {
+      "mutation": "PRODUCT_QUALIFICATION_PROMOTED",
+      "group": "ecdsa-codec165",
+      "accept": false,
+      "id": "EC007"
+    },
+    {
+      "mutation": "NONE",
+      "group": "ecdsa-engine167",
+      "accept": true,
+      "id": "EE001"
+    },
+    {
+      "mutation": "MISSING",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE002"
+    },
+    {
+      "mutation": "DUPLICATE",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE003"
+    },
+    {
+      "mutation": "KEYSTORE_PROMOTED",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE004"
+    },
+    {
+      "mutation": "PASS_DEMOTED",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE005"
+    },
+    {
+      "mutation": "ALL_PASSED",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE006"
+    },
+    {
+      "mutation": "COMPLETED",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE007"
+    },
+    {
+      "mutation": "ANDROID_PROMOTED",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE008"
+    },
+    {
+      "mutation": "TRUST_PROMOTED",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE009"
+    },
+    {
+      "mutation": "REFERENCES_PROMOTED",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE010"
+    },
+    {
+      "mutation": "WRONG_OBSERVATION",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE011"
+    },
+    {
+      "mutation": "WRONG_MATRIX",
+      "group": "ecdsa-engine167",
+      "accept": false,
+      "id": "EE012"
+    }
+  ],
+  "engineLabels": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "scope": "IO_TRANSPORT_ONLY_NOT_NEW_CRYPTOGRAPHIC_EXECUTION_OR_COVERAGE",
+  "schema": "dev10-ecdsa-wire-protocol-control-matrix-v1"
+}

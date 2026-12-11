@@ -1,0 +1,1102 @@
+config:
+  validation: true
+  warningsAsErrors: true
+  checkExhaustiveness: false
+  # when writing own rules with new properties, exclude the property path e.g.: ['my_rule_set', '.*>.*>[my_property]']
+  excludes: []
+
+processors:
+  active: true
+  exclude:
+  # - 'KtFileCountProcessor'
+  # - 'PackageCountProcessor'
+  # - 'ClassCountProcessor'
+  # - 'FunctionCountProcessor'
+  # - 'PropertyCountProcessor'
+  # - 'ProjectCyclomaticComplexityProcessor'
+  # - 'ProjectCognitiveComplexityProcessor'
+  # - 'ProjectLLOCProcessor'
+  # - 'ProjectCLOCProcessor'
+  # - 'ProjectLOCProcessor'
+  # - 'ProjectSLOCProcessor'
+
+console-reports:
+  active: true
+  exclude: []
+
+comments:
+  active: true
+  AbsentOrWrongFileLicense:
+    active: false
+    licenseTemplateIsRegex: false
+    licenseTemplate: ''
+  DeprecatedBlockTag:
+    active: true
+  DocumentationOverPrivateFunction:
+    active: false
+  DocumentationOverPrivateProperty:
+    active: false
+  EndOfSentenceFormat:
+    active: true
+    endOfSentenceFormat: '([.?!][ \t\n\r\f<])|([.?!:]$)'
+  KDocReferencesNonPublicProperty:
+    active: true
+  OutdatedDocumentation:
+    active: true
+    matchTypeParameters: true
+    matchDeclarationsOrder: true
+    allowParamOnConstructorProperties: false
+    exhaustive: true
+  UndocumentedPublicClass:
+    active: true
+    searchInNestedClass: true
+    searchInInnerClass: true
+    searchInInnerObject: true
+    searchInInnerInterface: true
+    searchInProtectedClass: false
+    ignoreDefaultCompanionObject: false
+  UndocumentedPublicFunction:
+    active: true
+    searchProtectedFunction: false
+  UndocumentedPublicProperty:
+    active: true
+    searchProtectedProperty: false
+    ignoreEnumEntries: false
+
+complexity:
+  active: true
+  CognitiveComplexMethod:
+    active: true
+    allowedComplexity: 15
+  ComplexCondition:
+    active: true
+    allowedConditions: 3
+  ComplexInterface:
+    active: true
+    allowedDefinitions: 10
+    includeStaticDeclarations: false
+    includePrivateDeclarations: false
+    ignoreOverloaded: false
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 14
+    ignoreSingleWhenExpression: false
+    ignoreSimpleWhenEntries: false
+    ignoreNestingFunctions: false
+    ignoreLocalFunctions: false
+    nestingFunctions:
+      - 'also'
+      - 'apply'
+      - 'forEach'
+      - 'isNotNull'
+      - 'ifNull'
+      - 'let'
+      - 'run'
+      - 'use'
+      - 'with'
+  LabeledExpression:
+    active: true
+    ignoredLabels: []
+  LargeClass:
+    active: true
+    allowedLines: 600
+  LongMethod:
+    active: true
+    allowedLines: 60
+  LongParameterList:
+    active: true
+    # These seven named, independent security budgets are one intentional API constructor.
+    excludes:
+      - '**/kotlinxmlsigner/XmlLimits.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/TimestampRequestLimits.kt'
+      # Cohesive seven/eight named security budgets, constructor/init only; review on shape change.
+      - '**/kotlinxmlsigner/XmlSignatureReferenceLimits.kt'
+      - '**/kotlinxmlsigner/XmlSignatureLimits.kt'
+    allowedFunctionParameters: 5
+    allowedConstructorParameters: 6
+    ignoreDefaultParameters: false
+    ignoreDataClasses: true
+    ignoreAnnotatedParameter: []
+  MethodOverloading:
+    active: true
+    allowedOverloads: 6
+  NamedArguments:
+    active: true
+    allowedArguments: 3
+    ignoreMethods: []
+    ignoreArgumentsMatchingNames: false
+  NestedBlockDepth:
+    active: true
+    allowedDepth: 4
+  NestedScopeFunctions:
+    active: true
+    allowedDepth: 1
+    functions:
+      - 'kotlin.apply'
+      - 'kotlin.run'
+      - 'kotlin.with'
+      - 'kotlin.let'
+      - 'kotlin.also'
+  ReplaceSafeCallChainWithRun:
+    active: true
+  StringLiteralDuplication:
+    active: true
+    allowedDuplications: 2
+    ignoreAnnotation: true
+    allowedWithLengthLessThan: 5
+    ignoreStringsRegex: '$^'
+  TooManyFunctions:
+    active: true
+    allowedFunctionsPerFile: 11
+    allowedFunctionsPerClass: 11
+    allowedFunctionsPerInterface: 11
+    allowedFunctionsPerObject: 11
+    allowedFunctionsPerEnum: 11
+    ignoreDeprecated: false
+    ignorePrivate: false
+    ignoreInternal: false
+    ignoreOverridden: false
+    ignoreAnnotatedFunctions: []
+
+coroutines:
+  active: true
+  CoroutineLaunchedInTestWithoutRunTest:
+    active: true
+  GlobalCoroutineUsage:
+    active: true
+  InjectDispatcher:
+    active: true
+    dispatcherNames:
+      - 'IO'
+      - 'Default'
+      - 'Unconfined'
+  RedundantSuspendModifier:
+    active: true
+  SleepInsteadOfDelay:
+    active: true
+  SuspendFunInFinallySection:
+    active: true
+  SuspendFunSwallowedCancellation:
+    active: true
+  SuspendFunWithCoroutineScopeReceiver:
+    active: true
+    aliases: ['SuspendFunctionOnCoroutineScope']
+  SuspendFunWithFlowReturnType:
+    active: true
+
+empty-blocks:
+  active: true
+  EmptyCatchBlock:
+    active: true
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
+  EmptyClassBlock:
+    active: true
+  EmptyDefaultConstructor:
+    active: true
+  EmptyDoWhileBlock:
+    active: true
+  EmptyElseBlock:
+    active: true
+  EmptyFinallyBlock:
+    active: true
+  EmptyForBlock:
+    active: true
+  EmptyFunctionBlock:
+    active: true
+    ignoreOverridden: false
+  EmptyIfBlock:
+    active: true
+  EmptyInitBlock:
+    active: true
+  EmptyKotlinFile:
+    active: true
+  EmptySecondaryConstructor:
+    active: true
+  EmptyTryBlock:
+    active: true
+  EmptyWhenBlock:
+    active: true
+  EmptyWhileBlock:
+    active: true
+
+exceptions:
+  active: true
+  ErrorUsageWithThrowable:
+    active: true
+  ExceptionRaisedInUnexpectedLocation:
+    active: true
+    methodNames:
+      - 'equals'
+      - 'finalize'
+      - 'hashCode'
+      - 'toString'
+  InstanceOfCheckForException:
+    active: true
+  NotImplementedDeclaration:
+    active: true
+  ObjectExtendsThrowable:
+    active: true
+  PrintStackTrace:
+    active: true
+  RethrowCaughtException:
+    active: true
+  ReturnFromFinally:
+    active: true
+    ignoreLabeled: false
+  SwallowedException:
+    active: true
+    ignoredExceptionTypes:
+      - 'InterruptedException'
+      - 'MalformedURLException'
+      - 'NumberFormatException'
+      - 'ParseException'
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
+  ThrowingExceptionFromFinally:
+    active: true
+  ThrowingExceptionInMain:
+    active: true
+  ThrowingExceptionsWithoutMessageOrCause:
+    active: true
+    exceptions:
+      - 'ArrayIndexOutOfBoundsException'
+      - 'Exception'
+      - 'IllegalArgumentException'
+      - 'IllegalMonitorStateException'
+      - 'IllegalStateException'
+      - 'IndexOutOfBoundsException'
+      - 'NullPointerException'
+      - 'RuntimeException'
+      - 'Throwable'
+  ThrowingNewInstanceOfSameException:
+    active: true
+  TooGenericExceptionCaught:
+    active: true
+    exceptionNames:
+      - 'ArrayIndexOutOfBoundsException'
+      - 'Error'
+      - 'Exception'
+      - 'IllegalMonitorStateException'
+      - 'IndexOutOfBoundsException'
+      - 'NullPointerException'
+      - 'RuntimeException'
+      - 'Throwable'
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
+  TooGenericExceptionThrown:
+    active: true
+    exceptionNames:
+      - 'Error'
+      - 'Exception'
+      - 'RuntimeException'
+      - 'Throwable'
+
+naming:
+  active: true
+  BooleanPropertyNaming:
+    active: true
+    allowedPattern: '^(is|has|are)'
+  ClassNaming:
+    active: true
+    aliases: ['ClassName']
+    classPattern: '[A-Z][a-zA-Z0-9]*'
+  ConstructorParameterNaming:
+    active: true
+    parameterPattern: '[a-z][A-Za-z0-9]*'
+    privateParameterPattern: '[a-z][A-Za-z0-9]*'
+    excludeClassPattern: '$^'
+  EnumNaming:
+    active: true
+    aliases: ['EnumEntryName']
+    enumEntryPattern: '[A-Z][_a-zA-Z0-9]*'
+  ForbiddenClassName:
+    active: true
+    forbiddenName: []
+  FunctionNameMaxLength:
+    active: true
+    aliases: ['FunctionMaxNameLength']
+    maximumFunctionNameLength: 30
+  FunctionNameMinLength:
+    active: true
+    aliases: ['FunctionMinNameLength']
+    minimumFunctionNameLength: 3
+  FunctionNaming:
+    active: true
+    aliases: ['FunctionName']
+    functionPattern: '[a-z][a-zA-Z0-9]*'
+    excludeClassPattern: '$^'
+  FunctionParameterNaming:
+    active: true
+    parameterPattern: '[a-z][A-Za-z0-9]*'
+    excludeClassPattern: '$^'
+  InvalidPackageDeclaration:
+    active: true
+    aliases: ['PackageDirectoryMismatch']
+    rootPackage: ''
+    requireRootInDeclaration: false
+  LambdaParameterNaming:
+    active: true
+    parameterPattern: '[a-z][A-Za-z0-9]*|_'
+  MatchingDeclarationName:
+    active: true
+    mustBeFirst: true
+    multiplatformTargets:
+      - 'ios'
+      - 'android'
+      - 'js'
+      - 'jvm'
+      - 'native'
+      - 'iosArm64'
+      - 'iosX64'
+      - 'macosX64'
+      - 'mingwX64'
+      - 'linuxX64'
+  MemberNameEqualsClassName:
+    active: true
+    ignoreOverridden: true
+  NoNameShadowing:
+    active: true
+  NonBooleanPropertyPrefixedWithIs:
+    active: true
+    allowSingleTypedGenerics: false
+  ObjectPropertyNaming:
+    active: true
+    aliases: ['ObjectPropertyName']
+    constantPattern: '[A-Za-z][_A-Za-z0-9]*'
+    propertyPattern: '[A-Za-z][_A-Za-z0-9]*'
+    privatePropertyPattern: '(_)?[A-Za-z][_A-Za-z0-9]*'
+  PackageNaming:
+    active: true
+    aliases: ['PackageName']
+    packagePattern: '[a-z]+(\.[a-z][A-Za-z0-9]*)*'
+  TopLevelPropertyNaming:
+    active: true
+    constantPattern: '[A-Z][_A-Z0-9]*'
+    propertyPattern: '[A-Za-z][_A-Za-z0-9]*'
+    privatePropertyPattern: '_?[A-Za-z][_A-Za-z0-9]*'
+  VariableMaxLength:
+    active: true
+    maximumVariableNameLength: 64
+  VariableMinLength:
+    active: true
+    minimumVariableNameLength: 1
+  VariableNaming:
+    active: true
+    aliases: ['PropertyName']
+    variablePattern: '[a-z][A-Za-z0-9]*'
+    privateVariablePattern: '(_)?[a-z][A-Za-z0-9]*'
+    excludeClassPattern: '$^'
+
+performance:
+  active: true
+  ArrayPrimitive:
+    active: true
+  CouldBeSequence:
+    active: true
+    allowedOperations: 2
+  ForEachOnRange:
+    active: true
+  SpreadOperator:
+    active: true
+  UnnecessaryInitOnArray:
+    active: true
+  UnnecessaryPartOfBinaryExpression:
+    active: true
+  UnnecessaryTemporaryInstantiation:
+    active: true
+  UnnecessaryTypeCasting:
+    active: true
+
+potential-bugs:
+  active: true
+  AvoidReferentialEquality:
+    active: true
+    forbiddenTypePatterns:
+      - 'kotlin.String'
+  CastNullableToNonNullableType:
+    active: true
+    ignorePlatformTypes: true
+  CastToNullableType:
+    active: true
+  CharArrayToStringCall:
+    active: true
+  Deprecation:
+    active: true
+    aliases: ['DEPRECATION']
+  DontDowncastCollectionTypes:
+    active: true
+  DoubleMutabilityForCollection:
+    active: true
+    aliases: ['DoubleMutability']
+    mutableTypes:
+      - 'kotlin.collections.MutableList'
+      - 'kotlin.collections.MutableMap'
+      - 'kotlin.collections.MutableSet'
+      - 'java.util.ArrayList'
+      - 'java.util.LinkedHashSet'
+      - 'java.util.HashSet'
+      - 'java.util.LinkedHashMap'
+      - 'java.util.HashMap'
+  ElseCaseInsteadOfExhaustiveWhen:
+    active: true
+    ignoredSubjectTypes: []
+  EqualsAlwaysReturnsTrueOrFalse:
+    active: true
+  EqualsWithHashCodeExist:
+    active: true
+  ExitOutsideMain:
+    active: true
+  ExplicitGarbageCollectionCall:
+    active: true
+  HasPlatformType:
+    active: true
+  IgnoredReturnValue:
+    active: true
+    restrictToConfig: true
+    returnValueAnnotations:
+      - 'CheckResult'
+      - '*.CheckResult'
+      - 'CheckReturnValue'
+      - '*.CheckReturnValue'
+    ignoreReturnValueAnnotations:
+      - 'CanIgnoreReturnValue'
+      - '*.CanIgnoreReturnValue'
+    returnValueTypes:
+      - 'kotlin.Function*'
+      - 'kotlin.sequences.Sequence'
+      - 'kotlinx.coroutines.flow.*Flow'
+      - 'java.util.stream.*Stream'
+    ignoreFunctionCall: []
+  ImplicitDefaultLocale:
+    active: true
+  ImplicitUnitReturnType:
+    active: true
+    ignoreAnnotated: ['Test']
+    allowExplicitReturnType: true
+  InvalidRange:
+    active: true
+  IteratorHasNextCallsNextMethod:
+    active: true
+  IteratorNotThrowingNoSuchElementException:
+    active: true
+  LateinitUsage:
+    active: true
+    ignoreOnClassesPattern: ''
+  MapGetWithNotNullAssertionOperator:
+    active: true
+  MissingPackageDeclaration:
+    active: true
+  MissingSuperCall:
+    active: true
+    mustInvokeSuperAnnotations:
+      - 'androidx.annotation.CallSuper'
+      - 'javax.annotation.OverridingMethodsMustInvokeSuper'
+  MissingUseCall:
+    active: true
+    ignoreClass:
+      - 'java.io.ByteArrayInputStream'
+      - 'java.io.ByteArrayOutputStream'
+  NullCheckOnMutableProperty:
+    active: true
+  NullableToStringCall:
+    active: true
+  PropertyUsedBeforeDeclaration:
+    active: true
+  UnconditionalJumpStatementInLoop:
+    active: true
+  UnnamedParameterUse:
+    active: true
+    allowAdjacentDifferentTypeParams: true
+    allowSingleParamUse: true
+    ignoreArgumentsMatchingNames: true
+    ignoreFunctionCall: []
+  UnnecessaryNotNullCheck:
+    active: true
+  UnnecessaryNotNullOperator:
+    active: true
+  UnnecessarySafeCall:
+    active: true
+  UnreachableCatchBlock:
+    active: true
+  UnreachableCode:
+    active: true
+  UnsafeCallOnNullableType:
+    active: true
+  UnsafeCast:
+    active: true
+    aliases: ['UNCHECKED_CAST']
+  UnusedUnaryOperator:
+    active: true
+  UselessPostfixExpression:
+    active: true
+  WrongEqualsTypeParameter:
+    active: true
+
+style:
+  active: true
+  AbstractClassCanBeConcreteClass:
+    active: true
+  AbstractClassCanBeInterface:
+    active: true
+    ignoreSealedClasses: false
+  AlsoCouldBeApply:
+    active: true
+  BracesOnIfStatements:
+    active: true
+    singleLine: 'never'
+    multiLine: 'always'
+  BracesOnWhenStatements:
+    active: true
+    singleLine: 'necessary'
+    multiLine: 'consistent'
+  CanBeNonNullable:
+    active: true
+  CascadingCallWrapping:
+    active: false
+    includeElvis: true
+  ClassOrdering:
+    active: true
+  CollapsibleIfStatements:
+    active: true
+  DataClassContainsFunctions:
+    active: true
+    conversionFunctionPrefix:
+      - 'to'
+    allowOperators: false
+  DataClassShouldBeImmutable:
+    active: true
+  DestructuringDeclarationWithTooManyEntries:
+    active: true
+    maxDestructuringEntries: 3
+  DoubleNegativeExpression:
+    active: true
+  DoubleNegativeLambda:
+    active: true
+    negativeFunctions:
+      - reason: 'Use `takeIf` instead.'
+        value: 'takeUnless'
+      - reason: 'Use `all` instead.'
+        value: 'none'
+    negativeFunctionNameParts:
+      - 'not'
+      - 'non'
+  EqualsNullCall:
+    active: true
+  EqualsOnSignatureLine:
+    active: false
+  ExplicitCollectionElementAccessMethod:
+    active: true
+  ExplicitItLambdaMultipleParameters:
+    active: true
+  ExplicitItLambdaParameter:
+    active: true
+  ExpressionBodySyntax:
+    active: true
+    includeLineWrapping: false
+  ForbiddenAnnotation:
+    active: true
+    annotations:
+      - reason: 'it is a java annotation. Use `Suppress` instead.'
+        value: 'java.lang.SuppressWarnings'
+      - reason: 'it is a java annotation. Use `kotlin.Deprecated` instead.'
+        value: 'java.lang.Deprecated'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.MustBeDocumented` instead.'
+        value: 'java.lang.annotation.Documented'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.Target` instead.'
+        value: 'java.lang.annotation.Target'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.Retention` instead.'
+        value: 'java.lang.annotation.Retention'
+      - reason: 'it is a java annotation. Use `kotlin.annotation.Repeatable` instead.'
+        value: 'java.lang.annotation.Repeatable'
+  ForbiddenComment:
+    active: true
+    comments:
+      - reason: 'Forbidden FIXME todo marker in comment, please fix the problem.'
+        value: 'FIXME:'
+      - reason: 'Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code.'
+        value: 'STOPSHIP:'
+      - reason: 'Forbidden TODO todo marker in comment, please do the changes.'
+        value: 'TODO:'
+    allowedPatterns: ''
+  ForbiddenImport:
+    active: true
+    forbiddenImports: []
+    allowedImports: []
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - reason: 'print does not allow you to configure the output stream. Use a logger instead.'
+        value: 'kotlin.io.print'
+      - reason: 'println does not allow you to configure the output stream. Use a logger instead.'
+        value: 'kotlin.io.println'
+      - reason: 'using `BigDecimal(Double)` can result in unexpected floating point precision behavior. Use `BigDecimal.valueOf(Double)` or `String.toBigDecimalOrNull()` instead.'
+        value: 'java.math.BigDecimal.<init>(kotlin.Double)'
+      - reason: 'using `BigDecimal(String)` can result in a `NumberFormatException`. Use `String.toBigDecimalOrNull()`'
+        value: 'java.math.BigDecimal.<init>(kotlin.String)'
+      - reason: 'It is marked as obsolete. Use `kotlin.time.measureTime` instead.'
+        value: 'kotlin.system.measureTimeMillis'
+  ForbiddenNamedParam:
+    active: true
+    methods: []
+  ForbiddenOptIn:
+    active: true
+    markerClasses: []
+  ForbiddenSuppress:
+    active: true
+    rules: []
+  ForbiddenVoid:
+    active: true
+    ignoreOverridden: false
+    ignoreUsageInGenerics: false
+  FunctionOnlyReturningConstant:
+    active: true
+    ignoreOverridableFunction: true
+    ignoreActualFunction: true
+    excludedFunctions: []
+  LoopWithTooManyJumpStatements:
+    active: true
+    maxJumpCount: 1
+  MagicNumber:
+    active: true
+    ignoreNumbers:
+      - '-1'
+      - '0'
+      - '1'
+      - '2'
+    ignoreHashCodeFunction: true
+    ignorePropertyDeclaration: true
+    ignoreLocalVariableDeclaration: true
+    ignoreConstantDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotation: false
+    ignoreNamedArgument: true
+    ignoreEnums: false
+    ignoreRanges: false
+    ignoreExtensionFunctions: true
+  MandatoryBracesLoops:
+    active: true
+  MaxChainedCallsOnSameLine:
+    active: true
+    maxChainedCalls: 5
+  MaxLineLength:
+    active: false
+    maxLineLength: 120
+    excludePackageStatements: true
+    excludeImportStatements: true
+    excludeCommentStatements: false
+    excludeRawStrings: true
+  MayBeConstant:
+    active: true
+  ModifierOrder:
+    active: false
+  MultilineLambdaItParameter:
+    active: true
+  MultilineRawStringIndentation:
+    active: false
+    indentSize: 4
+    trimmingMethods:
+      - 'trimIndent'
+      - 'trimMargin'
+  NestedClassesVisibility:
+    active: true
+  NewLineAtEndOfFile:
+    active: false
+  NoTabs:
+    active: false
+  NullableBooleanCheck:
+    active: true
+  ObjectLiteralToLambda:
+    active: true
+  OptionalAbstractKeyword:
+    active: true
+  OptionalUnit:
+    active: false
+  ProtectedMemberInFinalClass:
+    active: true
+  RangeUntilInsteadOfRangeTo:
+    active: true
+  RedundantConstructorKeyword:
+    active: true
+  RedundantExplicitType:
+    active: false
+  RedundantHigherOrderMapUsage:
+    active: true
+  RedundantVisibilityModifier:
+    active: true
+  ReturnCount:
+    active: true
+    max: 2
+    excludedFunctions:
+      - 'equals'
+    excludeLabeled: false
+    excludeReturnFromLambda: true
+    excludeGuardClauses: false
+  SafeCast:
+    active: true
+  SerialVersionUIDInSerializableClass:
+    active: true
+  SpacingAfterPackageAndImports:
+    active: false
+  StringShouldBeRawString:
+    active: true
+    maxEscapedCharacterCount: 2
+    ignoredCharacters: []
+  ThrowsCount:
+    active: true
+    max: 2
+    excludeGuardClauses: false
+  TrailingWhitespace:
+    active: false
+  TrimMultilineRawString:
+    active: true
+    trimmingMethods:
+      - 'trimIndent'
+      - 'trimMargin'
+  UnderscoresInNumericLiterals:
+    active: true
+    acceptableLength: 4
+    allowNonStandardGrouping: false
+  UnnecessaryAny:
+    active: true
+  UnnecessaryApply:
+    active: true
+  UnnecessaryBackticks:
+    active: true
+  UnnecessaryBracesAroundTrailingLambda:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UnnecessaryFullyQualifiedName:
+    active: true
+    ignoredFullyQualifiedNames: []
+  UnnecessaryInheritance:
+    active: true
+  UnnecessaryInnerClass:
+    active: true
+  UnnecessaryLet:
+    active: true
+  UnnecessaryParentheses:
+    active: false
+    allowForUnclearPrecedence: false
+  UnnecessaryReversed:
+    active: true
+  UnusedImport:
+    active: true
+    additionalOperatorSet: []
+  UnusedParameter:
+    active: true
+    aliases: ['UNUSED_PARAMETER', 'unused']
+    allowedNames: 'ignored|expected'
+  UnusedPrivateClass:
+    active: true
+    aliases: ['unused']
+  UnusedPrivateFunction:
+    active: true
+    aliases: ['unused']
+    allowedNames: ''
+  UnusedPrivateProperty:
+    active: true
+    aliases: ['unused']
+    allowedNames: 'ignored|expected|serialVersionUID'
+  UnusedVariable:
+    active: true
+    aliases: ['UNUSED_VARIABLE', 'unused']
+    allowedNames: 'ignored|_'
+  UseAnyOrNoneInsteadOfFind:
+    active: true
+  UseArrayLiteralsInAnnotations:
+    active: true
+  UseCheckNotNull:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseDataClass:
+    active: true
+    allowVars: false
+    # Public library configuration must not expose generated copy/component ABI.
+    excludes:
+      # Checked AS4 outcomes and metadata retain explicit public constructors and ABI.
+      - '**/kotlinxmlsigner/XmlAs4UserMessageMetadata.kt'
+      - '**/kotlinxmlsigner/XmlAs4UserMessageVerification.kt'
+      - '**/kotlinxmlsigner/XmlAs4UserMessageVerifier.kt'
+      # The fiscal public input descriptors avoid generated copy/component ABI.
+      - '**/kotlinxmlsigner/fiscal/NfeOperation.kt'
+      # The library-issued CT-e result retains its closed ABI without generated copy methods.
+      - '**/kotlinxmlsigner/fiscal/Cte400FiscalSignatures.kt'
+      # The MDF-e verification result has controlled issuance and no generated copy ABI.
+      - '**/kotlinxmlsigner/fiscal/Mdfe300FiscalSignatures.kt'
+      # The BP-e verification result has controlled issuance and no generated copy ABI.
+      - '**/kotlinxmlsigner/fiscal/Bpe100FiscalSignatures.kt'
+      # The NF3e verification result has controlled issuance and no generated copy ABI.
+      - '**/kotlinxmlsigner/fiscal/Nf3e100FiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/Nfcom100FiscalSignatures.kt'
+      # National DPS verification has controlled issuance and no generated copy ABI.
+      - '**/kotlinxmlsigner/fiscal/NfseDps101FiscalSignatures.kt'
+      # The eSocial event verification result has controlled issuance and no generated copy ABI.
+      - '**/kotlinxmlsigner/fiscal/EsocialS1000Signatures.kt'
+      # The R-1000 verification result has controlled issuance and no generated copy ABI.
+      - '**/kotlinxmlsigner/fiscal/EfdReinfR1000Signatures.kt'
+      # SOAP creation contracts retain closed outcomes and a fixed public ABI.
+      - '**/kotlinxmlsigner/XmlSoapSignatureCreation.kt'
+      - '**/kotlinxmlsigner/XmlSoapSignatureOptions.kt'
+      # Authenticated entity handles use controlled issuance and a fixed ABI.
+      - '**/kotlinxmlsigner/XmlSamlMetadataEntitySelection.kt'
+      - '**/kotlinxmlsigner/XmlSoapTimestampFreshness.kt'
+      # Pinned verification also carries a library-issued authenticated payload.
+      - '**/kotlinxmlsigner/XmlSoapPinnedCertificateVerification.kt'
+      # ASiC limits and receipts use a fixed ABI without generated copy/component methods.
+      - '**/kotlinxmlsigner/AsicPackageLimits.kt'
+      - '**/kotlinxmlsigner/AsicPackageVerification.kt'
+      # Closed ODF evidence and limits retain explicit ABI without generated copy/component methods.
+      - '**/kotlinxmlsigner/OdfPackageLimits.kt'
+      - '**/kotlinxmlsigner/OdfPackageVerification.kt'
+      # Explicit immutable OPC limits and reference results conflict with ForbiddenPublicDataClass.
+      - '**/kotlinxmlsigner/OpcPackageLimits.kt'
+      - '**/kotlinxmlsigner/OpcPackageVerification.kt'
+      - '**/kotlinxmlsigner/OpcPackageSigningOptions.kt'
+      - '**/kotlinxmlsigner/OpcPackageSignatureCreator.kt'
+      - '**/kotlinxmlsigner/XmlLimits.kt'
+      # Conflicts with ForbiddenPublicDataClass for these immutable public input contracts.
+      # Same-document descriptors retain the same controlled public copy/component ABI policy.
+      # Append input contracts retain explicit immutable ABI; generated copy/component methods
+      # would conflict with ForbiddenPublicDataClass and widen public copy/component ABI.
+      - '**/kotlinxmlsigner/XmlPreservedSignatureRequirement.kt'
+      - '**/kotlinxmlsigner/XmlAppendSameDocumentSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlSameDocumentReferenceTarget.kt'
+      - '**/kotlinxmlsigner/XmlExpandedName.kt'
+      - '**/kotlinxmlsigner/XmlRequiredNamespaceBinding.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReferenceLimits.kt'
+      - '**/kotlinxmlsigner/XmlSignatureLimits.kt'
+      # Retain the explicit immutable Manifest ABI without generated copy/component methods.
+      - '**/kotlinxmlsigner/XmlSignatureManifest.kt'
+      - '**/kotlinxmlsigner/XmlManifestSignatureCreation.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReceiptLimits.kt'
+      - '**/kotlinxmlsigner/XmlSignatureRsaPolicy.kt'
+      # Actual UseDataClass findings conflict with ForbiddenPublicDataClass for closed result ABI.
+      - '**/kotlinxmlsigner/XmlCanonicalValues.kt'
+      - '**/kotlinxmlsigner/XmlPayloadElement.kt'
+      - '**/kotlinxmlsigner/XmlSignatureFailure.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReferenceResult.kt'
+      - '**/kotlinxmlsigner/XmlSignatureSelection.kt'
+      - '**/kotlinxmlsigner/XmlSignatureStates.kt'
+      - '**/kotlinxmlsigner/XmlSignatureVerification.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/TimestampRequestLimits.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampResponseLimits.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampGenerationTime.kt'
+      # Immutable creation contracts must not expose generated copy/component ABI.
+      - '**/kotlinxmlsigner/XmlEnvelopedSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlEnvelopingSignatureOptions.kt'
+      # Immutable detached inputs/request must not expose generated copy/component ABI.
+      - '**/kotlinxmlsigner/XmlDetachedResourceLimits.kt'
+      - '**/kotlinxmlsigner/XmlDetachedResourceResolver.kt'
+      - '**/kotlinxmlsigner/XmlDetachedSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlSignatureCreation.kt'
+  UseEmptyCounterpart:
+    active: true
+  UseIfEmptyOrIfBlank:
+    active: true
+  UseIfInsteadOfWhen:
+    active: true
+    ignoreWhenContainingVariableDeclaration: false
+  UseIsNullOrEmpty:
+    active: true
+  UseLet:
+    active: true
+  UseOrEmpty:
+    active: true
+  UseRequire:
+    active: true
+  UseRequireNotNull:
+    active: true
+  UseSumOfInsteadOfFlatMapSize:
+    active: true
+  UselessCallOnNotNull:
+    active: true
+  UtilityClassWithPublicConstructor:
+    active: true
+  VarCouldBeVal:
+    active: true
+    aliases: ['CanBeVal']
+    ignoreLateinitVar: false
+  WildcardImport:
+    active: true
+    excludeImports:
+      - 'java.util.*'
+
+
+libraries:
+  active: true
+  ForbiddenPublicDataClass:
+    active: true
+  LibraryCodeMustSpecifyReturnType:
+    active: true
+    allowOmitUnit: false
+  LibraryEntitiesShouldNotBePublic:
+    active: true
+    # Declared public API files are intentional. Internal packages remain checked.
+    excludes:
+      # The bounded AS4 envelope API is intentionally public.
+      - '**/kotlinxmlsigner/XmlAs4UserMessageMetadata.kt'
+      - '**/kotlinxmlsigner/XmlAs4UserMessageVerification.kt'
+      - '**/kotlinxmlsigner/XmlAs4UserMessageVerifier.kt'
+      # Intentional CT-e facade and typed operation results.
+      - '**/kotlinxmlsigner/fiscal/Cte400FiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/CteFiscalException.kt'
+      # Intentional MDF-e facade and typed operation results.
+      - '**/kotlinxmlsigner/fiscal/Mdfe300FiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/MdfeFiscalException.kt'
+      # Intentional BP-e facade and typed operation results.
+      - '**/kotlinxmlsigner/fiscal/Bpe100FiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/BpeFiscalException.kt'
+      # Intentional NF3e facade and typed operation results.
+      - '**/kotlinxmlsigner/fiscal/Nf3e100FiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/Nfcom100FiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/Nf3eFiscalException.kt'
+      - '**/kotlinxmlsigner/fiscal/NfcomFiscalException.kt'
+      # Intentional National DPS compatibility facade and typed results.
+      - '**/kotlinxmlsigner/fiscal/NfseDps101FiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/NfseDpsFiscalException.kt'
+      # Intentional eSocial S-1000 facade and typed results.
+      - '**/kotlinxmlsigner/fiscal/EsocialS1000Signatures.kt'
+      - '**/kotlinxmlsigner/fiscal/EsocialS1000Exception.kt'
+      # Intentional EFD-Reinf R-1000 facade and typed results.
+      - '**/kotlinxmlsigner/fiscal/EfdReinfR1000Signatures.kt'
+      - '**/kotlinxmlsigner/fiscal/EfdReinfR1000Exception.kt'
+      # Intentional fiscal facade, operation descriptors and immutable verification result.
+      - '**/kotlinxmlsigner/fiscal/NfeOperation.kt'
+      - '**/kotlinxmlsigner/fiscal/NfeFiscalSignatures.kt'
+      - '**/kotlinxmlsigner/fiscal/NfeFiscalException.kt'
+      - '**/kotlinxmlsigner/fiscal/NfeVerifiedXml.kt'
+      # Public ASiC archive admission, limits and verification contracts.
+      - '**/kotlinxmlsigner/AsicPackage.kt'
+      - '**/kotlinxmlsigner/AsicPackageLimits.kt'
+      - '**/kotlinxmlsigner/AsicPackageVerification.kt'
+      - '**/kotlinxmlsigner/AsicPackageVerifier.kt'
+      # Declared ODF public admission, limits and verification API.
+      - '**/kotlinxmlsigner/OdfPackageLimits.kt'
+      - '**/kotlinxmlsigner/OdfPackageVerification.kt'
+      - '**/kotlinxmlsigner/OdfPackageVerifier.kt'
+      # Intentional ODF package creator, typed exception and rejection enum.
+      - '**/kotlinxmlsigner/OdfPackageSignatureCreator.kt'
+      # Public OPC snapshot, admission, configuration and verification contracts.
+      - '**/kotlinxmlsigner/OpcPackage.kt'
+      - '**/kotlinxmlsigner/OpcPackageLimits.kt'
+      - '**/kotlinxmlsigner/OpcPackageVerification.kt'
+      - '**/kotlinxmlsigner/OpcPackageVerifier.kt'
+      - '**/kotlinxmlsigner/OpcPackageSigningOptions.kt'
+      - '**/kotlinxmlsigner/OpcPackageSignatureCreator.kt'
+      # Explicit offline path entry point and immutable path-only result API.
+      # Other certificate helper files remain subject to this rule.
+      - '**/kotlinxmlsigner/evidence/certificate/OfflineTimestampPathAssessor.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OfflineCertificatePathAssessor.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OfflinePathResult.kt'
+      # Explicit unsigned offline OCSP request API and immutable rejection contract.
+      - '**/kotlinxmlsigner/evidence/certificate/OcspRequestCodec.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OcspRequestException.kt'
+      # Previously qualified public CRL and OCSP contracts from the evidence module.
+      - '**/kotlinxmlsigner/evidence/certificate/EmbeddedTimestampCrlChronology.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OfflineCrlAssessor.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OfflineCrlChronology.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/TimestampBoundaryComparison.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OfflineCrlResult.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OfflineOcspResponseAssessor.kt'
+      - '**/kotlinxmlsigner/evidence/certificate/OfflineOcspResult.kt'
+      # Intentional append options, explicit preservation input and controlled creation result.
+      - '**/kotlinxmlsigner/XmlAppendSameDocumentSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlPreservedSignatureRequirement.kt'
+      - '**/kotlinxmlsigner/XmlAppendedSameDocumentSignature.kt'
+      # Intentional same-document reference descriptors, options and controlled creation result.
+      - '**/kotlinxmlsigner/XmlSameDocumentReferenceTarget.kt'
+      - '**/kotlinxmlsigner/XmlSameDocumentSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlCreatedSameDocumentSignature.kt'
+      # Intentional detached operation inputs, resolver and owned raw-octet result contracts.
+      - '**/kotlinxmlsigner/XmlDetachedResourceLimits.kt'
+      - '**/kotlinxmlsigner/XmlDetachedResourceResolver.kt'
+      - '**/kotlinxmlsigner/XmlDetachedSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlDetachedSignatureResults.kt'
+      - '**/kotlinxmlsigner/XmlProtectedOctets.kt'
+      # Intentional creation entry point, immutable options and controlled result constructors.
+      - '**/kotlinxmlsigner/XmlEnvelopedSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlEnvelopingSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlSignatureCreation.kt'
+      - '**/kotlinxmlsigner/XmlSignatureCreator.kt'
+      # Profile-specific XAdES entry points and their immutable inputs and results.
+      - '**/kotlinxmlsigner/XmlXadesSignatureCreation.kt'
+      - '**/kotlinxmlsigner/XmlXadesSignatureCreator.kt'
+      - '**/kotlinxmlsigner/XmlXadesSignatureOptions.kt'
+      # Verification outputs for a direct XAdES signature timestamp.
+      - '**/kotlinxmlsigner/XmlXadesDirectTimestamp.kt'
+      - '**/kotlinxmlsigner/XmlXadesTimestampInspection.kt'
+      # The Baseline operation issues this single public result from one selected verification.
+      - '**/kotlinxmlsigner/XmlBaselineEvidenceInspection.kt'
+      - '**/kotlinxmlsigner/XmlXadesTimestamps.kt'
+      - '**/kotlinxmlsigner/XmlXadesVerification.kt'
+      - '**/kotlinxmlsigner/XmlXadesVerifier.kt'
+      # Intentional timestamp creation and budget contracts.
+      - '**/kotlinxmlsigner/XmlTimestampTarget.kt'
+      - '**/kotlinxmlsigner/XmlTimestampLimits.kt'
+      - '**/kotlinxmlsigner/XmlTimestampBudgetException.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampPolicySelection.kt'
+      - '**/kotlinxmlsigner/xadest/OptionalTimestampCreator.kt'
+      - '**/kotlinxmlsigner/xadest/TimestampCreationOptions.kt'
+      - '**/kotlinxmlsigner/XmlCanonicalizer.kt'
+      - '**/kotlinxmlsigner/XmlLimits.kt'
+      - '**/kotlinxmlsigner/XmlProcessingException.kt'
+      # Public C14N algorithm selector; remove this entry if the public selector is removed.
+      - '**/kotlinxmlsigner/CanonicalXmlVersion.kt'
+      # Intentional immutable verification input contracts; internal implementation stays checked.
+      - '**/kotlinxmlsigner/XmlExpandedName.kt'
+      - '**/kotlinxmlsigner/XmlElementLocation.kt'
+      - '**/kotlinxmlsigner/XmlSignatureIdPolicy.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReferenceLimits.kt'
+      - '**/kotlinxmlsigner/XmlSignatureLimits.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReceiptLimits.kt'
+      - '**/kotlinxmlsigner/XmlSignatureRsaPolicy.kt'
+      - '**/kotlinxmlsigner/XmlPayloadRequirement.kt'
+      - '**/kotlinxmlsigner/XmlRequiredNamespaceBinding.kt'
+      - '**/kotlinxmlsigner/XmlPayloadComments.kt'
+      - '**/kotlinxmlsigner/XmlOwningSignatureExclusion.kt'
+      # Intentional verified-content results, immutable views and suspend verification entry point.
+      - '**/kotlinxmlsigner/XmlCanonicalValues.kt'
+      - '**/kotlinxmlsigner/XmlCanonicalXmlContext.kt'
+      - '**/kotlinxmlsigner/XmlPayloadElement.kt'
+      - '**/kotlinxmlsigner/XmlPayloadReadException.kt'
+      - '**/kotlinxmlsigner/XmlSignatureFailure.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReceiptRejection.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReferenceRejection.kt'
+      - '**/kotlinxmlsigner/XmlSignatureReferenceResult.kt'
+      - '**/kotlinxmlsigner/XmlSignatureRejection.kt'
+      - '**/kotlinxmlsigner/XmlSignatureStates.kt'
+      - '**/kotlinxmlsigner/XmlSignatureVerification.kt'
+      - '**/kotlinxmlsigner/XmlSignatureSelection.kt'
+      - '**/kotlinxmlsigner/XmlSignatureVerifier.kt'
+      - '**/kotlinxmlsigner/XmlSamlAssertionTrust.kt'
+      - '**/kotlinxmlsigner/XmlSoapSignatureVerifier.kt'
+      - '**/kotlinxmlsigner/XmlSoapSignatureVerification.kt'
+      - '**/kotlinxmlsigner/XmlSoapPinnedCertificateVerification.kt'
+      - '**/kotlinxmlsigner/XmlSoapTimestampPolicy.kt'
+      - '**/kotlinxmlsigner/XmlSoapTimestampFreshness.kt'
+      - '**/kotlinxmlsigner/XmlSoapSignatureCreation.kt'
+      - '**/kotlinxmlsigner/XmlSoapSignatureOptions.kt'
+      - '**/kotlinxmlsigner/XmlSamlAssertionVerification.kt'
+      - '**/kotlinxmlsigner/XmlSamlResponseTrust.kt'
+      - '**/kotlinxmlsigner/XmlSamlResponseVerification.kt'
+      - '**/kotlinxmlsigner/XmlSamlMetadataTrust.kt'
+      - '**/kotlinxmlsigner/XmlSamlMetadataVerification.kt'
+      - '**/kotlinxmlsigner/XmlSamlMetadataVerifier.kt'
+      - '**/kotlinxmlsigner/XmlSamlMetadataEntitySelection.kt'
+      # Public opt-in Manifest selection, limits and immutable results.
+      - '**/kotlinxmlsigner/XmlSignatureManifest.kt'
+      - '**/kotlinxmlsigner/XmlManifestSignatureCreation.kt'
+      # Intentional public timestamp request API; internal codec packages remain checked.
+      - '**/kotlinxmlsigner/evidence/timestamp/TimestampDigestAlgorithm.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/TimestampRequest.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/TimestampRequestCodec.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/TimestampRequestException.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/TimestampRequestLimits.kt'
+      # Intentional request-bound response API; internal schema/crypto sources remain checked.
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampResponseAuthenticator.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampResponseException.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampResponseLimits.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampResponseResult.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampResponseStatus.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampGenerationTime.kt'
+      - '**/kotlinxmlsigner/evidence/timestamp/response/TimestampUnassessedExtension.kt'

@@ -1,0 +1,237 @@
+{
+  "schema": "public-transform-contract-v1",
+  "matrix": "xml-signed-reference-transforms-v1",
+  "entrypoint": "kotlinxmlsigner.verification.transforms.PublicTransformProbe",
+  "arguments": [
+    "HASH_PINNED_TRANSFORM_FIXTURE_ROOT"
+  ],
+  "collectionProtocol": "PUBLIC_TRANSFORM_ORDERED_ROWS",
+  "engines": [
+    "INTELLIJ",
+    "JACOCO"
+  ],
+  "cases": [
+    {
+      "id": "TRN001",
+      "status": "PASS",
+      "observation": "independent complete filter admits whole payload"
+    },
+    {
+      "id": "TRN002",
+      "status": "PASS",
+      "observation": "valid partial filter does not admit whole payload"
+    },
+    {
+      "id": "TRN003",
+      "status": "PASS",
+      "observation": "invalid SignatureValue stops before expression evaluation"
+    },
+    {
+      "id": "TRN004",
+      "status": "PASS",
+      "observation": "valid SignatureValue does not authorize an unsupported expression"
+    },
+    {
+      "id": "TRN005",
+      "status": "PASS",
+      "observation": "staged profile rejects exclusive SignedInfo with a filter"
+    },
+    {
+      "id": "TRN006",
+      "status": "PASS",
+      "observation": "existing canonicalization-only signature still verifies"
+    },
+    {
+      "id": "TRN007",
+      "status": "PASS",
+      "observation": "classic XPath preserves explicit-ID payload coverage"
+    },
+    {
+      "id": "TRN008",
+      "status": "PASS",
+      "observation": "classic XPath partial digest does not admit whole payload"
+    },
+    {
+      "id": "TRN009",
+      "status": "PASS",
+      "observation": "classic XPath rejects unsupported ordinary predicate"
+    },
+    {
+      "id": "TRN010",
+      "status": "PASS",
+      "observation": "Base64 text-only reference authenticates only decoded bytes"
+    },
+    {
+      "id": "TRN011",
+      "status": "PASS",
+      "observation": "Base64 split-children reference authenticates only decoded bytes"
+    },
+    {
+      "id": "TRN012",
+      "status": "PASS",
+      "observation": "Base64 decoded-reference budget accepts exact size and rejects one byte less"
+    },
+    {
+      "id": "TRN013",
+      "status": "PASS",
+      "observation": "filter2-subtract-union whole payload"
+    },
+    {
+      "id": "TRN014",
+      "status": "PASS",
+      "observation": "filter2-union-subtract partial payload and stock JDK digest divergence"
+    },
+    {
+      "id": "TRN015",
+      "status": "PASS",
+      "observation": "classic-empty valid empty digest without XML payload"
+    },
+    {
+      "id": "TRN016",
+      "status": "PASS",
+      "observation": "classic-optional authenticates required child and excludes optional child"
+    },
+    {
+      "id": "TRN017",
+      "status": "PASS",
+      "observation": "base64-malformed ordinary lexical rejection"
+    },
+    {
+      "id": "TRN018",
+      "status": "PASS",
+      "observation": "here() subtract excludes the containing Signature and admits the protected sibling"
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "filter2/complete.xml",
+      "bytes": 1347,
+      "sha256": "1971a626f3e6c816f1032d2af6833a92feb865ff2f1e0b41642d81b7eabb5c6d"
+    },
+    {
+      "path": "filter2/exclusive.xml",
+      "bytes": 1339,
+      "sha256": "723c40c10963ed693a04301d8e2c0098a639123e0b8a7629bc8a857eecf216c3"
+    },
+    {
+      "path": "filter2/legacy.xml",
+      "bytes": 1160,
+      "sha256": "5d89076753a845b4ff685f673e134bdf82af4fb3c7955f9fea3df312957e0271"
+    },
+    {
+      "path": "filter2/other.spki",
+      "bytes": 294,
+      "sha256": "9e9e6d088a14f78b61d91f19b220dd7532f1d7a01947f2a4271725ba5e1e2e67"
+    },
+    {
+      "path": "filter2/partial.xml",
+      "bytes": 1447,
+      "sha256": "7c6dc6ebe26deab7f52e9e3faf0f92cd67cf0dea641cbdb5ed9d8ba5faccc0f9"
+    },
+    {
+      "path": "filter2/signer.spki",
+      "bytes": 294,
+      "sha256": "aa1131a0b48cf88a90e675bf57143ffd88d602c58d291bb2a91b27279b64f6d2"
+    },
+    {
+      "path": "filter2/unsupported-expression.xml",
+      "bytes": 1350,
+      "sha256": "0dad16b4d35d47b405bf4331c4fdd9bbc8a8aecd6c65d5ba78c4f5c91f32867e"
+    },
+    {
+      "path": "classic/complete.xml",
+      "bytes": 1273,
+      "sha256": "50ab104243659d84e8df8908a335794a61d7140176f241661261c4d52ea9738f"
+    },
+    {
+      "path": "classic/partial.xml",
+      "bytes": 1291,
+      "sha256": "4d23bacf40d2918a54a549e0fa298f7c091b0a97691087de90deb1d5a98d3fb0"
+    },
+    {
+      "path": "classic/signer.spki",
+      "bytes": 294,
+      "sha256": "0df282dcda8367b274ee8fa9449b090d9e78d10a57f6b75602cfb7fdf6e3097c"
+    },
+    {
+      "path": "classic/unsupported-expression.xml",
+      "bytes": 1294,
+      "sha256": "d820d6af5db7dac12abea80a1d9616bd8a91c444dea373030283966095d392ff"
+    },
+    {
+      "path": "base64/decoded.bin",
+      "bytes": 11,
+      "sha256": "dd31592713e2baa20bf3a248283b82bc79b41d0b7638d4c23cece002f3ec14f7"
+    },
+    {
+      "path": "base64/signer.spki",
+      "bytes": 294,
+      "sha256": "55434c7baa8e958537322c18cc7685a7c924b6e5035c3df66686715181c5a635"
+    },
+    {
+      "path": "base64/split-children.xml",
+      "bytes": 1161,
+      "sha256": "6964bb5d2f6900c77d33519470c670c0d4f89ab87d8459c419ca5cf72ed28e1b"
+    },
+    {
+      "path": "base64/text-only.xml",
+      "bytes": 1124,
+      "sha256": "5c1f04b28a69d378c37ed2b742425b9a1145d598ae5c28cb80328ac9f722a738"
+    },
+    {
+      "path": "final-filter2/filter2-subtract-union.xml",
+      "bytes": 1461,
+      "sha256": "1a0850ca38f4386c1b33ff88510dcaa746e3c609694658862d13453bf2b8c24e"
+    },
+    {
+      "path": "final-filter2/filter2-union-subtract-stock.xml",
+      "bytes": 1461,
+      "sha256": "36172ccde6ea1dc2cd3db7d2c2f556c0211a95d8915a24e12af64ec0ebbab4c8"
+    },
+    {
+      "path": "final-filter2/filter2-union-subtract.xml",
+      "bytes": 1461,
+      "sha256": "6d0b542fbe491e6af9f40caade33fdd5730dbeb43797dc8fa3a6306da9012ae1"
+    },
+    {
+      "path": "final-filter2/signer.spki",
+      "bytes": 294,
+      "sha256": "07bdca7ccfa36a4a0b8150eb0e3a083ea5cad26fc674bbdef8b9a218dbbf809a"
+    },
+    {
+      "path": "final-classic/classic-empty.xml",
+      "bytes": 1287,
+      "sha256": "b4688b1644db037d0f80b7951d7946ed2b890e362a7a01d53e8cffbadbef7919"
+    },
+    {
+      "path": "final-classic/classic-optional.xml",
+      "bytes": 1313,
+      "sha256": "4fd8d42596834225964d4eaa11e01ec5c682a241d637f4f2db7531b407522ad8"
+    },
+    {
+      "path": "final-classic/signer.spki",
+      "bytes": 294,
+      "sha256": "99d109e018c2872af733ffc212b9220c5f101d600854e563e2e6e69271fa03d6"
+    },
+    {
+      "path": "final-base64/base64-malformed.xml",
+      "bytes": 1109,
+      "sha256": "9d2a729f597b0d53de61e7644f3908b036190d54ca1eb745d1da134d8b79e20c"
+    },
+    {
+      "path": "final-base64/signer.spki",
+      "bytes": 294,
+      "sha256": "7f25812edba4975c2c77152820e3e6ddc09d208688e5524fe0dcdb2a2542c705"
+    },
+    {
+      "path": "here/here.xml",
+      "bytes": 1307,
+      "sha256": "a54114cf53158e81dd38ef3c8fc4a4fb3575618c1d18d374e0f90223c9a3237b"
+    },
+    {
+      "path": "here/signer.spki",
+      "bytes": 294,
+      "sha256": "e518bd7bd2b681ecce45acef21986fe3db5733107ded9dfe69baee688f5b7339"
+    }
+  ]
+}

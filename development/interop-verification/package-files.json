@@ -1,0 +1,250 @@
+{
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 28,
+      "sha256": "0b3a11570c1f2041957ffafd33809115bae3ee845501b3c997a7fceaf722a0c4"
+    },
+    {
+      "path": "build.gradle.kts",
+      "bytes": 8632,
+      "sha256": "24c9b8e25456d8988ae1ff8572d4af050ceec889b9b6b877146c989c44aafc08"
+    },
+    {
+      "path": "CONTRACT.md",
+      "bytes": 17930,
+      "sha256": "8ecf02be24ba84d5325b7224e33234acf321e96c50765117e23795273f94c62a"
+    },
+    {
+      "path": "dependencies.json",
+      "bytes": 791,
+      "sha256": "4f5c5a390b327643ec028560c441ac3256441fc4fd71181ebd03e86fc7deee05"
+    },
+    {
+      "path": "gradle.lockfile",
+      "bytes": 1943,
+      "sha256": "8ca943f76529609a31874082858d9297c9554f9bd91e0c4ac6726f513b2cc5bd"
+    },
+    {
+      "path": "gradle.properties",
+      "bytes": 376,
+      "sha256": "ea23d962a0eab47b250f968725b7a268174b5305ed75f8bb8bea5c89fa1eed5c"
+    },
+    {
+      "path": "gradle/verification-metadata.xml",
+      "bytes": 34389,
+      "sha256": "c9d1587e7714ade326d218e3166044aa76b346c51a50461566975cb8896c2588"
+    },
+    {
+      "path": "licenses/Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/README.md",
+      "bytes": 1346,
+      "sha256": "948aec527324d3cd5b065865fd072e2cb1721ccf4e076a38e319ec1edd29aa6f"
+    },
+    {
+      "path": "licenses/xmlsec-4.0.4-LICENSE.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/xmlsec-4.0.4-NOTICE.txt",
+      "bytes": 183,
+      "sha256": "a8bda3d26dee65a7d781915538ec4462f11937bc72a14973e28af37c50653f4e"
+    },
+    {
+      "path": "lock-policy.json",
+      "bytes": 2212,
+      "sha256": "33c3a0e544847f165c1c17a74cdf221800c717f2d8e1dd8fc5e40f4a01dafe24"
+    },
+    {
+      "path": "matrix.json",
+      "bytes": 133134,
+      "sha256": "10fcafe436774a3e9a829680298307fac7e4219d3a743eab539e1b948295cda4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13009,
+      "sha256": "38ec639b409f35f1e678e07d4a09ee64c52dae885a0192fff9572c8e1d910223"
+    },
+    {
+      "path": "settings-gradle.lockfile",
+      "bytes": 198,
+      "sha256": "e58bb2ed80db9f829601a658d7c33b9802eb7d2191c31e79c28e01f14c225926"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "bytes": 381,
+      "sha256": "9f997eaf5cb3b2f089b565167e436bd48f2523943c6d672b48f25c60dd712d1c"
+    },
+    {
+      "path": "source-provenance.json",
+      "bytes": 19030,
+      "sha256": "e97d08fdb97ce3e2bbe1c666841881d4af50b7d160739c2963b4cfe3e1a1b89d"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/CreationModel.kt",
+      "bytes": 3736,
+      "sha256": "80fabaebf52e9ed2ed027a94a5ccba449746a55891d03847e94a919077f3c290"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/CreationReceipts.kt",
+      "bytes": 1394,
+      "sha256": "49d75705130f98fdd8210a96eda3e803f2a1ff5c16fedaeb9e1d5b595529f2a7"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/CreationVerification.kt",
+      "bytes": 7332,
+      "sha256": "b02b8401141177444b643429d65fd847a5a966e21fd609e1b16c82aab2d93051"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/DetachedOracleMain.kt",
+      "bytes": 22450,
+      "sha256": "e1b25647115f33195935368045e6365c336cfa6d39af2d53cd3386211a555c1d"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/DetachedVerification.kt",
+      "bytes": 14692,
+      "sha256": "ae330fb2fc748758ba9c013b204a33bdc868c26fac9a36db05f2b177bac0ce29"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/EnvelopingOracleMain.kt",
+      "bytes": 8634,
+      "sha256": "065599a0599a02292e143d1226c2e5e12726ebb18fd26b5ac3fb47c76143b3ef"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/EnvelopingVerification.kt",
+      "bytes": 4762,
+      "sha256": "48c20d8b43d2f9589f5e798a5e904d3259f2131e416e74ce85455db00ea36da4"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/InteropXml.kt",
+      "bytes": 2989,
+      "sha256": "a0afa5c27eaa6c683c316abdce489f6be1ddc7eb4c7c2e2c6da3591ef1e7f6af"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/MultiOracleInputs.kt",
+      "bytes": 8973,
+      "sha256": "03f11d7ba4ac0961975b158268ee060bd5b399a5434ff967bbb919e147f44b45"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/MultiOracleVerification.kt",
+      "bytes": 11892,
+      "sha256": "c465aa175d829fb9023efa837c5c7e278129e7f4928717606acbfb0d802d18db"
+    },
+    {
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/MultiReferenceOracleMain.kt",
+      "bytes": 12784,
+      "sha256": "1d017fa066d8d416d9935f27f3fe7d606b718a1b000600ecd522bdd7e306c9c6"
+    },
+    {
+      "path": "tools/Capture-Guard.ps1",
+      "bytes": 7631,
+      "sha256": "4d85d8ef74a58be122abc3de027a50023389a9f307d43f0fe8adc2bd36047218"
+    },
+    {
+      "path": "tools/Common.ps1",
+      "bytes": 9015,
+      "sha256": "bd93de4535e44d9104a172cdddf98a93409ac7b2abd468b1f4ed4317e399556f"
+    },
+    {
+      "path": "tools/Detached-PublicFixture.ps1",
+      "bytes": 7569,
+      "sha256": "135dd65fdada28149cb8de1244c3444aa97b4be9127c9969dde3fcd7d5ad8896"
+    },
+    {
+      "path": "tools/New-AndroidIndex.ps1",
+      "bytes": 1447,
+      "sha256": "9c1f7467bc56ccf51cbdba5a58ab4e2a91790644190d78752f5b0f39152a9256"
+    },
+    {
+      "path": "tools/Prepare-Dataset.ps1",
+      "bytes": 3201,
+      "sha256": "54cc179a93b2bc7da5783c82f41e0d79e2f6e200312e275eb8ae96b38610c254"
+    },
+    {
+      "path": "tools/Read-Detached.ps1",
+      "bytes": 18461,
+      "sha256": "6f331942b59cde35c1d347e566932862f83d25c38388ecb6d5672ffe0db1a01f"
+    },
+    {
+      "path": "tools/Read-DetachedChecks.ps1",
+      "bytes": 21348,
+      "sha256": "69e48a8eaa7bbf0dd599a5d5e45938000921c70164f43d505147bff5324609d0"
+    },
+    {
+      "path": "tools/Read-Enveloping.ps1",
+      "bytes": 13081,
+      "sha256": "72e3c8357ebdde57042752a739b04ca5dde22bf950eabc57d0b395ff3416be49"
+    },
+    {
+      "path": "tools/Read-EnvelopingChecks.ps1",
+      "bytes": 9651,
+      "sha256": "1c34b40d209868224dac5847b5b826e6780deb38ef4d0597d3b965144d9eb4b0"
+    },
+    {
+      "path": "tools/Read-MultiReference.ps1",
+      "bytes": 11809,
+      "sha256": "c82d094058599c69a3c31b9301811ce02bd126eaf281bb8a0ab531c14a23b760"
+    },
+    {
+      "path": "tools/Read-MultiReferenceChecks.ps1",
+      "bytes": 11930,
+      "sha256": "9813c59710da8ba6b7edaa80fb694bb7eef4d7b997d1f43d76c19808183453aa"
+    },
+    {
+      "path": "tools/Run-Batch.ps1",
+      "bytes": 2036,
+      "sha256": "407f36ecec877d36af2aebcff309e7a745c5fc16331e99e4b72c7cf1d238541c"
+    },
+    {
+      "path": "tools/Run-Dataset.ps1",
+      "bytes": 7547,
+      "sha256": "381178779cc89b6a740fe44cd76a9c08749c66f22476569e08a6166f48cb44a1"
+    },
+    {
+      "path": "tools/Transport-Controls.ps1",
+      "bytes": 2611,
+      "sha256": "c94067cde98e09f98beff8e283ca7f4f1feea5e26977623831e7439185fa2806"
+    },
+    {
+      "path": "tools/Validate-Observation.ps1",
+      "bytes": 7289,
+      "sha256": "db64124d3641935d6d217dd64f96e2a74080ca1fd8f7cf4b86ceae412903b643"
+    },
+    {
+      "bytes": 7243,
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleInputs.kt",
+      "sha256": "e1a0f6de7ab676428915af2462cb527bbbee3dbfbf2110316630e29801a33621"
+    },
+    {
+      "bytes": 9116,
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleMain.kt",
+      "sha256": "94d3c4b40405272f9ca3744326cd4f3aa22d999a53d0dfeec78600c2d814edbe"
+    },
+    {
+      "bytes": 4083,
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleModel.kt",
+      "sha256": "26e2360c9289dcbe7dfde81d2f4e1f61e46deac3a51a9edfb3221fb971d02890"
+    },
+    {
+      "bytes": 3282,
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleResolver.kt",
+      "sha256": "d194cfbf3ca0cf1f0287463fd6c603f56faa57a7ef21b16a93be33a5b0b402ca"
+    },
+    {
+      "bytes": 6730,
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleShape.kt",
+      "sha256": "ec209fcb0410b5a91ca88aa7a5c3352815a0d19cbe690ba1a34fb9c596180842"
+    },
+    {
+      "bytes": 8347,
+      "path": "src/main/kotlin/kotlinxmlsigner/laboratory/ecdsainterop/AppendOracleVerification.kt",
+      "sha256": "276e005ab7e1012fceec1299fd62e8748abf59351d8f0c2eec277a52f4667ef6"
+    }
+  ],
+  "schema": "kxs-independent-interop-package-v1"
+}

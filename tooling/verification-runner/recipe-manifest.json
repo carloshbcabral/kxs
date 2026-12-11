@@ -1,0 +1,184 @@
+{
+  "schema": "verification-runner-recipe-v1",
+  "license": "Apache-2.0",
+  "selfExcluded": true,
+  "files": [
+    {
+      "path": "Append-Inputs.ps1",
+      "bytes": 6008,
+      "sha256": "63fe6c6c0020061fb163f1c5d145efe8b32b868e784f7cdd81e8286c852aae10"
+    },
+    {
+      "path": "ArgumentFile.ps1",
+      "bytes": 1491,
+      "sha256": "f2395948fc0a1a5deb9f14010d2e0b4ba97cbfbb5dbc9bd45177d4ff17d888fc"
+    },
+    {
+      "path": "As4OdfContract.ps1",
+      "bytes": 8664,
+      "sha256": "8c16e4248911acdfa2131286a0660ca9b8049a2660aa7bf06656d6528d200cef"
+    },
+    {
+      "path": "As4OrdinaryContract.ps1",
+      "bytes": 16583,
+      "sha256": "d97fdacc85e9faa03d99e91fd732550bff4d28d14c36b87202bb55aa766b9756"
+    },
+    {
+      "path": "AsicPublicHostContract.ps1",
+      "bytes": 3837,
+      "sha256": "a3ca2bb7f70b24fae091b4dc7591f8cc66380f6ea0dda0056b49d35a2141ebf5"
+    },
+    {
+      "path": "Bootstrap.ps1",
+      "bytes": 1275,
+      "sha256": "d9fbc96ed77be2f0b1760c4d47eed3f0f80a0a9de8eca10991a24fa2e2093938"
+    },
+    {
+      "path": "Checks.ps1",
+      "bytes": 129289,
+      "sha256": "684c700090a7fac6564cd616ebf4d079c0bed7cdee632f22dd31b7ebab7143ad"
+    },
+    {
+      "path": "Collectors.ps1",
+      "bytes": 41661,
+      "sha256": "11478091f0ac542560938b4673de761133485f53171dcec69f1d37ebb7e9b915"
+    },
+    {
+      "path": "DpsPublicCoverageContract.ps1",
+      "bytes": 10868,
+      "sha256": "4dde0cd11ab41f1c7644f8dab5a15b849da8d7e68b170d9b890d5db18fee3feb"
+    },
+    {
+      "path": "EsocialPublicCoverageContract.ps1",
+      "bytes": 11935,
+      "sha256": "0de62512cd08b7efda22ec57c9263746e784b82b9366f24ac14c6a0eabd04832"
+    },
+    {
+      "path": "Export-Inputs.ps1",
+      "bytes": 20136,
+      "sha256": "947ffefb8225aa2238511075f1da9f69818ef6a0d0c5b63eb4683f9118f4515a"
+    },
+    {
+      "path": "FiscalExpandedContract.ps1",
+      "bytes": 7345,
+      "sha256": "9a0b192c2b5b2f0bfb67c371d4cc78de1edbd10e815d4bfc5d46651ea6ea5987"
+    },
+    {
+      "path": "ManifestPublicContract.ps1",
+      "bytes": 4897,
+      "sha256": "0d263ffee0c71a630ba4e87f2f0a3e18f9012cd9a3aae2f2d8346de938c86bce"
+    },
+    {
+      "path": "OdfCreationPublicContract.ps1",
+      "bytes": 16771,
+      "sha256": "bbbc20623726d8955a21d4cdc2cfca1ae576100a5f297bbb9bbfb7fe61b2235f"
+    },
+    {
+      "path": "OdfReadContract.ps1",
+      "bytes": 5987,
+      "sha256": "66fc009d1504e63f98b77eb804b427e9bfd7b701a375042896ad1a3bb7824efa"
+    },
+    {
+      "path": "OpcBranchContract.ps1",
+      "bytes": 1299,
+      "sha256": "95d3d2eae3c86a9b0437815c46438fc69a8aadaf433982fb3a161f25a349920d"
+    },
+    {
+      "path": "OpcCertificateContract.ps1",
+      "bytes": 4259,
+      "sha256": "3333a07eb53d9f4a83f6489476dabdbe07d29ce0d0a9b093a5548f97e7626d61"
+    },
+    {
+      "path": "OpcPositiveContract.ps1",
+      "bytes": 2596,
+      "sha256": "29b4192531f75359f9bb19a4dafd3c533d3f73e22761e0cf93479da28ab3b2ca"
+    },
+    {
+      "path": "Primary.ps1",
+      "bytes": 12602,
+      "sha256": "159b20be971115c4c362b94c0cd995e495c2d80ce867307cadbeddf81bc9018a"
+    },
+    {
+      "path": "Process.ps1",
+      "bytes": 3103,
+      "sha256": "ef99da4c7cb88536277e6f7df713e5d3fa8c0599d6832da192529798bb0dd4dc"
+    },
+    {
+      "path": "ProfilePilotInputs.ps1",
+      "bytes": 8150,
+      "sha256": "ad113c99e313bad9cd30f5e88d943a06134351c9b0818a733887c206ab4a0d84"
+    },
+    {
+      "path": "PublicProfileContract.ps1",
+      "bytes": 4774,
+      "sha256": "307ea002d8e616bf8543ae385d50796018182ce8478c459ec4d1ea76a4de03a5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 17026,
+      "sha256": "a43631b6eb6a388774688c61a0874aa133f224862445063ba8583a72460c81e9"
+    },
+    {
+      "path": "ReinfPublicCoverageContract.ps1",
+      "bytes": 11815,
+      "sha256": "68268424ed362bbf34491bee114f0ad71f19912b8e24337f9bea6e4118440709"
+    },
+    {
+      "path": "Run.ps1",
+      "bytes": 13159,
+      "sha256": "3f9a6e538b0b6cc1077b76a71b1a1b4f59bbfa3d0c4553982e91b7380abd2c2c"
+    },
+    {
+      "path": "SamlPublicContract.ps1",
+      "bytes": 921,
+      "sha256": "f57b4e245f80eb8d557bf9859ae438992363cc40e1775e17a6e848f358b3e48e"
+    },
+    {
+      "path": "SoapArtMatrixContract.ps1",
+      "bytes": 5119,
+      "sha256": "771ae70053d49df6d0e222cceb3caa7f41d8585e2fb1c82a33d7bb501ae0e42f"
+    },
+    {
+      "path": "SoapTokenSelectionContract.ps1",
+      "bytes": 1874,
+      "sha256": "ebb50e1a7a90adafb2b97f53bdb7198ae6f35b5e8e0001e2aa673233d8b1a270"
+    },
+    {
+      "path": "Test-AppendInputs.ps1",
+      "bytes": 2102,
+      "sha256": "b17322a728be1e3034dd05b0ef53ab6a776e719671d3d9a427e06fdd6103776e"
+    },
+    {
+      "path": "Test-Inputs.ps1",
+      "bytes": 23010,
+      "sha256": "6917ead1e4fc8f72ab6ca61a7a47f8719de9cef4018e892410b242f57e6187c8"
+    },
+    {
+      "path": "TransformPublicContract.ps1",
+      "bytes": 4462,
+      "sha256": "1d232c4b2f285e9c3c1308477ceb494d3deee68dfec9c1ac03008ba909c9f731"
+    },
+    {
+      "path": "XadesPublicContract.ps1",
+      "bytes": 1746,
+      "sha256": "3f24471c42a1c21e26d1ee8a43bfa2cf805519f2479a84d21a66a969519e925d"
+    },
+    {
+      "path": "FiscalStandaloneCoverageContract.ps1",
+      "bytes": 22839,
+      "sha256": "eff4bf00ff2d30caa516cdefb2143a98ecb350824ad691cf181eeb752a33e65c"
+    },
+    {
+      "path": "OwnedPkcs12Fixture.ps1",
+      "bytes": 5436,
+      "sha256": "a62c4955bef5fdf29702cd3964c4f294c6a691c09bc6b23a3bc0cfbf7ee2f17e"
+    },
+    {
+      "path": "FiscalProfile076Contract.ps1",
+      "bytes": 14165,
+      "sha256": "b59d18ac20b643389aac2fbf7fbe3019c4820db8eb1396d5d448db7f1134aa5f"
+    }
+  ],
+  "runtimeDependenciesAdded": false,
+  "nativeQualification": "NOT_EXECUTED_BY_PREPARATION"
+}

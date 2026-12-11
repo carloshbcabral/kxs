@@ -1,0 +1,43 @@
+{
+  "expectedCount": 24,
+  "excludedHostEntryPoints": [
+    "EngineMain.kt",
+    "EcFormatMain.kt"
+  ],
+  "consumerSources": [
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/creationandroid/AndroidFixtureDispatchers.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/ecengineandroid/AndroidAssets.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/ecengineandroid/AndroidEcKey.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/ecengineandroid/AndroidGeneratedArtifacts.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/ecengineandroid/AndroidKeystoreCases.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/ecengineandroid/AndroidKeystoreLifecycle.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/ecengineandroid/AndroidReports.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/ecengineandroid/EcdsaEngineInstrumentation.kt",
+    "development/android-verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineFixtures.kt"
+  ],
+  "schema": "kxs-android-source-selection-v1",
+  "sharedSources": [
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineInteropCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineKeyCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineLifecycleCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineProbe.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EnginePublicCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineRejectionCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcAbortCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcCodecCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcCodecTools.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcFormatProbe.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcInteropCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcJcaCases.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcJcaVector.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcRecipe.kt",
+    "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecformat/EcProviderMappingCases.kt"
+  ],
+  "platformAdapters": [
+    {
+      "source": "development/android-verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineFixtures.kt",
+      "replaces": "verification/src/main/kotlin/kotlinxmlsigner/privatefixtures/ecengine/EngineFixtures.kt",
+      "reason": "Android JCA-generated fixture keys; the shared host adapter uses paired host-only key files."
+    }
+  ]
+}

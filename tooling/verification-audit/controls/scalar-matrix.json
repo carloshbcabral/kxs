@@ -1,0 +1,20 @@
+[
+  {
+    "expectedEdge": "TRUSTED_LEAF \\| java/lang/Long.hashCode\\(J\\)I",
+    "expectedCallback": "conservative-data-callback",
+    "expectedDiagnostic": "RESULT \\| PASS",
+    "id": "scalar-long-hash",
+    "status": "NEX",
+    "expectedExit": 0,
+    "pool": "scalar-safe"
+  },
+  {
+    "expectedEdge": "INVOKESTATIC",
+    "expectedCallback": "conservative-data-callback",
+    "expectedDiagnostic": "Unreviewed external method: java/lang/Long.bitCount\\(J\\)I",
+    "id": "scalar-long-unknown",
+    "status": "NEX",
+    "expectedExit": 1,
+    "pool": "scalar-unknown"
+  }
+]

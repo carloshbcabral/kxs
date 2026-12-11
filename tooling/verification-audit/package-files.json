@@ -1,0 +1,334 @@
+{
+  "schema": "verification-audit-file-inventory-v1",
+  "files": [
+    {
+      "sha256": "593f4468644997ceab8b21127651c64d5f2e0710b5373b3d0251f4b7905837ad",
+      "bytes": 5077,
+      "file": "Build-Origin.ps1"
+    },
+    {
+      "sha256": "ea583e9503ebbc436263976d5f7128e65ed51fda947effe0b41782d99cd5b3a1",
+      "bytes": 9857,
+      "file": "Common.ps1"
+    },
+    {
+      "sha256": "7191093dcfeb10b2d3c9f1f3829c6da08d296aad87fae41b6e19a957772f1163",
+      "bytes": 133,
+      "file": "controls/config/bootstrap-handle-seed.tsv"
+    },
+    {
+      "sha256": "8a110f8efe2e024fbd2849a6b2cf0f4c22e033d926354f07a973192805466aee",
+      "bytes": 97,
+      "file": "controls/config/class-initializer-seed.tsv"
+    },
+    {
+      "sha256": "1437bb65d75a206db5bb2daed90d837956860cfbd8e3af334d0e48e2d6f18e1a",
+      "bytes": 117,
+      "file": "controls/config/condy-extra-argument-seed.tsv"
+    },
+    {
+      "sha256": "cc9a0aca2a043401285b3eba5e2adb8ba38780507380e8936990610f48e413c8",
+      "bytes": 105,
+      "file": "controls/config/condy-null-seed.tsv"
+    },
+    {
+      "sha256": "2c689f800d4130da7587725b9f8e14735b98bd2bf42de86b04e25d7cf62926ba",
+      "bytes": 89,
+      "file": "controls/config/condy-primitive-type-seed.tsv"
+    },
+    {
+      "sha256": "7d7ce18ee56a19407cb1a486c21fb81c75afcd9049a3e4d48833a01baf5acbfc",
+      "bytes": 117,
+      "file": "controls/config/condy-unsafe-handle-seed.tsv"
+    },
+    {
+      "sha256": "a1d4d1d27ec2347a56735ab2df06908c0643b669f7af3f0e28782579f70bf49b",
+      "bytes": 117,
+      "file": "controls/config/condy-wrong-bootstrap-seed.tsv"
+    },
+    {
+      "sha256": "7cc9c24c42b87e89cf53985d2871262d0fe6a5072b99b4af3362d7f1e686710a",
+      "bytes": 1646,
+      "file": "controls/config/controls-plus-long-policy.tsv"
+    },
+    {
+      "sha256": "80a61e7de9fdd50f13a4bb0d82e57eef5ab91d3c4aa9980c8898f34136b1097e",
+      "bytes": 1636,
+      "file": "controls/config/controls-plus-two-policy.tsv"
+    },
+    {
+      "sha256": "92000e779f56a6323187e11cd9e639343f9ef0e62e2eae171f84e91f141710ab",
+      "bytes": 1110,
+      "file": "controls/config/controls-policy.tsv"
+    },
+    {
+      "sha256": "536223eb824a1138bd775036ceeea32518f9cfc58db19a29c23a896c5c5c8011",
+      "bytes": 109,
+      "file": "controls/config/introduced-io-seed.tsv"
+    },
+    {
+      "sha256": "741f00c400d49ea37f26841440eb9d07d696716b954c57141642e3af2bc9dee0",
+      "bytes": 121,
+      "file": "controls/config/introduced-reflection-seed.tsv"
+    },
+    {
+      "sha256": "166f6e270eee90a9eb0cca0dc76bdedc9edffbdcddefa80fb9851d1243101561",
+      "bytes": 81,
+      "file": "controls/config/missing-hash-seed.tsv"
+    },
+    {
+      "sha256": "800ce16846481fe43f5067390c2dd8495f73d5c1f8ee57d985c6aebe9d5106b4",
+      "bytes": 93,
+      "file": "controls/config/missing-method-seed.tsv"
+    },
+    {
+      "sha256": "0f90cc0bafcc8d55d00bfde2d252b19436b42a7238b02fa2de3d2717b94f5bc9",
+      "bytes": 101,
+      "file": "controls/config/object-overload-hash-seed.tsv"
+    },
+    {
+      "sha256": "5c250ab4113b210ff6ceefbe6fe771d838ed82548e7eb293df8dc0f8bb5a6c92",
+      "bytes": 125,
+      "file": "controls/config/object-overload-text-seed.tsv"
+    },
+    {
+      "sha256": "a3656308cf12a94391647c136fe3c32ba757fd928c03d8ee8115648e906810d7",
+      "bytes": 93,
+      "file": "controls/config/own-virtual-seed.tsv"
+    },
+    {
+      "sha256": "9017f808a5cdd723c75b9a1378a9aa4c8bf5e43c4e72f058a62fac169123b61c",
+      "bytes": 97,
+      "file": "controls/config/primitive-byte-hash-seed.tsv"
+    },
+    {
+      "sha256": "a302f7e5314f5d94820cde359da9cea2028235bf616e3f5217dfa1ce900fba79",
+      "bytes": 121,
+      "file": "controls/config/primitive-byte-text-seed.tsv"
+    },
+    {
+      "sha256": "166f6e270eee90a9eb0cca0dc76bdedc9edffbdcddefa80fb9851d1243101561",
+      "bytes": 81,
+      "file": "controls/config/safe-seed.tsv"
+    },
+    {
+      "sha256": "82fdcd9e943e5fe9ea1711a8bbe6b3e9c798ac4c7cce211af52ec44c04b50e9c",
+      "bytes": 84,
+      "file": "controls/config/scalar-long-hash-seed.tsv"
+    },
+    {
+      "sha256": "74dde28bf9fd306336a32f94a85e1e0ed3b70dc5ed24ed561a3a07829231800e",
+      "bytes": 88,
+      "file": "controls/config/scalar-long-unknown-seed.tsv"
+    },
+    {
+      "sha256": "2647ffc52a3e9da9ae8e98ca6b2b3554647ba4c6202f93cef8bf662364fc963f",
+      "bytes": 117,
+      "file": "controls/config/unknown-external-seed.tsv"
+    },
+    {
+      "sha256": "166f6e270eee90a9eb0cca0dc76bdedc9edffbdcddefa80fb9851d1243101561",
+      "bytes": 81,
+      "file": "controls/config/wrong-hash-seed.tsv"
+    },
+    {
+      "sha256": "626f6dcde35d8bd2285bf12812256b03b1579bede44b2bd38b3de97e796719af",
+      "bytes": 3161,
+      "file": "controls/original-matrix.json"
+    },
+    {
+      "sha256": "91d3eb14b1063830cbbfc62a0f92801aa7cee73a2679711b77ca689321b08a06",
+      "bytes": 168,
+      "file": "controls/original/AuditSafe.java"
+    },
+    {
+      "sha256": "9aabbcba8a8a7c96095bf164b532256364a858a713699ebe7da5f279fd889c1d",
+      "bytes": 354,
+      "file": "controls/original/AuditUnknownExternal.java"
+    },
+    {
+      "sha256": "97986ecd105498d4aa3bac02f33d390e6b47bc14cc075da361ec6a988275cc9e",
+      "bytes": 479,
+      "file": "controls/original/AuditUnsafeHandle.java"
+    },
+    {
+      "sha256": "2c9cf50793e3068bab9d614ea9c6295b36eedc224d802f7823b79d37dcee326f",
+      "bytes": 427,
+      "file": "controls/original/AuditUnsafeInitializer.java"
+    },
+    {
+      "sha256": "a07b103e558e1c02812dd44d7b18df25c47e15aa824c65dd76a69cc131bff8a3",
+      "bytes": 374,
+      "file": "controls/original/AuditUnsafeIo.java"
+    },
+    {
+      "sha256": "895e145a87a964c807d9142eccc48a9575ffa4b9c1c177746e1bf29d002c643a",
+      "bytes": 307,
+      "file": "controls/original/AuditUnsafeReflection.java"
+    },
+    {
+      "sha256": "99f682525895d382f9c299fff6e7a22c431e12b57405de774be2c44e7ef53794",
+      "bytes": 690,
+      "file": "controls/original/AuditUnsafeVirtual.java"
+    },
+    {
+      "sha256": "ee16acb84e167900f45ec8decd5c5999014cb5808b0ef259e86e8650962f5172",
+      "bytes": 4755,
+      "file": "controls/original/CondyControlFixtures.java"
+    },
+    {
+      "sha256": "959303da2418b98821c7d00a5c1a244daf1bc4590078bee0f799104c278cad0c",
+      "bytes": 1264,
+      "file": "controls/primitive-matrix.json"
+    },
+    {
+      "sha256": "ccc90f0e28f6e231ea3b5a500739b909878033156ed86d42905be36896df3969",
+      "bytes": 675,
+      "file": "controls/primitive/AuditPrimitiveArrays.java"
+    },
+    {
+      "sha256": "6fdad1bd3d40d21c77f28bd473ae72de92641a8cecfcbc5c7b8473b65552310f",
+      "bytes": 596,
+      "file": "controls/scalar-matrix.json"
+    },
+    {
+      "sha256": "c5938c2842a0f9245bf62bce81551332b40eedc8c1be45af5c698fd123d35148",
+      "bytes": 338,
+      "file": "controls/scalar-safe/AuditLongSafe.java"
+    },
+    {
+      "sha256": "3b2d34d5684020d83e8918720942485985c6aea0e8151780ba389f9971bd7f92",
+      "bytes": 344,
+      "file": "controls/scalar-unknown/AuditLongUnknown.java"
+    },
+    {
+      "sha256": "18924a992389373bf9d8e5c06272d0f3016629f72f6afa18f4e7d7a1a467a3a6",
+      "bytes": 844,
+      "file": "Invoke-OwnershipAudit.ps1"
+    },
+    {
+      "sha256": "476ad6e88ddc2d3bb4a7c0d19067d8696e75290f8a8c4a9a2fc24f6d5f30986d",
+      "bytes": 1710,
+      "file": "Invoke-ReportAudit.ps1"
+    },
+    {
+      "sha256": "0923ce99767591715dabd941e806c580ca47d59f9ab114e1d7df752a7e710a8e",
+      "bytes": 3629,
+      "file": "Issue-R70Proof.ps1"
+    },
+    {
+      "sha256": "1e97b3f093864be2e6e693cb3c431a4eff1dbe1701fb76db12b5eedfe2e28c82",
+      "bytes": 2048,
+      "file": "manifest.json"
+    },
+    {
+      "sha256": "b6902fb85b5a6fa1d0ba2eccb0d655ca9b34cef47341252b31fd76158d2b1294",
+      "bytes": 1618,
+      "file": "New-R70Declaration.ps1"
+    },
+    {
+      "sha256": "9491c2973656c7c3ee8a8f417fd7d48e7203e7720381dbbe6e0e9f0a072d00f7",
+      "bytes": 4814,
+      "file": "origin/src/kxscoverageguard/RuntimeGuard.java"
+    },
+    {
+      "sha256": "0fb6a6d475aae47e696d1f6f3c219854111804fd1907c5a71b68d8e0dd0fa0e0",
+      "bytes": 1644,
+      "file": "origin/src/kxscoverageqa/RuntimeResourceManifest.java"
+    },
+    {
+      "sha256": "c9e665bf2fa6e1d34c3beb3b5cc262de873bbbd286ebc0a18e9e5c853cc18431",
+      "bytes": 30870,
+      "file": "policy/resolver-leaves.tsv"
+    },
+    {
+      "sha256": "0a4f7ec1f2ee18af13214a431b4451dad79f88184cb50ba09a48c8adee3ca4ec",
+      "bytes": 1377,
+      "file": "policy/resolver-seeds.tsv"
+    },
+    {
+      "sha256": "24a6269aca853aac0735e6590ec8f0d0e508c6a5c1ef6ba69a585dd83eec2e3f",
+      "bytes": 3824,
+      "file": "Prepare-Origin.ps1"
+    },
+    {
+      "sha256": "40d101b9d9563a2a23ac096fac382f8af6146027d50e926a4fbae15cd7197eb6",
+      "bytes": 9466,
+      "file": "Prepare-R70.ps1"
+    },
+    {
+      "sha256": "5bbfd5104c878a80704265caf2324bb8d53901ef463c4b7716cae7d9d7e17b9e",
+      "bytes": 8874,
+      "file": "README.md"
+    },
+    {
+      "sha256": "0a41f28d632e7dc579440e7866de3727f928f63bf7e7b7cb8645a514ddcb0e6a",
+      "bytes": 8202,
+      "file": "report/Ecdsa-ReportFunctions.ps1"
+    },
+    {
+      "sha256": "e71330f913761f95ebd58cc2e0ac50af0cafcb3f639f68ed6857b98fe34be97e",
+      "bytes": 1765,
+      "file": "report/Patch-Ownership.ps1"
+    },
+    {
+      "sha256": "40a868a55307172d07599533e379d082abca6e893ce0f8d59f57ef13dd7a6f50",
+      "bytes": 768,
+      "file": "report/Raw-Observation.ps1"
+    },
+    {
+      "sha256": "19303cf861c74671e3b83d3608c26ae339977dff478959d8bc5bb4a0d1a1cf01",
+      "bytes": 11442,
+      "file": "report/Report-Functions.ps1"
+    },
+    {
+      "sha256": "ff7648ab71e5cf397a79067397fd314ae0bfc50d9aaf81f1c5ef3be58708431d",
+      "bytes": 4508,
+      "file": "report/Wire-Checks.ps1"
+    },
+    {
+      "sha256": "de9400f91faf373c4017c987749a7d550754fbeadaf82c65d4640d251982b6f7",
+      "bytes": 6307,
+      "file": "Run-Controls.ps1"
+    },
+    {
+      "sha256": "810b2f3e5bf3c33b1a6b81e1c6abf7d62d05e85794990a2c500ad19d1fa9b93b",
+      "bytes": 8296,
+      "file": "Run-R70.ps1"
+    },
+    {
+      "sha256": "f4e04f5a50eede4f315e34813ced86595d20a2971747967407a0eed635562439",
+      "bytes": 36583,
+      "file": "src/ResolverClosureAudit.java"
+    },
+    {
+      "sha256": "58cc34dfb9931d28012dc40bb823b23e45c915d24d2044a2826b3ee25bcdeec0",
+      "bytes": 929,
+      "file": "templates/XmlReferenceProbeAudit.kt.template"
+    },
+    {
+      "sha256": "07612b7196e714b46476a20453d1c2f3f6159cb3e9eba5fb6819869f40e697ec",
+      "bytes": 1930,
+      "file": "Validate-R70Proof.ps1"
+    }
+  ],
+  "toolSources": [
+    {
+      "file": "tooling/detekt-source/Common.ps1",
+      "bytes": 5648,
+      "sha256": "8f347155cc92052831d007f023c057759a9fdfe605f700ec610b7f48e2d704b8"
+    },
+    {
+      "file": "tooling/detekt-source/Warning-Policy.ps1",
+      "bytes": 946,
+      "sha256": "038b91dad987d92cd625c501c943a8defd4ed399ddba187c7fc7d757194257f5"
+    },
+    {
+      "file": "tooling/verification-runner/Checks.ps1",
+      "bytes": 129289,
+      "sha256": "684c700090a7fac6564cd616ebf4d079c0bed7cdee632f22dd31b7ebab7143ad"
+    }
+  ],
+  "localReceiptsIncluded": false,
+  "compiledOutputsIncluded": false
+}

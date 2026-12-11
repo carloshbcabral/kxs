@@ -1,0 +1,107 @@
+[
+  {
+    "id": "safe",
+    "expectedExit": 0,
+    "expectedDiagnostic": "RESULT \\| PASS",
+    "expectedEdge": "TRUSTED_LEAF \\| java/lang/String.length",
+    "status": "NEX"
+  },
+  {
+    "id": "introduced-io",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Forbidden capability: java/nio/file/Files.readString",
+    "expectedEdge": "INVOKESTATIC",
+    "status": "NEX"
+  },
+  {
+    "id": "introduced-reflection",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Forbidden capability: java/lang/Class.forName",
+    "expectedEdge": "INVOKESTATIC",
+    "status": "NEX"
+  },
+  {
+    "id": "unknown-external",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Unreviewed external method: java/util/UUID.nameUUIDFromBytes",
+    "expectedEdge": "INVOKESTATIC",
+    "status": "NEX"
+  },
+  {
+    "id": "bootstrap-handle",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Forbidden capability: java/nio/file/Files.exists",
+    "expectedEdge": "method-handle:",
+    "status": "NEX"
+  },
+  {
+    "id": "class-initializer",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Forbidden capability: java/nio/file/Files.exists",
+    "expectedEdge": "own-class-initialization:",
+    "status": "NEX"
+  },
+  {
+    "id": "own-virtual",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Forbidden capability: java/nio/file/Files.exists",
+    "expectedEdge": "conservative-own-virtual-target",
+    "status": "NEX"
+  },
+  {
+    "id": "missing-method",
+    "expectedExit": 2,
+    "expectedDiagnostic": "Missing seed:",
+    "expectedEdge": "RESULT \\| ERROR",
+    "status": "NEX"
+  },
+  {
+    "id": "missing-hash",
+    "expectedExit": 2,
+    "expectedDiagnostic": "Manifest does not exactly bind source/classes/fixture",
+    "expectedEdge": "RESULT \\| ERROR",
+    "status": "NEX"
+  },
+  {
+    "id": "wrong-hash",
+    "expectedExit": 2,
+    "expectedDiagnostic": "Manifest does not exactly bind source/classes/fixture",
+    "expectedEdge": "RESULT \\| ERROR",
+    "status": "NEX"
+  },
+  {
+    "id": "condy-null",
+    "expectedExit": 0,
+    "expectedDiagnostic": "RESULT \\| PASS",
+    "expectedEdge": "TRUSTED_BOOTSTRAP \\| java/lang/invoke/ConstantBootstraps.nullConstant",
+    "status": "NEX"
+  },
+  {
+    "id": "condy-wrong-bootstrap",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Unreviewed bootstrap capability: java/lang/invoke/ConstantBootstraps.primitiveClass",
+    "expectedEdge": "bootstrap",
+    "status": "NEX"
+  },
+  {
+    "id": "condy-extra-argument",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Rejected nullConstant shape: reference type and zero arguments required",
+    "expectedEdge": "bootstrap",
+    "status": "NEX"
+  },
+  {
+    "id": "condy-primitive-type",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Rejected nullConstant shape: reference type and zero arguments required",
+    "expectedEdge": "bootstrap",
+    "status": "NEX"
+  },
+  {
+    "id": "condy-unsafe-handle",
+    "expectedExit": 1,
+    "expectedDiagnostic": "Forbidden capability: java/nio/file/Files.exists",
+    "expectedEdge": "method-handle:",
+    "status": "NEX"
+  }
+]

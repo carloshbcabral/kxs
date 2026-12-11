@@ -1,0 +1,4348 @@
+{
+  "schema": "independent-created-xml120-matrix-v1",
+  "definedBeforeExecution": true,
+  "fixtureCount": 120,
+  "EC": 108,
+  "RSA": 12,
+  "observationRows": 360,
+  "cases": [
+    {
+      "id": "EI001",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI002",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI003",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI004",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI005",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI006",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI007",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI008",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI009",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI010",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI011",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI012",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI013",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI014",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI015",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI016",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI017",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI018",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI019",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI020",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI021",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI022",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI023",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI024",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI025",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI026",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI027",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI028",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI029",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI030",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI031",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI032",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI033",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI034",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI035",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI036",
+      "keyAlgorithm": "EC",
+      "curve": 256,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI037",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI038",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI039",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI040",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI041",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI042",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI043",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI044",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI045",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI046",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI047",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI048",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI049",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI050",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI051",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI052",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI053",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI054",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI055",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI056",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI057",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI058",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI059",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI060",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI061",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI062",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI063",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI064",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI065",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI066",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI067",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI068",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI069",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI070",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI071",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI072",
+      "keyAlgorithm": "EC",
+      "curve": 384,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI073",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI074",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI075",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI076",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI077",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI078",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI079",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI080",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI081",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI082",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI083",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI084",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI085",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI086",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI087",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI088",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI089",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI090",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI091",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI092",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI093",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI094",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI095",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI096",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 384,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI097",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI098",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI099",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI100",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI101",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI102",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI103",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI104",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI105",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI106",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI107",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI108",
+      "keyAlgorithm": "EC",
+      "curve": 521,
+      "hash": 512,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI109",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI110",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI111",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI112",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI113",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI114",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI115",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI116",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "INCLUSIVE_1_1_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2006/12/xml-c14n11#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI117",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI118",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI119",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "EMPTY",
+      "referenceUri": "",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    },
+    {
+      "id": "EI120",
+      "keyAlgorithm": "RSA",
+      "curve": 0,
+      "hash": 256,
+      "canonicalization": "EXCLUSIVE_1_0_WITH_COMMENTS",
+      "canonicalizationUri": "http://www.w3.org/2001/10/xml-exc-c14n#WithComments",
+      "reference": "XPOINTER_ROOT",
+      "referenceUri": "#xpointer(/)",
+      "signatureMethodUri": "http://www.w3.org/2001/04/xmldsig-more#rsa-sha256",
+      "referenceDigestMethod": "http://www.w3.org/2001/04/xmlenc#sha256",
+      "scenarios": [
+        {
+          "nativeWarningDiagnostics": 0,
+          "full": true,
+          "references": true,
+          "signature": true,
+          "id": "ORIGINAL"
+        },
+        {
+          "nativeWarningDiagnostics": 6,
+          "full": false,
+          "references": false,
+          "signature": true,
+          "id": "PAYLOAD_TAMPER"
+        },
+        {
+          "nativeWarningDiagnostics": 1,
+          "full": false,
+          "references": true,
+          "signature": false,
+          "id": "SIGNED_INFO_TAMPER"
+        }
+      ],
+      "state": "NEX_PENDING_BOUND_ACTUAL_CAPTURE"
+    }
+  ],
+  "productMatrix": {
+    "role": "CASE_DEFINITION_ONLY_NOT_AN_EXECUTION_RECEIPT",
+    "path": "../../verification/test-inputs/matrices/ecdsa-engine167.json"
+  },
+  "keyInfoTrusted": false,
+  "privateKeyUsed": false,
+  "providerRegistration": false,
+  "productDependency": false,
+  "friendFlags": [],
+  "networkAllowed": false,
+  "DTDAllowed": false,
+  "XMLSignatureSecureValidation": true,
+  "expectedNativeNegativeRuntimeDiagnostics": 840,
+  "unexpectedWarningsAllowed": 0,
+  "compilerAndAnalyzerWarningsAllowed": 0,
+  "trust": "NOT_ASSESSED",
+  "ART": "NOT_ASSESSED",
+  "fullLibraryComplete": false
+}

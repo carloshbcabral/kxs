@@ -1,0 +1,68 @@
+{
+  "schema": "evidence-artifact-scopes-v1",
+  "versions": {
+    "0.1.0-dev.3": {
+      "classCount": 123,
+      "sourceCount": 53,
+      "artifactDirectory": "packaged-evidence-pkix-dev3",
+      "callerDirectory": "packagedEvidencePkixDev3",
+      "reportDirectory": "packaged-evidence-pkix"
+    },
+    "0.1.0-dev.4": {
+      "classCount": 128,
+      "sourceCount": 56,
+      "artifactDirectory": "packaged-evidence-dev4",
+      "callerDirectory": "packagedEvidenceDev4",
+      "reportDirectory": "packaged-evidence-dev4"
+    },
+    "0.1.0-dev.5-opc-path.1": {
+      "classCount": 132,
+      "sourceCount": 57,
+      "artifactDirectory": "packaged-evidence-dev5-opc-path1",
+      "callerDirectory": "packagedEvidenceDev5OpcPath1",
+      "reportDirectory": "packaged-evidence-dev5-opc-path1"
+    },
+    "0.1.0-dev.6": {
+      "classCount": 257,
+      "sourceCount": 80,
+      "artifactDirectory": "packaged-evidence-dev6",
+      "callerDirectory": "packagedEvidenceDev6",
+      "reportDirectory": "packaged-evidence-dev6"
+    },
+    "0.1.0-dev.7": {
+      "classCount": 258,
+      "sourceCount": 81,
+      "artifactDirectory": "packaged-evidence-dev7",
+      "callerDirectory": "packagedEvidenceDev7",
+      "reportDirectory": "packaged-evidence-dev7"
+    },
+    "0.1.0-dev.8": {
+      "classCount": 258,
+      "sourceCount": 81,
+      "artifactDirectory": "packaged-evidence-dev8",
+      "callerDirectory": "packagedEvidenceDev8",
+      "reportDirectory": "packaged-evidence-dev8"
+    },
+    "0.1.0-dev.9": {
+      "classCount": 261,
+      "sourceCount": 82,
+      "artifactDirectory": "packaged-evidence-dev9",
+      "callerDirectory": "packagedEvidenceDev9",
+      "reportDirectory": "packaged-evidence-dev9"
+    },
+    "0.1.0-dev.10": {
+      "classCount": 266,
+      "sourceCount": 84,
+      "artifactDirectory": "packaged-evidence-dev10",
+      "callerDirectory": "packagedEvidenceDev10",
+      "reportDirectory": "packaged-evidence-dev10"
+    },
+    "0.1.0-dev.11": {
+      "classCount": 275,
+      "sourceCount": 84,
+      "artifactDirectory": "packaged-evidence-dev11",
+      "callerDirectory": "packagedEvidenceDev11",
+      "reportDirectory": "packaged-evidence-dev11"
+    }
+  }
+}
