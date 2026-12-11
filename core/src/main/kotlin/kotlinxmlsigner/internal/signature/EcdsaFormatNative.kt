@@ -1,9 +1,7 @@
 package kotlinxmlsigner.internal.signature
 
 import at.asitplus.awesn1.Asn1Exception
-import java.util.Collections
-import java.util.IdentityHashMap
-import kotlinx.coroutines.CancellationException
+import kotlin.coroutines.cancellation.CancellationException
 
 private const val ECDSA_NATIVE_CAUSE_LIMIT: Int = 64
 
@@ -27,11 +25,11 @@ internal fun rejectEcdsaNativeFailure(
     failure: Throwable,
     reason: EcdsaFormatRejection,
 ): Nothing {
-    val visited = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
+    val visited = CauseHistory(ECDSA_NATIVE_CAUSE_LIMIT)
     var current: Throwable? = failure
     var structured: EcdsaFormatException? = null
     while (current != null) {
-        if (visited.size >= ECDSA_NATIVE_CAUSE_LIMIT || !visited.add(current)) {
+        if (!visited.enter(current)) {
             rejectEcdsaFormat(EcdsaFormatRejection.NATIVE_FAILURE)
         }
         when (current) {

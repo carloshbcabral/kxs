@@ -25,7 +25,10 @@ internal data class CanonicalProjectedXmlContext(
     val observedElement: XmlNodeKey,
     val attributes: List<CanonicalProjectedAttribute>,
     val enclosing: CanonicalProjectedXmlContext?,
-)
+) {
+    /** Per-instance admission key. Never compare or hash an entire ancestor chain. */
+    val identity: Any = Any()
+}
 
 internal sealed interface CanonicalProjectedNode
 

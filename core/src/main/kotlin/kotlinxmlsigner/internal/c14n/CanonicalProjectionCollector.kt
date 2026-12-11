@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.c14n
 
-import java.util.Collections
 import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlAttribute
@@ -23,11 +22,15 @@ internal class CanonicalProjectionCollector(
     private val budget: CanonicalProjectionBudget,
 ) {
     private val frames: ArrayDeque<CanonicalProjectionFrame> = ArrayDeque()
-    private val elements: MutableMap<XmlNodeKey, CanonicalProjectedElement> = HashMap()
-    private val emittedNodes: MutableSet<XmlNodeKey> = HashSet()
+    private var pending: PendingProjection? = PendingProjection()
+    private val active: PendingProjection
+        get() = pending ?: rejectProjection(CanonicalProjectionRejection.INVALID_TRACE)
+
     private val origins: CanonicalProjectionOrigins = CanonicalProjectionOrigins(snapshot, budget)
     private val namespaces: CanonicalProjectionNamespaces = CanonicalProjectionNamespaces(budget)
-    private var isComplete: Boolean = false
+    private val isComplete: Boolean
+        get() = pending == null
+
     private var completedReceipt: CanonicalProjectionReceipt? = null
 
     init {
@@ -76,7 +79,7 @@ internal class CanonicalProjectionCollector(
             if (isCaptured) {
                 budget.event()
                 parent?.builder?.flushText()
-                emittedNodes.add(record.key)
+                active.emittedNodes.add(record.key)
                 CanonicalProjectionBuilder(
                     source = record.key,
                     name = node.name,
@@ -106,7 +109,7 @@ internal class CanonicalProjectionCollector(
         }
         val builder = frames.lastOrNull()?.builder ?: return
         builder.text(key, value)
-        emittedNodes.add(key)
+        active.emittedNodes.add(key)
     }
 
     fun comment(key: XmlNodeKey, node: XmlComment): Unit {
@@ -118,7 +121,7 @@ internal class CanonicalProjectionCollector(
         budget.event()
         budget.text(node.value.length)
         builder.append(CanonicalProjectedComment(key, node.value))
-        emittedNodes.add(key)
+        active.emittedNodes.add(key)
     }
 
     fun instruction(key: XmlNodeKey, node: XmlInstruction): Unit {
@@ -137,7 +140,7 @@ internal class CanonicalProjectionCollector(
                 data = node.data,
             ),
         )
-        emittedNodes.add(key)
+        active.emittedNodes.add(key)
     }
 
     fun end(key: XmlNodeKey): Unit {
@@ -151,20 +154,24 @@ internal class CanonicalProjectionCollector(
         val builder = frame.builder ?: return
         val element = builder.finish()
         budget.event()
-        elements[key] = element
+        active.elements[key] = element
         frames.lastOrNull()?.builder?.append(element)
     }
 
     fun result(key: XmlNodeKey = target): CanonicalProjectedElement? {
+        completedReceipt?.let {
+            return it.element(key)
+        }
         snapshot.element(key)
-        if (!isComplete) rejectProjection(CanonicalProjectionRejection.INVALID_TRACE)
-        return elements[key]
+        rejectProjection(CanonicalProjectionRejection.INVALID_TRACE)
     }
 
     fun hasNode(key: XmlNodeKey): Boolean {
+        completedReceipt?.let {
+            return it.hasNode(key)
+        }
         snapshot.record(key)
-        if (!isComplete) rejectProjection(CanonicalProjectionRejection.INVALID_TRACE)
-        return key in emittedNodes
+        rejectProjection(CanonicalProjectionRejection.INVALID_TRACE)
     }
 
     fun complete(): Unit {
@@ -173,14 +180,15 @@ internal class CanonicalProjectionCollector(
             rejectProjection(CanonicalProjectionRejection.INVALID_TRACE)
         }
         budget.event()
+        val index = active
         completedReceipt =
             CanonicalProjectionReceipt(
                 snapshot = snapshot,
                 target = target,
-                elements = Collections.unmodifiableMap(elements),
-                emittedNodes = Collections.unmodifiableSet(emittedNodes),
+                elements = index.elements,
+                emittedNodes = index.emittedNodes,
             )
-        isComplete = true
+        pending = null
     }
 
     fun receipt(): CanonicalProjectionReceipt =
@@ -207,6 +215,12 @@ internal class CanonicalProjectionCollector(
     private fun isRelevant(record: XmlSnapshotNode, isCaptured: Boolean): Boolean =
         isCaptured ||
             (target.ordinal >= record.key.ordinal && target.ordinal < record.subtreeEndExclusive)
+}
+
+/** Sole write owner until completion transfers both private indexes to the receipt. */
+private class PendingProjection {
+    val elements: MutableMap<XmlNodeKey, CanonicalProjectedElement> = HashMap()
+    val emittedNodes: MutableSet<XmlNodeKey> = HashSet()
 }
 
 private data class CanonicalProjectionFrame(

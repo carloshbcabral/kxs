@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.detached
 
-import java.util.concurrent.CancellationException
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinxmlsigner.XmlDetachedResourceLimits
 import kotlinxmlsigner.XmlDetachedResourceRequest
 import kotlinxmlsigner.XmlDetachedResourceResolver

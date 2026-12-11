@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.fiscal
 
-import java.util.Collections
-import java.util.IdentityHashMap
 import kotlinxmlsigner.internal.xml.XmlComment
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlElement
@@ -10,6 +8,8 @@ import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNamespace
 import kotlinxmlsigner.internal.xml.XmlNode
 import kotlinxmlsigner.internal.xml.XmlText
+
+private const val SIGNATURE_NAMESPACE = "http://www.w3.org/2000/09/xmldsig#"
 
 internal enum class NfeWireForm {
     UNSIGNED,
@@ -30,7 +30,6 @@ internal data class NfeWireSignature(val element: XmlElement, val path: List<Int
 
 internal object NfeWireNamespaces {
     private const val FISCAL_NAMESPACE = "http://www.portalfiscal.inf.br/nfe"
-    private const val SIGNATURE_NAMESPACE = "http://www.w3.org/2000/09/xmldsig#"
 
     fun check(document: XmlDocument, form: NfeWireForm, checkpoint: () -> Unit): NfeWireSignature? =
         check(
@@ -139,12 +138,10 @@ internal object NfeWireNamespaces {
                 NfeWireSignature(it.element, path + it.ordinal)
             }
         }
-        val skip = Collections.newSetFromMap(IdentityHashMap<XmlElement, Boolean>())
-        signatures.forEach { skip.add(it.element) }
         checkSubtree(
             root = documentRoot,
             namespace = root.namespaceUri,
-            skip = skip,
+            signatures = signatures,
             checkpoint = checkpoint,
         )
         for ((signature) in signatures) {
@@ -157,7 +154,7 @@ internal object NfeWireNamespaces {
             checkSubtree(
                 root = signature,
                 namespace = SIGNATURE_NAMESPACE,
-                skip = emptySet(),
+                signatures = emptyList(),
                 checkpoint = checkpoint,
             )
         }
@@ -213,7 +210,7 @@ internal object NfeWireNamespaces {
     private fun checkSubtree(
         root: XmlElement,
         namespace: String,
-        skip: Set<XmlElement>,
+        signatures: List<NfeWireSignature>,
         checkpoint: () -> Unit,
     ) {
         checkNames(root, namespace, checkpoint)
@@ -226,7 +223,7 @@ internal object NfeWireNamespaces {
                 pending.removeLast()
             } else {
                 val node = children.next()
-                if (node is XmlElement && node !in skip) {
+                if (node is XmlElement && !isOwnedSignature(node, signatures)) {
                     if (node.namespaces.isNotEmpty()) {
                         reject(NfeWireRejection.NAMESPACE_REDECLARATION)
                     }
@@ -249,6 +246,12 @@ internal object NfeWireNamespaces {
         }
     }
 }
+
+/** Only signature candidates need the identity scan, bounded by the fiscal batch size. */
+private fun isOwnedSignature(node: XmlElement, signatures: List<NfeWireSignature>): Boolean =
+    node.name.localName == "Signature" &&
+        node.name.namespaceUri == SIGNATURE_NAMESPACE &&
+        signatures.any { it.element === node }
 
 private fun reject(reason: NfeWireRejection): Nothing = throw NfeWireException(reason)
 

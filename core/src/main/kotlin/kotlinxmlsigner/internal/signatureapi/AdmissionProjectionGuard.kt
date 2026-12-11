@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.signatureapi
 
-import java.util.IdentityHashMap
 import kotlinxmlsigner.XmlPayloadCoverageRejection
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedComment
@@ -24,8 +23,7 @@ internal class AdmissionProjectionGuard(
     private val witness: AdmissionReceiptWitness,
 ) {
     private val workFrame = work.frame
-    private val checkedContexts: IdentityHashMap<CanonicalProjectedXmlContext, Boolean> =
-        IdentityHashMap()
+    private val checkedContexts: MutableSet<Any> = HashSet()
 
     fun check(payloadKey: XmlNodeKey, excludedOwner: XmlNodeKey?): Unit {
         val pending = ArrayDeque<CanonicalProjectedElement>()
@@ -95,7 +93,7 @@ internal class AdmissionProjectionGuard(
     private fun xmlContext(first: CanonicalProjectedXmlContext, child: XmlNodeKey): Unit {
         requireAncestor(first.observedElement, child)
         var current: CanonicalProjectedXmlContext? = first
-        while (current != null && !checkedContexts.containsKey(current)) {
+        while (current != null && current.identity !in checkedContexts) {
             visitProjection()
             val frame = current
             snapshot.element(frame.observedElement)
@@ -113,7 +111,7 @@ internal class AdmissionProjectionGuard(
             frame.enclosing?.let {
                 requireAncestor(ancestor = it.observedElement, child = frame.observedElement)
             }
-            checkedContexts[frame] = true
+            checkedContexts.add(frame.identity)
             current = frame.enclosing
         }
     }

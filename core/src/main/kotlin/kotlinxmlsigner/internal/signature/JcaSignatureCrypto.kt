@@ -8,7 +8,7 @@ import java.security.PublicKey
 import java.security.Signature
 import java.security.SignatureException
 import java.security.spec.InvalidParameterSpecException
-import java.util.concurrent.CancellationException
+import kotlin.coroutines.cancellation.CancellationException
 
 /** Public Android JCA services with fresh state, default providers and cancellation boundaries. */
 internal class JcaSignatureCrypto(
