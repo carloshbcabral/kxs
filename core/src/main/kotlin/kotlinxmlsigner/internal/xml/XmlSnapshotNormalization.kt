@@ -3,6 +3,8 @@ package kotlinxmlsigner.internal.xml
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
+import kotlinxmlsigner.internal.reference.XmlReferenceException
+import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 
 /**
@@ -24,7 +26,7 @@ internal object XmlSnapshotNormalization {
         private val workFrame = work.frame
         private val frames = ArrayDeque<Frame>()
         private val budget = XmlReadBudget(limits, work.checkpoint, workFrame)
-        private val wire = XmlSnapshotWireBudget(limits.maxInputBytes, work.checkpoint)
+        private val wire = XmlSnapshotWireBudget(limits.maxInputBytes, work::wireCheckpoint)
 
         fun copy(document: XmlDocument): XmlDocument {
             frames.addLast(
@@ -222,5 +224,19 @@ internal object XmlSnapshotNormalization {
                 text.clear()
             }
         }
+    }
+}
+
+private fun XmlSelectionWork.wireCheckpoint() {
+    try {
+        checkpoint()
+    } catch (failure: XmlReferenceException) {
+        val reason =
+            if (failure.reason == XmlReferenceRejection.REFERENCE_LIMIT) {
+                XmlRejection.INPUT_LIMIT
+            } else {
+                XmlRejection.INVALID_CHARACTER
+            }
+        throw XmlProcessingException(reason)
     }
 }

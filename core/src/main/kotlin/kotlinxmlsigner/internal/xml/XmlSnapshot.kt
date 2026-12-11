@@ -8,6 +8,7 @@ import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.rejectReference
+import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 
 internal fun <T> snapshotList(values: Collection<T>): List<T> =
@@ -219,7 +220,12 @@ private constructor(
                 throw XmlProcessingException(XmlRejection.MALFORMED_XML)
             }
             val owner = Any()
-            val records = XmlSnapshotBuilder.index(normalized, owner, work)
+            val records =
+                XmlSnapshotBuilder.index(
+                    normalized,
+                    owner,
+                    XmlTraversalWork(checkpoint = work::selectionVisit, frame = work.frame),
+                )
             val ids = XmlIdIndex.build(records, idPolicy, work)
             work.checkpoint()
             val source =

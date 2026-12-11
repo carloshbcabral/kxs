@@ -2,9 +2,6 @@ package kotlinxmlsigner.internal.xml
 
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
-import kotlinxmlsigner.internal.reference.XmlReferenceException
-import kotlinxmlsigner.internal.reference.XmlReferenceRejection
-import kotlinxmlsigner.internal.reference.XmlReferenceText
 
 /** Logical UTF-8 lower-bound accounting for the internal builder factory, before owned copies. */
 internal class XmlSnapshotWireBudget(maximum: Int, private val checkpoint: () -> Unit) {
@@ -42,20 +39,13 @@ internal class XmlSnapshotWireBudget(maximum: Int, private val checkpoint: () ->
     }
 
     private fun text(value: String) {
-        try {
-            remaining -=
-                XmlReferenceText.measure(
-                    text = value,
-                    maximum = remaining,
-                    limitReason = XmlReferenceRejection.REFERENCE_LIMIT,
-                    invalidReason = XmlReferenceRejection.MALFORMED_REFERENCE,
-                    checkpoint = checkpoint,
-                )
-        } catch (failure: XmlReferenceException) {
-            if (failure.reason == XmlReferenceRejection.REFERENCE_LIMIT) {
-                throw XmlProcessingException(XmlRejection.INPUT_LIMIT)
-            }
-            throw XmlProcessingException(XmlRejection.INVALID_CHARACTER)
-        }
+        remaining -=
+            measureXmlUtf8Bytes(
+                text = value,
+                maximum = remaining,
+                checkpoint = checkpoint,
+                rejectLimit = { throw XmlProcessingException(XmlRejection.INPUT_LIMIT) },
+                rejectMalformed = { throw XmlProcessingException(XmlRejection.INVALID_CHARACTER) },
+            )
     }
 }

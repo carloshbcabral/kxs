@@ -46,6 +46,64 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+// Compile the parser and traversal layer without Core, friend paths or signature code.
+// This check produces no consumer artifact and never supplies classes to the behavior tests.
+val xmlFoundation = sourceSets.create("xmlFoundation")
+val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
+
+kotlin.sourceSets.named(xmlFoundation.name) {
+    kotlin.setSrcDirs(listOf(xmlSourceRoot))
+    kotlin.include(
+        "XmlLimits.kt",
+        "XmlProcessingException.kt",
+        "XmlTimestampBudgetException.kt",
+        "internal/xml/**/*.kt",
+        "internal/xmlwork/**/*.kt",
+    )
+    // Snapshot assembly and ID selection still depend on reference policy.
+    kotlin.exclude(
+        "internal/xml/XmlIdIndex.kt",
+        "internal/xml/XmlSnapshot.kt",
+        "internal/xml/XmlSnapshotIdPolicy.kt",
+        "internal/xml/XmlSnapshotNormalization.kt",
+        "internal/xml/XmlSnapshotPositions.kt",
+    )
+}
+
+dependencies {
+    add(xmlFoundation.implementationConfigurationName, project(":xmlutil-core-jvm"))
+    add(xmlFoundation.implementationConfigurationName, libs.coroutines.core)
+}
+
+val checkXmlFoundation =
+    tasks.register("checkXmlFoundation") {
+        group = "verification"
+        description = "Compile the XML foundation independently of signature and profile code."
+        val compilation = tasks.named<KotlinJvmCompile>(xmlFoundation.getCompileTaskName("kotlin"))
+        val classes = compilation.flatMap { it.destinationDirectory }
+        dependsOn(compilation)
+        inputs.dir(classes)
+        doLast {
+            val xml = classes.get().dir("kotlinxmlsigner/internal/xml")
+            for (name in
+                listOf(
+                    "SecureXmlReader",
+                    "XmlSnapshotBuilder",
+                    "XmlSnapshotWireBudget",
+                    "XmlUtf8BytesKt",
+                )) {
+                check(xml.file("$name.class").asFile.isFile) {
+                    "Missing XML foundation class $name."
+                }
+            }
+            check(!xml.file("XmlSnapshot.class").asFile.exists()) {
+                "Snapshot assembly must remain outside the XML foundation."
+            }
+        }
+    }
+
+tasks.named("check") { dependsOn(checkXmlFoundation) }
+
 // Development callers consume the actual Android artifact rather than core source copies.
 val exportPackagedInputs = ":core:exportVerificationArtifacts"
 val coreVerificationPrefix = rootProject.extra["coreVerificationPrefix"] as String

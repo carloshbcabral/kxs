@@ -1,11 +1,11 @@
 package kotlinxmlsigner.internal.xml
 
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
 
 /** Iterative preorder source index; subtree intervals include all retained descendant nodes. */
 internal object XmlSnapshotBuilder {
-    fun index(document: XmlDocument, owner: Any, work: XmlSelectionWork): List<XmlSnapshotNode> {
-        val checkpoint: () -> Unit = work::selectionVisit
+    fun index(document: XmlDocument, owner: Any, work: XmlTraversalWork): List<XmlSnapshotNode> {
+        val checkpoint = work.checkpoint
         val frameBudget = work.frame
         val documentKey = XmlNodeKey.create(owner, ordinal = 0, kind = XmlSnapshotNodeKind.DOCUMENT)
         val pending =
@@ -37,12 +37,13 @@ internal object XmlSnapshotBuilder {
                 if (node is XmlElement) frames.addLast(Frame(key, node.children.iterator()))
             }
         }
-        val result = pending.map { entry ->
-            frameBudget?.tree()
-            entry.freeze()
+        return buildList(pending.size) {
+            for (entry in pending) {
+                frameBudget?.tree()
+                add(entry.freeze())
+            }
+            frameBudget?.tree(size)
         }
-        frameBudget?.tree(result.size)
-        return snapshotList(result)
     }
 
     private fun kind(node: XmlNode): XmlSnapshotNodeKind =

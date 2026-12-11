@@ -1,5 +1,7 @@
 package kotlinxmlsigner.internal.reference
 
+import kotlinxmlsigner.internal.xml.measureXmlUtf8Bytes
+
 /** Internal per-operation accounting; independent of public XML/parser budgets. */
 internal data class XmlReferenceLimits(
     val maxUriUtf8Bytes: Int = 16_384,
@@ -21,44 +23,20 @@ internal data class XmlReferenceLimits(
     }
 }
 
-/** Measures before buffer allocation and rejects malformed UTF-16 rather than replacing it. */
+/** Preserves caller-selected reference failures during UTF-8 measurement. */
 internal object XmlReferenceText {
-    private const val ASCII_MAX: Int = 0x7F
-    private const val TWO_BYTE_MAX: Int = 0x7FF
-    private const val BMP_MAX: Int = 0xFFFF
-    private const val THREE_BYTES: Int = 3
-    private const val FOUR_BYTES: Int = 4
-
     fun measure(
         text: String,
         maximum: Int,
         limitReason: XmlReferenceRejection,
         invalidReason: XmlReferenceRejection,
         checkpoint: () -> Unit,
-    ): Int {
-        var bytes = 0
-        var index = 0
-        while (index < text.length) {
-            checkpoint()
-            val character = text[index]
-            val isMissingPair =
-                character.isHighSurrogate() &&
-                    (index + 1 == text.length || !text[index + 1].isLowSurrogate())
-            if (character.isLowSurrogate() || isMissingPair) {
-                rejectReference(invalidReason)
-            }
-            val scalar = text.codePointAt(index)
-            val width =
-                when {
-                    scalar <= ASCII_MAX -> 1
-                    scalar <= TWO_BYTE_MAX -> 2
-                    scalar <= BMP_MAX -> THREE_BYTES
-                    else -> FOUR_BYTES
-                }
-            if (width > maximum - bytes) rejectReference(limitReason)
-            bytes += width
-            index += Character.charCount(scalar)
-        }
-        return bytes
-    }
+    ): Int =
+        measureXmlUtf8Bytes(
+            text = text,
+            maximum = maximum,
+            checkpoint = checkpoint,
+            rejectLimit = { rejectReference(limitReason) },
+            rejectMalformed = { rejectReference(invalidReason) },
+        )
 }
