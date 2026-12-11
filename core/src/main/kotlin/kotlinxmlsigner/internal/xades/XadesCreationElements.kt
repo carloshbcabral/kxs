@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.xades
 
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlXadesSignatureOptions
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -62,7 +62,7 @@ internal object XadesCreationElements {
     fun digest(value: ByteArray): XmlElement =
         signatureElement("DigestValue", children = listOf(XmlText(base64(value))))
 
-    fun base64(value: ByteArray): String = Base64.getEncoder().encodeToString(value)
+    fun base64(value: ByteArray): String = Base64.encode(value)
 
     fun namespaces(): List<XmlNamespace> =
         listOf(

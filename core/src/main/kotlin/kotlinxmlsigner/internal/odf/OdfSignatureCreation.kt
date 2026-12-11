@@ -4,7 +4,7 @@ import java.security.PrivateKey
 import java.security.PublicKey
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.creation.CreationDocumentSupport
 import kotlinxmlsigner.internal.creation.CreationJca
@@ -96,7 +96,7 @@ private fun readCredential(
             OdfX509KeyInfo(
                 issuer = leaf.issuerX500Principal.name,
                 serial = leaf.serialNumber.toString(),
-                value = Base64.getEncoder().encodeToString(der),
+                value = Base64.encode(der),
             ),
     )
 }
@@ -124,7 +124,7 @@ private fun digestOdfParts(
         val raw = checkNotNull(snapshot.copyPart(name))
         require(raw.size <= limits.maxReferenceBytes && raw.size <= remainingBytes)
         remainingBytes -= raw.size
-        OdfPartDigest(name, Base64.getEncoder().encodeToString(crypto.digest(raw)))
+        OdfPartDigest(name, Base64.encode(crypto.digest(raw)))
     }
     return OdfPartDigests(digests, (limits.maxCanonicalBytes - remainingBytes).toLong())
 }

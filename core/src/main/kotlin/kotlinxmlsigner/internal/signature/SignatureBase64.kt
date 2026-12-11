@@ -1,8 +1,8 @@
 package kotlinxmlsigner.internal.signature
 
-import java.util.Base64
+import kotlin.io.encoding.Base64
 
-/** Validates bounded XSD base64Binary syntax before using the platform's basic decoder. */
+/** Enforces bounded XSD base64Binary syntax before decoding. */
 internal object SignatureBase64 {
     private const val GROUP_CHARACTERS: Int = 4
     private const val GROUP_BYTES: Long = 3L
@@ -30,7 +30,7 @@ internal object SignatureBase64 {
         val compacted = compact(lexical, checkpoint)
         val result =
             try {
-                Base64.getDecoder().decode(compacted)
+                Base64.decode(compacted)
             } catch (_: IllegalArgumentException) {
                 rejectSignature(SignatureRejection.MALFORMED_VALUE)
             }

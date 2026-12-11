@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.creation
 
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureTree
@@ -25,7 +25,7 @@ internal class AppendValueReplacement(
         val signatureElement = snapshot.element(signature)
         val valueKey = SignatureTree(snapshot, work).elements(signature)[SIGNATURE_VALUE_INDEX]
         val originalValue = snapshot.element(valueKey)
-        val encoded = Base64.getEncoder().encodeToString(value)
+        val encoded = Base64.encode(value)
         work.checkpoint()
         val replacement = originalValue.copy(children = listOf(XmlText(encoded)))
         val signed =

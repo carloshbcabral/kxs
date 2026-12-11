@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.creation
 
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalization
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -74,7 +74,7 @@ internal class CreationSignatureTree(
         val leaf =
             signatureElement(
                 "X509Certificate",
-                XmlText(Base64.getEncoder().encodeToString(certificate)),
+                XmlText(Base64.encode(certificate)),
             )
         val keyInfo = signatureElement("KeyInfo", signatureElement("X509Data", leaf))
         return converted.copy(

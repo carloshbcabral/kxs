@@ -8,7 +8,7 @@ import java.security.cert.X509Certificate
 import java.security.interfaces.RSAPublicKey
 import java.time.Instant
 import java.time.temporal.ChronoUnit
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.creation.CreationCanonicalBudget
 import kotlinxmlsigner.internal.creation.CreationDocumentSupport
@@ -446,7 +446,7 @@ private fun reference(
 }
 
 private fun base64(name: String, value: ByteArray): XmlElement =
-    dsElement(name, children = listOf(XmlText(Base64.getEncoder().encodeToString(value))))
+    dsElement(name, children = listOf(XmlText(Base64.encode(value))))
 
 private fun algorithm(name: String, uri: String): XmlElement =
     dsElement(name, attributes = listOf(attr(name = "Algorithm", value = uri)))

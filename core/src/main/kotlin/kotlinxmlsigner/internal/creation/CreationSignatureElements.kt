@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.creation
 
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCanonicalization
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -75,7 +75,7 @@ internal class CreationSignatureElements(
                     ),
                     element(
                         localName = "SignatureValue",
-                        children = listOf(XmlText(Base64.getEncoder().encodeToString(signature))),
+                        children = listOf(XmlText(Base64.encode(signature))),
                     ),
                 ) + objects,
         )
@@ -92,7 +92,7 @@ internal class CreationSignatureElements(
                         algorithm(localName = "DigestMethod", uri = SignatureAlgorithms.SHA256),
                         element(
                             localName = "DigestValue",
-                            children = listOf(XmlText(Base64.getEncoder().encodeToString(digest))),
+                            children = listOf(XmlText(Base64.encode(digest))),
                         ),
                     ),
         )

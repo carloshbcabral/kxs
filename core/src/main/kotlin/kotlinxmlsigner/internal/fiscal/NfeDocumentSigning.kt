@@ -5,7 +5,7 @@ import java.security.KeyPair
 import java.security.MessageDigest
 import java.security.Signature
 import java.security.interfaces.RSAPublicKey
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.c14n.CanonicalDocumentWriter
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
@@ -64,7 +64,6 @@ internal object NfeDocumentSigning {
     private const val SHA1 = "http://www.w3.org/2000/09/xmldsig#sha1"
     private const val RSA_SHA1 = "http://www.w3.org/2000/09/xmldsig#rsa-sha1"
     private const val DECLARATION = """<?xml version="1.0" encoding="UTF-8"?>"""
-    private val encoder = Base64.getEncoder()
 
     fun create(
         xml: String,
@@ -182,7 +181,7 @@ internal object NfeDocumentSigning {
         val signatureWidth =
             fiscalRsaSignatureWidth(readKey(cert, credentials.keys).modulus.bitLength())
         if (limits.maxOutputBytes <= DECLARATION.length) reject(NfeGenerationRejection.OUTPUT_LIMIT)
-        val certText = encoder.encodeToString(cert)
+        val certText = Base64.encode(cert)
         val signatures = targets.associate { target ->
             val path = target.location.elementPath
             val payload =
@@ -244,7 +243,7 @@ internal object NfeDocumentSigning {
 
     private fun buildSignedInfo(reference: String, payload: ByteArray): String {
         val digest = platform { MessageDigest.getInstance("SHA-1").digest(payload) }
-        val encoded = encoder.encodeToString(digest)
+        val encoded = Base64.encode(digest)
         val canonical = SignatureAlgorithms.C14N10
         val enveloped = SignatureAlgorithms.ENVELOPED
         return """<SignedInfo><CanonicalizationMethod Algorithm="$canonical"/>""" +
@@ -274,7 +273,7 @@ internal object NfeDocumentSigning {
         checkpoint: () -> Unit,
     ): XmlElement {
         val namespace = SignatureAlgorithms.NAMESPACE
-        val sig = encoder.encodeToString(value)
+        val sig = Base64.encode(value)
         val fragment =
             """<Signature xmlns="$namespace">$signedInfo""" +
                 "<SignatureValue>$sig</SignatureValue><KeyInfo><X509Data>" +

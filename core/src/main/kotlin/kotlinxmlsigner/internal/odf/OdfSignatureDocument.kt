@@ -1,6 +1,6 @@
 package kotlinxmlsigner.internal.odf
 
-import java.util.Base64
+import kotlin.io.encoding.Base64
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlDocument
@@ -63,7 +63,7 @@ internal class OdfSignatureDocument(references: List<OdfPartDigest>, certificate
                         signedInfo,
                         text(
                             name = "SignatureValue",
-                            value = Base64.getEncoder().encodeToString(value),
+                            value = Base64.encode(value),
                         ),
                         keyInfo,
                     ),
