@@ -2,11 +2,22 @@ package kotlinxmlsigner.internal.xml
 
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
-import kotlinxmlsigner.internal.reference.XmlReferenceLimits
-import kotlinxmlsigner.internal.reference.XmlReferenceRejection
-import kotlinxmlsigner.internal.reference.XmlReferenceText
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.reference.rejectReference
+
+internal enum class XmlIdValuePolicy {
+    EXACT_NCNAME,
+    XML_ID,
+}
+
+internal interface XmlIdConstraints {
+    val maxIdValueUtf8Bytes: Int
+    val maxIdClaims: Int
+
+    fun rejectIdLimit(): Nothing
+
+    fun rejectInvalidId(): Nothing
+
+    fun rejectDuplicateId(): Nothing
+}
 
 /** Whole-source claims are indexed exactly once per physical recognized attribute. */
 internal class XmlIdIndex
@@ -19,8 +30,8 @@ private constructor(
     companion object {
         fun build(
             records: List<XmlSnapshotNode>,
-            policy: XmlIdPolicy,
-            work: XmlSelectionWork,
+            recognizes: (XmlName) -> Boolean,
+            work: XmlSnapshotWork,
         ): XmlIdIndex {
             val limits = work.limits
             val checkpoint = work.checkpoint
@@ -34,14 +45,14 @@ private constructor(
                 if (element !is XmlElement) continue
                 for (attribute in element.attributes) {
                     checkpoint()
-                    if (policy.valuePolicy(attribute.name) == null) continue
+                    if (!recognizes(attribute.name)) continue
                     if (claims >= limits.maxIdClaims) {
-                        rejectReference(XmlReferenceRejection.ID_LIMIT)
+                        limits.rejectIdLimit()
                     }
                     claims++
                     validate(attribute.value, limits, checkpoint)
                     if (entries.put(attribute.value, record.key) != null) {
-                        rejectReference(XmlReferenceRejection.DUPLICATE_ID)
+                        limits.rejectDuplicateId()
                     }
                     work.acceptedIdClaim()
                 }
@@ -52,7 +63,7 @@ private constructor(
         fun normalize(
             value: String,
             policy: XmlIdValuePolicy,
-            limits: XmlReferenceLimits,
+            limits: XmlIdConstraints,
             checkpoint: () -> Unit,
         ): String {
             val result =
@@ -65,19 +76,19 @@ private constructor(
             return result
         }
 
-        private fun validate(value: String, limits: XmlReferenceLimits, checkpoint: () -> Unit) {
-            XmlReferenceText.measure(
+        private fun validate(value: String, limits: XmlIdConstraints, checkpoint: () -> Unit) {
+            measureXmlUtf8Bytes(
                 text = value,
                 maximum = limits.maxIdValueUtf8Bytes,
-                limitReason = XmlReferenceRejection.ID_LIMIT,
-                invalidReason = XmlReferenceRejection.INVALID_ID,
                 checkpoint = checkpoint,
+                rejectLimit = limits::rejectIdLimit,
+                rejectMalformed = limits::rejectInvalidId,
             )
             try {
                 XmlNames.requireNcName(value, checkpoint)
             } catch (failure: XmlProcessingException) {
                 if (failure.reason != XmlRejection.MALFORMED_XML) throw failure
-                rejectReference(XmlReferenceRejection.INVALID_ID)
+                limits.rejectInvalidId()
             }
         }
 

@@ -62,7 +62,6 @@ kotlin.sourceSets.named(xmlFoundation.name) {
     )
     // Snapshot assembly and ID selection still depend on reference policy.
     kotlin.exclude(
-        "internal/xml/XmlIdIndex.kt",
         "internal/xml/XmlSnapshot.kt",
         "internal/xml/XmlSnapshotIdPolicy.kt",
         "internal/xml/XmlSnapshotNormalization.kt",
@@ -88,7 +87,9 @@ val checkXmlFoundation =
             for (name in
                 listOf(
                     "SecureXmlReader",
+                    "XmlIdIndex",
                     "XmlSnapshotBuilder",
+                    "XmlSnapshotSource",
                     "XmlSnapshotWireBudget",
                     "XmlUtf8BytesKt",
                 )) {

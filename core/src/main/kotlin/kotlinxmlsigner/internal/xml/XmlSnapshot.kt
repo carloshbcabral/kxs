@@ -4,11 +4,9 @@ import java.util.Collections
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
-import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.rejectReference
-import kotlinxmlsigner.internal.xmlwork.XmlTraversalWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 
 internal fun <T> snapshotList(values: Collection<T>): List<T> =
@@ -17,7 +15,7 @@ internal fun <T> snapshotList(values: Collection<T>): List<T> =
 /** One immutable normalized source, with identities independent of serialization views. */
 internal class XmlSnapshot
 private constructor(
-    private val source: Source,
+    private val source: XmlSnapshotSource,
     val workFrame: XmlWorkFrame?,
 ) {
     val document: XmlDocument
@@ -25,9 +23,6 @@ private constructor(
 
     val rootKey: XmlNodeKey
         get() = source.rootKey
-
-    val referenceLimits: XmlReferenceLimits
-        get() = source.referenceLimits
 
     /** Keeps node identities when the read view outlives verification. */
     val unmetered: XmlSnapshot
@@ -42,10 +37,17 @@ private constructor(
     val idClaimCount: Int
         get() = source.ids.claimCount
 
-    fun record(key: XmlNodeKey): XmlSnapshotNode = source.record(key).also { workFrame?.tree() }
+    fun record(key: XmlNodeKey): XmlSnapshotNode {
+        if (!source.owns(key)) rejectReference(XmlReferenceRejection.FOREIGN_SNAPSHOT)
+        val result = source.recordAtOrdinal(key.ordinal)
+        if (result == null || result.key != key) rejectReference(XmlReferenceRejection.INVALID_KEY)
+        workFrame?.tree()
+        return result
+    }
 
     fun recordAtOrdinal(ordinal: Int): XmlSnapshotNode =
-        source.recordAtOrdinal(ordinal).also { workFrame?.tree() }
+        source.recordAtOrdinal(ordinal)?.also { workFrame?.tree() }
+            ?: rejectReference(XmlReferenceRejection.INVALID_KEY)
 
     fun element(key: XmlNodeKey): XmlElement {
         val value = record(key).node
@@ -153,35 +155,6 @@ private constructor(
         return node.ordinal >= root.ordinal && node.ordinal < start.subtreeEndExclusive
     }
 
-    private class Source(
-        private val owner: Any,
-        val document: XmlDocument,
-        private val records: List<XmlSnapshotNode>,
-        val ids: XmlIdIndex,
-        val referenceLimits: XmlReferenceLimits,
-    ) {
-        val rootKey: XmlNodeKey = records.first { it.key.kind == XmlSnapshotNodeKind.ELEMENT }.key
-        val documentKey: XmlNodeKey
-            get() = records.first().key
-
-        val nodeCount: Int
-            get() = records.size
-
-        fun record(key: XmlNodeKey): XmlSnapshotNode {
-            if (!key.belongsTo(owner)) {
-                rejectReference(XmlReferenceRejection.FOREIGN_SNAPSHOT)
-            }
-            val result = records.getOrNull(key.ordinal)
-            if (result == null || result.key != key) {
-                rejectReference(XmlReferenceRejection.INVALID_KEY)
-            }
-            return result
-        }
-
-        fun recordAtOrdinal(ordinal: Int): XmlSnapshotNode =
-            records.getOrNull(ordinal) ?: rejectReference(XmlReferenceRejection.INVALID_KEY)
-    }
-
     companion object {
         fun prepare(
             xml: String,
@@ -219,23 +192,8 @@ private constructor(
             if (normalized.children.count { it is XmlElement } != 1) {
                 throw XmlProcessingException(XmlRejection.MALFORMED_XML)
             }
-            val owner = Any()
-            val records =
-                XmlSnapshotBuilder.index(
-                    normalized,
-                    owner,
-                    XmlTraversalWork(checkpoint = work::selectionVisit, frame = work.frame),
-                )
-            val ids = XmlIdIndex.build(records, idPolicy, work)
-            work.checkpoint()
             val source =
-                Source(
-                    owner = owner,
-                    document = normalized,
-                    records = records,
-                    ids = ids,
-                    referenceLimits = work.limits,
-                )
+                XmlSnapshotSource(normalized, work) { name -> idPolicy.valuePolicy(name) != null }
             return XmlSnapshot(source, work.frame).also {
                 work.checkpoint()
             }

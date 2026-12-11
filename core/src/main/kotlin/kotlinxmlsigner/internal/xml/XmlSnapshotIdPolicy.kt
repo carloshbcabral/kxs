@@ -9,11 +9,6 @@ import kotlinxmlsigner.internal.reference.rejectReference
 
 internal const val SNAPSHOT_XML_URI: String = "http://www.w3.org/XML/1998/namespace"
 
-internal enum class XmlIdValuePolicy {
-    EXACT_NCNAME,
-    XML_ID,
-}
-
 internal data class XmlIdRegistration(
     val namespaceUri: String,
     val localName: String,

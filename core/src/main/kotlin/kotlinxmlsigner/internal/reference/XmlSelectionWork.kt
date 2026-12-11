@@ -1,14 +1,15 @@
 package kotlinxmlsigner.internal.reference
 
 import kotlinxmlsigner.internal.xml.XmlNodeKey
+import kotlinxmlsigner.internal.xml.XmlSnapshotWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 
 /** Dispatcher-confined work and cache for one operation; never stored in an immutable snapshot. */
 internal class XmlSelectionWork(
-    val limits: XmlReferenceLimits,
-    val checkpoint: () -> Unit,
-    val frame: XmlWorkFrame?,
-) {
+    override val limits: XmlReferenceLimits,
+    override val checkpoint: () -> Unit,
+    override val frame: XmlWorkFrame?,
+) : XmlSnapshotWork {
     private var namespaceVisits: Int = 0
     private var selectionVisits: Int = 0
     private val contexts: MutableMap<XmlNodeKey, Map<String, String>> = HashMap()
@@ -31,7 +32,7 @@ internal class XmlSelectionWork(
         checkpoint()
     }
 
-    fun acceptedIdClaim() {
+    override fun acceptedIdClaim() {
         if (processedIdClaims >= limits.maxIdClaims) rejectReference(XmlReferenceRejection.ID_LIMIT)
         processedIdClaims++
         selectionVisit()
@@ -54,7 +55,7 @@ internal class XmlSelectionWork(
         namespaceVisits += count
     }
 
-    fun selectionVisit() {
+    override fun selectionVisit() {
         selectionVisits(1)
     }
 
