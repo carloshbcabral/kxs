@@ -12,7 +12,11 @@ internal class CertificatePaths(private val checkpoint: () -> Unit) {
         anchors: List<ByteArray>,
         date: Instant,
     ): CertificatePathStatus = assessPath {
-        val inputs = PathInputs(signer, path, anchors)
+        acceptedAnchor(PathInputs(signer, path, anchors), date)
+    }
+
+    /** Return only an explicitly supplied anchor that verified the terminal certificate. */
+    fun acceptedAnchor(inputs: PathInputs, date: Instant): ByteArray {
         checkpoint()
         inputs.check()
         val chain =
@@ -22,8 +26,9 @@ internal class CertificatePaths(private val checkpoint: () -> Unit) {
         val candidates = issuers(chain, trusted)
         if (date !in firstDate..lastDate) rejectPath(CertificatePathStatus.DATE_OUT_OF_RANGE)
         chain.forEach { it.validity.check(date) }
-        validate(chain, candidates)
+        val selected = validate(chain, candidates)
         checkpoint()
+        return inputs.trusted[trusted.indexOf(selected)].copyOf()
     }
 
     private fun issuers(
@@ -47,15 +52,20 @@ internal class CertificatePaths(private val checkpoint: () -> Unit) {
         return candidates
     }
 
-    private fun validate(chain: List<PathCertificate>, anchors: List<PathCertificate>) {
+    private fun validate(
+        chain: List<PathCertificate>,
+        anchors: List<PathCertificate>,
+    ): PathCertificate {
+        var selected: PathCertificate? = null
         val policies = CertificatePolicies()
         for (index in chain.indices.reversed()) {
             checkpoint()
             val entry = chain[index]
             val issuers = if (index == chain.lastIndex) anchors else listOf(chain[index + 1])
-            if (issuers.none { signedBy(entry, it) }) {
-                rejectPath(CertificatePathStatus.INVALID_SIGNATURE)
-            }
+            val signer =
+                issuers.firstOrNull { signedBy(entry, it) }
+                    ?: rejectPath(CertificatePathStatus.INVALID_SIGNATURE)
+            if (index == chain.lastIndex) selected = signer
             val extensions = entry.extensions
             extensions.checkPath(isIssuer = index != 0)
             if (index > 0) {
@@ -68,6 +78,7 @@ internal class CertificatePaths(private val checkpoint: () -> Unit) {
             }
             certificateDer { policies.visit(entry, isLeaf = index == 0) }
         }
+        return checkNotNull(selected)
     }
 
     private fun signedBy(entry: PathCertificate, issuer: PathCertificate): Boolean {

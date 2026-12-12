@@ -55,6 +55,10 @@ private constructor(
 
     operator fun get(oid: String): Asn1Element? = values[oid]
 
+    fun hasOnlyUsageConstraints(): Boolean = critical.all {
+        it == BASIC_CONSTRAINTS || it == KEY_USAGE || it == EXTENDED_USAGE
+    }
+
     fun checkAnchor() {
         requireSupported(anchorRestrictions.none { it in values })
         requireConstraint(isCa && hasSigningUsage)

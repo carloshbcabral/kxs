@@ -18,17 +18,16 @@ private const val HOLD: Byte = 6
 private const val EXTENSIONS_TAG = 3uL
 
 /** Signs both the target and its list with one ephemeral RSA key, without exporting the key. */
-internal class DirectCrlFixture {
+internal class DirectCrlFixture(issuerName: String = CA_NAME) {
     private val width = 2048.bits
     private val pair =
         CryptographyProvider.Default.get(RSA.PKCS1)
             .keyPairGenerator(keySize = width, digest = SHA256)
             .generateKeyBlocking()
-    private val spki =
-        Asn1Element.parse(pair.publicKey.encodeToByteArrayBlocking(RSA.PublicKey.Format.DER))
+    val spki = Asn1Element.parse(pair.publicKey.encodeToByteArrayBlocking(RSA.PublicKey.Format.DER))
     private val nil = Asn1Primitive(Asn1Element.Tag.NULL, byteArrayOf())
     private val algorithm = Asn1Sequence(listOf(pathOid("1.2.840.113549.1.1.11"), nil))
-    private val name = pathName(CA_NAME)
+    val name = pathName(issuerName)
     private val validity =
         Asn1Sequence(listOf(pathTime("260101000000Z"), pathTime("270101000000Z")))
     private val signing = Asn1BitString(false, false, false, false, false, true, true)
@@ -77,7 +76,7 @@ internal class DirectCrlFixture {
         return Asn1Sequence(listOf(Asn1.Int(SERIAL), pathTime(date), Asn1Sequence(listOf(reason))))
     }
 
-    private fun certificate(
+    fun certificate(
         serial: Int,
         subject: Asn1Element,
         publicKey: Asn1Element,
@@ -101,9 +100,11 @@ internal class DirectCrlFixture {
         return signed(Asn1Sequence(fields))
     }
 
+    fun sign(body: Asn1Sequence): ByteArray =
+        pair.privateKey.signatureGenerator().generateSignatureBlocking(body.derEncoded)
+
     private fun signed(body: Asn1Sequence): ByteArray {
-        val signature =
-            pair.privateKey.signatureGenerator().generateSignatureBlocking(body.derEncoded)
+        val signature = sign(body)
         return Asn1Sequence(listOf(body, algorithm, Asn1BitString(signature).encodeToTlv()))
             .derEncoded
     }

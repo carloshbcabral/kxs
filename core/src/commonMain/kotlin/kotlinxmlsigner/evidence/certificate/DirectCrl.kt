@@ -130,7 +130,7 @@ private constructor(
             if (issuer.isEcKey) rejectPath(CertificatePathStatus.UNSUPPORTED_ALGORITHM)
             val signatures = CertificateSignatures(checkpoint = checkpoint)
             if (
-                !signatures.verifyList(
+                !signatures.verifyRsaSha256(
                     issuer = issuer.spki,
                     input = wire.signed,
                     signature = wire.signature,

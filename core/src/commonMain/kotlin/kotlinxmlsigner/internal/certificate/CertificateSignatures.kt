@@ -43,8 +43,8 @@ internal class CertificateSignatures(
         )
     }
 
-    /** Only the direct SHA-256 with RSA profile can enter this operation. */
-    fun verifyList(issuer: ByteArray, input: ByteArray, signature: ByteArray): Boolean {
+    /** Direct CRLs and OCSP responses share this fixed signature profile. */
+    fun verifyRsaSha256(issuer: ByteArray, input: ByteArray, signature: ByteArray): Boolean {
         val algorithm = CertificateAlgorithm.RSA_SHA256
         return verifyBytes(
             algorithm = algorithm,
