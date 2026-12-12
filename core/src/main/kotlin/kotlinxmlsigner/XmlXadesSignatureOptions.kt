@@ -1,11 +1,11 @@
 package kotlinxmlsigner
 
 import java.time.Instant
-import java.time.format.DateTimeFormatter
 import kotlinxmlsigner.internal.mime.BoundedMimeDisposition
 import kotlinxmlsigner.internal.mime.BoundedMimeLexical
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
+import kotlinxmlsigner.internal.time.xadesSigningTime
 
 /** Exact identifiers emitted on the generated XAdES Signature and its two References. */
 public class XmlXadesSignatureIds(
@@ -28,19 +28,18 @@ public class XmlXadesSignatureOptions(
     public val payload: XmlSameDocumentReferenceTarget,
     /** Distinct XML NCNames for generated elements in the same document. */
     public val ids: XmlXadesSignatureIds,
-    /** Signer-claimed creation time, rendered in UTC. */
+    /**
+     * Signer-claimed creation time, rendered in UTC with nanosecond precision (years 0001–9999).
+     */
     public val signingTime: Instant,
     /** Media type of the signed data, in the supported bounded MIME lexical form. */
     public val mimeType: String,
     /** Method for SignedInfo; Reference and certificate digests use SHA-256. */
     public val signatureAlgorithm: XmlSignatureAlgorithm = XmlSignatureAlgorithm.RSA_SHA256,
 ) {
-    internal fun checkedSigningTime(): String {
-        if (signingTime < MINIMUM_TIME || signingTime > MAXIMUM_TIME) {
-            rejectSignature(SignatureRejection.MALFORMED_VALUE)
-        }
-        return DateTimeFormatter.ISO_INSTANT.format(signingTime)
-    }
+    internal fun checkedSigningTime(): String =
+        xadesSigningTime(signingTime.epochSecond, signingTime.nano)
+            ?: rejectSignature(SignatureRejection.MALFORMED_VALUE)
 
     internal fun requireSupportedMimeType() {
         if (
@@ -49,10 +48,5 @@ public class XmlXadesSignatureOptions(
         ) {
             rejectSignature(SignatureRejection.MALFORMED_VALUE)
         }
-    }
-
-    private companion object {
-        val MINIMUM_TIME: Instant = Instant.parse("0001-01-01T00:00:00Z")
-        val MAXIMUM_TIME: Instant = Instant.parse("9999-12-31T23:59:59.999999999Z")
     }
 }
