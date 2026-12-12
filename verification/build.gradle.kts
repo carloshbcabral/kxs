@@ -551,6 +551,125 @@ val packagedRuntimeJars =
             },
         )
         .builtBy(exportPackagedInputs)
+
+// Exercise the real XMLDSig entry point and its platform dependencies without XAdES profiles.
+// Only external runtime JARs may supply symbols to this host compilation.
+val signatureConsumer = sourceSets.create("signatureConsumer")
+
+signatureConsumer.compileClasspath = packagedRuntimeJars
+
+kotlin.sourceSets.named(signatureConsumer.name) {
+    kotlin.setSrcDirs(listOf(xmlFoundationRoot, xmlSourceRoot))
+    kotlin.include(xmlFoundationIncludes)
+    kotlin.include(
+        "internal/c14n/**/*.kt",
+        "internal/collections/**/*.kt",
+        "internal/detached/**/*.kt",
+        "internal/payload/**/*.kt",
+        "internal/reference/**/*.kt",
+        "internal/saml/**/*.kt",
+        "internal/signature/**/*.kt",
+        "internal/signatureapi/**/*.kt",
+        "internal/signatureinput/**/*.kt",
+        "internal/time/ClassicReferenceTime.kt",
+        "internal/time/XmlInstant.kt",
+        "internal/transform/**/*.kt",
+        "CanonicalXmlVersion.kt",
+        "XmlCanonicalValues.kt",
+        "XmlCanonicalXmlContext.kt",
+        "XmlDetachedResourceLimits.kt",
+        "XmlDetachedResourceResolver.kt",
+        "XmlDetachedSignatureOptions.kt",
+        "XmlDetachedSignatureResults.kt",
+        "XmlElementLocation.kt",
+        "XmlEnvelopedSignatureOptions.kt",
+        "XmlEnvelopingSignatureOptions.kt",
+        "XmlExpandedName.kt",
+        "XmlOwningSignatureExclusion.kt",
+        "XmlPayloadComments.kt",
+        "XmlPayloadElement.kt",
+        "XmlPayloadReadException.kt",
+        "XmlPayloadRequirement.kt",
+        "XmlProtectedOctets.kt",
+        "XmlProtectedPayload.kt",
+        "XmlRequiredNamespaceBinding.kt",
+        "XmlSamlAssertionTrust.kt",
+        "XmlSamlAssertionVerification.kt",
+        "XmlSamlMetadataEntitySelection.kt",
+        "XmlSamlResponseTrust.kt",
+        "XmlSamlResponseVerification.kt",
+        "XmlSignatureCreation.kt",
+        "XmlSignatureFailure.kt",
+        "XmlSignatureIdPolicy.kt",
+        "XmlSignatureLimits.kt",
+        "XmlSignatureManifest.kt",
+        "XmlSignatureManifestPolicy.kt",
+        "XmlSignatureReceiptLimits.kt",
+        "XmlSignatureReceiptRejection.kt",
+        "XmlSignatureReferenceLimits.kt",
+        "XmlSignatureReferenceRejection.kt",
+        "XmlSignatureReferenceResult.kt",
+        "XmlSignatureRejection.kt",
+        "XmlSignatureRsaPolicy.kt",
+        "XmlSignatureSelection.kt",
+        "XmlSignatureStates.kt",
+        "XmlSignatureVerification.kt",
+        "XmlSignatureVerifier.kt",
+    )
+}
+
+val signatureConsumerSources = kotlin.sourceSets.getByName(signatureConsumer.name).kotlin
+val checkSignatureConsumer =
+    tasks.register("checkSignatureConsumer") {
+        group = "verification"
+        description = "Compile the XML signature verifier independently of XAdES profiles."
+        val compilation =
+            tasks.named<KotlinJvmCompile>(signatureConsumer.getCompileTaskName("kotlin"))
+        val classes = compilation.flatMap { it.destinationDirectory }
+        dependsOn(compilation)
+        inputs.dir(classes)
+        inputs.files(signatureConsumerSources, compilation.map { it.libraries })
+        doLast {
+            check(
+                signatureConsumerSources.files.none {
+                    it.startsWith(xmlSourceRoot.resolve("internal/xades"))
+                },
+            ) {
+                "XAdES profile sources must remain outside the XML signature verifier."
+            }
+            val libraries = compilation.get().libraries.files
+            check(libraries == packagedRuntimeJars.files && libraries.isNotEmpty()) {
+                "The XML signature compiler must receive only the exported runtime libraries."
+            }
+            for (library in libraries) {
+                JarFile(library).use { jar ->
+                    check(
+                        jar.entries().asSequence().none { it.name.startsWith("kotlinxmlsigner/") },
+                    ) {
+                        "Product classes on the isolated verification classpath: $library"
+                    }
+                }
+            }
+            val output = classes.get().dir("kotlinxmlsigner")
+            for (name in
+                listOf(
+                    "XmlSignatureVerifier",
+                    "internal/signatureapi/SignatureVerificationOperation",
+                    "internal/signatureapi/SignatureVerificationInputs",
+                    "internal/signatureapi/SignatureLocationLookup",
+                    "internal/signatureapi/SignatureVerificationSelection",
+                    "internal/signatureapi/SignatureVerificationOptions",
+                    "internal/signatureapi/SignaturePayloadAdmission",
+                )) {
+                check(output.file("$name.class").asFile.isFile) { "Missing signature class $name." }
+            }
+            check(output.dir("internal/xades").asFileTree.isEmpty)
+            check(!output.file("XadesVerificationDispatch.class").asFile.exists())
+        }
+    }
+
+tasks.named("check") { dependsOn(checkSignatureConsumer) }
+
 val opcCoverageScopePin = providers.gradleProperty("coreVerificationScopeSha256").orNull
 val opcCoverageScope = opcCoverageScopePin?.let { expected ->
     check(coreVerificationPrefix.isNotEmpty() && Regex("[a-f0-9]{64}").matches(expected)) {

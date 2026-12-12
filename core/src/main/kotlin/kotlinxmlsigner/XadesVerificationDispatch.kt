@@ -11,10 +11,10 @@ import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
-import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOperation
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.xades.XadesProfileInspectionResult
 import kotlinxmlsigner.internal.xades.XadesUnsignedScope
+import kotlinxmlsigner.internal.xades.XadesVerificationOperation
 import kotlinxmlsigner.internal.xades.XadesVerificationRequest
 import kotlinxmlsigner.internal.xades.XadesWorkerResult
 
@@ -78,8 +78,8 @@ private suspend fun verifyOnWorker(
         }
     val result =
         try {
-            SignatureVerificationOperation(options, workerDispatcher, checkpoint)
-                .verifyXades(request, certificate)
+            XadesVerificationOperation(options, workerDispatcher, checkpoint)
+                .verify(request, certificate)
         } catch (failure: XmlProcessingException) {
             rejected(profile, request.unsignedScope, SignatureFailure.Xml(failure.reason))
         } catch (failure: XmlReferenceException) {
