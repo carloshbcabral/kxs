@@ -67,7 +67,7 @@ internal class CertificateSignaturesTest {
         assertEquals(expected = SignatureScheme(Sha2.SHA_384, null), actual = recorder.scheme)
         assertEquals(
             expected = listOf(SignatureMethod.RSA_SHA256),
-            actual = SignatureMethod.entries.filterNot { it.isEcdsa },
+            actual = SignatureMethod.entries.filter { it.isBaseMethod && !it.isEcdsa },
         )
     }
 

@@ -72,7 +72,6 @@ val stagePortableSources =
                 "kotlinxmlsigner/internal/signature/ReferenceDigestMatcher.kt",
                 "kotlinxmlsigner/internal/signature/SignatureAlgorithms.kt",
                 "kotlinxmlsigner/internal/signature/SignatureBase64.kt",
-                "kotlinxmlsigner/internal/signature/SignatureMethod.kt",
                 "kotlinxmlsigner/internal/signature/SignatureRejection.kt",
                 "kotlinxmlsigner/internal/signature/SignatureProviderFailure.kt",
             )

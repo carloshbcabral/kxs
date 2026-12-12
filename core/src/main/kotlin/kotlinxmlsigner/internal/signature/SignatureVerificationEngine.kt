@@ -23,8 +23,23 @@ internal class SignatureVerificationEngine<K : Any>(
         key: K,
         allowExtendedTransforms: Boolean,
         canonicalWork: SignatureCanonicalWork = canonicalWork(),
+    ): SignatureEngineResult =
+        verifyDirect(
+            signature = signature,
+            key = key,
+            allowExtendedTransforms = allowExtendedTransforms,
+            wire = SignatureWireRules.Base,
+            canonicalWork = canonicalWork,
+        )
+
+    fun verifyDirect(
+        signature: XmlNodeKey,
+        key: K,
+        allowExtendedTransforms: Boolean,
+        wire: SignatureWireRules,
+        canonicalWork: SignatureCanonicalWork = canonicalWork(),
     ): SignatureEngineResult {
-        val shape = parse(signature, allowExtendedTransforms)
+        val shape = parse(signature, allowExtendedTransforms, wire)
         val isValid = signatureValue.verify(shape, key, canonicalWork)
         return finish(
             shape = shape,
@@ -73,10 +88,11 @@ internal class SignatureVerificationEngine<K : Any>(
     private fun parse(
         signature: XmlNodeKey,
         allowExtendedTransforms: Boolean,
+        wire: SignatureWireRules = SignatureWireRules.Base,
     ): SignatureShape {
         tree.work.checkpoint()
         if (projection != null) tree.snapshot.element(projection.target)
-        return SignatureShapeParser(tree, limits)
+        return SignatureShapeParser(tree, limits, wire)
             .parse(signature, allowExtendedTransforms, allowManifest = manifestLimits != null)
     }
 

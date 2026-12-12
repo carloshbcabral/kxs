@@ -2,6 +2,7 @@ package kotlinxmlsigner.internal.crypto
 
 import kotlinxmlsigner.XmlSignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.CreationOperations
+import kotlinxmlsigner.internal.signature.ReferenceDigestMethod
 import kotlinxmlsigner.internal.signature.SignatureEcdsaFormat
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
@@ -23,10 +24,25 @@ internal class DerSignatureCrypto(
     override fun digest(canonicalBytes: ByteArray): ByteArray =
         references.digest(Sha2.SHA_256, canonicalSnapshot(canonicalBytes))
 
-    override fun matchesDigest(canonicalBytes: ByteArray, expected: ByteArray): Boolean {
+    override fun matchesDigest(canonicalBytes: ByteArray, expected: ByteArray): Boolean =
+        matchesDigest(
+            method = ReferenceDigestMethod.SHA256,
+            canonicalBytes = canonicalBytes,
+            expected = expected,
+        )
+
+    override fun matchesDigest(
+        method: ReferenceDigestMethod,
+        canonicalBytes: ByteArray,
+        expected: ByteArray,
+    ): Boolean {
         val input = canonicalSnapshot(canonicalBytes)
-        if (expected.size != Sha2.SHA_256.bytes) return false
-        return references.matchesDigest(canonicalBytes = input, expected = expected.copyOf())
+        if (expected.size != method.bytes) return false
+        return references.matchesDigest(
+            method = method,
+            canonicalBytes = input,
+            expected = expected.copyOf(),
+        )
     }
 
     private fun canonicalSnapshot(input: ByteArray): ByteArray {
@@ -72,6 +88,9 @@ internal class DerSignatureCrypto(
         method: SignatureMethod,
     ): ByteArray {
         checkInput(spki, signedInfo)
+        if (!method.isBaseMethod) {
+            rejectSignature(SignatureRejection.UNSUPPORTED_SIGNATURE_ALGORITHM)
+        }
         requireKey(pkcs8.size in 1..MAX_PKCS8_BYTES)
         val publicKey = spki.copyOf()
         val input = signedInfo.copyOf()

@@ -7,6 +7,7 @@ import dev.whyoleg.cryptography.algorithms.SHA256
 import dev.whyoleg.cryptography.algorithms.SHA384
 import dev.whyoleg.cryptography.algorithms.SHA512
 import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
+import kotlinxmlsigner.internal.signature.ReferenceDigestMethod
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
@@ -60,8 +61,25 @@ internal class ReferenceDigests(
         return result
     }
 
-    override fun matchesDigest(canonicalBytes: ByteArray, expected: ByteArray): Boolean {
-        val actual = digest(Sha2.SHA_256, canonicalBytes)
+    override fun matchesDigest(canonicalBytes: ByteArray, expected: ByteArray): Boolean =
+        matchesDigest(
+            method = ReferenceDigestMethod.SHA256,
+            canonicalBytes = canonicalBytes,
+            expected = expected,
+        )
+
+    override fun matchesDigest(
+        method: ReferenceDigestMethod,
+        canonicalBytes: ByteArray,
+        expected: ByteArray,
+    ): Boolean {
+        val algorithm =
+            when (method) {
+                ReferenceDigestMethod.SHA256 -> Sha2.SHA_256
+                ReferenceDigestMethod.SHA384 -> Sha2.SHA_384
+                ReferenceDigestMethod.SHA512 -> Sha2.SHA_512
+            }
+        val actual = digest(algorithm, canonicalBytes)
         if (actual.size != expected.size) return false
         var difference = 0
         for (index in actual.indices) {

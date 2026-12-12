@@ -7,7 +7,13 @@ import kotlinxmlsigner.internal.xml.XmlNodeKey
 internal class SignatureShapeParser(
     private val tree: SignatureTree,
     private val limits: SignatureOperationLimits,
+    private val wire: SignatureWireRules,
 ) {
+    constructor(
+        tree: SignatureTree,
+        limits: SignatureOperationLimits,
+    ) : this(tree, limits, SignatureWireRules.Base)
+
     fun parse(signature: XmlNodeKey): SignatureShape =
         parse(signature, allowExtendedTransforms = false)
 
@@ -16,7 +22,7 @@ internal class SignatureShapeParser(
         allowExtendedTransforms: Boolean,
         allowManifest: Boolean = false,
     ): SignatureShape {
-        val parser = SignatureReferenceParser(tree, limits)
+        val parser = SignatureReferenceParser(tree, limits, wire)
         return parseWithReferences(signature) { key, hasInclusivePrefixes ->
             parser.parse(
                 key = key,
@@ -90,7 +96,7 @@ internal class SignatureShapeParser(
         tree.element(key, "SignatureMethod")
         val attributes = tree.attributes(key, setOf("Algorithm"))
         val algorithm = attributes["Algorithm"] ?: rejectSignature(SignatureRejection.STRUCTURE)
-        val method = SignatureMethod.fromUri(algorithm)
+        val method = wire.signatureMethod(algorithm)
         if (tree.elements(key, SignatureRejection.UNSUPPORTED_PARAMETERS).isNotEmpty()) {
             rejectSignature(SignatureRejection.UNSUPPORTED_PARAMETERS)
         }

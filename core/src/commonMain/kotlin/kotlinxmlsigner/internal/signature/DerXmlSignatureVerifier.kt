@@ -36,9 +36,23 @@ internal class DerXmlSignatureVerifier(
         signature: XmlNodeKey,
         spki: ByteArray,
         allowExtendedTransforms: Boolean = false,
+    ): SignatureEngineResult =
+        verify(
+            signature = signature,
+            spki = spki,
+            wirePolicy = SignatureWirePolicy.BASE,
+            allowExtendedTransforms = allowExtendedTransforms,
+        )
+
+    fun verify(
+        signature: XmlNodeKey,
+        spki: ByteArray,
+        wirePolicy: SignatureWirePolicy,
+        allowExtendedTransforms: Boolean = false,
     ): SignatureEngineResult {
         requireKey(spki.size in 1..MAX_SPKI_BYTES)
-        return engine.verify(
+        return engine.verifyDirect(
+            wire = wirePolicy,
             signature = signature,
             key = spki.copyOf(),
             allowExtendedTransforms = allowExtendedTransforms,

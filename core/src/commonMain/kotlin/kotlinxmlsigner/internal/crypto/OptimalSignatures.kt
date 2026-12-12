@@ -20,7 +20,9 @@ internal data class SignatureScheme(val digest: Sha2, val curve: EcdsaSignatureC
         when (method) {
             SignatureMethod.RSA_SHA256,
             SignatureMethod.ECDSA_SHA256 -> Sha2.SHA_256
+            SignatureMethod.RSA_SHA384,
             SignatureMethod.ECDSA_SHA384 -> Sha2.SHA_384
+            SignatureMethod.RSA_SHA512,
             SignatureMethod.ECDSA_SHA512 -> Sha2.SHA_512
         },
         curve,

@@ -1,5 +1,6 @@
 package kotlinxmlsigner.internal.xades
 
+import kotlinxmlsigner.internal.signature.ReferenceDigestMethod
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -13,6 +14,9 @@ internal fun requireProfileAlgorithms(result: SignatureEngineResult) {
     val method = result.shape.method
     if (method != SignatureMethod.RSA_SHA256 && method != SignatureMethod.ECDSA_SHA256) {
         semanticUnsupported("SIGNATURE_ALGORITHM")
+    }
+    if (result.shape.references.any { it.digestMethod != ReferenceDigestMethod.SHA256 }) {
+        semanticUnsupported("REFERENCE_DIGEST_ALGORITHM")
     }
     if (result.shape.canonicalization.isIncludingComments) {
         semanticUnsupported("SIGNED_INFO_CANONICALIZATION")

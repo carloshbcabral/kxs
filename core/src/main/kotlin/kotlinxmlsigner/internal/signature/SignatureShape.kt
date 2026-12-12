@@ -20,6 +20,7 @@ internal data class SignatureReference(
     val type: String?,
     val transforms: List<SignatureTransform>,
     val digestValue: ByteArray,
+    val digestMethod: ReferenceDigestMethod = ReferenceDigestMethod.SHA256,
 )
 
 internal data class SignatureTransform(

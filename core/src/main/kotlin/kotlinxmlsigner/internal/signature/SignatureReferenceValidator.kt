@@ -65,7 +65,11 @@ internal class SignatureReferenceValidator(
                 projection = collector,
             )
         val isMatching =
-            crypto.matchesDigest(canonicalBytes = canonical, expected = reference.digestValue)
+            crypto.matchesDigest(
+                method = reference.digestMethod,
+                canonicalBytes = canonical,
+                expected = reference.digestValue,
+            )
         tree.work.checkpoint()
         return SignatureReferenceCheck(
             reference = reference,
@@ -117,7 +121,11 @@ internal class SignatureReferenceValidator(
     ): SignatureReferenceCheck {
         val decoded = canonicalWork.decodeReference(selection)
         val isMatching =
-            crypto.matchesDigest(canonicalBytes = decoded, expected = reference.digestValue)
+            crypto.matchesDigest(
+                method = reference.digestMethod,
+                canonicalBytes = decoded,
+                expected = reference.digestValue,
+            )
         tree.work.checkpoint()
         return SignatureReferenceCheck(
             reference = reference,

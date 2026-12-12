@@ -9,6 +9,7 @@ import kotlinxmlsigner.internal.xml.XmlNodeKey
 internal class SignatureReferenceParser(
     private val tree: SignatureTree,
     private val limits: SignatureOperationLimits,
+    private val wire: SignatureWireRules = SignatureWireRules.Base,
 ) {
     fun parse(key: XmlNodeKey): SignatureReference = parse(key, allowExtendedTransforms = false)
 
@@ -31,8 +32,8 @@ internal class SignatureReferenceParser(
         val expectedChildren = if (hasTransforms) 3 else 2
         if (children.size != expectedChildren) rejectSignature(SignatureRejection.STRUCTURE)
         val digestIndex = if (hasTransforms) 1 else 0
-        digestMethod(children[digestIndex])
-        val digest = digestValue(children[digestIndex + 1])
+        val method = digestMethod(children[digestIndex])
+        val digest = digestValue(children[digestIndex + 1], method)
         return SignatureReference(
             element = key,
             uri = uri,
@@ -46,22 +47,22 @@ internal class SignatureReferenceParser(
                     emptyList()
                 },
             digestValue = digest,
+            digestMethod = method,
         )
     }
 
-    private fun digestMethod(key: XmlNodeKey): Unit {
+    private fun digestMethod(key: XmlNodeKey): ReferenceDigestMethod {
         tree.element(key, "DigestMethod")
         val attributes = tree.attributes(key, setOf("Algorithm"))
         val algorithm = attributes["Algorithm"] ?: rejectSignature(SignatureRejection.STRUCTURE)
-        if (algorithm != SignatureAlgorithms.SHA256) {
-            rejectSignature(SignatureRejection.UNSUPPORTED_DIGEST_ALGORITHM)
-        }
+        val method = wire.referenceDigest(algorithm)
         if (tree.elements(key, SignatureRejection.UNSUPPORTED_PARAMETERS).isNotEmpty()) {
             rejectSignature(SignatureRejection.UNSUPPORTED_PARAMETERS)
         }
+        return method
     }
 
-    private fun digestValue(key: XmlNodeKey): ByteArray {
+    private fun digestValue(key: XmlNodeKey, method: ReferenceDigestMethod): ByteArray {
         tree.element(key, "DigestValue")
         tree.attributes(key, emptySet())
         val lexical = tree.text(key, limits.maxDigestLexicalCharacters)
@@ -70,7 +71,7 @@ internal class SignatureReferenceParser(
                 SignatureBase64.decode(
                     lexical = lexical,
                     maximumLexicalCharacters = limits.maxDigestLexicalCharacters,
-                    maximumDecodedBytes = SignatureAlgorithms.SHA256_BYTES,
+                    maximumDecodedBytes = method.bytes,
                     checkpoint = tree.work.checkpoint,
                 )
             } catch (failure: SignatureOperationException) {
@@ -84,7 +85,7 @@ internal class SignatureReferenceParser(
                 }
                 throw failure
             }
-        if (value.size != SignatureAlgorithms.SHA256_BYTES) {
+        if (value.size != method.bytes) {
             rejectSignature(SignatureRejection.DIGEST_ENCODING)
         }
         return value
