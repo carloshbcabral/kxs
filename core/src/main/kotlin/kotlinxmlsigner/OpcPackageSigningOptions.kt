@@ -23,7 +23,8 @@ public class OpcRelationshipSelection(
  * names must use the exact spelling reported by the opened package.
  *
  * @param partNames whole parts whose expanded bytes are to be authenticated.
- * @param claimedTime signer-claimed instant; this is not a trusted timestamp.
+ * @param claimedTime signer-claimed instant recorded at whole-second precision in UTC. It provides
+ *   no proof of signing time.
  * @param relationships relationship selections to include in the signed manifest.
  * @param existingSignatureKeys caller-supplied keys, keyed by every existing signature part name.
  * @param certificate optional matching end-entity certificate to embed as a discovery hint.
@@ -35,7 +36,8 @@ public class OpcPackageSigningOptions(
     existingSignatureKeys: Map<String, PublicKey> = emptyMap(),
     certificate: X509Certificate? = null,
 ) {
-    internal val claimedTime: Instant = claimedTime
+    // The epoch second also floors fractional instants before 1970.
+    internal val claimedEpochSeconds: Long = claimedTime.epochSecond
     internal val certificate: X509Certificate? = certificate
     internal val parts: List<String> = partNames.toList()
     internal val relationshipSelections: List<OpcRelationshipSelection> = relationships.toList()

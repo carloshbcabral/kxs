@@ -6,8 +6,6 @@ import java.security.PublicKey
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
 import java.security.interfaces.RSAPublicKey
-import java.time.Instant
-import java.time.temporal.ChronoUnit
 import kotlin.io.encoding.Base64
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.internal.creation.CreationCanonicalBudget
@@ -26,6 +24,7 @@ import kotlinxmlsigner.internal.signature.SignatureCanonicalization
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
+import kotlinxmlsigner.internal.time.opcClaimedTime
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlElement
@@ -52,7 +51,7 @@ internal data class OpcSigningRelationships(
 internal class OpcSignaturePartRequest(
     val parts: List<OpcPart>,
     val keyPair: KeyPair,
-    val claimedTime: Instant,
+    val claimedEpochSeconds: Long,
     val relationships: List<OpcSigningRelationships> = emptyList(),
     val certificate: X509Certificate? = null,
 )
@@ -65,7 +64,6 @@ internal object OpcSignaturePartCreator {
         Regex(
             """<(DigestMethod|Transform|opc:RelationshipReference|opc:RelationshipsGroupReference)( [^<>]+)></\1>""",
         )
-    private const val UTC_TIMESTAMP_LENGTH = 20
     private const val MAX_MANIFEST_REFERENCES = 512
     private const val MAX_RELATIONSHIP_SELECTORS = 512
     private const val MAX_TOTAL_RELATIONSHIP_SELECTORS = 4_096
@@ -80,8 +78,7 @@ internal object OpcSignaturePartCreator {
     ): ByteArray {
         checkpoint()
         validateManifestSize(request, checkpoint)
-        val claimed = request.claimedTime.truncatedTo(ChronoUnit.SECONDS).toString()
-        require(claimed.length == UTC_TIMESTAMP_LENGTH && claimed[0].isDigit())
+        val claimed = opcClaimedTime(request.claimedEpochSeconds)
         val work = XmlSelectionWork(XmlReferenceLimits(), checkpoint)
         val ids =
             XmlIdPolicy(

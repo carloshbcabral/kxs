@@ -156,7 +156,7 @@ public class OpcPackageSignatureCreator(
                 OpcSignaturePartRequest(
                     parts = parts,
                     keyPair = keys,
-                    claimedTime = options.claimedTime,
+                    claimedEpochSeconds = options.claimedEpochSeconds,
                     relationships = relationships,
                     certificate = options.certificate,
                 ),
