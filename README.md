@@ -968,6 +968,33 @@ A failed prerequisite, an unsupported representation, an invalid property or an 
 
 The example uses the optional Evidence module for token authentication and checks each token against its own canonical input. Application content admission, trusted time, revocation and a complete named-profile verdict require their corresponding checks.
 
+## XAdES Classic validation reference times
+
+Call `XmlXadesVerifier.inspectClassicValidationRefs` with the expected signer
+certificate and payload requirement. Check `signedPrerequisites` and use
+the returned protected payload for application data. The separate
+`observation` describes unsigned properties.
+
+- `NotExamined` means the signed prerequisites or payload coverage did
+  not qualify for capture.
+- `Absent` means neither complete reference property was present.
+- `Rejected` gives the reason the reader could not capture the references.
+- `Captured` provides the reference lists. The CRL `issueTime` is a
+  nullable `java.time.Instant` and is null when the CRL identifier is absent.
+  Each captured OCSP reference has a `producedAt` of type `java.time.Instant`.
+
+Treat captured times as unsigned claims. Check them against independently
+authenticated revocation evidence before relying on them.
+
+When the reader reaches a time field, it limits the accumulated XML text
+to 64 UTF-16 code units before trimming surrounding whitespace. Exceeding
+the limit yields `LIMIT`. Use `yyyy-MM-ddTHH:mm:ss`, an optional fraction
+of one to nine digits and either uppercase `Z` or a numeric offset up to
+±14:00. The year range 0001–9999 applies to local input. Converting to UTC
+can cross into year 0000 or 10000. For example, `0001-01-01T00:00:00+14:00`
+represents `0000-12-31T10:00:00Z`. End-of-day notation (`24:00:00`),
+leap seconds and missing zones yield `MALFORMED`.
+
 ## ASiC container verification
 
 Open the container with `AsicPackageVerifier.open` and the expected `AsicPackageKind`. Call `verify` on the returned package with independently configured signer keys. Check the package-level `rejection` first. On an operation failure the result lists can all be empty. Then inspect rejected documents, per-signature results and uncovered payloads. Read a required whole payload through the selected signature's verified content. The `BASELINE_LAYOUT` mode checks additional container layout rules. Signer trust and the XAdES level need separate assessment.
