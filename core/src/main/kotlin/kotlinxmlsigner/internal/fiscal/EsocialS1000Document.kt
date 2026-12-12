@@ -1,10 +1,5 @@
 package kotlinxmlsigner.internal.fiscal
 
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeParseException
-import java.time.format.ResolverStyle
-import java.util.Locale
 import kotlinxmlsigner.XmlElementLocation
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlLimits
@@ -35,10 +30,6 @@ private const val EVENT = "evtInfoEmpregador"
 private const val EMPLOYER_BASE_WIDTH = 8
 private const val MAXIMUM_PROCESS_VERSION_LENGTH = 20
 private const val MAXIMUM_CERTIFICATE_TEXT = 32_768
-private val eventIdShape = Regex("ID1[A-Z0-9]{8}0{6}([0-9]{14})[0-9]{5}")
-private val localTimestamp =
-    DateTimeFormatter.ofPattern("uuuuMMddHHmmss", Locale.ROOT)
-        .withResolverStyle(ResolverStyle.STRICT)
 
 internal val esocialS1000Payload: XmlPayloadRequirement =
     XmlPayloadRequirement(
@@ -57,7 +48,7 @@ internal class EsocialS1000Document(
 ) {
     fun read(xml: String, expectedEventId: String, form: NfeWireForm): ByteArray? {
         work.checkpoint()
-        checkEventId(expectedEventId)
+        if (!isEsocialEventId(expectedEventId)) eventRejected()
         val document = SecureXmlReader.read(xml, limits, work.checkpoint)
         val root =
             document.children.filterIsInstance<XmlElement>().singleOrNull() ?: eventRejected()
@@ -82,16 +73,6 @@ internal class EsocialS1000Document(
         val grammar = SignatureTree(snapshot, work)
         val signature = grammar.elements(snapshot.rootKey)[1]
         return readCertificate(grammar, signature)
-    }
-
-    private fun checkEventId(eventId: String) {
-        val match = eventIdShape.matchEntire(eventId) ?: eventRejected()
-        val timestamp = match.groupValues[1]
-        try {
-            if (LocalDateTime.parse(timestamp, localTimestamp).year < 1) eventRejected()
-        } catch (_: DateTimeParseException) {
-            eventRejected()
-        }
     }
 
     private fun checkEmployerEvent(event: XmlElement, expectedEventId: String) {
