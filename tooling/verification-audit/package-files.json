@@ -7,8 +7,8 @@
       "file": "Build-Origin.ps1"
     },
     {
-      "sha256": "5297053aa0dd7ed4ab3768bcb718eb102d2758f45576de8ca94db7d51e0e83a5",
-      "bytes": 10206,
+      "sha256": "96b49eed61f8fc166db575e1feb68142278adf2dea89836a5d760142a10d13ea",
+      "bytes": 12517,
       "file": "Common.ps1"
     },
     {
@@ -217,7 +217,7 @@
       "file": "Issue-R70Proof.ps1"
     },
     {
-      "sha256": "1e97b3f093864be2e6e693cb3c431a4eff1dbe1701fb76db12b5eedfe2e28c82",
+      "sha256": "d4038a05fa8a58b3759dccdb5dbdcce8144b1cfde23a77914a482728c775dd21",
       "bytes": 2048,
       "file": "manifest.json"
     },
@@ -247,18 +247,18 @@
       "file": "policy/resolver-seeds.tsv"
     },
     {
-      "sha256": "24a6269aca853aac0735e6590ec8f0d0e508c6a5c1ef6ba69a585dd83eec2e3f",
-      "bytes": 3824,
+      "sha256": "23607c3bfc461ec9c3c3f0bf9b0778ee069b79de975a12337cbe5cb1a1093b93",
+      "bytes": 4206,
       "file": "Prepare-Origin.ps1"
     },
     {
-      "sha256": "3cb2ef74b8f45bf0635e0ef4592ca31a9e22af350a1ce614f4873066a2c94e75",
-      "bytes": 8607,
+      "sha256": "59b503998c52f6b32bd09e62c4f64d742b9242b60cbc277e82120571cfd184a0",
+      "bytes": 9130,
       "file": "Prepare-R70.ps1"
     },
     {
-      "sha256": "386b62f5ac59545918053380994697a365ec04a6acb7d111d14bf14e906c5e4c",
-      "bytes": 9433,
+      "sha256": "da201c17de44e49dffa62591a83912714a0304e94b1fd297984e756186218eac",
+      "bytes": 9940,
       "file": "README.md"
     },
     {
@@ -325,8 +325,8 @@
     },
     {
       "file": "tooling/verification-runner/Checks.ps1",
-      "bytes": 130132,
-      "sha256": "20581858c47d24692bbb308ca8e7293813405f6c9973acb497b2bf77db0703a7"
+      "bytes": 130327,
+      "sha256": "fda1f77b609ea644390ec93ef23cacebdba642f867bda15909c010e31089ee0e"
     }
   ],
   "localReceiptsIncluded": false,

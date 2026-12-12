@@ -2,7 +2,7 @@
 param(
     [Parameter(Mandatory)][string]$ArtifactManifest,
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [ValidateSet('Full37','OpcCore','OpcTransforms','OpcManifests','OpcManifestsXades','OpcManifestsXadesSaml','OpcManifestsXadesSamlSoapPinned', 'OpcManifestsXadesSamlSoapPinnedOdf', 'OpcManifestsXadesSamlSoapPinnedOdfAsic', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4Nfcom', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDps', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocial', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinf', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinfOdfCreation')][string]$ProductScope = 'Full37'
+    [ValidateSet('Full37','OpcCore','OpcTransforms','OpcManifests','OpcManifestsXades','OpcManifestsXadesSaml','OpcManifestsXadesSamlSoapPinned', 'OpcManifestsXadesSamlSoapPinnedOdf', 'OpcManifestsXadesSamlSoapPinnedOdfAsic', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4Nfcom', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDps', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocial', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinf', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinfOdfCreation','Core424')][string]$ProductScope = 'Full37'
 )
 . (Join-Path $PSScriptRoot 'Common.ps1')
 $package=Assert-AuditPackage
@@ -12,6 +12,12 @@ Require-Audit ($producer.schema -ceq 'kxs-android-consumer-artifacts-v1') 'Curre
 Require-Audit ($producer.sourceIdentity.Count -eq $scope.productSources) 'Producer source inventory differs from the selected scope.'
 $parser=@($producer.runtimeLibraries|Where-Object coordinate -CEQ 'io.github.carloshbcabral.kotlinxmlsigner:xmlutil-core-jvm:1.0.2.1-kxs.1')
 Require-Audit ($parser.Count -eq 1) 'Exactly one maintained parser implementation required.'
+if ($ProductScope -ceq 'Core424') {
+    [void](Get-AuditProductSources (Join-Path $script:AuditProject 'core/src') $producer $scope)
+    Assert-AuditProductArchives $producer $scope
+    Assert-AuditRecord $parser[0].original
+    Require-Audit ($parser[0].original.sha256 -ceq $parser[0].implementation.sha256) 'Parser implementation differs from the producer original.'
+}
 $artifacts=@($producer.artifacts.classesJar,$parser[0].implementation)
 $rows=@();$seen=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
 foreach($artifact in $artifacts){

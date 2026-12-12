@@ -7,7 +7,7 @@ param(
     [Parameter(Mandatory)][string]$CallbackSource,
     [string[]]$Dependencies,
     [string]$ArtifactManifest,
-    [ValidateSet('Full37','OpcCore','OpcTransforms','OpcManifests','OpcManifestsXades','OpcManifestsXadesSaml','OpcManifestsXadesSamlSoapPinned', 'OpcManifestsXadesSamlSoapPinnedOdf', 'OpcManifestsXadesSamlSoapPinnedOdfAsic', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4Nfcom', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDps', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocial', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinf', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinfOdfCreation')][string]$ProductScope = 'Full37',
+    [ValidateSet('Full37','OpcCore','OpcTransforms','OpcManifests','OpcManifestsXades','OpcManifestsXadesSaml','OpcManifestsXadesSamlSoapPinned', 'OpcManifestsXadesSamlSoapPinnedOdf', 'OpcManifestsXadesSamlSoapPinnedOdfAsic', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4Nfcom', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDps', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocial', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinf', 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinfOdfCreation','Core424')][string]$ProductScope = 'Full37',
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$Fixture
 )
@@ -22,7 +22,15 @@ if([string]::IsNullOrWhiteSpace($ArtifactManifest)){
 }
 $producer=Read-AuditJson $ArtifactManifest
 Require-Audit ($producer.schema -ceq 'kxs-android-consumer-artifacts-v1') 'Current artifact producer manifest required.'
-Assert-AuditRecord $producer.artifacts.classesJar;Assert-AuditRecord $producer.artifacts.aar
+if ($ProductScope -ceq 'Core424') {
+    $checkout = [IO.Path]::GetFullPath((Join-Path $script:AuditProject 'core/src'))
+    $specified = [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetFullPath($ProductSourceDirectory))
+    Require-Audit ($checkout.Equals($specified, [StringComparison]::OrdinalIgnoreCase)) 'Core424 requires the checkout core/src directory.'
+    Assert-AuditProductArchives $producer $scope
+} else {
+    Assert-AuditRecord $producer.artifacts.classesJar
+    Assert-AuditRecord $producer.artifacts.aar
+}
 Require-Audit ((Get-ToolHash $ProductJar) -ceq $producer.artifacts.classesJar.sha256) 'Product JAR differs from the current producer export.'
 $dependenciesMapped=@()
 foreach($identity in @(@{coordinate='org.jetbrains.kotlin:kotlin-stdlib:2.4.21';label='kotlin-stdlib-2.4.21.jar'},@{coordinate='org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0';label='kotlinx-coroutines-core-jvm-1.11.0.jar'})){
@@ -71,5 +79,6 @@ $bound=@{schema='local-resolver-audit-inputs-v1';packageSha256=$package;artifact
 if($ProductScope -cne 'Full37'){$bound.productScope=$ProductScope}
 Save-AuditJson "$destination/inputs.json" $bound
 $files=@((Get-AuditRecord "$destination/inputs.json"),$bound.artifactProducer,$producer.artifacts.aar,$bound.productJar,$bound.callbackClass,$bound.callbackSource,$bound.fixture,$bound.policy,$bound.seeds)+@($bound.sources)+@($bound.dependencies)+@($pools|ForEach-Object manifest)+@(Get-ChildItem -LiteralPath "$destination/sources","$destination/paired" -File -Recurse|ForEach-Object {Get-AuditRecord $_.FullName})+@($classFiles|ForEach-Object {Get-AuditRecord $_.FullName})
+if ($ProductScope -ceq 'Core424') { $files += $producer.artifacts.sourcesJar }
 Save-AuditJson "$destination/preexecution-freeze.json" @{schema='local-resolver-audit-freeze-v1';files=$files;packageSha256=$package;JVMExecuted=$false;proof='PENDING'}
 @{inputs="$destination/inputs.json";freezeSha256=(Get-ToolHash "$destination/preexecution-freeze.json");sourceFiles=$sources.Count;productClasses=$classes.Count;fingerprints=$fingerprints;JVMExecuted=$false;proof='PENDING'}|ConvertTo-Json -Depth 8

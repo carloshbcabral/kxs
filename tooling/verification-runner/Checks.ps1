@@ -38,6 +38,8 @@ function Get-CoverageProductShape([string]$Name) {
         'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocial' { return @{ name = 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocial'; productSources = 316; productClasses = 1006; parserClasses = 8; resources = 1014 } }
         'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinf' { return @{ name = 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinf'; productSources = 319; productClasses = 1019; parserClasses = 8; resources = 1027 } }
         'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinfOdfCreation' { return @{ name = 'OpcManifestsXadesSamlSoapPinnedOdfAsicFiscalAs4NfcomDpsEsocialReinfOdfCreation'; productSources = 323; productClasses = 1040; parserClasses = 8; resources = 1048 } }
+        # This inventory does not select a coverage workload.
+        'Core424' { return @{ name = 'Core424'; productSources = 424; productClasses = 1407; parserClasses = 8; resources = 1415 } }
         default { throw 'Unknown coverage product shape.' }
     }
 }

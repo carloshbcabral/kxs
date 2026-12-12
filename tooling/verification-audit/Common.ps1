@@ -27,6 +27,48 @@ function Get-AuditProductSources([string]$SourceDirectory, $Producer, $Scope) {
     }
     return $sources
 }
+function Get-AuditEntryHash($Entry) {
+    $stream = $Entry.Open()
+    try { return [Convert]::ToHexStringLower([Security.Cryptography.SHA256]::HashData($stream)) }
+    finally { $stream.Dispose() }
+}
+
+function Assert-AuditProductArchives($Producer, $Scope) {
+    $artifacts = $Producer.artifacts
+    foreach ($record in @($artifacts.aar, $artifacts.classesJar, $artifacts.sourcesJar)) {
+        Assert-AuditRecord $record
+    }
+    $aar = [IO.Compression.ZipFile]::OpenRead($artifacts.aar.path)
+    try {
+        $jars = @($aar.Entries | Where-Object FullName -CEQ 'classes.jar')
+        Require-Audit ($jars.Count -eq 1 -and (Get-AuditEntryHash $jars[0]) -ceq $artifacts.classesJar.sha256) 'Packaged classes.jar differs from the producer export.'
+    } finally { $aar.Dispose() }
+
+    $classes = [IO.Compression.ZipFile]::OpenRead($artifacts.classesJar.path)
+    try {
+        $names = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+        foreach ($entry in $classes.Entries) {
+            if (!$entry.FullName.EndsWith('.class', [StringComparison]::Ordinal)) { continue }
+            Require-Audit ($entry.FullName -cmatch '^kotlinxmlsigner/.+\.class$') 'Class outside the protected product namespace.'
+            Require-Audit ($names.Add($entry.FullName)) 'Duplicate protected product class.'
+        }
+        Require-Audit ($names.Count -eq $Scope.productClasses) 'Unexpected packaged product class count.'
+    } finally { $classes.Dispose() }
+
+    $expected = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+    foreach ($source in $Producer.sourceIdentity) { $expected.Add($source.path, $source.sha256) }
+    $archive = [IO.Compression.ZipFile]::OpenRead($artifacts.sourcesJar.path)
+    try {
+        foreach ($entry in $archive.Entries) {
+            if (!$entry.FullName.EndsWith('.kt', [StringComparison]::Ordinal)) { continue }
+            $hash = ''
+            Require-Audit ($expected.Remove($entry.FullName, [ref]$hash)) 'Unexpected or duplicate packaged Kotlin source.'
+            Require-Audit ((Get-AuditEntryHash $entry) -ceq $hash) 'Packaged source bytes differ from the producer export.'
+        }
+        Require-Audit ($expected.Count -eq 0) 'Source archive is missing producer entries.'
+    } finally { $archive.Dispose() }
+}
+
 function Assert-AuditPackage {
     $path=Join-Path $script:AuditToolRoot 'package-files.json'
     $package=Read-AuditJson $path

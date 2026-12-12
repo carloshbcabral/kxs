@@ -19,7 +19,7 @@
   },
   "policy": {
     "path": "policy/resolver-leaves.tsv",
-    "methodLeaves": 84,
+    "methodLeaves": 85,
     "typeLeaves": 9,
     "bootstrapLeaves": 2,
     "checkpointSites": 7,
