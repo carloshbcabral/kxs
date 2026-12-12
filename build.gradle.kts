@@ -16,6 +16,8 @@ plugins {
     alias(libs.plugins.android.library) apply false
 }
 
+apply(from = "gradle/crypto-policy.gradle.kts")
+
 val coreVerificationAttempt = providers.gradleProperty("coreVerificationAttempt").orNull
 
 require(

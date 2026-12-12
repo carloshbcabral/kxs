@@ -14,3 +14,10 @@ providers.gradleProperty("qualificationRoot").orNull?.let { explicitRoot ->
     layout.buildDirectory.set(selected)
     subprojects { layout.buildDirectory.set(rootProject.layout.buildDirectory.dir(name)) }
 }
+
+// Keep SDK signing utilities out of this standalone consumer's lint tool.
+subprojects {
+    configurations.configureEach {
+        if (name == "androidLintTool") exclude(group = "org.bouncycastle")
+    }
+}

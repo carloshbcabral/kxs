@@ -2,6 +2,8 @@
 
 kxs is an Android library in development for Kotlin applications that sign XML and read authenticated content. **This repository publishes development source. A qualified library release and qualified signature profiles are pending.** The minimum Android version is Android 11 (API 30). Selected operations have run on API 30 and 37 x86_64 emulators in debug and R8 builds. These results cover the tested operations and keys. Physical devices, ARM and hardware-backed key properties need separate evidence.
 
+The [multiplatform development build](CONTRIBUTING.md#multiplatform-development-build) covers a subset of Core. The Android APIs below describe the default build.
+
 Choose the operation by the content your application needs to use.
 
 | Input or task | Development API and result |

@@ -399,7 +399,9 @@ kotlin {
         jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
         languageVersion.set(KotlinVersion.KOTLIN_2_4)
         apiVersion.set(KotlinVersion.KOTLIN_2_3)
-        progressiveMode.set(true)
+        // The patched archive retains its recorded 2.4 language and 2.3 API levels.
+        // Progressive mode only applies if the compiler also targets its latest language level.
+        progressiveMode.set(libs.versions.kotlin.get().startsWith("2.4."))
         allWarningsAsErrors.set(true)
         moduleName.set(provenanceValue("upstream.module"))
         optIn.addAll(
@@ -482,7 +484,13 @@ val verifyClosureAbi =
         report.set(layout.buildDirectory.file("reports/closure-abi.json"))
     }
 
-tasks.check { dependsOn(verifyClosureAbi, ":verification:intellijVendorCoverageVerify") }
+tasks.check {
+    dependsOn(verifyClosureAbi)
+    // The Android qualification build owns the separate maintained-line coverage gate.
+    if (!providers.gradleProperty("kxsKmp").isPresent) {
+        dependsOn(":verification:intellijVendorCoverageVerify")
+    }
+}
 
 // Standalone lint's test classpath consumes the complete reconstructed archive.
 tasks

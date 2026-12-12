@@ -46,6 +46,26 @@ The dependency follows upstream bytecode/API contracts. KotlinXmlSigner remains
 an Android library built with the modern Kotlin toolchain selected in the root
 version catalog; this dependency does not define a standalone Java product target.
 
+## Native development archives
+
+In the multiplatform build, the [Native producer](native/build.gradle.kts)
+checks the hash of the 1.0.2.1 Native source archive and its original reader.
+The five target-specific source JARs are byte-identical. The build uses the
+Linux x64 source JAR once and the same checked patch result as the JVM build.
+The [Native source pins](native/provenance.properties) also cover a Kotlin
+2.5 compiler adjustment in `AbstractElement` that drops an unreachable empty
+string fallback from a final non-null getter. Native sources retain Kotlin
+language and API 2.4. The JVM build uses language 2.4 and API 2.3.
+
+Run `:xmlutil-core-native:verifyNativeReaders` with `-PkxsKmp` and the
+Kotlin/Native 2.5.0 `klib` tool. The task creates local KLIBs for iOS ARM64
+and its ARM64 simulator, macOS ARM64, Linux x64 and Windows x64. It checks
+each module identity before comparing every other line of `klib dump-abi`
+against that target's upstream artifact. The corrected identity is
+`io.github.carloshbcabral.kotlinxmlsigner:xmlutil-core-native`.
+These local archives are development inputs. Distribution requires the
+upstream license, source and modification notices alongside the artifacts.
+
 ## Dependency coexistence
 
 The corrected artifact retains upstream package/class names. **Do not package it

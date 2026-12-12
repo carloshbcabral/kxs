@@ -16,10 +16,28 @@ dependencyResolutionManagement {
 
 rootProject.name = "kxs"
 
-include(":core", ":verification")
-
-include(":evidence-core", ":evidence-verification", ":xades-t")
+if (providers.gradleProperty("kxsKmp").isPresent) {
+    rootProject.buildFileName = "kmp.gradle.kts"
+    include(":core", ":xmlutil-core-native")
+    project(":xmlutil-core-native").projectDir = file("vendor/xmlutil-core/native")
+    project(":core").buildFileName = "kmp.gradle.kts"
+    dependencyResolutionManagement.versionCatalogs.create("libs") {
+        version("kotlin", "2.5.0")
+        version("agp", "9.5.3")
+    }
+} else {
+    include(":core", ":verification", ":evidence-core", ":evidence-verification", ":xades-t")
+}
 
 include(":xmlutil-core-jvm")
-
 project(":xmlutil-core-jvm").projectDir = file("vendor/xmlutil-core")
+
+// The KMP plugin supports a classpath without the SDK's legacy signing implementation.
+// The legacy Android oracle loads GradleKeystoreHelper before a variant can be selected.
+if (providers.gradleProperty("kxsKmp").isPresent) {
+    gradle.beforeProject {
+        buildscript.configurations.configureEach {
+            if (name == "classpath") exclude(group = "org.bouncycastle")
+        }
+    }
+}

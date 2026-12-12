@@ -22,6 +22,15 @@ internal fun SignatureMethod.newJcaSignature(): Signature {
     return Signature.getInstance(algorithm)
 }
 
+/**
+ * SignatureException also covers provider state/processing failures, so it cannot prove a mismatch.
+ * Only a completed JCA false result establishes the engine's INVALID signature outcome.
+ */
+internal fun signatureVerificationFailure(failure: SignatureException): Nothing {
+    rethrowProviderAbort(failure)
+    rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
+}
+
 /** Public Android JCA services with fresh state, default providers and cancellation boundaries. */
 internal class JcaSignatureCrypto(
     private val rsaPolicy: SignatureRsaPolicy,

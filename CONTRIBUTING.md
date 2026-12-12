@@ -108,6 +108,34 @@ Inspect the generated reports for current outcomes. Do not
 disable warning enforcement, lower coverage thresholds, reinterpret an unsupported
 case as a pass, or publish a qualified release while these controls fail.
 
+## Multiplatform development build
+
+The default build still compiles the Android implementation. The opt-in
+`-PkxsKmp` build compiles a subset of the same Core sources, stages selected
+portable files under `build/kmp` and uses separate dependency locks. Its AAR
+is incomplete. Keep it out of applications until the signing, trust, packaging
+and device checks have been qualified.
+
+Use JDK 27, the Android 37 SDK and the checked-in wrapper. Run the following
+from the repository root. On Windows use `gradlew.bat`. Pass the absolute path to
+the Kotlin/Native 2.5.0 `klib` executable with the environment variable
+`ORG_GRADLE_PROJECT_kxsKlibTool` if it is outside PATH.
+
+```sh
+./gradlew -PkxsKmp --no-configuration-cache :core:jvmTest :core:testAndroidHostTest :core:verifyKmpRuntime :core:bundleAndroidMainAar
+./gradlew -PkxsKmp --no-configuration-cache :xmlutil-core-native:verifyNativeReaders :core:compileCommonMainKotlinMetadata
+```
+
+Use `:core:mingwX64Test` on Windows. Select the corresponding Kotlin/Native
+test task on other supported hosts. A host can compile KLIBs for more targets
+than it can link and run. Report disabled targets and missing runtimes separately.
+JVM and Android host tests do not exercise a device or its keystore.
+
+The KMP compiler uses Kotlin 2.5.0 and Android Gradle Plugin 9.5.3. Keep
+cryptography-kotlin provider types private. Awesn1 handles kxs ASN.1 policy.
+The provider tests use generated keys with independent public key encodings.
+The default build retains its Android coverage and vendor patch checks.
+
 ## Security-sensitive reports
 
 Do not disclose an unpatched vulnerability, exploit, secret, or affected private

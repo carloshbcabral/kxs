@@ -1,18 +1,8 @@
 package kotlinxmlsigner.internal.signature
 
-import java.security.SignatureException
 import kotlin.coroutines.cancellation.CancellationException
 
 private const val MAX_PROVIDER_CAUSES: Int = 32
-
-/**
- * SignatureException also covers provider state/processing failures, so it cannot prove a mismatch.
- * Only a completed JCA false result establishes the engine's INVALID signature outcome.
- */
-internal fun signatureVerificationFailure(failure: SignatureException): Nothing {
-    rethrowProviderAbort(failure)
-    rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
-}
 
 /**
  * Bounded, identity-based inspection; cycles/excess fail as provider errors, never invalid data.
