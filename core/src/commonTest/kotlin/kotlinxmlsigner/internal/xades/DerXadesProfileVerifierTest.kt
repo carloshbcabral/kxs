@@ -2,8 +2,6 @@ package kotlinxmlsigner.internal.xades
 
 import at.asitplus.awesn1.Asn1Element
 import at.asitplus.awesn1.encoding.parse
-import dev.whyoleg.cryptography.CryptographyProvider
-import dev.whyoleg.cryptography.algorithms.SHA256
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.io.encoding.Base64
 import kotlin.test.Test
@@ -11,7 +9,6 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlSignatureRsaPolicy
 import kotlinxmlsigner.XmlXadesCertificateBinding
 import kotlinxmlsigner.XmlXadesProfile
@@ -20,31 +17,18 @@ import kotlinxmlsigner.internal.certificate.CertificateSignatureException
 import kotlinxmlsigner.internal.certificate.PathFixture
 import kotlinxmlsigner.internal.certificate.PathSubject
 import kotlinxmlsigner.internal.certificate.SignedCertificate
-import kotlinxmlsigner.internal.reference.XmlIdPolicy
-import kotlinxmlsigner.internal.reference.XmlReferenceLimits
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.reference.XmlSnapshot
-import kotlinxmlsigner.internal.signature.EcdsaSignatureCurve
-import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
-import kotlinxmlsigner.internal.signature.SignatureEcdsaFormat
 import kotlinxmlsigner.internal.signature.SignatureOperationException
-import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRejection
-import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.XmlSignatureFixture
-import kotlinxmlsigner.internal.xml.XmlIdRegistration
 
-private const val DS = SignatureAlgorithms.NAMESPACE
-private const val DATA = """<Payload Id="p">value</Payload>"""
-private const val TIME = "2026-12-01T00:00:00Z"
 private const val STRICT_RSA_BITS = 3_072
-private const val ISSUER = "Issuer"
 private const val BAD_KEY = "EMBEDDED_CERTIFICATE_IDENTITY_MISMATCH"
 
 internal class DerXadesProfileVerifierTest {
-    private val signer = PathFixture(ISSUER)
-    private val der = signer.issue(signer)
+    private val fixture = SignedProfileFixture()
+    private val der = fixture.der
+    private val signer = fixture.signer
     private val profile = XmlXadesProfile.BASELINE_B_B
 
     @Test
@@ -52,7 +36,7 @@ internal class DerXadesProfileVerifierTest {
         for (choice in XmlXadesProfile.entries) {
             val input = der.copyOf()
             val verified =
-                verify(xml = signed(choice), certificate = input, selected = choice) {
+                verify(xml = fixture.signed(choice), certificate = input, selected = choice) {
                     input.fill(0)
                 }
             assertTrue(input.all { it.toInt() == 0 })
@@ -73,14 +57,14 @@ internal class DerXadesProfileVerifierTest {
                 expected = XmlXadesCertificateBinding.MATCH,
                 actual = inspection.certificateBinding,
             )
-            assertEquals(expected = TIME, actual = inspection.claimedSigningTime)
+            assertEquals(expected = FIXTURE_SIGNING_TIME, actual = inspection.claimedSigningTime)
         }
     }
 
     @Test
     fun neverSelectsAnEmbeddedKey() {
-        val different = PathFixture(ISSUER)
-        val xml = signed(profile)
+        val different = PathFixture(signer.name)
+        val xml = fixture.signed(profile)
         val wrong = verify(xml, different.issue(different))
         assertEquals(expected = SignatureCheckState.INVALID, actual = wrong.result.signatureState)
         val skipped = SignatureCheckState.NOT_EVALUATED
@@ -122,7 +106,8 @@ internal class DerXadesProfileVerifierTest {
     fun checksExactEmbeddedIdentity() {
         val embedded = Base64.encode(der)
         val changed =
-            signed(profile)
+            fixture
+                .signed(profile)
                 .replace(
                     oldValue = embedded,
                     newValue = Base64.encode(signer.issue(PathFixture("Other"))),
@@ -144,7 +129,7 @@ internal class DerXadesProfileVerifierTest {
 
     @Test
     fun enforcesDerBounds() {
-        val xml = signed(profile)
+        val xml = fixture.signed(profile)
         for (input in listOf(byteArrayOf(), ByteArray(SignedCertificate.MAX_BYTES + 1))) {
             assertFailsWith<CertificateSignatureException> {
                 val _ = verify(xml, input) { error("Checkpoint before size admission") }
@@ -179,68 +164,7 @@ internal class DerXadesProfileVerifierTest {
         rsaPolicy: XmlSignatureRsaPolicy = XmlSignatureRsaPolicy(),
         checkpoint: () -> Unit = {},
     ): DerXadesProfileResult {
-        var isReady = false
-        val work = XmlSelectionWork(XmlReferenceLimits()) { if (isReady) checkpoint() }
-        val ids = XmlIdPolicy(listOf(XmlIdRegistration(namespaceUri = "", localName = "Id")))
-        val snapshot = XmlSnapshot.prepare(xml = xml, idPolicy = ids, work = work)
-        val tree = SignatureTree(snapshot, work)
-        val signature = tree.elements(snapshot.rootKey).last()
-        val verifier =
-            DerXadesProfileVerifier(
-                tree = tree,
-                limits = SignatureOperationLimits(),
-                xmlOutputLimit = XmlLimits().maxOutputBytes,
-                rsaPolicy = rsaPolicy,
-            )
-        isReady = true
-        return verifier.verify(signature, certificate, selected)
-    }
-
-    private fun signed(choice: XmlXadesProfile): String {
-        val properties = properties(choice)
-        val data = reference(attributes = """Id="r" URI="#p"""", text = DATA)
-        val props =
-            reference(attributes = """Type="$PROPERTIES_TYPE" URI="#sp"""", text = properties)
-        val info =
-            """<ds:SignedInfo xmlns:ds="$DS"><ds:CanonicalizationMethod Algorithm="${SignatureAlgorithms.EXCLUSIVE}">""" +
-                """</ds:CanonicalizationMethod><ds:SignatureMethod Algorithm="${SignatureAlgorithms.ECDSA_SHA256}">""" +
-                "</ds:SignatureMethod>$data$props</ds:SignedInfo>"
-        val signature =
-            SignatureEcdsaFormat.forCreation(
-                signer.sign(info.encodeToByteArray()),
-                EcdsaSignatureCurve.P256,
-            ) {}
-        return """<Envelope>$DATA<ds:Signature xmlns:ds="$DS" Id="s">$info""" +
-            "<ds:SignatureValue>${Base64.encode(signature)}</ds:SignatureValue>" +
-            "<ds:KeyInfo><ds:X509Data><ds:X509Certificate>${Base64.encode(der)}</ds:X509Certificate></ds:X509Data></ds:KeyInfo>" +
-            """<ds:Object><x:QualifyingProperties xmlns:x="$PROFILE_NS" Target="#s">$properties""" +
-            "</x:QualifyingProperties></ds:Object></ds:Signature></Envelope>"
-    }
-
-    private fun properties(choice: XmlXadesProfile): String {
-        val isClassic = choice == XmlXadesProfile.CLASSIC_BES
-        val element = if (isClassic) "SigningCertificate" else "SigningCertificateV2"
-        val issuer =
-            if (isClassic) {
-                "<x:IssuerSerial><ds:X509IssuerName>CN=$ISSUER</ds:X509IssuerName>" +
-                    "<ds:X509SerialNumber>1</ds:X509SerialNumber></x:IssuerSerial>"
-            } else {
-                ""
-            }
-        return """<x:SignedProperties xmlns:ds="$DS" xmlns:x="$PROFILE_NS" Id="sp">""" +
-            "<x:SignedSignatureProperties><x:SigningTime>$TIME</x:SigningTime>" +
-            "<x:$element><x:Cert><x:CertDigest>${digest(der)}</x:CertDigest>$issuer</x:Cert></x:$element>" +
-            "</x:SignedSignatureProperties><x:SignedDataObjectProperties>" +
-            """<x:DataObjectFormat ObjectReference="#r"><x:MimeType>text/xml</x:MimeType></x:DataObjectFormat>""" +
-            "</x:SignedDataObjectProperties></x:SignedProperties>"
-    }
-
-    private fun reference(attributes: String, text: String): String =
-        "<ds:Reference $attributes>${digest(text.encodeToByteArray())}</ds:Reference>"
-
-    private fun digest(bytes: ByteArray): String {
-        val value = CryptographyProvider.Default.get(SHA256).hasher().hashBlocking(bytes)
-        return """<ds:DigestMethod Algorithm="${SignatureAlgorithms.SHA256}"></ds:DigestMethod>""" +
-            "<ds:DigestValue>${Base64.encode(value)}</ds:DigestValue>"
+        val prepared = fixture.prepare(xml = xml, rsaPolicy = rsaPolicy, checkpoint = checkpoint)
+        return prepared.verifier.verify(prepared.signature, certificate, selected)
     }
 }

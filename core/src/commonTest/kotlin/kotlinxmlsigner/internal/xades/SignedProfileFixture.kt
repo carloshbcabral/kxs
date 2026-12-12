@@ -1,0 +1,107 @@
+package kotlinxmlsigner.internal.xades
+
+import dev.whyoleg.cryptography.CryptographyProvider
+import dev.whyoleg.cryptography.algorithms.SHA256
+import kotlin.io.encoding.Base64
+import kotlinxmlsigner.XmlLimits
+import kotlinxmlsigner.XmlSignatureRsaPolicy
+import kotlinxmlsigner.XmlXadesProfile
+import kotlinxmlsigner.internal.certificate.PathFixture
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
+import kotlinxmlsigner.internal.reference.XmlReferenceLimits
+import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
+import kotlinxmlsigner.internal.signature.EcdsaSignatureCurve
+import kotlinxmlsigner.internal.signature.SignatureAlgorithms
+import kotlinxmlsigner.internal.signature.SignatureEcdsaFormat
+import kotlinxmlsigner.internal.signature.SignatureOperationLimits
+import kotlinxmlsigner.internal.signature.SignatureTree
+import kotlinxmlsigner.internal.xml.XmlIdRegistration
+import kotlinxmlsigner.internal.xml.XmlNodeKey
+
+private const val DS = SignatureAlgorithms.NAMESPACE
+private const val DATA = """<Payload Id="p">value</Payload>"""
+internal const val FIXTURE_SIGNING_TIME = "2026-12-01T00:00:00Z"
+private const val ISSUER = "Issuer"
+
+internal class SignedProfileFixture {
+    val signer = PathFixture(ISSUER)
+    val der = signer.issue(signer)
+
+    fun prepare(
+        xml: String,
+        rsaPolicy: XmlSignatureRsaPolicy = XmlSignatureRsaPolicy(),
+        limits: XmlReferenceLimits = XmlReferenceLimits(),
+        checkpoint: () -> Unit = {},
+    ): PreparedProfile {
+        var isReady = false
+        val work = XmlSelectionWork(limits) { if (isReady) checkpoint() }
+        val ids = XmlIdPolicy(listOf(XmlIdRegistration(namespaceUri = "", localName = "Id")))
+        val snapshot = XmlSnapshot.prepare(xml = xml, idPolicy = ids, work = work)
+        val tree = SignatureTree(snapshot, work)
+        val signature = tree.elements(snapshot.rootKey).last()
+        val verifier =
+            DerXadesProfileVerifier(
+                tree = tree,
+                limits = SignatureOperationLimits(),
+                xmlOutputLimit = XmlLimits().maxOutputBytes,
+                rsaPolicy = rsaPolicy,
+            )
+        isReady = true
+
+        return PreparedProfile(verifier, signature)
+    }
+
+    fun signed(choice: XmlXadesProfile, policy: String = ""): String {
+        val properties = properties(choice, policy)
+        val data = reference(attributes = """Id="r" URI="#p"""", text = DATA)
+        val props =
+            reference(attributes = """Type="$PROPERTIES_TYPE" URI="#sp"""", text = properties)
+        val info =
+            """<ds:SignedInfo xmlns:ds="$DS"><ds:CanonicalizationMethod Algorithm="${SignatureAlgorithms.EXCLUSIVE}">""" +
+                """</ds:CanonicalizationMethod><ds:SignatureMethod Algorithm="${SignatureAlgorithms.ECDSA_SHA256}">""" +
+                "</ds:SignatureMethod>$data$props</ds:SignedInfo>"
+        val signature =
+            SignatureEcdsaFormat.forCreation(
+                signer.sign(info.encodeToByteArray()),
+                EcdsaSignatureCurve.P256,
+            ) {}
+        return """<Envelope>$DATA<ds:Signature xmlns:ds="$DS" Id="s">$info""" +
+            "<ds:SignatureValue>${Base64.encode(signature)}</ds:SignatureValue>" +
+            "<ds:KeyInfo><ds:X509Data><ds:X509Certificate>${Base64.encode(der)}</ds:X509Certificate></ds:X509Data></ds:KeyInfo>" +
+            """<ds:Object><x:QualifyingProperties xmlns:x="$PROFILE_NS" Target="#s">$properties""" +
+            "</x:QualifyingProperties></ds:Object></ds:Signature></Envelope>"
+    }
+
+    private fun properties(choice: XmlXadesProfile, policy: String): String {
+        val isClassic = choice == XmlXadesProfile.CLASSIC_BES
+        val element = if (isClassic) "SigningCertificate" else "SigningCertificateV2"
+        val issuer =
+            if (isClassic) {
+                "<x:IssuerSerial><ds:X509IssuerName>CN=$ISSUER</ds:X509IssuerName>" +
+                    "<ds:X509SerialNumber>1</ds:X509SerialNumber></x:IssuerSerial>"
+            } else {
+                ""
+            }
+        return """<x:SignedProperties xmlns:ds="$DS" xmlns:x="$PROFILE_NS" Id="sp">""" +
+            "<x:SignedSignatureProperties><x:SigningTime>$FIXTURE_SIGNING_TIME</x:SigningTime>" +
+            "<x:$element><x:Cert><x:CertDigest>${digest(der)}</x:CertDigest>$issuer</x:Cert></x:$element>$policy" +
+            "</x:SignedSignatureProperties><x:SignedDataObjectProperties>" +
+            """<x:DataObjectFormat ObjectReference="#r"><x:MimeType>text/xml</x:MimeType></x:DataObjectFormat>""" +
+            "</x:SignedDataObjectProperties></x:SignedProperties>"
+    }
+
+    private fun reference(attributes: String, text: String): String =
+        "<ds:Reference $attributes>${digest(text.encodeToByteArray())}</ds:Reference>"
+
+    fun digest(bytes: ByteArray): String {
+        val value = CryptographyProvider.Default.get(SHA256).hasher().hashBlocking(bytes)
+        return """<ds:DigestMethod Algorithm="${SignatureAlgorithms.SHA256}"></ds:DigestMethod>""" +
+            "<ds:DigestValue>${Base64.encode(value)}</ds:DigestValue>"
+    }
+}
+
+internal data class PreparedProfile(
+    val verifier: DerXadesProfileVerifier,
+    val signature: XmlNodeKey,
+)

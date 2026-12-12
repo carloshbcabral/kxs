@@ -2,7 +2,7 @@ package kotlinxmlsigner.verification.coverage
 
 import java.io.File
 
-private const val AGGREGATE_EXECUTIONS = 52
+private const val AGGREGATE_EXECUTIONS = 53
 
 // A new regression corpus changes the aggregate contract and requires requalification.
 internal enum class KmpWorkload(val executions: Int) {

@@ -23,6 +23,7 @@ val stagePortableSources =
             include(
                 "kotlinxmlsigner/CanonicalXmlVersion.kt",
                 "kotlinxmlsigner/XmlCanonicalizer.kt",
+                "kotlinxmlsigner/XmlClassicEpesPolicy.kt",
                 "kotlinxmlsigner/XmlEnvelopedSignatureOptions.kt",
                 "kotlinxmlsigner/XmlExternalSigner.kt",
                 "kotlinxmlsigner/XmlSignatureManifestPolicy.kt",

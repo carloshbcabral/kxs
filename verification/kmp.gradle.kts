@@ -42,8 +42,16 @@ val compileProduct = product.tasks.named<KotlinCompile>("compileKotlinJvm")
 val portable = product.tasks.named<Sync>("stagePortableSources")
 val packagedProduct = product.tasks.named<Jar>("jvmJar").flatMap { it.archiveFile }
 val runtime = product.configurations.named("jvmRuntimeClasspath")
-val capture = layout.buildDirectory.file("coverage/inputs.txt")
-val preparedScope = layout.buildDirectory.dir("coverage/verified")
+val coverageRoot =
+    providers
+        .gradleProperty("kxsCoverageRun")
+        .map { run ->
+            require(run.matches(Regex("[a-z][a-z0-9-]{0,47}"))) { "Invalid coverage run name." }
+            "coverage/run-$run"
+        }
+        .orElse("coverage")
+val capture = layout.buildDirectory.file(coverageRoot.map { "$it/inputs.txt" })
+val preparedScope = layout.buildDirectory.dir(coverageRoot.map { "$it/verified" })
 
 val capturedSha256 = objects.property<String>()
 

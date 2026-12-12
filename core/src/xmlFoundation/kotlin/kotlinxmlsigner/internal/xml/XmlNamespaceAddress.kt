@@ -24,7 +24,7 @@ private fun String.validScope(scope: IntRange): Boolean =
 private fun Char.isUriScopeCharacter(): Boolean =
     this in 'a'..'z' || this in 'A'..'Z' || this in '0'..'9' || this in "_."
 
-private fun String.validPort(port: IntRange): Boolean =
+internal fun String.validPort(port: IntRange): Boolean =
     this[port.first] == ':' && decimal(port.first + 1..port.last, Int.MAX_VALUE)
 
 private fun String.decimal(indices: IntRange, maximum: Int): Boolean {
@@ -70,7 +70,7 @@ private fun String.hexGroup(group: IntRange): Boolean =
         group.last - group.first < HEX_GROUP_WIDTH &&
         group.all { this[it].isUriHexDigit() }
 
-private fun String.dottedAddress(indices: IntRange): Boolean {
+internal fun String.dottedAddress(indices: IntRange): Boolean {
     var start = indices.first
     var count = 1
     for (index in indices) {
