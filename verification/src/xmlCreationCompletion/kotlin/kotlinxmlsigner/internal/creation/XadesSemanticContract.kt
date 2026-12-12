@@ -270,6 +270,7 @@ internal fun SignatureEngineResult.checkVerifiedProperties(
         requireFailure(rejected, GRAMMAR) { fields.dataObjects(parts, profile) }
     } else {
         fields.dataObjects(parts, profile)
+        checkProfileInspection(tree, profile, result)
     }
 }
 
