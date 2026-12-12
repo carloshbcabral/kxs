@@ -912,6 +912,16 @@ emulators in debug and R8 release builds.
 
 Use `XmlXadesSignatureCreator.createClassicBes` or `createBaselineBb` to sign one identified child subtree. Supply the private key, its matching DER-encoded certificate and the expected payload location. The options specify the four generated IDs, signing time, MIME type and signature algorithm. The creator supports RSA-SHA256 and ECDSA-SHA256, including opaque Android Keystore keys. Register the unqualified `Id` attribute in the ID policy. A successful `Created` result contains the complete signed XML and copies of the canonical octets for the payload and signed properties.
 
+Both creators take a signer-supplied `java.time.Instant` in
+`XmlXadesSignatureOptions.signingTime`. The signed `SigningTime` uses UTC
+years 0001 through 9999 and preserves nanoseconds. Whole seconds have no
+fraction. Other values use three, six or nine digits. An out-of-range
+instant fails the time check with `MALFORMED_VALUE`.
+
+The creator does not compare this claim with the current clock. A verifier
+can reject a future claim even when both signed references are intact.
+Use independent time evidence when your policy requires it.
+
 To receive XML, call `XmlXadesVerifier.verifyClassicBes` or `verifyBaselineBb` with the expected signing certificate and payload requirement. Read application content from `result.payload` when present. The result also reports integrity, reference coverage, profile status and certificate binding. A signing time in the XML is the signer's claim. Certificate trust, revocation and trusted time require separate assessment.
 
 Baseline B-B inputs may include an optional `IssuerSerialV2` in the signed certificate reference. The verifier checks the certificate digest and compares a supported issuer name and serial with the supplied certificate. It handles common name, organization, country and ASCII domain components in its supported character repertoire. Other name forms can return `UNSUPPORTED`. A contradictory hint rejects the profile and withholds the payload even when the certificate digest matches.
