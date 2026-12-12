@@ -867,6 +867,7 @@ style:
       - '**/kotlinxmlsigner/XmlSignatureLimits.kt'
       # Retain the explicit immutable Manifest ABI without generated copy/component methods.
       - '**/kotlinxmlsigner/XmlSignatureManifest.kt'
+      - '**/kotlinxmlsigner/XmlSignatureManifestPolicy.kt'
       - '**/kotlinxmlsigner/XmlManifestSignatureCreation.kt'
       - '**/kotlinxmlsigner/XmlSignatureReceiptLimits.kt'
       - '**/kotlinxmlsigner/XmlSignatureRsaPolicy.kt'
@@ -1085,6 +1086,7 @@ libraries:
       - '**/kotlinxmlsigner/XmlSamlMetadataEntitySelection.kt'
       # Public opt-in Manifest selection, limits and immutable results.
       - '**/kotlinxmlsigner/XmlSignatureManifest.kt'
+      - '**/kotlinxmlsigner/XmlSignatureManifestPolicy.kt'
       - '**/kotlinxmlsigner/XmlManifestSignatureCreation.kt'
       # Intentional public timestamp request API; internal codec packages remain checked.
       - '**/kotlinxmlsigner/evidence/timestamp/TimestampDigestAlgorithm.kt'
