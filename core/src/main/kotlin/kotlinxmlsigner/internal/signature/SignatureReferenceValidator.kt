@@ -7,10 +7,7 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
-import kotlinxmlsigner.internal.transform.Base64ReferenceTransform
-import kotlinxmlsigner.internal.transform.BooleanXPathParameters
 import kotlinxmlsigner.internal.transform.EnvelopedSignatureTransform
-import kotlinxmlsigner.internal.transform.XPathFilter2Parameters
 import kotlinxmlsigner.internal.xml.XmlElement
 
 /**
@@ -48,7 +45,7 @@ internal class SignatureReferenceValidator(
         if (isManifest && !isManifestAllowed) {
             rejectSignature(SignatureRejection.UNSUPPORTED_MANIFEST)
         }
-        if (reference.transforms.singleOrNull()?.algorithm == Base64ReferenceTransform.ALGORITHM) {
+        if (reference.transforms.singleOrNull()?.algorithm == SignatureAlgorithms.BASE64) {
             return checkDecodedReference(reference, input)
         }
         val selection = applyTransforms(input, reference.transforms)

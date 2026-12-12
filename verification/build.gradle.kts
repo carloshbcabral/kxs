@@ -46,16 +46,16 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-// Compile the model, parser, references and canonicalization separately from Core and signature
-// code.
+// Compile XML layers independently of signature and profile code.
 // These checks supply no classes to the packaged Android consumer tests.
 val xmlModel = sourceSets.create("xmlModel")
 val xmlFoundation = sourceSets.create("xmlFoundation")
 val xmlReferences = sourceSets.create("xmlReferences")
+val xmlTransforms = sourceSets.create("xmlTransforms")
 val xmlCanonicalization = sourceSets.create("xmlCanonicalization")
 val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
 
-for (layer in listOf(xmlModel, xmlFoundation, xmlReferences, xmlCanonicalization)) {
+for (layer in listOf(xmlModel, xmlFoundation, xmlReferences, xmlTransforms, xmlCanonicalization)) {
     kotlin.sourceSets.named(layer.name) {
         kotlin.setSrcDirs(listOf(xmlSourceRoot))
         kotlin.include(
@@ -70,8 +70,13 @@ for (layer in listOf(xmlModel, xmlFoundation, xmlReferences, xmlCanonicalization
             kotlin.srcDir("src/xmlModel/kotlin")
             kotlin.include("kotlinxmlsigner/internal/xml/XmlDocumentBuilderContract.kt")
         }
-        if (layer == xmlReferences || layer == xmlCanonicalization) {
+        if (layer == xmlReferences || layer == xmlTransforms || layer == xmlCanonicalization) {
             kotlin.include("internal/collections/**/*.kt", "internal/reference/**/*.kt")
+        }
+        if (layer == xmlTransforms) {
+            kotlin.include("internal/transform/**/*.kt")
+            kotlin.srcDir("src/xmlTransforms/kotlin")
+            kotlin.include("kotlinxmlsigner/verification/XPathAncestorContract.kt")
         }
         if (layer == xmlCanonicalization) {
             kotlin.include("CanonicalXmlVersion.kt", "XmlCanonicalizer.kt", "internal/c14n/**/*.kt")
@@ -181,6 +186,39 @@ val checkXmlReferences =
         }
     }
 
+val checkXmlTransforms =
+    tasks.register<JavaExec>("checkXmlTransforms") {
+        group = "verification"
+        description = "Verify XML transforms independently of canonicalization and signatures."
+        val compilation = tasks.named<KotlinJvmCompile>(xmlTransforms.getCompileTaskName("kotlin"))
+        val classes = compilation.flatMap { it.destinationDirectory }
+        dependsOn(compilation)
+        classpath = xmlTransforms.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.verification.XPathAncestorContractKt")
+        doFirst {
+            val internalRoot = classes.get().dir("kotlinxmlsigner/internal")
+            val transform = internalRoot.dir("transform")
+            for (name in
+                listOf(
+                    "BoundedBooleanXPathFilter",
+                    "BoundedXPathRootSelector",
+                    "OrderedXPathSubtreeFilter",
+                    "EnvelopedSignatureTransform",
+                    "SelectedTextKt",
+                )) {
+                check(transform.file("$name.class").asFile.isFile) {
+                    "Missing XML transform class $name."
+                }
+            }
+            check(
+                !internalRoot.dir("signature").asFile.exists() &&
+                    !internalRoot.dir("c14n").asFile.exists(),
+            ) {
+                "Signature and canonicalization code must remain outside XML transforms."
+            }
+        }
+    }
+
 val checkXmlCanonicalization =
     tasks.register<JavaExec>("checkXmlCanonicalization") {
         group = "verification"
@@ -194,6 +232,7 @@ tasks.named("check") {
         checkXmlModel,
         checkXmlFoundation,
         checkXmlReferences,
+        checkXmlTransforms,
         checkXmlCanonicalization,
         checkNamespaceUris,
     )
@@ -3905,7 +3944,13 @@ val unpackPackagedProduct =
 tasks.withType<JavaExec>().configureEach {
     // Isolated XML contracts use neither packaged callers nor the Android classpath.
     if (
-        name !in setOf(checkNamespaceUris.name, checkXmlModel.name, checkXmlCanonicalization.name)
+        name !in
+            setOf(
+                checkNamespaceUris.name,
+                checkXmlModel.name,
+                checkXmlTransforms.name,
+                checkXmlCanonicalization.name,
+            )
     ) {
         dependsOn(compilePackagedCallers)
     }

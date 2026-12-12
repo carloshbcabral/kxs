@@ -1,9 +1,6 @@
 package kotlinxmlsigner.internal.signature
 
 import kotlinxmlsigner.internal.collections.snapshotList
-import kotlinxmlsigner.internal.transform.Base64ReferenceTransform
-import kotlinxmlsigner.internal.transform.BooleanXPathParameters
-import kotlinxmlsigner.internal.transform.XPathFilter2Parameters
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** Admits one optional selection transform followed by optional terminal canonicalization. */
@@ -49,7 +46,7 @@ internal class SignatureTransformParser(
                 }
                 SignatureTransform(element = key, algorithm = uri)
             }
-            Base64ReferenceTransform.ALGORITHM -> {
+            SignatureAlgorithms.BASE64 -> {
                 if (!allowExtendedTransforms) {
                     rejectSignature(SignatureRejection.UNSUPPORTED_TRANSFORM)
                 }
@@ -91,6 +88,6 @@ internal class SignatureTransformParser(
         previous.isEmpty() ||
             (previous.size == 1 &&
                 previous.single().canonicalization == null &&
-                previous.single().algorithm != Base64ReferenceTransform.ALGORITHM &&
+                previous.single().algorithm != SignatureAlgorithms.BASE64 &&
                 current.canonicalization != null)
 }

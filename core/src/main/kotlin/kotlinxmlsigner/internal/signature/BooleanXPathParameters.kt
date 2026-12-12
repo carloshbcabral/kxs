@@ -1,10 +1,8 @@
-package kotlinxmlsigner.internal.transform
+package kotlinxmlsigner.internal.signature
 
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.signature.SignatureRejection
-import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.signature.rejectSignature
+import kotlinxmlsigner.internal.transform.BoundedBooleanXPathFilter
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 internal class BooleanXPathParameters

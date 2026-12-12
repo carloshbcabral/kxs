@@ -11,6 +11,7 @@ internal object SignatureAlgorithms {
     const val ECDSA_SHA384: String = "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha384"
     const val ECDSA_SHA512: String = "http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha512"
     const val SHA256: String = "http://www.w3.org/2001/04/xmlenc#sha256"
+    const val BASE64: String = "http://www.w3.org/2000/09/xmldsig#base64"
     const val ENVELOPED: String = "http://www.w3.org/2000/09/xmldsig#enveloped-signature"
     const val MANIFEST: String = "http://www.w3.org/2000/09/xmldsig#Manifest"
     const val C14N10: String = "http://www.w3.org/TR/2001/REC-xml-c14n-20010315"

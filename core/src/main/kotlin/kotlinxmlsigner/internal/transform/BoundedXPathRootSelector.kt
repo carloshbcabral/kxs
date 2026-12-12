@@ -12,7 +12,7 @@ private const val MAX_PATH_STEPS = 16
 private const val MAX_UNION_PATHS = 8
 private val xmlSpace = charArrayOf(' ', '\t', '\r', '\n')
 private val ncName = Regex("[A-Za-z_][A-Za-z0-9_.-]*")
-private val nearestAncestor = Regex("""here\(\)/ancestor::([A-Za-z0-9_:.*-]+)\[1]""")
+private val nearestAncestor = Regex("""here\(\)/ancestor::([A-Za-z0-9_:.*-]+)\[1\]""")
 
 /** Evaluates a bounded subset of XPath 1.0 returning document or element roots. */
 internal object BoundedXPathRootSelector {

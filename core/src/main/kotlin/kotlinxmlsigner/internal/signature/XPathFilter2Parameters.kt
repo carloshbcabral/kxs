@@ -1,11 +1,12 @@
-package kotlinxmlsigner.internal.transform
+package kotlinxmlsigner.internal.signature
 
 import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.signature.SignatureRejection
-import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.signature.rejectSignature
+import kotlinxmlsigner.internal.transform.BoundedXPathRootSelector
+import kotlinxmlsigner.internal.transform.OrderedXPathSubtreeFilter
+import kotlinxmlsigner.internal.transform.XPathSubtreeClause
+import kotlinxmlsigner.internal.transform.XPathSubtreeOperation
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 internal class XPathFilter2Parameters

@@ -9,7 +9,7 @@ import kotlinxmlsigner.internal.c14n.InvalidUnicodeSequence
 import kotlinxmlsigner.internal.c14n.InvalidXmlCharacter
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.transform.Base64ReferenceTransform
+import kotlinxmlsigner.internal.transform.selectedText
 
 /** One shared serialized-byte budget, debited only by actually completed canonical outputs. */
 internal class SignatureCanonicalWork(
@@ -56,10 +56,11 @@ internal class SignatureCanonicalWork(
         val maximum = minOf(a = component, b = remaining, c = xmlOutputLimit)
         val result =
             try {
-                Base64ReferenceTransform.decode(
-                    selection = selection,
+                SignatureBase64.decode(
+                    lexical = selectedText(selection, work),
+                    maximumLexicalCharacters = work.limits.maxSelectionVisits,
                     maximumDecodedBytes = maximum,
-                    work = work,
+                    checkpoint = work.checkpoint,
                 )
             } catch (failure: SignatureOperationException) {
                 if (failure.reason != SignatureRejection.VALUE_LIMIT) throw failure
