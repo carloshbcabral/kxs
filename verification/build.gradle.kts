@@ -175,6 +175,34 @@ for (layer in
     }
 }
 
+// Keep creation accounting independent of XML parsing, JCA and the platform key type.
+val xmlCreationLedgers = sourceSets.create("xmlCreationLedgers")
+
+kotlin.sourceSets.named(xmlCreationLedgers.name) {
+    kotlin.srcDir(xmlSourceRoot)
+    kotlin.include(
+        "CanonicalXmlVersion.kt",
+        "internal/c14n/CanonicalSelectionOptions.kt",
+        "internal/creation/AppendCanonicalLedger.kt",
+        "internal/creation/CreationCanonicalBudget.kt",
+        "internal/signature/CreationOperations.kt",
+        "internal/signature/ReferenceDigestMatcher.kt",
+        "internal/signature/SignatureAlgorithms.kt",
+        "internal/signature/SignatureMethod.kt",
+        "internal/signature/SignatureRejection.kt",
+        "internal/signature/VerificationOperations.kt",
+        "kotlinxmlsigner/internal/creation/CanonicalLedgerContract.kt",
+    )
+}
+
+val checkXmlCreationLedgers =
+    tasks.register<JavaExec>("checkXmlCreationLedgers") {
+        group = "verification"
+        description = "Check creation charges, append reservations and SignedInfo capture."
+        classpath = xmlCreationLedgers.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.internal.creation.CanonicalLedgerContractKt")
+    }
+
 // Keep the namespace grammar independently executable with the Kotlin standard library alone.
 val xmlNamespace = sourceSets.create("xmlNamespace")
 
@@ -343,8 +371,9 @@ val checkXmlVerificationEngine =
         mainClass.set("kotlinxmlsigner.internal.signature.VerificationEngineContractKt")
     }
 
-tasks.named("check") {
-    dependsOn(
+// Use one registry for lifecycle checks and their independence from packaged Android callers.
+val isolatedXmlChecks =
+    listOf(
         checkXmlModel,
         checkXmlFoundation,
         checkXmlReferences,
@@ -354,9 +383,12 @@ tasks.named("check") {
         checkXmlReferenceDigest,
         checkXmlManifest,
         checkXmlVerificationEngine,
+        checkXmlCreationLedgers,
         checkNamespaceUris,
     )
-}
+val isolatedXmlCheckNames = isolatedXmlChecks.mapTo(mutableSetOf()) { it.name }
+
+tasks.named("check") { dependsOn(isolatedXmlChecks) }
 
 // Development callers consume the actual Android artifact rather than core source copies.
 val exportPackagedInputs = ":core:exportVerificationArtifacts"
@@ -4062,20 +4094,7 @@ val unpackPackagedProduct =
     }
 
 tasks.withType<JavaExec>().configureEach {
-    // Isolated XML contracts use neither packaged callers nor the Android classpath.
-    if (
-        name !in
-            setOf(
-                checkNamespaceUris.name,
-                checkXmlModel.name,
-                checkXmlTransforms.name,
-                checkXmlCanonicalization.name,
-                checkXmlSignatureGrammar.name,
-                checkXmlReferenceDigest.name,
-                checkXmlManifest.name,
-                checkXmlVerificationEngine.name,
-            )
-    ) {
+    if (name !in isolatedXmlCheckNames) {
         dependsOn(compilePackagedCallers)
     }
 }

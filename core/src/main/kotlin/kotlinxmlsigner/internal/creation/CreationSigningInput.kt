@@ -10,5 +10,5 @@ internal data class CreationSigningInput(
     val canonical: SignatureCanonicalWork,
     val method: SignatureCanonicalization,
     val referenceBytes: Int,
-    val crypto: CreationCanonicalBudget,
+    val crypto: JcaCreationBudget,
 )

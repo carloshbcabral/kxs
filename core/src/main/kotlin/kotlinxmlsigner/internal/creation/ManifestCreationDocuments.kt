@@ -37,7 +37,7 @@ internal class ManifestCreationDocuments(
         source: XmlSnapshot,
         plan: ManifestCreationPlan,
         canonical: SignatureCanonicalWork,
-        crypto: CreationCanonicalBudget,
+        crypto: CreationCanonicalBudget<*>,
     ): ManifestPreparedContent {
         val digests = HashMap<String, ManifestCreationDigest>()
         for (payload in plan.payloads) {
@@ -157,8 +157,10 @@ internal class ManifestCreationDocuments(
         return ManifestCreationReplay(childBytes, references)
     }
 
-    private fun digest(bytes: ByteArray, crypto: CreationCanonicalBudget): ManifestCreationDigest =
-        ManifestCreationDigest(crypto.digest(bytes), bytes.size)
+    private fun digest(
+        bytes: ByteArray,
+        crypto: CreationCanonicalBudget<*>,
+    ): ManifestCreationDigest = ManifestCreationDigest(crypto.digest(bytes), bytes.size)
 
     private data class ManifestCreationDigest(val digest: ByteArray, val bytes: Int)
 

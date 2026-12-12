@@ -32,7 +32,7 @@ internal class XadesCreationReadback(
         result: SignatureEngineResult,
         snapshot: XmlSnapshot,
         signing: XadesSigningInputs,
-        crypto: CreationCanonicalBudget,
+        crypto: CreationCanonicalBudget<*>,
     ): XmlXadesSignatureCreation.Created {
         val options = signing.input.options
         val tree = SignatureTree(snapshot, work)
@@ -173,7 +173,7 @@ internal class XadesCreationReadback(
     private fun replay(
         selection: XmlNodeSelection,
         canonical: SignatureCanonicalWork,
-        crypto: CreationCanonicalBudget,
+        crypto: CreationCanonicalBudget<*>,
     ): ByteArray {
         val bytes = canonical.write(selection, XADES_CANONICALIZATION, isSignedInfo = false)
         crypto.charge(bytes)

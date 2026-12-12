@@ -162,7 +162,7 @@ internal class XadesCreationEngine(
         tree: XadesSignatureTree,
         options: XmlXadesSignatureOptions,
         placeholder: ByteArray,
-        crypto: CreationCanonicalBudget,
+        crypto: CreationCanonicalBudget<*>,
     ): XadesCanonicalInput {
         val emptyDigest = ByteArray(SHA256_DIGEST_BYTES)
         val pending =
@@ -208,7 +208,7 @@ internal class XadesCreationEngine(
         unsigned: XmlSnapshot,
         referenceBytes: Long,
         signedInfoBytes: Int,
-        crypto: CreationCanonicalBudget,
+        crypto: CreationCanonicalBudget<*>,
     ) {
         // Both the final verifier and the byte receipt replay these exact canonical selections.
         val needed = (referenceBytes + signedInfoBytes) * FINAL_CANONICAL_PASSES

@@ -53,5 +53,5 @@ internal data class SameDocumentSigningInput(
     val method: SignatureCanonicalization,
     val referenceBytes: Long,
     val referenceCount: Int,
-    val crypto: CreationCanonicalBudget,
+    val crypto: JcaCreationBudget,
 )

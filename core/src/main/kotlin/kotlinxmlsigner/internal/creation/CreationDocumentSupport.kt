@@ -87,7 +87,7 @@ internal class CreationDocumentSupport(
     fun verifyFinal(
         serialized: String,
         publicKey: PublicKey,
-        crypto: CreationCanonicalBudget,
+        crypto: JcaCreationBudget,
         expectedReferenceCount: Int = 1,
         validateFinal: ((XmlSnapshot, SignatureEngineResult) -> Unit)? = null,
     ) {
@@ -103,7 +103,7 @@ internal class CreationDocumentSupport(
     private fun verifyFinalDocument(
         serialized: String,
         publicKey: PublicKey,
-        crypto: CreationCanonicalBudget,
+        crypto: JcaCreationBudget,
         expectedReferenceCount: Int,
         validateFinal: ((XmlSnapshot, SignatureEngineResult) -> Unit)?,
     ) {
@@ -134,7 +134,7 @@ internal class CreationDocumentSupport(
     fun verifyManifestFinal(
         serialized: String,
         publicKey: PublicKey,
-        crypto: CreationCanonicalBudget,
+        crypto: JcaCreationBudget,
         manifestLimits: XmlSignatureManifestLimits,
         content: ManifestPreparedContent,
     ) {
