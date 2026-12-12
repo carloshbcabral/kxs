@@ -708,6 +708,20 @@ IDs or types explicitly. Supply a verification key for every existing
 signature when appending. The writer checks the new signature and the
 preserved signatures before committing its output.
 
+The Android constructor takes a `java.time.Instant`. The signed OPC
+`SignatureTime` records the start of the UTC second containing that instant.
+For example, `1969-12-31T23:59:59.999Z` becomes `1969-12-31T23:59:59Z`.
+The writer accepts four-digit UTC years (0000 through 9999). Once signing
+reaches the time check, an out-of-range year yields `SIGNING_REJECTED`.
+Preservation key and part selection errors can take precedence. Year 0000 is a
+writer compatibility boundary. Other consumers may reject it. The signature
+protects this caller-supplied claim. It does not establish a trusted time.
+
+Earlier builds could advance fractional pre-1970 times by one second on
+Android API 30. This could even move a time just below year 0000 into the
+accepted range. Newly created signatures for affected inputs can differ
+or be rejected. This change does not rewrite existing signatures.
+
 ```kotlin
 import java.io.File
 import java.security.PrivateKey
