@@ -163,6 +163,19 @@ for (layer in
         if (layer == xmlCreationCompletion) {
             kotlin.srcDir("src/xmlCreationCompletion/kotlin")
             kotlin.include(
+                "XmlElementLocation.kt",
+                "XmlExpandedName.kt",
+                "XmlOwningSignatureExclusion.kt",
+                "XmlPayloadComments.kt",
+                "XmlPayloadRequirement.kt",
+                "XmlRequiredNamespaceBinding.kt",
+                "XmlSameDocumentReferenceTarget.kt",
+                "XmlSignatureIdPolicy.kt",
+                "XmlSignatureLimits.kt",
+                "XmlSignatureReceiptLimits.kt",
+                "XmlSignatureReferenceLimits.kt",
+                "XmlSignatureRsaPolicy.kt",
+                "XmlSignatureSelection.kt",
                 "internal/creation/CreationCanonicalBudget.kt",
                 "internal/creation/CreationDocumentSupport.kt",
                 "internal/creation/CreationSignatureElements.kt",
@@ -170,8 +183,14 @@ for (layer in
                 "internal/creation/CreationSigningInput.kt",
                 "internal/creation/EnvelopePreparation.kt",
                 "internal/creation/EnvelopingSignatureTree.kt",
+                "internal/creation/SameDocumentPreparation.kt",
                 "internal/creation/SameDocumentSignatureTree.kt",
+                "internal/creation/SameDocumentTargetSelection.kt",
                 "internal/signature/CreationOperations.kt",
+                "internal/signatureapi/SignatureLocationLookup.kt",
+                "internal/signatureapi/SignatureVerificationInputs.kt",
+                "internal/signatureapi/SignatureVerificationOptions.kt",
+                "internal/signatureinput/SignatureInputCopies.kt",
                 "kotlinxmlsigner/internal/creation/CreationCompletionContract.kt",
             )
         }

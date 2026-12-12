@@ -49,7 +49,7 @@ internal class EnvelopePreparation<K : Any>(
         methods: EnvelopedCanonicalization,
         target: EnvelopedCreationTarget,
         leafCertificate: ByteArray? = null,
-    ): PreparedEnvelope<K> {
+    ): PreparedSignature<K> {
         val builder =
             CreationSignatureTree(
                 signedInfoMethod = methods.signedInfo,
@@ -78,7 +78,7 @@ internal class EnvelopePreparation<K : Any>(
         xml: String,
         objectId: String,
         signatureWidth: () -> Int,
-    ): PreparedEnvelope<K> {
+    ): PreparedSignature<K> {
         requireCapacity(1)
         XmlIdIndex.normalize(
             value = objectId,
@@ -127,7 +127,7 @@ internal class EnvelopePreparation<K : Any>(
         methods: EnvelopedCanonicalization,
         placeholder: ByteArray,
         render: (ByteArray, ByteArray) -> XmlDocument,
-    ): PreparedEnvelope<K> {
+    ): PreparedSignature<K> {
         val canonical = SignatureCanonicalWork(operationLimits, xmlLimits.maxOutputBytes, work)
         val reference =
             XmlReferenceSelection.resolve(
@@ -141,7 +141,7 @@ internal class EnvelopePreparation<K : Any>(
             CreationCanonicalBudget(operationLimits.maxCanonicalBytes, operations, work.checkpoint)
         val digest = crypto.digest(bytes)
         val place: (ByteArray) -> XmlDocument = { value -> render(digest, value) }
-        return PreparedEnvelope(
+        return PreparedSignature(
             input =
                 CreationSigningInput(
                     unsigned = documents.snapshot(place(placeholder)),
@@ -184,11 +184,6 @@ internal data class EnvelopedCreationTarget(
     val uri: String,
     val insertion: Int? = null,
     val validateFinal: ((XmlSnapshot, SignatureEngineResult) -> Unit)? = null,
-)
-
-internal data class PreparedEnvelope<K : Any>(
-    val input: CreationSigningInput<K>,
-    val place: (ByteArray) -> XmlDocument,
 )
 
 internal data class EnvelopedCanonicalization(

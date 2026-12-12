@@ -1,8 +1,15 @@
 package kotlinxmlsigner.internal.creation
 
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinxmlsigner.XmlElementLocation
+import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlLimits
+import kotlinxmlsigner.XmlSameDocumentReferenceTarget
+import kotlinxmlsigner.XmlSignatureLimits
 import kotlinxmlsigner.XmlSignatureManifestLimits
+import kotlinxmlsigner.XmlSignatureReceiptLimits
+import kotlinxmlsigner.XmlSignatureReferenceLimits
+import kotlinxmlsigner.XmlSignatureRsaPolicy
 import kotlinxmlsigner.internal.c14n.CanonicalOutputLimitExceeded
 import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceException
@@ -20,6 +27,8 @@ import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
+import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
+import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.xml.XmlDocument
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 
@@ -165,6 +174,50 @@ private class Fixture(
                 if (fault == Fault.CANCEL_AFTER_PROFILE) cancelled = true
             },
         )
+    }
+
+    fun sameDocument(prepend: Boolean): Pair<String, Int> {
+        val preparation =
+            SameDocumentPreparation(
+                xmlLimits = XmlLimits(),
+                operationLimits = limits,
+                idPolicy = policy,
+                work = work,
+            )
+        val targets = listOf(target("two", "b", 1), target("one", "a", 0))
+        val inputs = verificationInputs(work)
+        val selection =
+            if (prepend) {
+                val xml = """<doc>$FIRST$SECOND<security Id="slot"><existing/></security></doc>"""
+                preparation.selected(xml) { snapshot ->
+                    val ordered =
+                        SameDocumentTargetSelection(snapshot, work, inputs).resolve(targets)
+                    SameDocumentCreationPlan(ordered, checkNotNull(snapshot.findId("slot")))
+                }
+            } else {
+                preparation.direct(SOURCE, targets, inputs)
+            }
+        val prepared =
+            preparation.prepare(
+                selection = selection,
+                signatureMethod = SignatureMethod.RSA_SHA256,
+                signatureWidth = signature.size,
+                operations = this,
+            )
+        check(references.map { it.decodeToString() } == listOf(SECOND, FIRST))
+        val input = prepared.input
+        check(
+            input.referenceCount == 2 &&
+                input.referenceBytes == (FIRST.length + SECOND.length).toLong(),
+        )
+        val xml =
+            preparation.documents.complete(
+                input = input,
+                publicKey = Key,
+                sign = ::sign,
+                finalDocument = prepared.place,
+            )
+        return xml to (limits.maxCanonicalBytes - input.crypto.remainingBytes)
     }
 
     fun replay(xml: String) {
@@ -403,7 +456,100 @@ private fun checkEnvelopePlacement() {
     )
 }
 
+private fun verificationInputs(work: XmlSelectionWork) =
+    SignatureVerificationInputs(
+        SignatureVerificationOptions(
+            xml = XmlLimits(),
+            reference = XmlSignatureReferenceLimits(),
+            signature = XmlSignatureLimits(),
+            receipt = XmlSignatureReceiptLimits(),
+            rsa = XmlSignatureRsaPolicy(),
+        ),
+        work,
+    )
+
+private fun target(id: String, name: String, ordinal: Int) =
+    XmlSameDocumentReferenceTarget(
+        "#$id",
+        XmlElementLocation(listOf(ordinal), XmlExpandedName("", name), XmlExpandedName("", "doc")),
+    )
+
+private fun checkDirectAdmission() {
+    val work = XmlSelectionWork(XmlReferenceLimits()) {}
+    fun prepare(limits: SignatureOperationLimits) =
+        SameDocumentPreparation(
+            xmlLimits = XmlLimits(),
+            operationLimits = limits,
+            idPolicy = policy,
+            work = work,
+        )
+    val inputs = verificationInputs(work)
+    val first = target("one", "a", 0)
+    val targets = listOf(first, target("two", "b", 1))
+    val limits =
+        SignatureOperationLimits(
+            maxReferences = 1,
+            maxTransformsPerReference = 0,
+            maxDigestLexicalCharacters = 43,
+        )
+    rejected(SignatureRejection.REFERENCE_COUNT_LIMIT) {
+        prepare(limits).direct("<", targets, inputs)
+    }
+    rejected(SignatureRejection.REFERENCE_COUNT_LIMIT) {
+        prepare(limits).direct("<", emptyList(), inputs)
+    }
+    rejected(SignatureRejection.TRANSFORM_COUNT_LIMIT) {
+        prepare(limits).direct("<", listOf(first), inputs)
+    }
+    rejected(SignatureRejection.VALUE_LIMIT) {
+        prepare(limits.copy(maxTransformsPerReference = 1)).direct("<", listOf(first), inputs)
+    }
+    var selected = false
+    rejected(SignatureRejection.REFERENCE_COUNT_LIMIT) {
+        prepare(limits).selected(SOURCE) {
+            selected = true
+            SameDocumentCreationPlan(emptyList(), null)
+        }
+    }
+    check(selected)
+    rejected(SignatureRejection.SIGNATURE_SELECTION) {
+        prepare(limits).selected("""<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"/>""") {
+            error("Selected an already signed input")
+        }
+    }
+    val valid = prepare(SignatureOperationLimits())
+    try {
+        valid.direct(SOURCE, listOf(target("one", "b", 1)), inputs)
+        error("Mismatched location accepted")
+    } catch (e: XmlReferenceException) {
+        check(e.reason == XmlReferenceRejection.LOCATION_MISMATCH)
+    }
+}
+
+private fun checkSameDocumentPreparation() {
+    for (prepend in listOf(false, true)) {
+        val measured = Fixture(8192).sameDocument(prepend)
+        val exact = Fixture(measured.second)
+        val repeated = exact.sameDocument(prepend)
+        check(repeated == measured && exact.events == listOf("sign", "verify", "digest", "digest"))
+        val xml = repeated.first
+        check(xml.indexOf("""URI="#two"""") in 1 until xml.indexOf("""URI="#one""""))
+        if (prepend) {
+            check(xml.contains("""<security Id="slot"><kxsds:Signature"""))
+            check(xml.contains("</kxsds:Signature><existing></existing></security>"))
+        } else {
+            check(xml.startsWith("<doc>$FIRST$SECOND<kxsds:Signature"))
+            check(xml.endsWith("</kxsds:Signature></doc>"))
+        }
+        val short = Fixture(measured.second - 1)
+        rejected(limit) { short.sameDocument(prepend) }
+        check(short.events.isEmpty() && short.digestCount == 2)
+    }
+}
+
 public fun main() {
+    checkDirectAdmission()
+    checkSameDocumentPreparation()
     checkEnvelopeAdmission()
     checkEnvelopePlacement()
     val single = checkBudgets(multiple = false)
