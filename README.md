@@ -864,6 +864,13 @@ identifier, the RSA key pair and the end certificate in DER form. The profile
 accepts numeric and alphanumeric CNPJ bases. It signs the event document with
 an empty Reference URI, RSA-SHA256 and Inclusive Canonical XML 1.0.
 
+The expected identifier must match the event's `Id` exactly. Its 36 ASCII
+characters consist of `ID1`, the eight uppercase letters or digits of the
+employer base, six zeroes, a local date and time (`yyyyMMddHHmmss`) and a
+five-digit sequence. Calendar validation accepts years 0001 through 9999
+and times through 23:59:59. It assigns no time zone and provides no proof
+of signing time.
+
 Use `verifyIntegrity` with the expected event identifier and pinned certificate.
 Read authenticated application data through the immutable `payload` result.
 The application owns trust, authorization, event validation and submission.
