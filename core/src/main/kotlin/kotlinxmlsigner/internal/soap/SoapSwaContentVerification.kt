@@ -33,7 +33,6 @@ import kotlinxmlsigner.internal.signature.SignatureValueVerification
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
-import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** The MIME receiver owns media admission and supplies stable transfer-decoded bytes. */
 internal data class SoapSwaPart(
@@ -128,7 +127,8 @@ internal class SoapSwaContentVerification(
     ): SoapSwaCheck =
         verifyWithCredential(
                 xml = xml,
-                credential = SoapVerificationCredential.Pinned(expectedCertificate),
+                credential =
+                    SoapVerificationCredential.Pinned(JcaSoapCertificatePin(expectedCertificate)),
                 parts = parts,
                 requirements = requirements,
             )
@@ -142,7 +142,8 @@ internal class SoapSwaContentVerification(
     ): SoapSwaAuthenticated? =
         verifyWithCredential(
                 xml = xml,
-                credential = SoapVerificationCredential.Pinned(expectedCertificate),
+                credential =
+                    SoapVerificationCredential.Pinned(JcaSoapCertificatePin(expectedCertificate)),
                 parts = parts,
                 requirements = requirements,
                 project = true,
@@ -151,7 +152,7 @@ internal class SoapSwaContentVerification(
 
     private suspend fun verifyWithCredential(
         xml: String,
-        credential: SoapVerificationCredential,
+        credential: SoapVerificationCredential<PublicKey>,
         parts: List<SoapSwaPart>,
         requirements: SoapSwaRequirements,
         project: Boolean = false,
@@ -172,7 +173,7 @@ internal class SoapSwaContentVerification(
 
     private fun setUp(
         xml: String,
-        credential: SoapVerificationCredential,
+        credential: SoapVerificationCredential<PublicKey>,
         parts: List<SoapSwaPart>,
         requirements: SoapSwaRequirements,
         checkpoint: () -> Unit,
@@ -317,9 +318,9 @@ internal class SoapSwaContentVerification(
     private fun plan(
         tree: SignatureTree,
         targets: SoapSignatureTargets,
-        credential: SoapVerificationCredential,
+        credential: SoapVerificationCredential<PublicKey>,
     ): SoapSwaPlan {
-        val (key, token) = selectCredential(tree, targets.signature, credential)
+        val (key, token) = credential.resolve(tree, targets.signature)
         val detached = SoapSwaReferenceParser(tree, options.signature)
         val document = SignatureReferenceParser(tree, options.signature)
         val attachments = ArrayList<SoapSwaReference>()
@@ -363,25 +364,10 @@ internal class SoapSwaContentVerification(
 private data class SoapSwaPlan(
     val shape: SignatureShape,
     val key: PublicKey,
-    val token: SoapX509Token?,
+    val token: SoapX509Token<PublicKey>?,
     val required: Map<String, SoapPart>,
     val attachments: List<SoapSwaReference>,
 )
-
-private fun selectCredential(
-    tree: SignatureTree,
-    signature: XmlNodeKey,
-    credential: SoapVerificationCredential,
-): Pair<PublicKey, SoapX509Token?> =
-    when (credential) {
-        is SoapVerificationCredential.Key -> {
-            credential.key to null
-        }
-        is SoapVerificationCredential.Pinned -> {
-            val selected = credential.selectToken(tree, signature)
-            selected.verificationKey to selected
-        }
-    }
 
 private fun checkXmlReferences(
     tree: SignatureTree,

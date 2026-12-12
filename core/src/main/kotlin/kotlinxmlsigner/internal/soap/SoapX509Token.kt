@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.soap
 
-import java.security.PublicKey
 import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
@@ -11,11 +10,11 @@ import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** A same-header token matched to a caller-pinned certificate, awaiting XMLDSig coverage. */
-internal class SoapX509Token(
+internal class SoapX509Token<K : Any>(
     private val snapshot: XmlSnapshot,
     private val signature: XmlNodeKey,
     val part: SoapPart,
-    val verificationKey: PublicKey,
+    val verificationKey: K,
 ) {
     /** Requires an unambiguous whole-token reference before calling the signature provider. */
     fun requireReference(shape: SignatureShape) {

@@ -1,15 +1,10 @@
 package kotlinxmlsigner.internal.soap
 
-import java.security.MessageDigest
-import java.security.PublicKey
-import java.security.cert.CertificateEncodingException
-import java.security.cert.X509Certificate
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceText
 import kotlinxmlsigner.internal.signature.SignatureBase64
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -19,12 +14,11 @@ private const val X509_V3 = OASIS_WSS + "oasis-200401-wss-x509-token-profile-1.0
 private const val BASE64_BINARY =
     OASIS_WSS + "oasis-200401-wss-soap-message-security-1.0#Base64Binary"
 private const val VALUE_TYPE_ATTRIBUTE = "ValueType"
-private const val X509_V3_VERSION = 3
 private const val MAXIMUM_TOKEN_TEXT = 24_576
 
 /** Reads the direct local X.509v3 STR form. The caller supplies the authorized certificate. */
 internal class SoapX509TokenSelection(private val tree: SignatureTree) {
-    fun select(signature: XmlNodeKey, expectedCertificate: X509Certificate): SoapX509Token {
+    fun <K : Any> select(signature: XmlNodeKey, pin: SoapCertificatePin<K>): SoapX509Token<K> {
         val security =
             tree.snapshot.record(signature).parent ?: rejectSignature(SignatureRejection.STRUCTURE)
         tree.element(security, localName = "Security", namespace = WSSE)
@@ -36,7 +30,15 @@ internal class SoapX509TokenSelection(private val tree: SignatureTree) {
             rejectSignature(SignatureRejection.SIGNING_CERTIFICATE_MISMATCH)
         }
         checkTokenAttributes(token, targetId)
-        val key = pinnedTokenKey(token, expectedCertificate)
+        val key = pin.verifiedKey { maximumBytes ->
+            SignatureBase64.decode(
+                lexical = tree.text(token, MAXIMUM_TOKEN_TEXT),
+                maximumLexicalCharacters = MAXIMUM_TOKEN_TEXT,
+                maximumDecodedBytes = maximumBytes,
+                checkpoint = tree.work.checkpoint,
+            )
+        }
+        tree.work.checkpoint()
         return SoapX509Token(
             snapshot = tree.snapshot,
             signature = signature,
@@ -113,37 +115,5 @@ internal class SoapX509TokenSelection(private val tree: SignatureTree) {
             }
         }
         if (id != expectedId || valueType != X509_V3) rejectSignature(SignatureRejection.STRUCTURE)
-    }
-
-    private fun pinnedTokenKey(token: XmlNodeKey, expectedCertificate: X509Certificate): PublicKey {
-        val pinned = encodedPin(expectedCertificate)
-        val raw =
-            SignatureBase64.decode(
-                lexical = tree.text(token, MAXIMUM_TOKEN_TEXT),
-                maximumLexicalCharacters = MAXIMUM_TOKEN_TEXT,
-                maximumDecodedBytes = SigningCertificateInput.MAXIMUM_BYTES,
-                checkpoint = tree.work.checkpoint,
-            )
-        if (!MessageDigest.isEqual(raw, pinned)) {
-            rejectSignature(SignatureRejection.SIGNING_CERTIFICATE_MISMATCH)
-        }
-        // Only bytes identical to the certificate independently provided by the caller reach JCA.
-        return SigningCertificateInput.publicKey(raw).also { tree.work.checkpoint() }
-    }
-
-    private fun encodedPin(expectedCertificate: X509Certificate): ByteArray {
-        if (expectedCertificate.version != X509_V3_VERSION) {
-            rejectSignature(SignatureRejection.SIGNING_CERTIFICATE_MISMATCH)
-        }
-        val encoded =
-            try {
-                expectedCertificate.encoded
-            } catch (_: CertificateEncodingException) {
-                rejectSignature(SignatureRejection.MALFORMED_VALUE)
-            }
-        if (encoded.isEmpty() || encoded.size > SigningCertificateInput.MAXIMUM_BYTES) {
-            rejectSignature(SignatureRejection.VALUE_LIMIT)
-        }
-        return encoded
     }
 }

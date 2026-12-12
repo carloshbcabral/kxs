@@ -8,6 +8,7 @@ import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
+import kotlinxmlsigner.internal.soap.checkSoapVerification
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -308,7 +309,8 @@ private fun checkRetryPolicy() {
 }
 
 /**
- * Checks signature order, key selection, cancellation, Manifest projections and SAML verification.
+ * Checks signature order, key selection, cancellation, Manifest projections and SAML and SOAP
+ * verification.
  */
 public fun main() {
     checkSingleVerification()
@@ -317,4 +319,5 @@ public fun main() {
     checkRetryPolicy()
     graphProjection()
     checkSamlVerification()
+    checkSoapVerification()
 }

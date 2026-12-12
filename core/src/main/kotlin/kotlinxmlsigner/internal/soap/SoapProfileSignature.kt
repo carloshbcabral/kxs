@@ -2,7 +2,6 @@ package kotlinxmlsigner.internal.soap
 
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
-import kotlinxmlsigner.internal.signature.JcaVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
@@ -10,6 +9,7 @@ import kotlinxmlsigner.internal.signature.SignatureProjectionRequest
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureShape
 import kotlinxmlsigner.internal.signature.SignatureTree
+import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.rejectSignature
 
 internal data class SoapSignatureCheck(
@@ -19,29 +19,20 @@ internal data class SoapSignatureCheck(
 )
 
 /** Binds the selected SOAP parts to the verified same-document XMLDSig references. */
-internal class SoapProfileSignature(
+internal class SoapProfileSignature<K : Any>(
     private val tree: SignatureTree,
-    private val engine: JcaVerificationEngine,
+    private val engine: SignatureVerificationEngine<K>,
 ) {
     fun verify(
         expectedTarget: String?,
         requiresTimestamp: Boolean,
         requiredHeaders: List<XmlExpandedName>,
-        credential: SoapVerificationCredential,
+        credential: SoapVerificationCredential<K>,
         budget: CanonicalProjectionBudget,
     ): SoapSignatureCheck {
         val targets =
             SoapSignatureLayout(tree).select(expectedTarget, requiresTimestamp, requiredHeaders)
-        val (key, token) =
-            when (credential) {
-                is SoapVerificationCredential.Key -> {
-                    credential.key to null
-                }
-                is SoapVerificationCredential.Pinned -> {
-                    val selected = credential.selectToken(tree, targets.signature)
-                    selected.verificationKey to selected
-                }
-            }
+        val (key, token) = credential.resolve(tree, targets.signature)
         val parts =
             (listOfNotNull(targets.body, targets.timestamp, token?.part) + targets.headers.values)
                 .associateBy {

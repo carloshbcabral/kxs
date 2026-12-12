@@ -244,6 +244,14 @@ for (layer in
         if (layer == xmlVerificationEngine) {
             kotlin.srcDir("src/xmlVerificationEngine/kotlin")
             kotlin.include(
+                "XmlExpandedName.kt",
+                "internal/soap/SoapProfileSignature.kt",
+                "internal/soap/SoapRequiredHeaders.kt",
+                "internal/soap/SoapSignatureLayout.kt",
+                "internal/soap/SoapVerificationCredential.kt",
+                "internal/soap/SoapX509Token.kt",
+                "internal/soap/SoapX509TokenSelection.kt",
+                "kotlinxmlsigner/internal/soap/SoapVerificationContract.kt",
                 "internal/saml/SamlAssertionSignature.kt",
                 "internal/saml/SamlElementSignature.kt",
                 "internal/saml/SamlMetadataSignatureLayout.kt",

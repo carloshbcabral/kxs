@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.soap
 
-import java.security.PublicKey
-import java.security.cert.X509Certificate
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -19,12 +17,12 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
-import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureFailure
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
+import kotlinxmlsigner.internal.signature.VerificationOperations
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationInputs
@@ -41,13 +39,14 @@ private data class SoapVerificationRequirements(
     val headers: List<XmlExpandedName>,
 )
 
-internal class SoapPayloadVerification(
+internal class SoapPayloadVerification<K : Any>(
     private val options: SignatureVerificationOptions,
     private val dispatcher: CoroutineDispatcher,
+    private val createCrypto: (checkpoint: () -> Unit) -> VerificationOperations<K>,
 ) {
     suspend fun verify(
         xml: String,
-        key: PublicKey,
+        key: K,
         expectedTarget: String?,
         requiresTimestamp: Boolean,
         requiredHeaders: List<XmlExpandedName>,
@@ -63,7 +62,7 @@ internal class SoapPayloadVerification(
 
     suspend fun verifyWithPinnedCertificate(
         xml: String,
-        certificate: X509Certificate,
+        certificate: SoapCertificatePin<K>,
         expectedTarget: String?,
         requiresTimestamp: Boolean,
         requiredHeaders: List<XmlExpandedName>,
@@ -81,7 +80,7 @@ internal class SoapPayloadVerification(
 
     private suspend fun verify(
         xml: String,
-        credential: SoapVerificationCredential,
+        credential: SoapVerificationCredential<K>,
         expectedTarget: String?,
         requiresTimestamp: Boolean,
         requiredHeaders: List<XmlExpandedName>,
@@ -134,7 +133,7 @@ internal class SoapPayloadVerification(
 
     private suspend fun verifyMessage(
         xml: String,
-        credential: SoapVerificationCredential,
+        credential: SoapVerificationCredential<K>,
         requirements: SoapVerificationRequirements,
         checkpoint: () -> Unit,
     ): SoapVerificationOutcome {
@@ -156,7 +155,7 @@ internal class SoapPayloadVerification(
                 tree = tree,
                 limits = options.signature,
                 xmlOutputLimit = options.xml.maxOutputBytes,
-                crypto = JcaSignatureCrypto(options.rsa, checkpoint),
+                crypto = createCrypto(checkpoint),
             )
         val checked =
             SoapProfileSignature(tree, engine)

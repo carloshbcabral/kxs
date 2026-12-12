@@ -5,7 +5,8 @@ import java.security.cert.X509Certificate
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
-import kotlinxmlsigner.internal.soap.SoapPayloadVerification
+import kotlinxmlsigner.internal.soap.JcaSoapCertificatePin
+import kotlinxmlsigner.internal.soap.jcaSoapVerification
 
 /**
  * Verifies the signed Body, optional Timestamp and required application headers of a SOAP message.
@@ -19,7 +20,7 @@ public class XmlSoapSignatureVerifier(
     workerDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
     private val operation =
-        SoapPayloadVerification(
+        jcaSoapVerification(
             options =
                 SignatureVerificationOptions(
                     xml = xmlLimits,
@@ -92,7 +93,7 @@ public class XmlSoapSignatureVerifier(
     ): XmlSoapPinnedCertificateVerification =
         operation.verifyWithPinnedCertificate(
             xml = xml,
-            certificate = expectedCertificate,
+            certificate = JcaSoapCertificatePin(expectedCertificate),
             expectedTarget = expectedTarget,
             requiresTimestamp = requiresTimestamp,
             requiredHeaders = requiredHeaders,
