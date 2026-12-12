@@ -27,6 +27,10 @@ import kotlinxmlsigner.internal.xades.checkDescription
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 
+private const val SCAN_BLOCKS = 512
+private const val BYTES_PER_BLOCK = 3
+private const val CANCEL_AT = 3
+private const val POLICY = "<SignaturePolicyIdentifier/>"
 private const val SYNTAX = "INVALID_BASE64"
 private const val SPELLING_OR_LIMIT = "INVALID_BASE64_OR_BOUND"
 private const val GRAMMAR = "PROPERTY_GRAMMAR"
@@ -51,7 +55,7 @@ private fun parse(content: String): ProfileSemanticTree {
     val snapshot =
         XmlSnapshot.prepare(
             xml = """<field xmlns="$PROFILE_NS">$content</field>""",
-            idPolicy = XmlIdPolicy(listOf(XmlIdRegistration("", "Id"))),
+            idPolicy = XmlIdPolicy(listOf(XmlIdRegistration(namespaceUri = "", localName = "Id"))),
             work = work,
         )
     return ProfileSemanticTree(SignatureTree(snapshot, work))
@@ -64,10 +68,10 @@ private fun binary(value: String, maximum: Int = 1): ByteArray {
 
 private fun binaryContract() {
     check(binary("", 0).isEmpty())
-    check(binary(" \tTQ==\n ").contentEquals(byteArrayOf(77)))
-    check(binary("T<?split x?>Q<!-- space -->==").contentEquals(byteArrayOf(77)))
+    check(binary(" \tTQ==\n ").contentEquals("M".encodeToByteArray()))
+    check(binary("T<?split x?>Q<!-- space -->==").contentEquals("M".encodeToByteArray()))
     check(binary("TWE=", 2).decodeToString() == "Ma")
-    check(binary("TWFu", 3).decodeToString() == "Man")
+    check(binary("TWFu", "Man".length).decodeToString() == "Man")
     for (invalid in
         listOf("A", "A===", "AA=", "A.AA", "AA=A", "TQ=\u00A0=", "AAA-", "AAA_", "AAAA%")) {
         requireFailure(rejected, SYNTAX) { binary(invalid) }
@@ -85,27 +89,56 @@ private fun binaryContract() {
     }
     fun signatureFailure(value: String, text: Int, bytes: Int, expected: SignatureRejection) {
         try {
-            SignatureBase64.decode(value, text, bytes) {}
+            SignatureBase64.decode(
+                lexical = value,
+                maximumLexicalCharacters = text,
+                maximumDecodedBytes = bytes,
+            ) {}
             error("Signature accepted $value")
         } catch (failure: SignatureOperationException) {
             check(failure.reason == expected)
         }
     }
     for (value in listOf("AA=", "TQ", "TWE", "TR==", "TWF=", "AAAA%")) {
-        signatureFailure(value, value.length, 0, SignatureRejection.MALFORMED_VALUE)
+        signatureFailure(
+            value = value,
+            text = value.length,
+            bytes = 0,
+            expected = SignatureRejection.MALFORMED_VALUE,
+        )
     }
-    signatureFailure("TQ==", 3, 1, SignatureRejection.VALUE_LIMIT)
-    signatureFailure("TQ==", 4, 0, SignatureRejection.VALUE_LIMIT)
+    val padded = "TQ=="
+    signatureFailure(
+        value = padded,
+        text = padded.length - 1,
+        bytes = 1,
+        expected = SignatureRejection.VALUE_LIMIT,
+    )
+    signatureFailure(
+        value = padded,
+        text = padded.length,
+        bytes = 0,
+        expected = SignatureRejection.VALUE_LIMIT,
+    )
     val stop = CancellationException("Stop during Base64 scan")
     var visits = 0
     try {
-        SignatureBase64.decode("AAAA".repeat(512), 2048, 1536) {
-            if (++visits == 3) throw stop
+        val encoded = "AAAA".repeat(SCAN_BLOCKS)
+        SignatureBase64.decode(
+            lexical = encoded,
+            maximumLexicalCharacters = encoded.length,
+            maximumDecodedBytes = SCAN_BLOCKS * BYTES_PER_BLOCK,
+        ) {
+            if (++visits == CANCEL_AT) throw stop
         }
         error("Cancellation ignored")
     } catch (failure: CancellationException) {
         check(failure === stop)
     }
+}
+
+internal fun requireInvalidSigningTime(action: () -> Unit) {
+    requireFailure(rejected, "SIGNING_TIME_INVALID", action)
 }
 
 private fun signingTimeContract() {
@@ -156,7 +189,7 @@ private fun signingTimeContract() {
                 local + "-18:00",
                 local + "+18:00",
             )) {
-            requireFailure(rejected, "SIGNING_TIME_INVALID") { claim(invalid, profile) }
+            requireInvalidSigningTime { claim(invalid, profile) }
         }
     }
 }
@@ -169,9 +202,9 @@ private fun fieldContract() {
             .signatureProperties(tree.core.snapshot.rootKey, selected, explicit)
     }
     val classic = XmlXadesProfile.CLASSIC_BES
-    signature("<SignaturePolicyIdentifier/>", classic, explicit = true)
-    requireFailure(unsupported, UNKNOWN) { signature("<SignaturePolicyIdentifier/>", classic) }
-    requireFailure(unsupported, UNKNOWN) { signature("<SignaturePolicyIdentifier/>") }
+    signature(POLICY, classic, explicit = true)
+    requireFailure(unsupported, UNKNOWN) { signature(POLICY, classic) }
+    requireFailure(unsupported, UNKNOWN) { signature(POLICY) }
     requireFailure(rejected, "PROPERTY_NAMESPACE") {
         signature("""<SigningTime xmlns="urn:other"/><Unknown/>""")
     }
@@ -202,14 +235,14 @@ private fun fieldContract() {
 }
 
 /** Check the same snapshot and engine reference instances used to issue the creation receipt. */
-internal fun checkVerifiedProperties(
+internal fun SignatureEngineResult.checkVerifiedProperties(
     profile: XmlXadesProfile,
     snapshot: XmlSnapshot,
     work: XmlSelectionWork,
-    result: SignatureEngineResult,
     oversizedMime: Boolean,
     oversizedDescription: Boolean,
 ) {
+    val result = this
     check(result.integrityState == SignatureCheckState.VALID)
     val tree = ProfileSemanticTree(SignatureTree(snapshot, work))
     val binding = ProfileSemanticBinding(tree)
@@ -218,7 +251,12 @@ internal fun checkVerifiedProperties(
     check(parts.propertiesReference === result.references[1] && parts.unsigned == null)
     val fields = ProfileSemanticProperties(tree)
     val signed = fields.signatureProperties(parts.properties, profile, hasExplicitPolicy = false)
-    checkVerifiedCertificate(tree, profile, signed, result.shape.signature)
+    checkVerifiedCertificate(
+        tree = tree,
+        profile = profile,
+        signed = signed,
+        signature = result.shape.signature,
+    )
     check(fields.signingTime(signed, profile) == "2026-12-01T12:00:00Z")
     if (oversizedDescription) {
         requireFailure(unsupported, "DESCRIPTION_LOCAL_LIMIT") {
@@ -261,7 +299,6 @@ internal fun checkSemanticFields() {
     checkCertificateFields()
     checkIssuerNames()
     checkPolicyUris()
-    println("Checked scoped XAdES property grammar and binary limits.")
 }
 
 internal fun checkWrongTarget(
@@ -279,7 +316,7 @@ internal fun checkWrongTarget(
 
 internal fun withOversizedDescription(element: XmlElement): XmlElement {
     if (element.name.localName == "DataObjectFormat") {
-        val description = XadesCreationElements.text("Description", "x".repeat(1025))
+        val description = XadesCreationElements.text(name = "Description", value = "x".repeat(1025))
         return element.copy(children = listOf(description) + element.children)
     }
     return element.copy(
