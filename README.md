@@ -239,6 +239,36 @@ content required by the payload policy cannot provide that payload's coverage
 witness, even when its digest is valid.
 
 
+## Migrating SAML metadata time
+
+Recompile callers of `XmlSamlMetadataVerification.selectEntity` and
+`XmlSamlMetadataEntitySelection.Selected.validUntil`. Both now use
+`kotlin.time.Instant` in place of `java.time.Instant`. This changes their
+binary signatures. Update the import and any application time conversions.
+
+```kotlin
+import kotlin.time.Instant
+
+// Inside a coroutine, after verifying the signed metadata
+val at = Instant.parse("2030-01-01T00:00:00Z")
+val selection = verification.selectEntity(entityId = entityId, at = at)
+```
+
+Supply the evaluation instant explicitly. Selection uses the earliest applicable
+`validUntil` on the entity and its covered ancestors. At the exact deadline the
+entity has expired. An absent deadline does not establish trust or freshness.
+
+For interoperability, emit UTC timestamps ending in `Z`. Metadata selection
+also reads numeric offsets in `±HH`, `±HH:MM` and `±HH:MM:SS` form. Earlier
+Android builds rejected `+01` on API 30 and 37 and `+01:00` on API 30.
+Compact offsets such as `-0200` are rejected. Creating an assertion or response
+still requires an `IssueInstant` ending in uppercase `Z`.
+
+The parser accepts up to nine fractional digits. End of day (`24:00:00`
+with an optional all-zero fraction) means the following midnight. Leap seconds,
+empty fractions, negative zero years and out-of-range instants are rejected.
+Parsing a timestamp alone does not validate a SAML profile.
+
 ## Signature creation development API
 
 `XmlSignatureCreator.createEnveloped` creates one enveloped RSA or ECDSA signature
