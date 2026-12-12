@@ -39,13 +39,21 @@ private constructor(
         fun read(
             snapshot: ByteArray,
             checkpoint: () -> Unit,
+            inspect: (Asn1Element) -> Unit = {},
+            onInvalidDer: () -> Nothing = { rejectCertificate() },
             onLimit: () -> Nothing = { rejectCertificate() },
         ): SignedCertificate {
-            requireCertificate(snapshot.size in 1..MAX_BYTES)
+            if (snapshot.size !in 1..MAX_BYTES) onInvalidDer()
             checkpoint()
-            val root = certificateDer {
-                Asn1Element.parse(snapshot, limit = snapshot.size.toLong())
-            }
+            val root =
+                try {
+                    certificateDer { Asn1Element.parse(snapshot, limit = snapshot.size.toLong()) }
+                } catch (failure: CertificateSignatureException) {
+                    if (failure.reason != CertificateSignatureRejection.INVALID_CERTIFICATE) {
+                        throw failure
+                    }
+                    onInvalidDer()
+                }
             root.checkDerBounds(
                 maxNodes = WIRE_NODES,
                 maxDepth = WIRE_DEPTH,
@@ -53,12 +61,14 @@ private constructor(
             ) {
                 onLimit()
             }
+            inspect(root)
+            if (!certificateDer { root.derEncoded.contentEquals(snapshot) }) onInvalidDer()
+            val envelope = certificateDer { root.asSequence().children }
+            requireCertificate(envelope.size == CERTIFICATE_FIELDS)
+            val tbs = envelope.first()
+            val fields =
+                TbsLayout.fields(certificateDer { tbs.asSequence().children }, onInvalidDer)
             return certificateDer {
-                requireCertificate(root.derEncoded.contentEquals(snapshot))
-                val envelope = root.asSequence().children
-                requireCertificate(envelope.size == CERTIFICATE_FIELDS)
-                val tbs = envelope.first()
-                val fields = TbsLayout.fields(tbs.asSequence().children)
                 val outer = envelope[1]
                 requireCertificate(fields[1].derEncoded.contentEquals(outer.derEncoded))
                 val identifier = outer.asSequence().children
@@ -83,10 +93,16 @@ private object TbsLayout {
     private val versionTag =
         Asn1Element.Tag(0uL, constructed = true, tagClass = TagClass.CONTEXT_SPECIFIC)
 
-    fun fields(tbs: List<Asn1Element>): List<Asn1Element> {
+    fun fields(tbs: List<Asn1Element>, onInvalidDer: () -> Nothing): List<Asn1Element> {
         val hasVersion = tbs.firstOrNull()?.tag == versionTag
-        val version = if (hasVersion) version(tbs.first()) else 0
+        val version = if (hasVersion) certificateDer { version(tbs.first()) } else 0
+        if (hasVersion && version == 0) onInvalidDer()
         val fields = if (hasVersion) tbs.drop(1) else tbs
+        certificateDer { checkFields(fields, version) }
+        return fields
+    }
+
+    private fun checkFields(fields: List<Asn1Element>, version: Int) {
         requireCertificate(fields.size >= REQUIRED)
         val serial = fields.first()
         requireCertificate(serial.contentLengthLong in 1L..MAX_SERIAL_BYTES.toLong())
@@ -96,12 +112,11 @@ private object TbsLayout {
             requireCertificate(fields[index].tag == Asn1Element.Tag.SEQUENCE)
         }
         optionalFields(fields.drop(REQUIRED), version)
-        return fields
     }
 
     private fun version(wrapper: Asn1Element): Int {
         val value = wrapper.asStructure().children.singleOrNull() ?: rejectCertificate()
-        return value.asPrimitive().decodeToInt().also { requireCertificate(it in 1..VERSION_3) }
+        return value.asPrimitive().decodeToInt().also { requireCertificate(it in 0..VERSION_3) }
     }
 
     private fun optionalFields(fields: List<Asn1Element>, version: Int) {

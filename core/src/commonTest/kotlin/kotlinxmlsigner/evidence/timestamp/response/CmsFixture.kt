@@ -13,6 +13,8 @@ internal fun cmsOid(value: String) = ObjectIdentifier(value).encodeToTlv()
 internal fun cmsAttribute(oid: String, value: Asn1Element) =
     Asn1Sequence(listOf(cmsOid(oid), Asn1Set(listOf(value))))
 
+internal data class SignerInput(val sid: Asn1Element, val signature: ByteArray)
+
 /** Synthetic assertion only. No valid certificate or signer is needed at this parsing boundary. */
 internal class CmsFixture(val digest: TimestampDigestAlgorithm = TimestampDigestAlgorithm.SHA_256) {
     val content = "abc".encodeToByteArray()
@@ -48,6 +50,7 @@ internal class CmsFixture(val digest: TimestampDigestAlgorithm = TimestampDigest
         certificates: List<Asn1Element>? = null,
         signerCount: Int = 1,
         signatureAlgorithm: Asn1Element = Asn1Sequence(listOf(cmsOid(RSA_OID))),
+        proof: SignerInput = SignerInput(id, signature),
     ): ByteArray {
         val attrs =
             Asn1.ExplicitlyTagged(0uL) {
@@ -58,12 +61,12 @@ internal class CmsFixture(val digest: TimestampDigestAlgorithm = TimestampDigest
         val signer =
             Asn1Sequence(
                 listOf(
-                    Asn1.Int(3),
-                    id,
+                    Asn1.Int(if (proof.sid.tag == Asn1Element.Tag.SEQUENCE) 1 else 3),
+                    proof.sid,
                     algorithm,
                     attrs,
                     signatureAlgorithm,
-                    Asn1.OctetString(signature),
+                    Asn1.OctetString(proof.signature),
                 ),
             )
         val body =

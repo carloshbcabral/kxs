@@ -44,17 +44,27 @@ internal fun caExtension(limit: Int? = null) =
 internal fun pathTime(text: String, tag: Asn1Element.Tag = Asn1Element.Tag.TIME_UTC) =
     Asn1Primitive(tag, text.encodeToByteArray())
 
+internal interface PathSubject {
+    val name: String
+    val spki: Asn1Element
+}
+
 /** Ephemeral certificate issuer. No private key encoding is needed by this fixture. */
-internal class PathFixture(val name: String) {
+internal class PathFixture(override val name: String) : PathSubject {
     private val pair =
         CryptographyProvider.Default.get(ECDSA)
             .keyPairGenerator(EC.Curve.P256)
             .generateKeyBlocking()
-    private val spki =
+    override val spki =
         Asn1Element.parse(pair.publicKey.encodeToByteArrayBlocking(EC.PublicKey.Format.DER))
 
+    fun sign(input: ByteArray): ByteArray =
+        pair.privateKey
+            .signatureGenerator(SHA256, ECDSA.SignatureFormat.DER)
+            .generateSignatureBlocking(input)
+
     fun issue(
-        subject: PathFixture,
+        subject: PathSubject,
         extensions: List<Asn1Element> = emptyList(),
         validity: Asn1Element =
             Asn1Sequence(listOf(pathTime("260101000000Z"), pathTime("270101000000Z"))),
@@ -77,8 +87,7 @@ internal class PathFixture(val name: String) {
                 },
             )
         val tbs = Asn1Sequence(fields)
-        val signer = pair.privateKey.signatureGenerator(SHA256, ECDSA.SignatureFormat.DER)
-        val signature = signer.generateSignatureBlocking(tbs.derEncoded)
+        val signature = sign(tbs.derEncoded)
         return Asn1Sequence(listOf(tbs, algorithm, Asn1BitString(signature).encodeToTlv()))
             .derEncoded
     }

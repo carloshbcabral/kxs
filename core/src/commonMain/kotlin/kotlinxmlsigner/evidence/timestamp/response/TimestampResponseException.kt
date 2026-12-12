@@ -1,19 +1,24 @@
 package kotlinxmlsigner.evidence.timestamp.response
 
-/** Token parsing outcomes. Never retain caller input, parser diagnostics or provider messages. */
+/**
+ * Token processing outcomes. Never retain caller input, parser diagnostics or provider messages.
+ */
 internal enum class TimestampResponseRejection {
     ALGORITHM_MISMATCH,
+    AMBIGUOUS_SIGNER_CERTIFICATE,
     ATTRIBUTE_LIMIT,
     CERTIFICATE_LIMIT,
     CONTENT_DIGEST_MISMATCH,
     CONTENT_TYPE_MISMATCH,
     DEPTH_LIMIT,
+    DISALLOWED_KEY,
     ESS_CERTIFICATE_MISMATCH,
     INVALID_DER,
     INVALID_RESPONSE,
     INVALID_SIGNATURE,
     INVALID_SIGNED_ATTRIBUTES,
     MATERIALIZATION_LIMIT,
+    MISSING_SIGNER_CERTIFICATE,
     NODE_LIMIT,
     OID_LIMIT,
     PROVIDER_FAILURE,

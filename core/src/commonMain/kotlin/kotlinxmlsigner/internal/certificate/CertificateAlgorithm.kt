@@ -6,7 +6,7 @@ import at.asitplus.awesn1.encoding.readNull
 import kotlinxmlsigner.internal.crypto.Sha2
 
 /** The certificate policy is independent of the XML signature method allowlist. */
-internal enum class CertificateAlgorithm(oid: String, val digest: Sha2, val isEcdsa: Boolean) {
+internal enum class CertificateAlgorithm(val oid: String, val digest: Sha2, val isEcdsa: Boolean) {
     RSA_SHA256("1.2.840.113549.1.1.11", Sha2.SHA_256, false),
     RSA_SHA384("1.2.840.113549.1.1.12", Sha2.SHA_384, false),
     RSA_SHA512("1.2.840.113549.1.1.13", Sha2.SHA_512, false),

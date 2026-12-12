@@ -2,8 +2,6 @@ package kotlinxmlsigner.evidence.timestamp.response
 
 import at.asitplus.awesn1.Asn1Element
 import at.asitplus.awesn1.Asn1Set
-import kotlinxmlsigner.internal.signature.SignatureOperationException
-import kotlinxmlsigner.internal.signature.SignatureRejection
 
 internal const val CONTENT_TYPE_ATTRIBUTE: String = "1.2.840.113549.1.9.3"
 internal const val MESSAGE_DIGEST_ATTRIBUTE: String = "1.2.840.113549.1.9.4"
@@ -38,8 +36,13 @@ internal object CmsAttributesSchema {
                 signer.digest.digestLength,
                 TimestampResponseRejection.CONTENT_DIGEST_MISMATCH,
             )
-        val actual = digest(operation, signer, content)
-        if (!matches(expected = messageDigest, actual = actual)) {
+        if (
+            !operation.matchesHash(
+                algorithm = signer.digest,
+                input = content,
+                expected = messageDigest,
+            )
+        ) {
             rejectResponse(TimestampResponseRejection.CONTENT_DIGEST_MISMATCH)
         }
         attributes[SIGNING_TIME_ATTRIBUTE]?.let { CmsOptionalAttributes.signingTime(it) }
@@ -57,29 +60,6 @@ internal object CmsAttributesSchema {
             ),
             ess,
         )
-    }
-
-    private fun digest(
-        operation: ResponseOperation,
-        signer: CmsSigner,
-        content: ByteArray,
-    ): ByteArray =
-        try {
-            operation.digests.digest(ResponseAlgorithms.sha2(signer.digest), content)
-        } catch (failure: SignatureOperationException) {
-            if (failure.reason == SignatureRejection.ALGORITHM_UNAVAILABLE) {
-                rejectResponse(TimestampResponseRejection.UNSUPPORTED_ALGORITHM)
-            }
-            rejectResponse(TimestampResponseRejection.PROVIDER_FAILURE)
-        }
-
-    private fun matches(expected: ByteArray, actual: ByteArray): Boolean {
-        if (expected.size != actual.size) return false
-        var difference = 0
-        for (index in actual.indices) {
-            difference = difference or (actual[index].toInt() xor expected[index].toInt())
-        }
-        return difference == 0
     }
 
     private fun collect(

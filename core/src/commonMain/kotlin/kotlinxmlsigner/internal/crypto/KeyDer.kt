@@ -17,12 +17,17 @@ internal fun requireKey(valid: Boolean) {
 
 /** All key inputs are small, owned snapshots. Never re-encode a tree before bounding it. */
 internal class KeyDer(private val checkpoint: () -> Unit) {
-    fun sequence(input: ByteArray, fieldCount: IntRange): List<Asn1Element> {
+    fun sequence(
+        input: ByteArray,
+        fieldCount: IntRange,
+        inspect: (Asn1Element) -> Unit = {},
+    ): List<Asn1Element> {
         checkpoint()
         val root = decode { Asn1Element.parse(input, limit = input.size.toLong()) }
         root.checkDerBounds(maxNodes = MAX_NODES, maxDepth = MAX_DEPTH, checkpoint = checkpoint) {
             rejectSignature(SignatureRejection.KEY_UNUSABLE)
         }
+        inspect(root)
         return decode {
             val fields = root.asSequence().children
             requireKey(fields.size in fieldCount)

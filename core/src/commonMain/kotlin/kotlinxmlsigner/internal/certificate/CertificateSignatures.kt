@@ -7,9 +7,7 @@ import kotlinxmlsigner.internal.crypto.PublicKeyShape
 import kotlinxmlsigner.internal.crypto.SignaturePrimitives
 import kotlinxmlsigner.internal.crypto.SignatureScheme
 import kotlinxmlsigner.internal.crypto.SoftwareKeyPolicy
-import kotlinxmlsigner.internal.signature.EcdsaFormatException
-import kotlinxmlsigner.internal.signature.EcdsaFormatRejection
-import kotlinxmlsigner.internal.signature.EcdsaSignatureFormat
+import kotlinxmlsigner.internal.crypto.acceptsSignature
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
@@ -70,22 +68,12 @@ internal class CertificateSignatures(
         }
 
     private fun checkEncoding(signature: ByteArray, shape: PublicKeyShape) {
-        val curve = shape.curve
         val isCanonical =
-            if (curve == null) {
-                signature.size == shape.width
-            } else {
-                try {
-                    val raw = EcdsaSignatureFormat.toXml(signature, curve, checkpoint = checkpoint)
-                    EcdsaSignatureFormat.toDer(raw, curve, checkpoint = checkpoint)
-                        .contentEquals(signature)
-                } catch (failure: EcdsaFormatException) {
-                    rethrowProviderAbort(failure)
-                    if (failure.reason == EcdsaFormatRejection.NATIVE_FAILURE) {
-                        rejectCertificate(CertificateSignatureRejection.PROVIDER_FAILURE)
-                    }
-                    false
-                }
+            try {
+                shape.acceptsSignature(signature, checkpoint)
+            } catch (failure: SignatureOperationException) {
+                rethrowProviderAbort(failure)
+                rejectCertificate(CertificateSignatureRejection.PROVIDER_FAILURE)
             }
         if (!isCanonical) {
             rejectCertificate(CertificateSignatureRejection.INVALID_SIGNATURE_ENCODING)

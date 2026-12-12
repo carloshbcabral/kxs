@@ -89,7 +89,12 @@ private constructor(
                 POLICY_CONSTRAINTS,
             )
 
-        fun read(fields: List<Asn1Element>, checkpoint: () -> Unit): CertificateExtensions {
+        fun read(
+            fields: List<Asn1Element>,
+            checkpoint: () -> Unit,
+            inspect: (Asn1Element) -> Unit = {},
+            onInvalidDer: () -> Nothing = { rejectCertificate() },
+        ): CertificateExtensions {
             val values = mutableMapOf<String, Asn1Element>()
             val critical = mutableSetOf<String>()
             val last = fields.last()
@@ -105,12 +110,14 @@ private constructor(
                     val oid = certificateDer { certificateOid(parts.first()) }
                     requireCertificate(oid !in values)
                     if (parts.size == EXTENSION_FIELDS) {
-                        requireCertificate(
-                            certificateDer { parts[1].asPrimitive().decodeToBoolean() },
-                        )
+                        if (!certificateDer { parts[1].asPrimitive().decodeToBoolean() }) {
+                            onInvalidDer()
+                        }
                         critical.add(oid)
                     }
-                    values[oid] = innerValue(parts.last(), checkpoint)
+                    val value = innerValue(parts.last(), checkpoint)
+                    inspect(value)
+                    values[oid] = value
                 }
             }
             return certificateDer { CertificateExtensions(values, critical) }
