@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.time.Instant
+import kotlin.time.Instant
 
 /** A unique entity from an authenticated SAML descriptor, or an admission rejection. */
 public sealed interface XmlSamlMetadataEntitySelection {

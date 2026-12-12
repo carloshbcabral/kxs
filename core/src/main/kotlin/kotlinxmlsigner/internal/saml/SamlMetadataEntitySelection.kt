@@ -1,7 +1,6 @@
 package kotlinxmlsigner.internal.saml
 
-import java.time.Instant
-import java.time.format.DateTimeParseException
+import kotlin.time.Instant
 import kotlinxmlsigner.XmlElementLocation
 import kotlinxmlsigner.XmlSamlMetadataEntityCoverage
 import kotlinxmlsigner.XmlSamlMetadataEntityRejection
@@ -10,7 +9,7 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectedElement
 import kotlinxmlsigner.internal.payload.PayloadQueryBudget
 import kotlinxmlsigner.internal.payload.PayloadReadContext
 
-private const val MAXIMUM_EXPIRY_CHARACTERS = 64
+internal const val METADATA_NAMESPACE: String = "urn:oasis:names:tc:SAML:2.0:metadata"
 
 /** Searches only direct descriptor children of the authenticated group projection. */
 internal class SamlMetadataEntitySelection(
@@ -96,7 +95,7 @@ internal class SamlMetadataEntitySelection(
     ): MetadataValidity {
         val text = if (inherited.isInvalid) null else attribute(element, "validUntil")
         val localText = text ?: return inherited
-        val local = boundedDeadline(localText)
+        val local = parseSamlInstant(localText)
         return if (local == null) {
             MetadataValidity(isInvalid = true)
         } else {
@@ -129,14 +128,3 @@ private data class MetadataNode(
     val element: CanonicalProjectedElement,
     val validity: MetadataValidity,
 )
-
-private fun boundedDeadline(value: String): Instant? =
-    if (value.length > MAXIMUM_EXPIRY_CHARACTERS) {
-        null
-    } else {
-        try {
-            Instant.parse(value)
-        } catch (_: DateTimeParseException) {
-            null
-        }
-    }

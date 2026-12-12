@@ -13,8 +13,6 @@ import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 internal const val PROTOCOL_NAMESPACE: String = "urn:oasis:names:tc:SAML:2.0:protocol"
 
-internal const val METADATA_NAMESPACE: String = "urn:oasis:names:tc:SAML:2.0:metadata"
-
 internal enum class SamlSignatureElement(val localName: String, val namespace: String) {
     ASSERTION("Assertion", ASSERTION_NAMESPACE),
     RESPONSE("Response", PROTOCOL_NAMESPACE),

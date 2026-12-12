@@ -1,7 +1,7 @@
 package kotlinxmlsigner.qualification.saml
 
 import java.security.KeyPair
-import java.time.Instant
+import kotlin.time.Instant
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlSamlMetadataEntityCoverage
 import kotlinxmlsigner.XmlSamlMetadataEntityRejection

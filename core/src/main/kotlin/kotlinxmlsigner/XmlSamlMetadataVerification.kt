@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.time.Instant
+import kotlin.time.Instant
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedElement

@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.creation
 
-import java.time.Instant
-import java.time.format.DateTimeParseException
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.internal.reference.XmlReferenceForm
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
@@ -10,6 +8,7 @@ import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.reference.rejectReference
 import kotlinxmlsigner.internal.saml.METADATA_NAMESPACE
+import kotlinxmlsigner.internal.saml.parseSamlInstant
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureRejection
@@ -96,12 +95,7 @@ internal class SamlCreationSupport(private val work: XmlSelectionWork) {
     }
 
     private fun checkIssueInstant(value: String?) {
-        if (value == null || value.length > MAXIMUM_INSTANT_CHARACTERS || !value.endsWith('Z')) {
-            rejectSignature(SignatureRejection.STRUCTURE)
-        }
-        try {
-            Instant.parse(value)
-        } catch (_: DateTimeParseException) {
+        if (value == null || !value.endsWith('Z') || parseSamlInstant(value) == null) {
             rejectSignature(SignatureRejection.STRUCTURE)
         }
     }
@@ -113,10 +107,6 @@ internal class SamlCreationSupport(private val work: XmlSelectionWork) {
                 attribute.name.namespaceUri.isEmpty() && attribute.name.localName == name
             }
             ?.value
-
-    private companion object {
-        const val MAXIMUM_INSTANT_CHARACTERS = 64
-    }
 }
 
 internal const val SAML_CREATION_ASSERTION_NS: String = "urn:oasis:names:tc:SAML:2.0:assertion"
