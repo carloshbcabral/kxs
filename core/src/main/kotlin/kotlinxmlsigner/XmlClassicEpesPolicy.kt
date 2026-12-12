@@ -1,8 +1,8 @@
 package kotlinxmlsigner
 
 import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
-import kotlinxmlsigner.internal.xades.isPolicyIdentifier
-import kotlinxmlsigner.internal.xades.isPolicyLocation
+import kotlinxmlsigner.internal.xades.policy.PlatformPolicyUriParser
+import kotlinxmlsigner.internal.xades.policy.PolicyUriRules
 
 private const val MAX_POLICY_DOCUMENT_BYTES = 1_048_576
 
@@ -30,8 +30,12 @@ public class XmlClassicEpesPolicy(
     private val bytes: ByteArray
 
     init {
-        require(isPolicyIdentifier(identifier)) { "Unsupported expected policy identifier." }
-        require(isPolicyLocation(permittedSpuri)) { "Unsupported permitted policy location." }
+        require(PolicyUriRules.isIdentifier(identifier, PlatformPolicyUriParser)) {
+            "Unsupported expected policy identifier."
+        }
+        require(PolicyUriRules.isLocation(permittedSpuri, PlatformPolicyUriParser)) {
+            "Unsupported permitted policy location."
+        }
         require(document.size in 1..MAX_POLICY_DOCUMENT_BYTES) {
             "The local policy document is empty or exceeds the EPES byte limit."
         }
@@ -41,19 +45,6 @@ public class XmlClassicEpesPolicy(
     // A policy without transforms is hashed exactly as supplied, including line endings.
     internal fun matchesDigest(claimed: ByteArray, matcher: ReferenceDigestMatcher): Boolean =
         matcher.matchesDigest(canonicalBytes = bytes, expected = claimed)
-}
-
-/** Result of comparing authenticated policy metadata and digest with the allowed local policy. */
-@Suppress("LibraryEntitiesShouldNotBePublic")
-public enum class XmlClassicEpesPolicyStatus {
-    /** The identifier, SPURI and SHA-256 digest matched. */
-    MATCH,
-    /** An explicit policy requirement failed. */
-    REJECTED,
-    /** The policy uses a form outside this operation's supported set. */
-    UNSUPPORTED,
-    /** Verification did not reach a policy verdict. */
-    NOT_ASSESSED,
 }
 
 /**

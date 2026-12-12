@@ -2,18 +2,6 @@ package kotlinxmlsigner
 
 import kotlinxmlsigner.internal.collections.snapshotList
 
-/** Binding between the supplied DER, the XML signature key and the signed certificate property. */
-public enum class XmlXadesCertificateBinding {
-    /** The signed certificate property and signature key matched the supplied certificate. */
-    MATCH,
-
-    /** A required certificate or signature-key binding disagreed with the supplied certificate. */
-    MISMATCH,
-
-    /** Verification did not reach a certificate-binding verdict. */
-    NOT_ASSESSED,
-}
-
 /** Admission of the caller-supplied certificate input at the platform boundary. */
 public enum class XmlXadesCertificateAdmission {
     /** Android JCA accepted one X.509 certificate and returned the same encoded bytes. */
@@ -21,21 +9,6 @@ public enum class XmlXadesCertificateAdmission {
     /** The input exceeded the byte limit or failed the exact X.509 input boundary. */
     REJECTED,
 }
-
-/** Result of one explicitly selected XAdES profile check. */
-// Library-issued assessments retain their closed ABI without generated copy/component methods.
-@Suppress("UseDataClass")
-public class XmlXadesProfileAssessment
-internal constructor(
-    /** The profile selected by the caller. */
-    public val selected: XmlXadesProfile,
-    /** The outcome of the selected profile check. */
-    public val status: XmlXadesProfileStatus,
-    /** Optional library reason code for a rejected, unsupported or unassessed profile. */
-    public val reasonCode: String? = null,
-    /** The digest-verified SignedProperties reference after ownership and coverage matched. */
-    public val signedPropertiesReferenceIndex: Int? = null,
-)
 
 /** Independent integrity, profile, trust and application-content observations. */
 public class XmlXadesVerification

@@ -1,13 +1,11 @@
 package kotlinxmlsigner.internal.xades
 
-import kotlinxmlsigner.XmlClassicEpesPolicy
 import kotlinxmlsigner.XmlClassicEpesPolicyStatus
 import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.internal.reference.XmlReferenceException
-import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureOperationException
-import kotlinxmlsigner.internal.xades.policy.PlatformPolicyUriParser
+import kotlinxmlsigner.internal.xades.policy.PolicyUriParser
 import kotlinxmlsigner.internal.xades.policy.PolicyUriRules
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -24,14 +22,26 @@ internal data class ClassicEpesPolicyAssessment(
     }
 }
 
+/** Exact application expectations and the platform operations needed to check them. */
+internal class ClassicEpesPolicyRequirement(
+    val identifier: String,
+    val permittedSpuri: String,
+    private val uriParser: PolicyUriParser,
+    val matchesDigest: (ByteArray) -> Boolean,
+) {
+    fun acceptsIdentifier(value: String): Boolean = PolicyUriRules.isIdentifier(value, uriParser)
+
+    fun acceptsLocation(value: String): Boolean = PolicyUriRules.isLocation(value, uriParser)
+}
+
 /** Reads policy only within the authenticated SignedSignatureProperties selected by Classic. */
 internal class ClassicEpesPolicyInspection(
     private val tree: ProfileSemanticTree,
-    private val digestMatcher: ReferenceDigestMatcher,
+    private val expected: ClassicEpesPolicyRequirement,
 ) {
-    fun inspect(signed: XmlNodeKey, expected: XmlClassicEpesPolicy): ClassicEpesPolicyAssessment =
+    fun inspect(signed: XmlNodeKey): ClassicEpesPolicyAssessment =
         try {
-            checkPolicy(signed, expected)
+            checkPolicy(signed)
             ClassicEpesPolicyAssessment(XmlClassicEpesPolicyStatus.MATCH)
         } catch (failure: ProfileSemanticFailure) {
             val status =
@@ -53,7 +63,7 @@ internal class ClassicEpesPolicyInspection(
             )
         }
 
-    private fun checkPolicy(signed: XmlNodeKey, expected: XmlClassicEpesPolicy) {
+    private fun checkPolicy(signed: XmlNodeKey) {
         val container =
             tree.children(signed).singleOrNull { tree.named(it, "SignaturePolicyIdentifier") }
                 ?: semanticReject("POLICY_PROPERTY_MISSING")
@@ -79,7 +89,7 @@ internal class ClassicEpesPolicyInspection(
         val location = spuri(qualifiers)
         if (identifier != expected.identifier) semanticReject("POLICY_IDENTIFIER_MISMATCH")
         if (location != expected.permittedSpuri) semanticReject("POLICY_SPURI_MISMATCH")
-        if (!expected.matchesDigest(digest, digestMatcher)) semanticReject("POLICY_DIGEST_MISMATCH")
+        if (!expected.matchesDigest(digest)) semanticReject("POLICY_DIGEST_MISMATCH")
     }
 
     private fun explicitChoice(container: XmlNodeKey): XmlNodeKey {
@@ -102,8 +112,10 @@ internal class ClassicEpesPolicyInspection(
         if (tree.attributes(value, setOf("Qualifier")).isNotEmpty()) {
             semanticUnsupported("POLICY_IDENTIFIER_QUALIFIER")
         }
-        return tree.text(value, MAX_POLICY_URI_CHARACTERS).also {
-            if (!isPolicyIdentifier(it)) semanticUnsupported("POLICY_IDENTIFIER_SYNTAX")
+        return tree.text(value, MAX_POLICY_URI_CHARACTERS).also { literal ->
+            if (!expected.acceptsIdentifier(literal)) {
+                semanticUnsupported("POLICY_IDENTIFIER_SYNTAX")
+            }
         }
     }
 
@@ -148,28 +160,10 @@ internal class ClassicEpesPolicyInspection(
                 ?: semanticUnsupported("POLICY_QUALIFIER_CARDINALITY")
         if (!tree.named(value, "SPURI")) semanticUnsupported("POLICY_QUALIFIER_SYNTAX")
         tree.attributes(value, emptySet())
-        return tree.text(value, MAX_POLICY_URI_CHARACTERS).also {
-            if (!isPolicyLocation(it)) semanticUnsupported("POLICY_SPURI_SYNTAX")
+        return tree.text(value, MAX_POLICY_URI_CHARACTERS).also { literal ->
+            if (!expected.acceptsLocation(literal)) {
+                semanticUnsupported("POLICY_SPURI_SYNTAX")
+            }
         }
     }
 }
-
-/**
- * Check a caller's policy identifier or the Identifier in authenticated policy metadata.
- *
- * Both inputs use the same bounds and the same platform parser. An opaque URN may identify a policy
- * without providing a location. An HTTPS identifier follows the location rules. The caller must
- * still compare the original strings and verify the local document digest.
- */
-internal fun isPolicyIdentifier(value: String): Boolean =
-    PolicyUriRules.isIdentifier(value, PlatformPolicyUriParser)
-
-/**
- * Check the SPURI qualifier against the syntax allowed for policy locations.
- *
- * A successful check does not authorize fetching a document. The signed value must match the
- * application's permitted location literally, including case, escapes and path segments. The policy
- * document comes from the application even when the location is a valid URL.
- */
-internal fun isPolicyLocation(value: String): Boolean =
-    PolicyUriRules.isLocation(value, PlatformPolicyUriParser)

@@ -107,12 +107,12 @@ internal class SignatureVerificationOperation(
                 checkpoint = checked.tree.work.checkpoint,
             )
         val inspection =
-            XadesProfileInspection(
-                    tree = semanticTree,
-                    digestMatcher = digestMatcher,
-                    unsignedScope = request.unsignedScope,
-                )
-                .inspect(verified = checked.result, request = request, certificate = identity)
+            request.signedProfile.inspect(
+                inspector = XadesProfileInspection(semanticTree, request.unsignedScope),
+                verified = checked.result,
+                certificate = identity,
+                matcher = digestMatcher,
+            )
         val admission = xadesAdmission(checked, request.requirement, inspection.dataReference)
         val protectedPayload =
             admission.payload?.takeIf {

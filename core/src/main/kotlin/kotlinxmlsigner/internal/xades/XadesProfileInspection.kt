@@ -1,43 +1,14 @@
 package kotlinxmlsigner.internal.xades
 
-import kotlinxmlsigner.XmlClassicEpesPolicy
-import kotlinxmlsigner.XmlPayloadRequirement
 import kotlinxmlsigner.XmlXadesCertificateBinding
 import kotlinxmlsigner.XmlXadesProfile
 import kotlinxmlsigner.XmlXadesProfileAssessment
 import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.internal.reference.XmlReferenceException
-import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureOperationException
-import kotlinxmlsigner.internal.signatureapi.SignatureVerificationSelection
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-
-/** Worker-bound inputs. The caller boundary owns the copied certificate bytes. */
-internal data class XadesVerificationRequest(
-    val signedProfile: XadesSignedProfile,
-    val xml: String,
-    val certificateDer: ByteArray,
-    val requirement: XmlPayloadRequirement,
-    val selection: SignatureVerificationSelection,
-    val unsignedScope: XadesUnsignedScope = XadesUnsignedScope.BASE_ONLY,
-) {
-    val profile: XmlXadesProfile
-        get() = signedProfile.base
-
-    override fun toString(): String = "XadesVerificationRequest(profile=$profile)"
-}
-
-internal data class XadesSignedProfile(
-    val base: XmlXadesProfile,
-    val explicitPolicy: XmlClassicEpesPolicy? = null,
-) {
-    companion object {
-        val Classic = XadesSignedProfile(XmlXadesProfile.CLASSIC_BES)
-        val Baseline = XadesSignedProfile(XmlXadesProfile.BASELINE_B_B)
-    }
-}
 
 internal data class XadesProfileInspectionResult(
     val assessment: XmlXadesProfileAssessment,
@@ -51,29 +22,33 @@ internal data class XadesProfileInspectionResult(
 /** Interprets properties and the data reference checked by the same engine and snapshot. */
 internal class XadesProfileInspection(
     private val tree: ProfileSemanticTree,
-    private val digestMatcher: ReferenceDigestMatcher,
     private val unsignedScope: XadesUnsignedScope,
 ) {
     fun inspect(
         verified: SignatureEngineResult,
-        request: XadesVerificationRequest,
+        profile: XmlXadesProfile,
+        expectedPolicy: ClassicEpesPolicyRequirement?,
         certificate: ProfileCertificateIdentity,
     ): XadesProfileInspectionResult {
-        val profile = request.profile
         if (verified.integrityState != SignatureCheckState.VALID) {
             return XadesProfileInspectionResult(
                 XmlXadesProfileAssessment(profile, XmlXadesProfileStatus.NOT_ASSESSED),
             )
         }
-        return inspectAuthenticated(verified, request.signedProfile, certificate)
+        return inspectAuthenticated(
+            verified = verified,
+            profile = profile,
+            expectedPolicy = expectedPolicy,
+            certificate = certificate,
+        )
     }
 
     private fun inspectAuthenticated(
         verified: SignatureEngineResult,
-        signedProfile: XadesSignedProfile,
+        profile: XmlXadesProfile,
+        expectedPolicy: ClassicEpesPolicyRequirement?,
         certificate: ProfileCertificateIdentity,
     ): XadesProfileInspectionResult {
-        val profile = signedProfile.base
         var policy = ClassicEpesPolicyAssessment.NotAssessed
         var binding = XmlXadesCertificateBinding.NOT_ASSESSED
         var time: String? = null
@@ -87,7 +62,6 @@ internal class XadesProfileInspection(
                 propertyIndex = parts.propertiesIndex
                 data = parts.payloadReference()
                 val properties = ProfileSemanticProperties(tree)
-                val expectedPolicy = signedProfile.explicitPolicy
                 val signed =
                     properties.signatureProperties(
                         parts.properties,
@@ -134,9 +108,9 @@ internal class XadesProfileInspection(
 
     private fun inspectExplicitPolicy(
         signed: XmlNodeKey,
-        expected: XmlClassicEpesPolicy?,
+        expected: ClassicEpesPolicyRequirement?,
     ): ClassicEpesPolicyAssessment =
-        expected?.let { ClassicEpesPolicyInspection(tree, digestMatcher).inspect(signed, it) }
+        expected?.let { ClassicEpesPolicyInspection(tree, it).inspect(signed) }
             ?: ClassicEpesPolicyAssessment.NotAssessed
 
     private fun unassessed(profile: XmlXadesProfile, reason: String, index: Int?) =
