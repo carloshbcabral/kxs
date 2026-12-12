@@ -1,17 +1,15 @@
 package kotlinxmlsigner.internal.saml
 
-import kotlinxmlsigner.internal.signature.JcaVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureShape
 import kotlinxmlsigner.internal.signature.SignatureTree
+import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlNodeKey
-
-internal const val PROTOCOL_NAMESPACE: String = "urn:oasis:names:tc:SAML:2.0:protocol"
 
 internal enum class SamlSignatureElement(val localName: String, val namespace: String) {
     ASSERTION("Assertion", ASSERTION_NAMESPACE),
@@ -21,14 +19,14 @@ internal enum class SamlSignatureElement(val localName: String, val namespace: S
 }
 
 /** Checks a direct profile signature and binds its only Reference to the same-snapshot owner. */
-internal class SamlElementSignature(
+internal class SamlElementSignature<K : Any>(
     private val tree: SignatureTree,
-    private val engine: JcaVerificationEngine,
+    private val engine: SignatureVerificationEngine<K>,
 ) {
     fun verify(
         owner: XmlNodeKey,
         kind: SamlSignatureElement,
-        trust: SamlAssertionTrust,
+        trust: SamlAssertionTrust<K>,
     ): SamlVerifiedElement {
         val id = signedId(owner, kind)
         val signature = signatureChild(owner, kind)

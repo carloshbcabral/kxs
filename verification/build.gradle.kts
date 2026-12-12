@@ -243,7 +243,16 @@ for (layer in
         }
         if (layer == xmlVerificationEngine) {
             kotlin.srcDir("src/xmlVerificationEngine/kotlin")
-            kotlin.include("kotlinxmlsigner/internal/signature/VerificationEngineContract.kt")
+            kotlin.include(
+                "internal/saml/SamlAssertionSignature.kt",
+                "internal/saml/SamlElementSignature.kt",
+                "internal/saml/SamlMetadataSignatureLayout.kt",
+                "internal/saml/SamlNamespaces.kt",
+                "internal/saml/SamlResponseSignatureLayout.kt",
+                "internal/signatureinput/SignatureInputCopies.kt",
+                "kotlinxmlsigner/internal/signature/SamlVerificationContract.kt",
+                "kotlinxmlsigner/internal/signature/VerificationEngineContract.kt",
+            )
         }
         if (layer == xmlCanonicalization || validatesReferences) {
             kotlin.include("CanonicalXmlVersion.kt", "XmlCanonicalizer.kt", "internal/c14n/**/*.kt")

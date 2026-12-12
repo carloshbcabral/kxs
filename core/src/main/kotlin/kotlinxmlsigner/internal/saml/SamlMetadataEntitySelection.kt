@@ -9,8 +9,6 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectedElement
 import kotlinxmlsigner.internal.payload.PayloadQueryBudget
 import kotlinxmlsigner.internal.payload.PayloadReadContext
 
-internal const val METADATA_NAMESPACE: String = "urn:oasis:names:tc:SAML:2.0:metadata"
-
 /** Searches only direct descriptor children of the authenticated group projection. */
 internal class SamlMetadataEntitySelection(
     private val readContext: PayloadReadContext,

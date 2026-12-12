@@ -15,11 +15,11 @@ import kotlinxmlsigner.internal.signature.SignatureFailure
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
-import kotlinxmlsigner.internal.signatureapi.SamlPayloadVerificationOperation
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationSelection
 import kotlinxmlsigner.internal.signatureapi.TimestampDiscovery
+import kotlinxmlsigner.internal.signatureapi.jcaSamlVerification
 import kotlinxmlsigner.internal.signatureapi.jcaSignatureVerification
 
 /**
@@ -138,7 +138,7 @@ public class XmlSignatureVerifier(
         trust: XmlSamlAssertionTrust,
     ): XmlSamlAssertionVerification {
         val result =
-            SamlPayloadVerificationOperation(options, workerDispatcher)
+            jcaSamlVerification(options, workerDispatcher)
                 .check(
                     xml = xml,
                     requirement = requiredPayload,
@@ -162,7 +162,7 @@ public class XmlSignatureVerifier(
         trust: XmlSamlResponseTrust,
     ): XmlSamlResponseVerification {
         val result =
-            SamlPayloadVerificationOperation(options, workerDispatcher)
+            jcaSamlVerification(options, workerDispatcher)
                 .check(
                     xml = xml,
                     requirement = requiredPayload,

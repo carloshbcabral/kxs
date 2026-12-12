@@ -21,13 +21,13 @@ import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.saml.SamlAssertionTrust
 import kotlinxmlsigner.internal.saml.SamlElementSignature
 import kotlinxmlsigner.internal.saml.SamlSignatureElement
-import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureFailure
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureProjectionRequest
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
+import kotlinxmlsigner.internal.signature.VerificationOperations
 import kotlinxmlsigner.internal.signature.rejectSignature
 
 private val samlIdPolicy =
@@ -38,14 +38,15 @@ private val samlIdPolicy =
 /**
  * Shares snapshot ownership, per-operation budgets, and protected payload admission with XMLDSig.
  */
-internal class SamlPayloadVerificationOperation(
+internal class SamlPayloadVerificationOperation<K : Any>(
     private val options: SignatureVerificationOptions,
     private val workerDispatcher: CoroutineDispatcher,
+    private val createCrypto: (checkpoint: () -> Unit) -> VerificationOperations<K>,
 ) {
     suspend fun check(
         xml: String,
         requirement: XmlPayloadRequirement,
-        trust: SamlAssertionTrust,
+        trust: SamlAssertionTrust<K>,
         kind: SamlSignatureElement,
     ): SamlPayloadVerification =
         withContext(workerDispatcher) {
@@ -77,7 +78,7 @@ internal class SamlPayloadVerificationOperation(
     private suspend fun verify(
         xml: String,
         requirement: XmlPayloadRequirement,
-        trust: SamlAssertionTrust,
+        trust: SamlAssertionTrust<K>,
         kind: SamlSignatureElement,
         checkpoint: () -> Unit,
     ): SamlPayloadVerification {
@@ -101,7 +102,7 @@ internal class SamlPayloadVerificationOperation(
                 tree = tree,
                 limits = options.signature,
                 xmlOutputLimit = options.xml.maxOutputBytes,
-                crypto = JcaSignatureCrypto(options.rsa, checkpoint),
+                crypto = createCrypto(checkpoint),
                 projection =
                     SignatureProjectionRequest(
                         target = owner,

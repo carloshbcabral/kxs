@@ -240,7 +240,11 @@ fun androidAnalysisBootClasspath(runtimeProject: String) = providers.provider {
 val coreKotlinRoots = listOf(file("core/src/main/kotlin"), file("core/src/xmlFoundation/kotlin"))
 
 val verificationKotlinRoots =
-    listOf(file("verification/src/main/kotlin"), file("verification/src/signatureConsumer/kotlin"))
+    listOf(
+        file("verification/src/main/kotlin"),
+        file("verification/src/signatureConsumer/kotlin"),
+        file("verification/src/xmlVerificationEngine/kotlin"),
+    )
 
 fun registerAnalysis(
     name: String,

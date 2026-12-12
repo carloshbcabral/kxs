@@ -3,6 +3,7 @@ package kotlinxmlsigner
 import java.security.PublicKey
 import java.security.cert.X509Certificate
 import kotlinxmlsigner.internal.saml.SamlAssertionTrust
+import kotlinxmlsigner.internal.signatureapi.jcaSamlTrust
 import kotlinxmlsigner.internal.signatureinput.signatureInputCopy
 
 /**
@@ -13,7 +14,7 @@ import kotlinxmlsigner.internal.signatureinput.signatureInputCopy
  * embedded KeyInfo does not change this configuration.
  */
 public class XmlSamlResponseTrust(publicKeys: List<PublicKey>) {
-    internal val configured: SamlAssertionTrust = SamlAssertionTrust(publicKeys)
+    internal val configured: SamlAssertionTrust<PublicKey> = jcaSamlTrust(publicKeys)
 
     /** Creates trust configuration from caller-authorized credentials. */
     public companion object {

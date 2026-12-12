@@ -1,20 +1,19 @@
 package kotlinxmlsigner.internal.saml
 
-import java.security.PublicKey
-import kotlinxmlsigner.internal.signature.JcaVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureTree
+import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signatureinput.signatureInputCopy
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** Verification of one caller-selected SAML 2.0 Assertion on the existing verification snapshot. */
-internal class SamlAssertionSignature(
+internal class SamlAssertionSignature<K : Any>(
     tree: SignatureTree,
-    engine: JcaVerificationEngine,
+    engine: SignatureVerificationEngine<K>,
 ) {
     private val verifier = SamlElementSignature(tree, engine)
 
-    fun verify(assertion: XmlNodeKey, trust: SamlAssertionTrust): SamlAssertionVerification {
+    fun verify(assertion: XmlNodeKey, trust: SamlAssertionTrust<K>): SamlAssertionVerification {
         val checked = verifier.verify(assertion, SamlSignatureElement.ASSERTION, trust)
         return SamlAssertionVerification(
             authenticatedAssertion = checked.authenticatedElement,
@@ -31,13 +30,13 @@ internal data class SamlAssertionVerification(
 )
 
 /** Ordered, caller-authorized public keys within the private profile's verification budget. */
-internal class SamlAssertionTrust(keys: List<PublicKey>) {
-    val keys: List<PublicKey> =
+internal class SamlAssertionTrust<K : Any>(keys: List<K>, validate: (K) -> Unit) {
+    val keys: List<K> =
         signatureInputCopy(
             values = keys,
             maximumEntries = MAX_TRUSTED_KEYS,
             inputName = "trusted keys",
-            validate = {},
+            validate = validate,
         )
 
     init {
@@ -48,5 +47,3 @@ internal class SamlAssertionTrust(keys: List<PublicKey>) {
         const val MAX_TRUSTED_KEYS: Int = 8
     }
 }
-
-internal const val ASSERTION_NAMESPACE: String = "urn:oasis:names:tc:SAML:2.0:assertion"

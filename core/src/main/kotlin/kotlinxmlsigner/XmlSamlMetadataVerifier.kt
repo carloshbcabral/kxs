@@ -8,9 +8,9 @@ import kotlinxmlsigner.internal.saml.METADATA_NAMESPACE
 import kotlinxmlsigner.internal.saml.SamlSignatureElement
 import kotlinxmlsigner.internal.signature.SignatureFailure
 import kotlinxmlsigner.internal.signature.SignatureRejection
-import kotlinxmlsigner.internal.signatureapi.SamlPayloadVerificationOperation
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
+import kotlinxmlsigner.internal.signatureapi.jcaSamlVerification
 
 /** Bounded verification of an exact directly signed SAML 2.0 metadata descriptor on Android. */
 public class XmlSamlMetadataVerifier(
@@ -22,7 +22,7 @@ public class XmlSamlMetadataVerifier(
     workerDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
     private val operation =
-        SamlPayloadVerificationOperation(
+        jcaSamlVerification(
             options =
                 SignatureVerificationOptions(
                     xml = xmlLimits,
