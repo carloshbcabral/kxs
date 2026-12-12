@@ -767,6 +767,22 @@ fiscal validation, and submission to the authority.
 | NF3e 1.00, model 66 | `Nf3e100FiscalSignatures` | Normal electricity billing at a single authorization site |
 | NFCom 1.00, model 62 | `Nfcom100FiscalSignatures` | Normal emission and standard billing at a single authorization site |
 
+The five standalone profiles above derive the access key's year and month
+from the local date written in `dhEmi`. For example, `2026-10-31T23:30:00-03:00`
+contributes `2610`, even though the corresponding UTC date is November 1.
+
+Use a valid date in 2000–2099, uppercase `T`, time through whole seconds
+(`00:00:00` to `23:59:59`) and a signed whole-hour offset from `-11:00` to
+`+12:00`. Use ASCII digits. Both `+00:00` and `-00:00` are accepted.
+
+This tightens earlier development builds. CT-e and MDF-e now reject `Z`,
+fractional-hour offsets and years outside this range. All five profiles
+reject lowercase `t`. An out-of-profile timestamp causes the profile's fiscal
+exception with reason `INVALID_IDENTITY` during signing or integrity
+verification. Set the local issue time and offset before signing. Changing
+the signed `dhEmi` value invalidates the signature. The identity check
+does not validate the full fiscal schema.
+
 Call `sign` from a coroutine with the unsigned XML, the full expected access
 key, the public and private keys, and the signer's DER end certificate.
 The private key can stay in Android Keystore. These profiles use the
