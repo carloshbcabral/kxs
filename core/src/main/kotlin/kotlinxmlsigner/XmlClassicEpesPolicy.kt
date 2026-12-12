@@ -14,8 +14,8 @@ private const val MAX_POLICY_DOCUMENT_BYTES = 1_048_576
  * must match the signed SHA-256 digest. The identifier must be a bounded absolute URN or HTTPS URI.
  * The SPURI must be a bounded, literal HTTPS URI. Both are compared with the authenticated XML
  * without normalization or resolution. Both values use at most 1,024 printable ASCII characters.
- * The schemes use lowercase spelling and fragments are excluded. HTTPS values require a host and
- * exclude user information.
+ * Schemes must be lowercase. Fragments and user information are excluded. HTTPS requires a host.
+ * Host names cannot contain underscores. Bracketed IP literals are handled by the URI parser.
  *
  * @throws IllegalArgumentException for unsupported URI syntax or an empty document or one exceeding
  *   1 MiB.

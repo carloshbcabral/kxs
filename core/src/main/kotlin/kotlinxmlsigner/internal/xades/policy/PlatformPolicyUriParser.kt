@@ -12,7 +12,7 @@ internal object PlatformPolicyUriParser : PolicyUriParser {
                 scheme = uri.scheme,
                 isAbsolute = uri.isAbsolute,
                 isOpaque = uri.isOpaque,
-                hasHost = uri.host != null,
+                host = uri.host,
                 hasUserInfo = uri.rawUserInfo != null,
                 hasFragment = uri.rawFragment != null,
             )

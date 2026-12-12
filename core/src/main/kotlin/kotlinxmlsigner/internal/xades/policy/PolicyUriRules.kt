@@ -5,7 +5,7 @@ internal data class PolicyUriFacts(
     val scheme: String?,
     val isAbsolute: Boolean,
     val isOpaque: Boolean,
-    val hasHost: Boolean,
+    val host: String?,
     val hasUserInfo: Boolean,
     val hasFragment: Boolean,
 )
@@ -31,6 +31,11 @@ internal object PolicyUriRules {
         return parser.parse(value)?.takeIf { it.isAbsolute && !it.hasFragment }
     }
 
-    private fun isHttpsLocation(uri: PolicyUriFacts): Boolean =
-        uri.scheme == "https" && uri.hasHost && !uri.hasUserInfo
+    private fun isHttpsLocation(uri: PolicyUriFacts): Boolean {
+        val host = uri.host
+        if (host.isNullOrEmpty()) return false
+        // Android can return a host name with underscores where other parsers return no host.
+        val isHostAllowed = host.startsWith('[') || '_' !in host
+        return uri.scheme == "https" && isHostAllowed && !uri.hasUserInfo
+    }
 }
