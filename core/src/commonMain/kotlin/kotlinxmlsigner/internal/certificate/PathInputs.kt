@@ -1,14 +1,23 @@
 package kotlinxmlsigner.internal.certificate
 
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlinx.coroutines.ensureActive
+
 private const val MAX_ENTRIES = 8
 private const val TOTAL_BYTES = 131_072
 
-/** All references and bytes are captured before any caller checkpoint. */
-internal class PathInputs(signer: ByteArray, path: List<ByteArray>, anchors: List<ByteArray>) {
+/** Check cancellation while copying, without invoking a caller checkpoint on borrowed data. */
+internal class PathInputs(
+    signer: ByteArray,
+    path: List<ByteArray>,
+    anchors: List<ByteArray>,
+    caller: CoroutineContext = EmptyCoroutineContext,
+) {
     private var remaining = TOTAL_BYTES
     private val leaf = captureSigner(signer)
-    val certificates = capture(path)
-    val trusted = capture(anchors)
+    val certificates = capture(path, caller)
+    val trusted = capture(anchors, caller)
 
     fun check() {
         if (certificates.isEmpty()) rejectPath(CertificatePathStatus.EMPTY_PATH)
@@ -31,11 +40,18 @@ internal class PathInputs(signer: ByteArray, path: List<ByteArray>, anchors: Lis
         return signer.copyOf()
     }
 
-    private fun capture(values: List<ByteArray>): List<ByteArray> {
+    private fun capture(values: List<ByteArray>, caller: CoroutineContext): List<ByteArray> {
+        caller.ensureActive()
         val count = values.size
+        caller.ensureActive()
         if (count !in 0..MAX_ENTRIES) rejectPath(CertificatePathStatus.INPUT_LIMIT)
         val result = ArrayList<ByteArray>(count)
-        for (item in values) {
+        val entries = values.iterator()
+        caller.ensureActive()
+        while (entries.hasNext()) {
+            caller.ensureActive()
+            val item = entries.next()
+            caller.ensureActive()
             if (
                 result.size == count ||
                     item.size !in 1..SignedCertificate.MAX_BYTES ||
@@ -45,7 +61,9 @@ internal class PathInputs(signer: ByteArray, path: List<ByteArray>, anchors: Lis
             }
             remaining -= item.size
             result.add(item.copyOf())
+            caller.ensureActive()
         }
+        caller.ensureActive()
         if (result.size != count) rejectPath(CertificatePathStatus.INPUT_LIMIT)
         return result
     }

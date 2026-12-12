@@ -16,6 +16,7 @@ import kotlinxmlsigner.evidence.timestamp.RequestDispatcher
 import kotlinxmlsigner.evidence.timestamp.TimestampDigestAlgorithm
 import kotlinxmlsigner.evidence.timestamp.TimestampRequest
 import kotlinxmlsigner.internal.certificate.PathFixture
+import kotlinxmlsigner.internal.certificate.caExtension
 import kotlinxmlsigner.internal.certificate.extension
 import kotlinxmlsigner.internal.certificate.pathName
 import kotlinxmlsigner.internal.certificate.pathTime
@@ -66,11 +67,14 @@ internal class TimestampFixture {
     val digest: ByteArray = hash(input)
     private val imprint = Asn1Sequence(listOf(cmsAlgorithm(sha.oid), Asn1.OctetString(digest)))
     private val fields = listOf(Asn1.Int(1), cmsOid(POLICY), imprint, Asn1.Int(2), time)
+
     val signerDer = issue(listOf(tsaPurpose()))
     val info = info(signer.name)
     val token = token()
     val response = statusResponse(0, token)
     val verifier = TimestampResponseAuthenticator(workerDispatcher = RequestDispatcher())
+
+    fun anchorDer(): ByteArray = ca.issue(ca, listOf(caExtension()))
 
     private fun hash(bytes: ByteArray) =
         checkNotNull(OptimalCryptoPrimitives.digest(Sha2.SHA_256, bytes))
