@@ -104,7 +104,7 @@ internal class XadesProfileInspection(
                 identity.checkKeyInfo(verified.shape.signature, profile)
                 binding = XmlXadesCertificateBinding.MATCH
                 baselineCert?.let(identity::checkBaselineHint)
-                time = properties.signingTime(signed, profile, ::validateSigningTime)
+                time = properties.signingTime(signed, profile)
                 properties.dataObjects(parts, profile)
                 policy = inspectExplicitPolicy(signed, expectedPolicy)
                 XmlXadesProfileAssessment(

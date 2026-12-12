@@ -209,6 +209,7 @@ for (layer in
                 "internal/xades/XadesCreationPreparation.kt",
                 "internal/xades/XadesCreationProperties.kt",
                 "internal/xades/XadesCreationReadback.kt",
+                "internal/xades/XadesSigningTime.kt",
                 "kotlinxmlsigner/internal/creation/CreationCompletionContract.kt",
                 "kotlinxmlsigner/internal/creation/IssuerNameContract.kt",
                 "kotlinxmlsigner/internal/creation/PolicyUriContract.kt",

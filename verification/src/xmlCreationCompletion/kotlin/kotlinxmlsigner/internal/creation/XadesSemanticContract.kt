@@ -108,6 +108,59 @@ private fun binaryContract() {
     }
 }
 
+private fun signingTimeContract() {
+    val classic = XmlXadesProfile.CLASSIC_BES
+    val baseline = XmlXadesProfile.BASELINE_B_B
+    fun claim(value: String?, profile: XmlXadesProfile): String? {
+        val tree = parse(value?.let { "<SigningTime>$it</SigningTime>" }.orEmpty())
+        return ProfileSemanticProperties(tree).signingTime(tree.core.snapshot.rootKey, profile)
+    }
+    val local = "2000-02-29T23:59:59.123456789"
+    check(claim(null, classic) == null)
+    requireFailure(rejected, "BASELINE_SIGNING_TIME_MISSING") { claim(null, baseline) }
+    check(claim(local, classic) == local)
+    requireFailure(rejected, "BASELINE_SIGNING_TIME_ZONE_MISSING") { claim(local, baseline) }
+    for (zone in listOf("+00:01", "-13:59", "+14:00", "-14:00")) {
+        check(claim(local + zone, classic) == local + zone)
+        requireFailure(rejected, "BASELINE_SIGNING_TIME_NOT_UTC") { claim(local + zone, baseline) }
+    }
+    for (profile in listOf(classic, baseline)) {
+        for (valid in
+            listOf(
+                "0001-01-01T00:00:00Z",
+                "9999-12-31T23:59:59.1+00:00",
+                "2024-02-29T00:00:00-00:00",
+                local + "Z",
+            )) {
+            check(claim(" $valid ", profile) == valid)
+        }
+        requireFailure(rejected, "SIGNING_TIME_YEAR_ZERO") { claim("0000-x", profile) }
+        for (invalid in listOf("2026-01-01", local + "0Z", local + "+1400", local + "z")) {
+            requireFailure(unsupported, "SIGNING_TIME_LEXICAL_OUTSIDE_SUBSET") {
+                claim(invalid, profile)
+            }
+        }
+        for (invalid in
+            listOf(
+                "1900-02-29T00:00:00Z",
+                "2023-02-29T00:00:00",
+                "2024-04-31T00:00:00+01:00",
+                "2024-13-01T00:00:00Z",
+                "2024-01-00T00:00:00Z",
+                "2024-01-01T24:00:00Z",
+                "2024-01-01T00:60:00Z",
+                "2024-01-01T00:00:60Z",
+                local + "+13:60",
+                local + "+14:01",
+                local + "-14:01",
+                local + "-18:00",
+                local + "+18:00",
+            )) {
+            requireFailure(rejected, "SIGNING_TIME_INVALID") { claim(invalid, profile) }
+        }
+    }
+}
+
 private fun fieldContract() {
     val profile = XmlXadesProfile.BASELINE_B_B
     fun signature(fields: String, selected: XmlXadesProfile = profile, explicit: Boolean = false) {
@@ -135,14 +188,6 @@ private fun fieldContract() {
     requireFailure(rejected, "MISSING_OR_DUPLICATE_SIGNEDSIGNATUREPROPERTIES") {
         missing.one(missing.core.snapshot.rootKey, "SignedSignatureProperties")
     }
-    fun time(content: String) {
-        val tree = parse("<SigningTime>$content</SigningTime>")
-        ProfileSemanticProperties(tree).signingTime(tree.core.snapshot.rootKey, profile) { _, _ ->
-            error("Invalid lexical input reached the calendar")
-        }
-    }
-    requireFailure(rejected, "SIGNING_TIME_YEAR_ZERO") { time("0000-x") }
-    requireFailure(unsupported, "SIGNING_TIME_LEXICAL_OUTSIDE_SUBSET") { time("2026-01-01") }
     val description = parse("x".repeat(1025))
     requireFailure(unsupported, "DESCRIPTION_LOCAL_LIMIT") {
         description.checkDescription(description.core.snapshot.rootKey)
@@ -174,13 +219,7 @@ internal fun checkVerifiedProperties(
     val fields = ProfileSemanticProperties(tree)
     val signed = fields.signatureProperties(parts.properties, profile, hasExplicitPolicy = false)
     checkVerifiedCertificate(tree, profile, signed, result.shape.signature)
-    var calls = 0
-    val time =
-        fields.signingTime(signed, profile) { lexical, selected ->
-            check(lexical == "2026-12-01T12:00:00Z" && selected == profile)
-            calls++
-        }
-    check(calls == 1 && time == "2026-12-01T12:00:00Z")
+    check(fields.signingTime(signed, profile) == "2026-12-01T12:00:00Z")
     if (oversizedDescription) {
         requireFailure(unsupported, "DESCRIPTION_LOCAL_LIMIT") {
             fields.dataObjects(parts, profile)
@@ -218,6 +257,7 @@ internal fun checkVerifiedProperties(
 internal fun checkSemanticFields() {
     binaryContract()
     fieldContract()
+    signingTimeContract()
     checkCertificateFields()
     checkIssuerNames()
     checkPolicyUris()

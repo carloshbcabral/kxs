@@ -41,7 +41,6 @@ internal class ProfileSemanticProperties(private val tree: ProfileSemanticTree) 
     fun signingTime(
         signature: XmlNodeKey,
         profile: XmlXadesProfile,
-        validate: (String, XmlXadesProfile) -> Unit,
     ): String? {
         val times = tree.children(signature).filter { tree.named(it, "SigningTime") }
         if (times.isEmpty()) {
@@ -55,19 +54,7 @@ internal class ProfileSemanticProperties(private val tree: ProfileSemanticTree) 
         }
         tree.attributes(times.single(), emptySet())
         val text = tree.text(times.single(), 128).trim()
-        if (text.startsWith("0000-")) {
-            semanticReject("SIGNING_TIME_YEAR_ZERO")
-        }
-        // A documented ISO subset, not a replacement implementation of the xsd:dateTime grammar.
-        if (
-            !Regex(
-                    "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})?",
-                )
-                .matches(text)
-        ) {
-            semanticUnsupported("SIGNING_TIME_LEXICAL_OUTSIDE_SUBSET")
-        }
-        validate(text, profile)
+        validateSigningTime(text, profile)
         return text
     }
 
