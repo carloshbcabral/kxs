@@ -47,10 +47,10 @@ import kotlinxmlsigner.internal.xades.ClassicArchiveCapture
 import kotlinxmlsigner.internal.xades.ClassicXCapture
 import kotlinxmlsigner.internal.xades.DirectTimeCapture
 import kotlinxmlsigner.internal.xades.DirectTimeInput
+import kotlinxmlsigner.internal.xades.JcaProfileCertificate
 import kotlinxmlsigner.internal.xades.ProfileSemanticTree
 import kotlinxmlsigner.internal.xades.XadesDataReference
 import kotlinxmlsigner.internal.xades.XadesProfileInspection
-import kotlinxmlsigner.internal.xades.XadesSigningCertificate
 import kotlinxmlsigner.internal.xades.XadesUnsignedCapture
 import kotlinxmlsigner.internal.xades.XadesUnsignedScope
 import kotlinxmlsigner.internal.xades.XadesVerificationRequest
@@ -98,17 +98,21 @@ internal class SignatureVerificationOperation(
                 selection = request.selection,
             )
         val semanticTree = ProfileSemanticTree(checked.tree)
+        val digestMatcher = JcaSignatureCrypto(options.rsa, checkpoint)
+        val identity =
+            JcaProfileCertificate(
+                der = request.certificateDer,
+                certificate = certificate,
+                digestMatcher = digestMatcher,
+                checkpoint = checked.tree.work.checkpoint,
+            )
         val inspection =
             XadesProfileInspection(
                     tree = semanticTree,
-                    crypto = JcaSignatureCrypto(options.rsa, checkpoint),
+                    digestMatcher = digestMatcher,
                     unsignedScope = request.unsignedScope,
                 )
-                .inspect(
-                    verified = checked.result,
-                    request = request,
-                    certificate = XadesSigningCertificate(request.certificateDer, certificate),
-                )
+                .inspect(verified = checked.result, request = request, certificate = identity)
         val admission = xadesAdmission(checked, request.requirement, inspection.dataReference)
         val protectedPayload =
             admission.payload?.takeIf {

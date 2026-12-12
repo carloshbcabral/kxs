@@ -7,13 +7,12 @@ import kotlinxmlsigner.XmlXadesProfile
 import kotlinxmlsigner.XmlXadesProfileAssessment
 import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.internal.reference.XmlReferenceException
+import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
-import kotlinxmlsigner.internal.signature.SignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureReferenceCheck
-import kotlinxmlsigner.internal.signature.SigningCertificateIdentity
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationSelection
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -42,13 +41,6 @@ internal data class XadesSignedProfile(
     }
 }
 
-internal data class XadesSigningCertificate(
-    val der: ByteArray,
-    val certificate: SigningCertificateIdentity,
-) {
-    override fun toString(): String = "XadesSigningCertificate"
-}
-
 internal data class XadesProfileInspectionResult(
     val assessment: XmlXadesProfileAssessment,
     val certificateBinding: XmlXadesCertificateBinding = XmlXadesCertificateBinding.NOT_ASSESSED,
@@ -63,13 +55,13 @@ internal data class XadesDataReference(val index: Int, val target: XmlNodeKey)
 /** Interprets properties and the data reference checked by the same engine and snapshot. */
 internal class XadesProfileInspection(
     private val tree: ProfileSemanticTree,
-    private val crypto: SignatureCrypto,
+    private val digestMatcher: ReferenceDigestMatcher,
     private val unsignedScope: XadesUnsignedScope,
 ) {
     fun inspect(
         verified: SignatureEngineResult,
         request: XadesVerificationRequest,
-        certificate: XadesSigningCertificate,
+        certificate: ProfileCertificateIdentity,
     ): XadesProfileInspectionResult {
         val profile = request.profile
         if (verified.integrityState != SignatureCheckState.VALID) {
@@ -83,7 +75,7 @@ internal class XadesProfileInspection(
     private fun inspectAuthenticated(
         verified: SignatureEngineResult,
         signedProfile: XadesSignedProfile,
-        certificate: XadesSigningCertificate,
+        certificate: ProfileCertificateIdentity,
     ): XadesProfileInspectionResult {
         val profile = signedProfile.base
         var policy = ClassicEpesPolicyAssessment.NotAssessed
@@ -107,7 +99,7 @@ internal class XadesProfileInspection(
                         profile,
                         expectedPolicy != null,
                     )
-                val identity = certificateChecks(certificate)
+                val identity = ProfileSemanticCertificate(tree, certificate)
                 val baselineCert = identity.check(signed, profile)
                 identity.checkKeyInfo(verified.shape.signature, profile)
                 binding = XmlXadesCertificateBinding.MATCH
@@ -145,19 +137,11 @@ internal class XadesProfileInspection(
         )
     }
 
-    private fun certificateChecks(
-        certificate: XadesSigningCertificate,
-    ): ProfileSemanticCertificate =
-        ProfileSemanticCertificate(
-            tree,
-            JcaProfileCertificate(certificate, crypto, tree.core.work.checkpoint),
-        )
-
     private fun inspectExplicitPolicy(
         signed: XmlNodeKey,
         expected: XmlClassicEpesPolicy?,
     ): ClassicEpesPolicyAssessment =
-        expected?.let { ClassicEpesPolicyInspection(tree, crypto).inspect(signed, it) }
+        expected?.let { ClassicEpesPolicyInspection(tree, digestMatcher).inspect(signed, it) }
             ?: ClassicEpesPolicyAssessment.NotAssessed
 
     private fun requireSignatureAlgorithms(result: SignatureEngineResult) {
