@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.signature
 
-import java.security.MessageDigest
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionCollector
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
@@ -16,7 +15,7 @@ import kotlinxmlsigner.internal.xml.XmlElement
 internal class SignatureReferenceValidator(
     private val tree: SignatureTree,
     private val canonicalWork: SignatureCanonicalWork,
-    private val crypto: SignatureCrypto,
+    private val crypto: ReferenceDigestMatcher,
     private val projection: SignatureProjectionRequest? = null,
     private val isManifestAllowed: Boolean = false,
 ) {
@@ -65,8 +64,8 @@ internal class SignatureReferenceValidator(
                 isSignedInfo = false,
                 projection = collector,
             )
-        val digest = crypto.digest(canonical)
-        val isMatching = MessageDigest.isEqual(digest, reference.digestValue)
+        val isMatching =
+            crypto.matchesDigest(canonicalBytes = canonical, expected = reference.digestValue)
         tree.work.checkpoint()
         return SignatureReferenceCheck(
             reference = reference,
@@ -117,8 +116,8 @@ internal class SignatureReferenceValidator(
         selection: XmlNodeSelection,
     ): SignatureReferenceCheck {
         val decoded = canonicalWork.decodeReference(selection)
-        val digest = crypto.digest(decoded)
-        val isMatching = MessageDigest.isEqual(digest, reference.digestValue)
+        val isMatching =
+            crypto.matchesDigest(canonicalBytes = decoded, expected = reference.digestValue)
         tree.work.checkpoint()
         return SignatureReferenceCheck(
             reference = reference,
