@@ -1,10 +1,10 @@
 package kotlinxmlsigner.internal.signature
 
 import java.math.BigInteger
-import java.time.OffsetDateTime
-import java.time.format.DateTimeParseException
 import javax.security.auth.x500.X500Principal
+import kotlin.time.Instant
 import kotlinxmlsigner.internal.collections.snapshotList
+import kotlinxmlsigner.internal.time.parseClassicReferenceTime
 import kotlinxmlsigner.internal.xml.XmlComment
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlInstruction
@@ -43,7 +43,7 @@ internal data class CrlReference(
 
 internal data class CrlReferenceIdentifier(
     val issuer: X500Principal,
-    val issueTime: OffsetDateTime,
+    val issueTime: Instant,
     val number: BigInteger?,
 )
 
@@ -60,7 +60,7 @@ internal sealed interface ReferenceResponder {
 internal data class OcspReference(
     val digest: ReferenceDigest,
     val responder: ReferenceResponder,
-    val producedAt: OffsetDateTime,
+    val producedAt: Instant,
 )
 
 private const val XADES_NAMESPACE = "http://uri.etsi.org/01903/v1.3.2#"
@@ -70,10 +70,6 @@ private const val MAXIMUM_DATE = 64
 private const val MAXIMUM_INTEGER = 64
 private const val MAXIMUM_HINT = 1024
 private const val MAXIMUM_BINARY_TEXT = 256
-private val dateTime =
-    Regex(
-        """[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:Z|[+-](?:(?:0[0-9]|1[0-3]):[0-5][0-9]|14:00))""",
-    )
 
 /** SHA-256 subset. Call with the direct unsigned container of the already verified signature. */
 internal class ClassicValidationReferenceParser(private val tree: SignatureTree) {
@@ -276,15 +272,8 @@ private fun SignatureTree.readInteger(key: XmlNodeKey): BigInteger {
     return BigInteger(value)
 }
 
-private fun SignatureTree.readDate(key: XmlNodeKey): OffsetDateTime {
-    val value = referenceText(key, MAXIMUM_DATE).trim()
-    if (!dateTime.matches(value) || value.startsWith("0000-")) malformed()
-    return try {
-        OffsetDateTime.parse(value)
-    } catch (_: DateTimeParseException) {
-        malformed()
-    }
-}
+private fun SignatureTree.readDate(key: XmlNodeKey): Instant =
+    parseClassicReferenceTime(referenceText(key, MAXIMUM_DATE).trim()) ?: malformed()
 
 private fun SignatureTree.referenceText(key: XmlNodeKey, maximum: Int): String {
     attributes(key, emptySet())

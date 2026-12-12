@@ -3,6 +3,7 @@ package kotlinxmlsigner
 import java.math.BigInteger
 import java.time.Instant
 import javax.security.auth.x500.X500Principal
+import kotlin.time.toJavaInstant
 import kotlinxmlsigner.internal.collections.snapshotList
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceRejection
@@ -106,7 +107,7 @@ public class XmlClassicCrlReference internal constructor(private val value: CrlR
 
     /** The claimed issue time when the XML carries a CRL identifier. */
     public val issueTime: Instant?
-        get() = value.identifier?.run { issueTime.toInstant() }
+        get() = value.identifier?.run { issueTime.toJavaInstant() }
 
     /** The CRL number claimed by the XML, when present. */
     public val number: BigInteger?
@@ -121,7 +122,7 @@ public class XmlClassicCrlReference internal constructor(private val value: CrlR
 public class XmlClassicOcspReference internal constructor(private val value: OcspReference) {
     /** The XML claim corresponding to the OCSP responder's producedAt field. */
     public val producedAt: Instant
-        get() = value.producedAt.toInstant()
+        get() = value.producedAt.toJavaInstant()
 
     /** The claimed responder distinguished name for the by-name form. */
     public val responderName: X500Principal?
