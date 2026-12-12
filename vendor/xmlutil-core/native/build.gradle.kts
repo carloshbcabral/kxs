@@ -22,6 +22,7 @@ val provenance =
 fun pin(name: String): String = requireNotNull(provenance.getProperty(name))
 
 group = pin("modified.group")
+
 version = pin("modified.version")
 
 // All five upstream Native source variants contain the same archive.
@@ -62,7 +63,9 @@ val prepareNativeSource =
             check(digest(file.readBytes()) == archiveSha) { "Unexpected Native sources." }
             ZipFile(file).use { zip ->
                 val original = zip.getInputStream(zip.getEntry(entry)).use { it.readBytes() }
-                check(digest(original) == originalSha) { "Native reader differs from the patch base." }
+                check(digest(original) == originalSha) {
+                    "Native reader differs from the patch base."
+                }
             }
             val corrected = patched.file(entry.removePrefix("commonMain/")).asFile
             check(digest(corrected.readBytes()) == patchedSha) { "Unexpected patched reader." }
@@ -119,6 +122,24 @@ kotlin {
     }
 }
 
+// Expose just the corrected common KLIB to the metadata compiler in Core.
+val commonReaderElements =
+    configurations.create("commonReaderElements") {
+        isCanBeResolved = false
+    }
+
+kotlin.targets.named("metadata") {
+    compilations.configureEach {
+        if (name == "commonMain") {
+            val producer = compileTaskProvider
+            val classes = output.classesDirs
+            commonReaderElements.outgoing.artifact(providers.provider { classes.singleFile }) {
+                builtBy(producer)
+            }
+        }
+    }
+}
+
 abstract class VerifyNativeReader : DefaultTask() {
     @get:Inject abstract val runner: ExecOperations
     @get:InputFile abstract val upstream: RegularFileProperty
@@ -163,7 +184,9 @@ kotlin.targets.withType<KotlinNativeTarget>().configureEach {
         configurations.create("original${suffix}Klib") {
             isCanBeConsumed = false
             isTransitive = false
-            attributes { attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class.java, "kotlin-api")) }
+            attributes {
+                attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage::class.java, "kotlin-api"))
+            }
         }
     val artifactName = "core-${targetName.lowercase()}"
     project.dependencies.add(

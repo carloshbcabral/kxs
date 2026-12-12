@@ -5,7 +5,6 @@ import java.util.zip.ZipFile
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -13,6 +12,7 @@ plugins {
 }
 
 group = "io.github.carloshbcabral.kotlinxmlsigner"
+
 version = "0.1.0-dev.31"
 
 // Android's KMP compiler takes whole source roots and can ignore SourceDirectorySet filters.
@@ -80,14 +80,20 @@ kotlin {
 
     sourceSets {
         val sharedPlatform = "src/jvmAndAndroidMain/kotlin"
-        jvmMain { kotlin.srcDir(sharedPlatform) }
-        getByName("androidMain").kotlin.srcDir(sharedPlatform)
+        jvmMain {
+            kotlin.srcDir(sharedPlatform)
+            dependencies { implementation(project(":xmlutil-core-jvm")) }
+        }
+        getByName("androidMain").apply {
+            kotlin.srcDir(sharedPlatform)
+            dependencies { implementation(project(":xmlutil-core-jvm")) }
+        }
+        nativeMain.dependencies { implementation(project(":xmlutil-core-native")) }
         commonMain {
             kotlin.srcDir("src/xmlFoundation/kotlin")
             kotlin.srcDir(stagePortableSources)
             dependencies {
                 api(libs.coroutines.core)
-                implementation(libs.xmlutil.core)
                 implementation(libs.awesn1.core)
                 implementation(libs.cryptography.core)
                 implementation(libs.cryptography.provider.optimal)
@@ -97,17 +103,31 @@ kotlin {
     }
 }
 
+// Vendor projects own the upstream source and ABI inputs. Core consumes only corrected projects.
 configurations.configureEach {
-    val platform = attributes.getAttribute(KotlinPlatformType.attribute)
-    if (platform == KotlinPlatformType.jvm || platform == KotlinPlatformType.androidJvm) {
-        resolutionStrategy.dependencySubstitution {
-            substitute(module("io.github.pdvrieze.xmlutil:core")).using(project(":xmlutil-core-jvm"))
-        }
-    } else if (platform == KotlinPlatformType.native) {
-        resolutionStrategy.dependencySubstitution {
-            substitute(module("io.github.pdvrieze.xmlutil:core")).using(project(":xmlutil-core-native"))
+    resolutionStrategy.eachDependency {
+        if (requested.group == "io.github.pdvrieze.xmlutil") {
+            throw GradleException("Unexpected upstream XML dependency: $requested")
         }
     }
+}
+
+// Only the metadata compiler needs the common KLIB shared by the corrected readers.
+val readerMetadata =
+    configurations.create("readerMetadata") {
+        isCanBeConsumed = false
+        isTransitive = false
+    }
+
+dependencies {
+    add(
+        readerMetadata.name,
+        project(mapOf("path" to ":xmlutil-core-native", "configuration" to "commonReaderElements")),
+    )
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompileCommon>().configureEach {
+    if (name == "compileCommonMainKotlinMetadata") libraries.from(readerMetadata)
 }
 
 // Bind the actual runtime files, including the corrected reader and the service provider.
@@ -128,13 +148,19 @@ val verifyKmpRuntime =
             for ((name, artifacts) in runtimes) {
                 val entries = artifacts.get()
                 val readers =
-                    entries.filter { artifact ->
-                        val id = artifact.id.componentIdentifier
-                        id is ProjectComponentIdentifier && id.projectPath == ":xmlutil-core-jvm"
-                    }.map { it.file }
-                check(readers == listOf(corrected.asFile)) { "Unexpected XML reader on $name: $readers" }
-                val modules =
-                    entries.mapNotNull { it.id.componentIdentifier as? ModuleComponentIdentifier }
+                    entries
+                        .filter { artifact ->
+                            val id = artifact.id.componentIdentifier
+                            id is ProjectComponentIdentifier &&
+                                id.projectPath == ":xmlutil-core-jvm"
+                        }
+                        .map { it.file }
+                check(readers == listOf(corrected.asFile)) {
+                    "Unexpected XML reader on $name: $readers"
+                }
+                val modules = entries.mapNotNull {
+                    it.id.componentIdentifier as? ModuleComponentIdentifier
+                }
                 check(modules.none { it.group == "io.github.pdvrieze.xmlutil" }) {
                     "Unexpected upstream reader on $name"
                 }
@@ -144,26 +170,34 @@ val verifyKmpRuntime =
                         "Missing $expected on $name"
                     }
                 }
-                val service = "META-INF/services/dev.whyoleg.cryptography.CryptographyProviderContainer"
-                val providers =
-                    entries.flatMap { artifact ->
-                        ZipFile(artifact.file).use { archive ->
-                            val descriptor = archive.getEntry(service)
-                            if (descriptor == null) {
-                                emptyList()
-                            } else {
-                                archive.getInputStream(descriptor).bufferedReader().useLines { lines ->
-                                    lines.map { it.substringBefore('#').trim() }
-                                        .filter { it.isNotEmpty() }
-                                        .toList()
-                                }
+                val service =
+                    "META-INF/services/dev.whyoleg.cryptography.CryptographyProviderContainer"
+                val providers = entries.flatMap { artifact ->
+                    ZipFile(artifact.file).use { archive ->
+                        val descriptor = archive.getEntry(service)
+                        if (descriptor == null) {
+                            emptyList()
+                        } else {
+                            archive.getInputStream(descriptor).bufferedReader().useLines { lines ->
+                                lines
+                                    .map { it.substringBefore('#').trim() }
+                                    .filter { it.isNotEmpty() }
+                                    .toList()
                             }
                         }
                     }
-                check(providers == listOf("dev.whyoleg.cryptography.providers.jdk.JdkCryptographyProviderContainer")) {
+                }
+                check(
+                    providers ==
+                        listOf(
+                            "dev.whyoleg.cryptography.providers.jdk.JdkCryptographyProviderContainer",
+                        ),
+                ) {
                     "Unexpected provider services on $name"
                 }
-                logger.lifecycle("$name uses ${readers.single().name} and the JDK provider $version")
+                logger.lifecycle(
+                    "$name uses ${readers.single().name} and the JDK provider $version",
+                )
             }
         }
     }
@@ -196,7 +230,9 @@ abstract class VerifyKmpBinaries : DefaultTask() {
         val android = androidArchive.get().asFile
         check(inspect(jvm, jvm.name, false)) { "Missing Core classes in $jvm" }
         check(inspect(android, android.name, true)) { "Missing Core classes in $android" }
-        logger.lifecycle("Checked ${runtime.size} runtime archives and the Core JVM and Android binaries.")
+        logger.lifecycle(
+            "Checked ${runtime.size} runtime archives and the Core JVM and Android binaries.",
+        )
     }
 
     private fun inspect(file: File, location: String, aar: Boolean): Boolean {
@@ -254,6 +290,8 @@ val verifyKmpBinaries =
         androidArchive.set(layout.buildDirectory.file("outputs/aar/${project.name}.aar"))
     }
 
-tasks.matching { it.name == "check" || it.name.startsWith("publish") }.configureEach {
-    dependsOn(verifyKmpBinaries)
-}
+tasks
+    .matching { it.name == "check" || it.name.startsWith("publish") }
+    .configureEach {
+        dependsOn(verifyKmpBinaries)
+    }
