@@ -57,8 +57,11 @@ val stagePortableSources =
                 "kotlinxmlsigner/evidence/timestamp/response/CmsOptionalAttributes.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/EssBindingSchema.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/ResponseWireGuard.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/TstInfoSchema.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/TstOptionalSchema.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/TstTimeSchema.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/ResponseStatusSchema.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/ResponseStrings.kt",
-                "kotlinxmlsigner/evidence/timestamp/response/ResponseDer.kt",
             )
         }
         into(layout.buildDirectory.dir("generated/portable/kotlin"))

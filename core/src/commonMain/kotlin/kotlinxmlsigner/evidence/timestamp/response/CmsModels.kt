@@ -28,6 +28,10 @@ internal fun ResponseOperation.matchesHash(
             }
             rejectResponse(TimestampResponseRejection.PROVIDER_FAILURE)
         }
+    return sameImprint(actual, expected)
+}
+
+internal fun sameImprint(actual: ByteArray, expected: ByteArray): Boolean {
     if (expected.size != actual.size) return false
     var difference = 0
     for (index in actual.indices) {

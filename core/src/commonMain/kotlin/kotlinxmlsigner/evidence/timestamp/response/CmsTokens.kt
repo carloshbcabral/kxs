@@ -1,13 +1,10 @@
 package kotlinxmlsigner.evidence.timestamp.response
 
-import at.asitplus.awesn1.Asn1Element
-import at.asitplus.awesn1.encoding.parse
 import kotlinxmlsigner.internal.crypto.CryptoPrimitives
 import kotlinxmlsigner.internal.crypto.OptimalCryptoPrimitives
 import kotlinxmlsigner.internal.crypto.OptimalSignatures
 import kotlinxmlsigner.internal.crypto.ReferenceDigests
 import kotlinxmlsigner.internal.crypto.SignaturePrimitives
-import kotlinxmlsigner.internal.crypto.checkDerBounds
 
 /**
  * Signed CMS content and selected certificate only. Neither a trusted signer nor a trusted time.
@@ -59,36 +56,16 @@ internal class CmsTokens(
         )
 
     private fun read(snapshot: ByteArray, operation: ResponseOperation): ParsedCmsToken {
-        checkpoint()
         val token =
-            responseNative(TimestampResponseRejection.INVALID_DER) {
-                Asn1Element.parse(snapshot, limit = snapshot.size.toLong())
-            }
-        // Bound inferred OCTET STRING children separately from the shared wire-node accounting.
-        token.checkDerBounds(
-            maxNodes = MATERIALIZED_NODES,
-            maxDepth = MATERIALIZED_DEPTH,
-            checkpoint = checkpoint,
-        ) {
-            rejectResponse(TimestampResponseRejection.MATERIALIZATION_LIMIT)
-        }
-        ResponseWireGuard.check(
-            root = token,
-            limits = limits.structure,
-            checkpoint = checkpoint,
-            budget = budget,
-        )
-        val encoded =
-            ResponseDer.encoded(token, limits.maxTokenBytes, TimestampResponseRejection.TOKEN_LIMIT)
-        if (!encoded.contentEquals(snapshot)) rejectResponse(TimestampResponseRejection.INVALID_DER)
+            ResponseDer.parse(
+                bytes = snapshot,
+                limits = limits,
+                checkpoint = checkpoint,
+                budget = budget,
+            )
         val envelope = CmsEnvelopeSchema.read(token, operation)
         val attributes = CmsAttributesSchema.read(envelope.signer, envelope.content, operation)
         checkpoint()
         return ParsedCmsToken(envelope, attributes)
-    }
-
-    private companion object {
-        const val MATERIALIZED_NODES = 8_192
-        const val MATERIALIZED_DEPTH = 64
     }
 }

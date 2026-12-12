@@ -1,5 +1,6 @@
 package kotlinxmlsigner.evidence.timestamp.response
 
+internal const val RESPONSE_BYTES: Int = 131_072
 internal const val TOKEN_BYTES: Int = 65_536
 internal const val TST_INFO_BYTES: Int = 8192
 internal const val CERTIFICATE_BYTES: Int = 16_384
@@ -10,11 +11,14 @@ internal const val RESPONSE_NODES: Int = 4096
 internal const val SIGNED_ATTRIBUTES: Int = 64
 internal const val ATTRIBUTE_VALUES: Int = 16
 internal const val POLICY_CHARACTERS: Int = 128
+internal const val ACCEPTED_POLICIES: Int = 16
+internal const val NONCE_BYTES: Int = 32
+internal const val STATUS_CHARACTERS: Int = 2048
 internal const val FRACTION_DIGITS: Int = 128
 
 /** Actual constructed-wire budgets, checked after byte-bounded native materialization. */
 internal class TimestampStructureLimits(
-    /** Maximum depth, including primitive fields. The root has depth 1. */
+    /** Maximum depth, including primitive fields; the root has depth1. */
     val maxDepth: Int = RESPONSE_DEPTH,
     /** Maximum actual wire nodes; guessed children of primitive octets are excluded. */
     val maxNodes: Int = RESPONSE_NODES,
@@ -64,8 +68,18 @@ internal class TimestampAttributeLimits(
     }
 }
 
-/** Token-only limits. Callers can tighten each ceiling. */
+/**
+ * Response-operation profile ceilings. Values may only reduce the initial fixed limits.
+ *
+ * These are not universal certificate, CRL, historical-evidence or post-quantum budgets. The native
+ * parser is byte-bounded before materialization; depth and node checks follow it. Each retained DER
+ * component remains separately bounded and its byte-array getter returns a defensive copy. Remote
+ * status strings have a fixed aggregate budget of 2048 UTF-16 code units, after native UTF-8
+ * validation; their encoded-byte precheck allows up to four bytes per code unit.
+ */
 internal class TimestampResponseLimits(
+    /** Maximum response bytes, checked before the input copy or native parsing. */
+    val maxResponseBytes: Int = RESPONSE_BYTES,
     /** Maximum embedded complete CMS token bytes. */
     val maxTokenBytes: Int = TOKEN_BYTES,
     /** Maximum embedded TSTInfo DER content bytes. */
@@ -78,6 +92,9 @@ internal class TimestampResponseLimits(
     val attributes: TimestampAttributeLimits = TimestampAttributeLimits(),
 ) {
     init {
+        require(maxResponseBytes in 0..RESPONSE_BYTES) {
+            "Response byte limit exceeds the profile."
+        }
         require(maxTokenBytes in 0..TOKEN_BYTES) { "Token byte limit exceeds the profile." }
         require(maxTstInfoBytes in 0..TST_INFO_BYTES) { "TSTInfo byte limit exceeds the profile." }
     }

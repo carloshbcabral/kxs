@@ -6,6 +6,7 @@ import kotlinxmlsigner.internal.certificate.CertificateExtensions
 import kotlinxmlsigner.internal.certificate.CertificateName
 import kotlinxmlsigner.internal.certificate.CertificatePathStatus
 import kotlinxmlsigner.internal.certificate.CertificateValidity
+import kotlinxmlsigner.internal.certificate.ExtensionProblem
 import kotlinxmlsigner.internal.certificate.PathFailure
 import kotlinxmlsigner.internal.certificate.SignedCertificate
 import kotlinxmlsigner.internal.crypto.PublicKeyShape
@@ -13,16 +14,25 @@ import kotlinxmlsigner.internal.crypto.SoftwareKeyPolicy
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
 
+internal data class CmsSubjectIdentity(
+    val name: CertificateName,
+    val extensions: CertificateExtensions,
+    val ski: ByteArray?,
+)
+
 /** Operation-local identity and strictly admitted subject key. No issuer trust is implied. */
 internal class CmsCertificate
 private constructor(
     val der: ByteArray,
     val issuer: CertificateName,
+    val subject: CmsSubjectIdentity,
     val serial: Asn1Element,
-    val ski: ByteArray?,
     val spki: Asn1Element,
     val shape: PublicKeyShape,
 ) {
+    val ski: ByteArray?
+        get() = subject.ski
+
     companion object {
         private const val ISSUER = 2
         private const val VALIDITY = 3
@@ -45,13 +55,14 @@ private constructor(
                 rejectResponse(TimestampResponseRejection.INVALID_RESPONSE)
             }
             CertificateValidity.read(fields[VALIDITY])
-            CertificateName.read(fields[SUBJECT])
+            val subject = CertificateName.read(fields[SUBJECT])
             val extensions =
                 CertificateExtensions.read(
                     fields = fields,
                     checkpoint = operation.checkpoint,
                     inspect = operation::inspect,
                     onInvalidDer = { rejectResponse(TimestampResponseRejection.INVALID_DER) },
+                    onInvalid = ::rejectExtension,
                 )
             val ski =
                 extensions[SUBJECT_KEY_ID]?.let { identifier ->
@@ -75,15 +86,24 @@ private constructor(
                 }
             return CmsCertificate(
                 der = bytes,
+                subject = CmsSubjectIdentity(subject, extensions, ski),
                 issuer = CertificateName.read(fields[ISSUER]),
                 serial = fields.first(),
-                ski = ski,
                 spki = spki,
                 shape = shape,
             )
         }
     }
 }
+
+private fun rejectExtension(problem: ExtensionProblem): Nothing =
+    rejectResponse(
+        when (problem) {
+            ExtensionProblem.PURPOSE -> TimestampResponseRejection.INVALID_TSA_PURPOSE
+            ExtensionProblem.KEY_USAGE -> TimestampResponseRejection.INVALID_TSA_KEY_USAGE
+            ExtensionProblem.NON_CANONICAL -> TimestampResponseRejection.INVALID_DER
+        },
+    )
 
 private fun ResponseOperation.inspect(root: Asn1Element) {
     ResponseWireGuard.check(
@@ -100,13 +120,16 @@ internal object CmsCertificates {
         supplied: List<ByteArray>,
         limits: TimestampCertificateLimits,
         budget: PairedTimestampBudget?,
+        checkpoint: () -> Unit = {},
     ): List<ByteArray> {
+        checkpoint()
         if (supplied.size > limits.maxCertificates) {
             rejectResponse(TimestampResponseRejection.CERTIFICATE_LIMIT)
         }
         val snapshots = mutableListOf<ByteArray>()
         var total = 0L
         for (bytes in supplied) {
+            checkpoint()
             total += bytes.size
             if (
                 snapshots.size >= limits.maxCertificates ||
@@ -118,6 +141,7 @@ internal object CmsCertificates {
             budget?.admitCertificate(bytes.size)
             snapshots.add(bytes.copyOf())
         }
+        checkpoint()
         return snapshots
     }
 

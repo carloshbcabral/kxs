@@ -16,8 +16,10 @@ internal fun cmsAttribute(oid: String, value: Asn1Element) =
 internal data class SignerInput(val sid: Asn1Element, val signature: ByteArray)
 
 /** Synthetic assertion only. No valid certificate or signer is needed at this parsing boundary. */
-internal class CmsFixture(val digest: TimestampDigestAlgorithm = TimestampDigestAlgorithm.SHA_256) {
-    val content = "abc".encodeToByteArray()
+internal class CmsFixture(
+    val digest: TimestampDigestAlgorithm = TimestampDigestAlgorithm.SHA_256,
+    val content: ByteArray = "abc".encodeToByteArray(),
+) {
     val signature = byteArrayOf(1, 2, 3)
     val hash =
         when (digest) {
