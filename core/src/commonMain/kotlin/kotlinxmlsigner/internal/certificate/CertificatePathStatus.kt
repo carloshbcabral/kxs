@@ -46,21 +46,31 @@ internal fun requireSupported(supported: Boolean) {
 }
 
 internal inline fun assessPath(operation: () -> Unit): CertificatePathStatus =
-    try {
+    withPathStatus({ it }) {
         operation()
         CertificatePathStatus.PATH_ACCEPTED
+    }
+
+internal inline fun <T> withPathStatus(
+    rejected: (CertificatePathStatus) -> T,
+    operation: () -> T,
+): T =
+    try {
+        operation()
     } catch (failure: PathFailure) {
-        failure.status
+        rejected(failure.status)
     } catch (failure: CertificateSignatureException) {
-        failure.reason.pathStatus()
+        rejected(failure.reason.pathStatus())
     } catch (failure: SignatureOperationException) {
         val reason = failure.reason
-        when {
-            reason == SignatureRejection.ALGORITHM_UNAVAILABLE ->
-                CertificatePathStatus.UNSUPPORTED_ALGORITHM
-            reason in keyRejections -> CertificatePathStatus.DISALLOWED_KEY
-            else -> CertificatePathStatus.EXECUTION_FAILURE
-        }
+        rejected(
+            when {
+                reason == SignatureRejection.ALGORITHM_UNAVAILABLE ->
+                    CertificatePathStatus.UNSUPPORTED_ALGORITHM
+                reason in keyRejections -> CertificatePathStatus.DISALLOWED_KEY
+                else -> CertificatePathStatus.EXECUTION_FAILURE
+            },
+        )
     }
 
 private val keyRejections =

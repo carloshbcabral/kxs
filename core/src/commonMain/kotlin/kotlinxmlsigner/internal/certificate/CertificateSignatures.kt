@@ -34,7 +34,34 @@ internal class CertificateSignatures(
     fun verifySigned(certificate: SignedCertificate, issuer: ByteArray): Boolean {
         val algorithm = certificate.algorithm
         val shape = issuerShape(issuer, algorithm)
-        val signature = certificate.signatureBytes()
+        return verifyBytes(
+            algorithm = algorithm,
+            issuer = issuer,
+            shape = shape,
+            input = certificate.signedBytes(),
+            signature = certificate.signatureBytes(),
+        )
+    }
+
+    /** Only the direct SHA-256 with RSA profile can enter this operation. */
+    fun verifyList(issuer: ByteArray, input: ByteArray, signature: ByteArray): Boolean {
+        val algorithm = CertificateAlgorithm.RSA_SHA256
+        return verifyBytes(
+            algorithm = algorithm,
+            issuer = issuer,
+            shape = issuerShape(issuer, algorithm),
+            input = input,
+            signature = signature,
+        )
+    }
+
+    private fun verifyBytes(
+        algorithm: CertificateAlgorithm,
+        issuer: ByteArray,
+        shape: PublicKeyShape,
+        input: ByteArray,
+        signature: ByteArray,
+    ): Boolean {
         checkEncoding(signature, shape)
         checkpoint()
         val isValid =
@@ -42,11 +69,12 @@ internal class CertificateSignatures(
                 primitives.verify(
                     scheme = SignatureScheme(algorithm.digest, shape.curve),
                     spki = issuer,
-                    input = certificate.signedBytes(),
+                    input = input,
                     signature = signature,
                     checkpoint = checkpoint,
                 )
             } catch (failure: SignatureOperationException) {
+                rethrowProviderAbort(failure)
                 if (failure.reason == SignatureRejection.KEY_UNUSABLE) {
                     rejectCertificate(CertificateSignatureRejection.INVALID_ISSUER_KEY)
                 }

@@ -46,9 +46,10 @@ val stagePortableSources =
                 "kotlinxmlsigner/internal/signature/SignatureProviderFailure.kt",
             )
         }
-        // Share the portable CMS schemas without including the legacy Android build.
+        // Share the portable Evidence sources without including the legacy Android build.
         from("../evidence-core/src/main/kotlin") {
             include(
+                "kotlinxmlsigner/evidence/certificate/DirectCrlIssuerUsage.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/CmsEnvelopeSchema.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/CmsOptionalAttributes.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/EssBindingSchema.kt",

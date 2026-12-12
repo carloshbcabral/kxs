@@ -17,7 +17,7 @@ internal const val ALT_NAME = "2.5.29.17"
 private const val KEY_USAGE = "2.5.29.15"
 private const val BASIC_CONSTRAINTS = "2.5.29.19"
 private const val EXTENDED_USAGE = "2.5.29.37"
-private const val CERT_SIGN = 5L
+private const val CERT_SIGN = 5
 private const val MAX_USAGE = 9
 private const val EXTENSION_TAG = 3uL
 private const val EXTENSION_FIELDS = 3
@@ -35,7 +35,9 @@ private constructor(
     private val constraints = values[BASIC_CONSTRAINTS]?.run { asSequence().children }.orEmpty()
     val isCa = constraints.firstOrNull()?.run { asPrimitive().decodeToBoolean() } == true
     val pathLength = constraints.getOrNull(1)?.run { asPrimitive().decodeToInt() }
-    private val hasSigningUsage = values[KEY_USAGE]?.let(::keyCertSign) != false
+    private val usage = values[KEY_USAGE]?.let(::decodeUsage)
+    private val hasSigningUsage = usage == null || usage.getOrNull(CERT_SIGN) == true
+
     val purposes =
         values[EXTENDED_USAGE]?.let { element ->
             val fields = element.asSequence().children
@@ -48,6 +50,8 @@ private constructor(
         requireCertificate(constraints.size <= 2 && (constraints.isEmpty() || isCa))
         requireCertificate(pathLength == null || pathLength >= 0)
     }
+
+    fun keyUsage(): BooleanArray? = usage?.copyOf()
 
     operator fun get(oid: String): Asn1Element? = values[oid]
 
@@ -68,12 +72,12 @@ private constructor(
         if (POLICY_CONSTRAINTS in values) requireConstraint(isIssuer)
     }
 
-    private fun keyCertSign(element: Asn1Element): Boolean {
+    private fun decodeUsage(element: Asn1Element): BooleanArray {
         val bits = element.asPrimitive().asAsn1BitString()
         requireCertificate(bits.sizeBits > 0 && bits.sizeBits <= MAX_USAGE)
         val set = bits.toBitSet()
         requireCertificate(set[bits.sizeBits - 1])
-        return bits.sizeBits > CERT_SIGN && set[CERT_SIGN]
+        return BooleanArray(bits.sizeBits.toInt()) { set[it.toLong()] }
     }
 
     companion object {
@@ -123,7 +127,7 @@ private constructor(
             return certificateDer { CertificateExtensions(values, critical) }
         }
 
-        private fun innerValue(element: Asn1Element, checkpoint: () -> Unit): Asn1Element {
+        fun innerValue(element: Asn1Element, checkpoint: () -> Unit): Asn1Element {
             val bytes = certificateDer { element.asOctetString().content }
             requireCertificate(bytes.isNotEmpty())
             val root = certificateDer { Asn1Element.parse(bytes, limit = bytes.size.toLong()) }

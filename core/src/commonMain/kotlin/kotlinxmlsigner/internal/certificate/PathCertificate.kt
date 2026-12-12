@@ -1,5 +1,6 @@
 package kotlinxmlsigner.internal.certificate
 
+import at.asitplus.awesn1.Asn1Element
 import kotlinxmlsigner.XmlSignatureRsaPolicy
 import kotlinxmlsigner.internal.crypto.OptimalSignatures
 import kotlinxmlsigner.internal.crypto.SoftwareKeyPolicy
@@ -26,14 +27,19 @@ private constructor(
         private const val SUBJECT = 4
         private const val PUBLIC_KEY = 5
 
-        fun read(bytes: ByteArray, isAnchor: Boolean, checkpoint: () -> Unit): PathCertificate {
+        fun read(
+            bytes: ByteArray,
+            isAnchor: Boolean,
+            checkpoint: () -> Unit,
+            inspect: (Asn1Element) -> Unit = {},
+        ): PathCertificate {
             val envelope =
-                SignedCertificate.read(bytes, checkpoint) {
+                SignedCertificate.read(bytes, checkpoint, inspect) {
                     rejectPath(CertificatePathStatus.INPUT_LIMIT)
                 }
             val signature = if (isAnchor) null else envelope.algorithm
             requireCertificate(envelope.signatureBytes().isNotEmpty())
-            val extensions = CertificateExtensions.read(envelope.fields, checkpoint)
+            val extensions = CertificateExtensions.read(envelope.fields, checkpoint, inspect)
             val spki = envelope.fields[PUBLIC_KEY].derEncoded
             val policy = SoftwareKeyPolicy(XmlSignatureRsaPolicy(), checkpoint)
             val shape = policy.publicKey(spki)

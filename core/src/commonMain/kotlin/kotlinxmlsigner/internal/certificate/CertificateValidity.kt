@@ -19,7 +19,7 @@ internal data class CertificateValidity(val notBefore: Instant, val notAfter: In
             return CertificateValidity(notBefore = before, notAfter = after)
         }
 
-        private fun time(element: Asn1Element): Instant {
+        fun time(element: Asn1Element): Instant {
             val tag = element.tag
             requireCertificate(
                 tag == Asn1Element.Tag.TIME_UTC || tag == Asn1Element.Tag.TIME_GENERALIZED,
