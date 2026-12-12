@@ -19,18 +19,6 @@ private const val MISSING_SIGNATURE_TIMESTAMP = "MISSING_SIGNATURE_TIMESTAMP"
 private const val SIGNATURE_TIMESTAMP = "SignatureTimeStamp"
 private const val UNSIGNED_SIGNATURE_PROPERTIES = "UnsignedSignatureProperties"
 
-internal enum class XadesUnsignedScope {
-    BASE_ONLY,
-    DIRECT_TIMESTAMP,
-    ORDERED_TIMESTAMPS,
-    BASELINE_EVIDENCE_VALUES,
-    CLASSIC_VALIDATION_REFERENCES,
-    CLASSIC_REFERENCE_TIMESTAMPS,
-    CLASSIC_LONG_TERM_VALUES,
-    CLASSIC_ARCHIVE,
-    BASELINE_ARCHIVE,
-}
-
 internal sealed interface DirectTimeInput {
     sealed interface Unavailable : DirectTimeInput
 

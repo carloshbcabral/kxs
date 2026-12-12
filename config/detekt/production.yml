@@ -1029,6 +1029,7 @@ libraries:
       # The Baseline operation issues this single public result from one selected verification.
       - '**/kotlinxmlsigner/XmlBaselineEvidenceInspection.kt'
       - '**/kotlinxmlsigner/XmlXadesTimestamps.kt'
+      - '**/kotlinxmlsigner/XmlXadesProfile.kt'
       - '**/kotlinxmlsigner/XmlXadesVerification.kt'
       - '**/kotlinxmlsigner/XmlXadesVerifier.kt'
       # Intentional timestamp creation and budget contracts.

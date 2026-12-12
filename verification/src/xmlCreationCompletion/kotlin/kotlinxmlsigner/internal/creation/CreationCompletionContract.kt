@@ -549,6 +549,7 @@ private fun checkSameDocumentPreparation() {
 
 public fun main() {
     checkXadesPreparation()
+    checkSemanticFields()
     checkDirectAdmission()
     checkSameDocumentPreparation()
     checkEnvelopeAdmission()

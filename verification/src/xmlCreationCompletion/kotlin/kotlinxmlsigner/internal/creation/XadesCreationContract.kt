@@ -9,6 +9,7 @@ import kotlinxmlsigner.XmlSignatureLimits
 import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.XmlSignatureReferenceLimits
 import kotlinxmlsigner.XmlSignatureRsaPolicy
+import kotlinxmlsigner.XmlXadesProfile
 import kotlinxmlsigner.XmlXadesSignatureCreation
 import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceException
@@ -28,6 +29,10 @@ import kotlinxmlsigner.internal.xades.XadesIssuerSerial
 import kotlinxmlsigner.internal.xades.XadesReferences
 import kotlinxmlsigner.internal.xades.XadesSignatureTree
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
+import kotlinxmlsigner.internal.xmlwork.XmlPhase
+import kotlinxmlsigner.internal.xmlwork.XmlWorkBudget
+import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
+import kotlinxmlsigner.internal.xmlwork.XmlWorkPolicy
 
 private const val PAYLOAD = """<item Id="one">value</item>"""
 private const val SOURCE = """<doc>$PAYLOAD<item Id="two">other</item></doc>"""
@@ -50,6 +55,8 @@ private class XadesProbe(
     maximum: Int,
     maxIds: Int = CLAIMS,
     private val stop: Int = -1,
+    private val mime: String = "application/xml",
+    private val longDescription: Boolean = false,
 ) : CreationOperations<Unit> {
     private val limits =
         SignatureVerificationOptions(
@@ -120,9 +127,10 @@ private class XadesProbe(
                     issuers++
                     XadesIssuerSerial("CN=Example", "42")
                 }
-                .element(time = "2026-12-01T12:00:00Z", mimeType = "application/xml")
+                .element(time = "2026-12-01T12:00:00Z", mimeType = mime)
         check(issuers == if (profile == XadesCreationProfile.CLASSIC_BES) 1 else 0)
-        return XadesSignatureTree(expected, properties, certificate, SignatureMethod.RSA_SHA256)
+        val fields = if (longDescription) withOversizedDescription(properties) else properties
+        return XadesSignatureTree(expected, fields, certificate, SignatureMethod.RSA_SHA256)
     }
 
     fun create(propertyTarget: String = references.signature): XmlXadesSignatureCreation.Created {
@@ -160,8 +168,10 @@ private class XadesProbe(
             expected: XadesSignatureTree,
             input: String = xml,
             rejection: SignatureRejection? = bindingFailure,
+            wrongTarget: Boolean = false,
         ) {
-            val replayWork = XmlSelectionWork(limits.reference) { sinceMatch++ }
+            val frame = XmlWorkFrame(XmlWorkBudget(XmlWorkPolicy.defaults), XmlPhase.BASE)
+            val replayWork = XmlSelectionWork(limits.reference, { sinceMatch++ }, frame)
             val documents =
                 CreationDocumentSupport(limits.xml, limits.signature, policy, replayWork)
             val crypto = CreationCanonicalBudget(2 * (capacity / 3), this, replayWork.checkpoint)
@@ -176,7 +186,23 @@ private class XadesProbe(
                     check(receipt.xml == xml && crypto.remainingBytes == 0)
                     // Completion must issue exactly one more checkpoint after the verified read.
                     check(afterCompletion == sinceMatch + 1)
+                    checkVerifiedProperties(
+                        profile = XmlXadesProfile.valueOf(profile.name),
+                        snapshot = snapshot,
+                        work = replayWork,
+                        result = result,
+                        oversizedMime = mime.length > 255,
+                        oversizedDescription = longDescription,
+                    )
                 } else {
+                    if (wrongTarget) {
+                        checkWrongTarget(
+                            XmlXadesProfile.valueOf(profile.name),
+                            snapshot,
+                            replayWork,
+                            result,
+                        )
+                    }
                     expect(rejection) {
                         readback.read(input, result, snapshot, expected, crypto)
                     }
@@ -185,6 +211,7 @@ private class XadesProbe(
             check(visits == 1)
         }
         replay(tree(), rejection = null)
+        if (mime.length >= 255) return
         replay(tree(certificate = "BQID"))
         replay(tree(certificate = "AQI"), rejection = SignatureRejection.VALUE_LIMIT)
         val nested =
@@ -193,7 +220,7 @@ private class XadesProbe(
         replay(tree(), nested, SignatureRejection.STRUCTURE)
         val misdirected = xml.replace("""Target="#sig"""", """Target="#bad"""")
         check(misdirected != xml)
-        replay(tree(), misdirected)
+        replay(tree(), misdirected, wrongTarget = true)
         replay(tree(references.copy(dataReference = "another")))
         replay(tree(references.copy(propertiesReference = "other")))
         replay(tree(references.copy(payload = target(1))))
@@ -249,6 +276,12 @@ private fun checkProfile(profile: XadesCreationProfile) {
         check(signal === interrupted.cancelled && interrupted.events == exact.events)
     }
     exact.checkBindings(created.xml)
+    for (length in 255..256) {
+        val probe = XadesProbe(profile, 16384, mime = "x/" + "a".repeat(length - 2))
+        probe.checkBindings(probe.create().xml)
+    }
+    val combined = XadesProbe(profile, 32768, mime = "x".repeat(256), longDescription = true)
+    combined.checkBindings(combined.create().xml)
     println("XAdES $profile bytes=$capacity ids=$CLAIMS")
 }
 

@@ -1,14 +1,10 @@
 package kotlinxmlsigner.internal.xades
 
-import java.time.LocalDateTime
-import java.time.OffsetDateTime
-import java.time.format.DateTimeParseException
 import kotlinxmlsigner.XmlXadesProfile
 import kotlinxmlsigner.internal.mime.BoundedMimeDisposition
 import kotlinxmlsigner.internal.mime.BoundedMimeLexical
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
-private const val DATE_COMPONENT_CHARACTERS = 10
 private const val DESCRIPTION_ELEMENT = "Description"
 private const val MIME_TYPE_ELEMENT = "MimeType"
 private const val OBJECT_IDENTIFIER_ELEMENT = "ObjectIdentifier"
@@ -16,9 +12,9 @@ private const val OBJECT_IDENTIFIER_ELEMENT = "ObjectIdentifier"
 internal class ProfileSemanticProperties(private val tree: ProfileSemanticTree) {
     fun signatureProperties(
         properties: XmlNodeKey,
-        signedProfile: XadesSignedProfile,
+        profile: XmlXadesProfile,
+        hasExplicitPolicy: Boolean,
     ): XmlNodeKey {
-        val profile = signedProfile.base
         tree.sequence(properties, listOf("SignedSignatureProperties", "SignedDataObjectProperties"))
         val signature = tree.one(properties, "SignedSignatureProperties")
         tree.attributes(signature, setOf("Id"))
@@ -33,7 +29,7 @@ internal class ProfileSemanticProperties(private val tree: ProfileSemanticTree) 
         }
         val baseFields = listOf("SigningTime", "SigningCertificate", "SigningCertificateV2")
         val fields =
-            if (signedProfile.explicitPolicy != null) {
+            if (hasExplicitPolicy) {
                 baseFields + "SignaturePolicyIdentifier"
             } else {
                 baseFields
@@ -42,7 +38,11 @@ internal class ProfileSemanticProperties(private val tree: ProfileSemanticTree) 
         return signature
     }
 
-    fun signingTime(signature: XmlNodeKey, profile: XmlXadesProfile): String? {
+    fun signingTime(
+        signature: XmlNodeKey,
+        profile: XmlXadesProfile,
+        validate: (String, XmlXadesProfile) -> Unit,
+    ): String? {
         val times = tree.children(signature).filter { tree.named(it, "SigningTime") }
         if (times.isEmpty()) {
             if (profile == XmlXadesProfile.BASELINE_B_B) {
@@ -67,25 +67,7 @@ internal class ProfileSemanticProperties(private val tree: ProfileSemanticTree) 
         ) {
             semanticUnsupported("SIGNING_TIME_LEXICAL_OUTSIDE_SUBSET")
         }
-        try {
-            if (
-                text.endsWith('Z') ||
-                    text.drop(DATE_COMPONENT_CHARACTERS).contains('+') ||
-                    text.drop(DATE_COMPONENT_CHARACTERS).contains('-')
-            ) {
-                val time = OffsetDateTime.parse(text)
-                if (profile == XmlXadesProfile.BASELINE_B_B && time.offset.totalSeconds != 0) {
-                    semanticReject("BASELINE_SIGNING_TIME_NOT_UTC")
-                }
-            } else {
-                LocalDateTime.parse(text)
-                if (profile == XmlXadesProfile.BASELINE_B_B) {
-                    semanticReject("BASELINE_SIGNING_TIME_ZONE_MISSING")
-                }
-            }
-        } catch (_: DateTimeParseException) {
-            semanticReject("SIGNING_TIME_INVALID")
-        }
+        validate(text, profile)
         return text
     }
 

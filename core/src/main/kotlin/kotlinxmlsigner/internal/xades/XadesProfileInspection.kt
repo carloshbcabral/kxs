@@ -100,17 +100,21 @@ internal class XadesProfileInspection(
                 propertyIndex = referenceIndex(verified, parts.propertiesReference)
                 data = dataReference(verified, parts)
                 val properties = ProfileSemanticProperties(tree)
-                val signed = properties.signatureProperties(parts.properties, signedProfile)
+                val expectedPolicy = signedProfile.explicitPolicy
+                val signed =
+                    properties.signatureProperties(
+                        parts.properties,
+                        profile,
+                        expectedPolicy != null,
+                    )
                 val identity = ProfileSemanticCertificate(tree, crypto)
                 val baselineCert = identity.check(signed, certificate, profile)
                 identity.checkKeyInfo(verified.shape.signature, certificate, profile)
                 binding = XmlXadesCertificateBinding.MATCH
-                if (baselineCert != null) {
-                    identity.checkBaselineHint(baselineCert, certificate)
-                }
-                time = properties.signingTime(signed, profile)
+                baselineCert?.let { identity.checkBaselineHint(it, certificate) }
+                time = properties.signingTime(signed, profile, ::validateSigningTime)
                 properties.dataObjects(parts, profile)
-                policy = inspectExplicitPolicy(signed, signedProfile.explicitPolicy)
+                policy = inspectExplicitPolicy(signed, expectedPolicy)
                 XmlXadesProfileAssessment(
                     selected = profile,
                     status = XmlXadesProfileStatus.CONFORMS,
@@ -197,18 +201,3 @@ internal class XadesProfileInspection(
         reference: SignatureReferenceCheck,
     ): Int = verified.references.indexOfFirst { it === reference }.also { check(it >= 0) }
 }
-
-internal class ProfileSemanticFailure(
-    val status: XmlXadesProfileStatus,
-    val code: String,
-    val isCertificateMismatch: Boolean = false,
-) : Exception(code)
-
-internal fun semanticReject(code: String): Nothing =
-    throw ProfileSemanticFailure(XmlXadesProfileStatus.REJECTED, code)
-
-internal fun semanticUnsupported(code: String): Nothing =
-    throw ProfileSemanticFailure(XmlXadesProfileStatus.UNSUPPORTED, code)
-
-internal fun semanticCertificateMismatch(code: String): Nothing =
-    throw ProfileSemanticFailure(XmlXadesProfileStatus.REJECTED, code, isCertificateMismatch = true)

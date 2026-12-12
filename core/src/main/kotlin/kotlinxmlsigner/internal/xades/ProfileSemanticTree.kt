@@ -1,10 +1,13 @@
 package kotlinxmlsigner.internal.xades
 
-import java.util.Base64
-import java.util.Locale
+import kotlinxmlsigner.XmlXadesProfileStatus
+import kotlinxmlsigner.internal.signature.Base64Rejection
+import kotlinxmlsigner.internal.signature.SignatureBase64
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.xml.XmlNodeKey
+
+private const val MAXIMUM_TEXT_PER_BYTE: Long = 8L
 
 internal const val PROFILE_NS: String = "http://uri.etsi.org/01903/v1.3.2#"
 internal const val PROPERTIES_TYPE: String = "http://uri.etsi.org/01903#SignedProperties"
@@ -25,7 +28,7 @@ internal class ProfileSemanticTree(val core: SignatureTree) {
 
     fun one(parent: XmlNodeKey, local: String, namespace: String = PROFILE_NS): XmlNodeKey =
         children(parent).singleOrNull { named(it, local, namespace) }
-            ?: semanticReject("MISSING_OR_DUPLICATE_${local.uppercase(Locale.ROOT)}")
+            ?: semanticReject("MISSING_OR_DUPLICATE_${local.uppercase()}")
 
     fun text(key: XmlNodeKey, maximum: Int = 1024): String = grammar { core.text(key, maximum) }
 
@@ -63,18 +66,32 @@ internal class ProfileSemanticTree(val core: SignatureTree) {
     }
 
     fun binary(key: XmlNodeKey, maximumBytes: Int): ByteArray {
-        val maximumText = Math.multiplyExact(maximumBytes, 8)
-        val value =
-            text(key, maximumText).filterNot { it == ' ' || it == '\t' || it == '\r' || it == '\n' }
-        val bytes =
-            try {
-                Base64.getDecoder().decode(value)
-            } catch (_: IllegalArgumentException) {
-                semanticReject("INVALID_BASE64")
-            }
-        if (bytes.size > maximumBytes || Base64.getEncoder().encodeToString(bytes) != value) {
-            semanticReject("INVALID_BASE64_OR_BOUND")
+        val maximumText = maximumBytes * MAXIMUM_TEXT_PER_BYTE
+        if (maximumText.toInt().toLong() != maximumText) {
+            throw ArithmeticException("integer overflow")
         }
-        return bytes
+        val value = text(key, maximumText.toInt())
+        return SignatureBase64.decodeBounded(value, maximumBytes, core.work.checkpoint) { reason ->
+            when (reason) {
+                Base64Rejection.MALFORMED -> semanticReject("INVALID_BASE64")
+                Base64Rejection.NON_CANONICAL,
+                Base64Rejection.DECODED_LIMIT -> semanticReject("INVALID_BASE64_OR_BOUND")
+            }
+        }
     }
 }
+
+internal class ProfileSemanticFailure(
+    val status: XmlXadesProfileStatus,
+    val code: String,
+    val isCertificateMismatch: Boolean = false,
+) : Exception(code)
+
+internal fun semanticReject(code: String): Nothing =
+    throw ProfileSemanticFailure(XmlXadesProfileStatus.REJECTED, code)
+
+internal fun semanticUnsupported(code: String): Nothing =
+    throw ProfileSemanticFailure(XmlXadesProfileStatus.UNSUPPORTED, code)
+
+internal fun semanticCertificateMismatch(code: String): Nothing =
+    throw ProfileSemanticFailure(XmlXadesProfileStatus.REJECTED, code, isCertificateMismatch = true)

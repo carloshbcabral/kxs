@@ -12,6 +12,18 @@ import kotlinxmlsigner.internal.xml.XmlText
 private const val SIGNED_PROPERTIES_ELEMENT = "SignedProperties"
 private const val DIRECT_QUALIFYING_PROPERTIES = "DIRECT_QUALIFYING_PROPERTIES"
 
+internal enum class XadesUnsignedScope {
+    BASE_ONLY,
+    DIRECT_TIMESTAMP,
+    ORDERED_TIMESTAMPS,
+    BASELINE_EVIDENCE_VALUES,
+    CLASSIC_VALIDATION_REFERENCES,
+    CLASSIC_REFERENCE_TIMESTAMPS,
+    CLASSIC_LONG_TERM_VALUES,
+    CLASSIC_ARCHIVE,
+    BASELINE_ARCHIVE,
+}
+
 internal class ProfileSemanticBinding(private val tree: ProfileSemanticTree) {
     fun locate(
         result: SignatureEngineResult,

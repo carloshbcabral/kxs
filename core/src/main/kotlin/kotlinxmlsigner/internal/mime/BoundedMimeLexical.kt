@@ -1,5 +1,8 @@
 package kotlinxmlsigner.internal.mime
 
+import kotlinxmlsigner.internal.xml.xmlCodePointAt
+import kotlinxmlsigner.internal.xml.xmlCodePointWidth
+
 internal enum class BoundedMimeDisposition {
     SUPPORTED_LEXICAL_MINIMUM,
     LEXICAL_REJECTED,
@@ -32,11 +35,11 @@ internal object BoundedMimeLexical {
     private fun hasInvalidXmlCharacter(value: String): Boolean {
         var index = 0
         while (index < value.length) {
-            val point = Character.codePointAt(value, index)
+            val point = value.xmlCodePointAt(index)
             if (!isXmlCharacter(point)) {
                 return true
             }
-            index += Character.charCount(point)
+            index += xmlCodePointWidth(point)
         }
         return false
     }
