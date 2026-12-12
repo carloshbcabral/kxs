@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.xades
 
-import java.net.URI
-import java.net.URISyntaxException
 import kotlinxmlsigner.XmlClassicEpesPolicy
 import kotlinxmlsigner.XmlClassicEpesPolicyStatus
 import kotlinxmlsigner.XmlXadesProfileStatus
@@ -9,9 +7,11 @@ import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureOperationException
+import kotlinxmlsigner.internal.xades.policy.PlatformPolicyUriParser
+import kotlinxmlsigner.internal.xades.policy.PolicyUriRules
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
-private const val MAX_POLICY_URI_CHARACTERS = 1024
+private const val MAX_POLICY_URI_CHARACTERS = PolicyUriRules.MAX_CHARACTERS
 private const val POLICY_ID = "SignaturePolicyId"
 private const val POLICY_IMPLIED = "SignaturePolicyImplied"
 
@@ -154,22 +154,22 @@ internal class ClassicEpesPolicyInspection(
     }
 }
 
-private fun policyUri(value: String): URI? {
-    if (value.length !in 1..MAX_POLICY_URI_CHARACTERS || value.any { it !in '!'..'~' }) return null
-    return try {
-        URI(value).takeIf { it.isAbsolute && it.rawFragment == null }
-    } catch (_: URISyntaxException) {
-        null
-    }
-}
+/**
+ * Check a caller's policy identifier or the Identifier in authenticated policy metadata.
+ *
+ * Both inputs use the same bounds and the same platform parser. An opaque URN may identify a policy
+ * without providing a location. An HTTPS identifier follows the location rules. The caller must
+ * still compare the original strings and verify the local document digest.
+ */
+internal fun isPolicyIdentifier(value: String): Boolean =
+    PolicyUriRules.isIdentifier(value, PlatformPolicyUriParser)
 
-internal fun isPolicyIdentifier(value: String): Boolean {
-    val uri = policyUri(value) ?: return false
-    return (uri.scheme == "urn" && uri.isOpaque) || isHttpsPolicyUri(uri)
-}
-
+/**
+ * Check the SPURI qualifier against the syntax allowed for policy locations.
+ *
+ * A successful check does not authorize fetching a document. The signed value must match the
+ * application's permitted location literally, including case, escapes and path segments. The policy
+ * document comes from the application even when the location is a valid URL.
+ */
 internal fun isPolicyLocation(value: String): Boolean =
-    policyUri(value)?.let(::isHttpsPolicyUri) == true
-
-private fun isHttpsPolicyUri(uri: URI): Boolean =
-    uri.scheme == "https" && uri.host != null && uri.rawUserInfo == null
+    PolicyUriRules.isLocation(value, PlatformPolicyUriParser)

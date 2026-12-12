@@ -220,6 +220,7 @@ internal fun checkSemanticFields() {
     fieldContract()
     checkCertificateFields()
     checkIssuerNames()
+    checkPolicyUris()
     println("Checked scoped XAdES property grammar and binary limits.")
 }
 
