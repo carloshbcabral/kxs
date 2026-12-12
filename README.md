@@ -269,6 +269,54 @@ with an optional all-zero fraction) means the following midnight. Leap seconds,
 empty fractions, negative zero years and out-of-range instants are rejected.
 Parsing a timestamp alone does not validate a SAML profile.
 
+## Migrating SOAP timestamp policies
+
+`XmlSoapTimestampPolicy` now takes `kotlin.time.Duration` limits and a
+`kotlin.time.Instant` receiver time in `evaluate`. The `createdAt`, `expiresAt`
+and `evaluatedAt` properties of `XmlSoapTimestampFreshness.Fresh` also use
+Kotlin instants. This breaks binary compatibility. Update Kotlin clients
+using `java.time` types and recompile them. Java callers need an application-side
+Kotlin adapter. The JVM constructor taking the underlying duration values is
+private and the limit getters have mangled names. kxs provides no Java bridge.
+
+For example, replace
+`Duration.ofMinutes(5)` with `5.minutes` and pass a trusted receiver time.
+
+```kotlin
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
+import kotlinxmlsigner.XmlSoapSignatureVerification
+import kotlinxmlsigner.XmlSoapTimestampFreshness
+import kotlinxmlsigner.XmlSoapTimestampPolicy
+
+public suspend fun checkTimestamp(
+    verified: XmlSoapSignatureVerification,
+    receivedAt: Instant,
+): XmlSoapTimestampFreshness =
+    XmlSoapTimestampPolicy(
+        maximumAge = 5.minutes,
+        clockSkew = 2.seconds,
+        isExpirationRequired = true,
+    ).evaluate(verified, receivedAt)
+```
+
+Choose finite limits. Maximum age must be positive and skew must be
+nonnegative. Kotlin durations have millisecond precision beyond roughly
+146 years. The largest finite duration is about 146 million years. Larger
+magnitudes overflow to infinity. Check that your configured limits
+are representable before converting them. The policy compares the signed
+and receiver instants to the supplied limits at nanosecond boundaries.
+It cannot recover precision already lost during conversion.
+
+The signed timestamp uses UTC (`Z`, `+00:00` or `-00:00`), a four-digit year
+from 0001 through 9999 and up to nine fractional digits. Hour 24 and leap
+seconds are rejected. Expiration must be later than creation. Creation
+exactly one skew interval in the future and age exactly at the limit are
+allowed. Skew does not extend maximum age. At expiration plus skew, the
+message has expired. Consume the verified Body only on `Fresh` and enforce
+signer authorization and replay prevention separately.
+
 ## Signature creation development API
 
 `XmlSignatureCreator.createEnveloped` creates one enveloped RSA or ECDSA signature
