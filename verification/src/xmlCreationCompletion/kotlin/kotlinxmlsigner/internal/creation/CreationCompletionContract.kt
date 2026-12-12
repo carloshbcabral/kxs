@@ -5,7 +5,9 @@ import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlSignatureManifestLimits
 import kotlinxmlsigner.internal.c14n.CanonicalOutputLimitExceeded
 import kotlinxmlsigner.internal.reference.XmlIdPolicy
+import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
+import kotlinxmlsigner.internal.reference.XmlReferenceRejection
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
@@ -63,6 +65,9 @@ private class Fixture(
     private val signature = byteArrayOf(1, 2, 3)
     private var signed = byteArrayOf()
     private var matched = 0
+    val digestCount: Int
+        get() = references.size
+
     val events = mutableListOf<String>()
     val remaining: Int
         get() = budget.remainingBytes
@@ -310,7 +315,97 @@ private fun checkManifest() {
     rejected(failure) { read(rejectChild = true) }
 }
 
+private fun Fixture.envelope(
+    limits: SignatureOperationLimits = SignatureOperationLimits(),
+    ids: XmlIdPolicy = policy,
+) =
+    EnvelopePreparation(
+        xmlLimits = XmlLimits(),
+        operationLimits = limits,
+        idPolicy = ids,
+        work = XmlSelectionWork(XmlReferenceLimits()) {},
+        signatureMethod = SignatureMethod.RSA_SHA256,
+        operations = this,
+    )
+
+private fun checkEnvelopeAdmission() {
+    val fixture = Fixture(8192)
+    val limits = SignatureOperationLimits(maxDigestLexicalCharacters = 44)
+    val invalid = "<"
+    fun referenceFailure(reason: XmlReferenceRejection, run: () -> Unit) {
+        try {
+            run()
+            error("Missing rejection $reason")
+        } catch (failure: XmlReferenceException) {
+            check(failure.reason == reason)
+        }
+    }
+    val noWidth = { error("Premature width check") }
+    val none = fixture.envelope(limits.copy(maxReferences = 0, maxTransformsPerReference = 0))
+    rejected(SignatureRejection.REFERENCE_COUNT_LIMIT) { none.admitEnveloped(invalid) }
+    rejected(SignatureRejection.REFERENCE_COUNT_LIMIT) { none.enveloping(invalid, ":", noWidth) }
+    rejected(SignatureRejection.TRANSFORM_COUNT_LIMIT) {
+        fixture
+            .envelope(limits.copy(maxTransformsPerReference = 0))
+            .enveloping(invalid, ":", noWidth)
+    }
+    val one = fixture.envelope(limits.copy(maxTransformsPerReference = 1))
+    rejected(SignatureRejection.TRANSFORM_COUNT_LIMIT) { one.admitEnveloped(invalid) }
+    val missing = fixture.envelope(limits, XmlIdPolicy())
+    referenceFailure(XmlReferenceRejection.INVALID_ID) { missing.enveloping(invalid, ":", noWidth) }
+    referenceFailure(XmlReferenceRejection.UNRESOLVED_REFERENCE) {
+        missing.enveloping(invalid, "obj", noWidth)
+    }
+    val short = fixture.envelope(limits.copy(maxDigestLexicalCharacters = 43))
+    val signed = """<Signature xmlns="http://www.w3.org/2000/09/xmldsig#"/>"""
+    rejected(SignatureRejection.SIGNATURE_SELECTION) { short.admitEnveloped(signed) }
+    rejected(SignatureRejection.SIGNATURE_SELECTION) { short.enveloping(signed, "obj", noWidth) }
+    rejected(SignatureRejection.VALUE_LIMIT) { short.admitEnveloped(SOURCE) }
+    rejected(SignatureRejection.VALUE_LIMIT) { short.enveloping(SOURCE, "obj", noWidth) }
+    var widths = 0
+    referenceFailure(XmlReferenceRejection.DUPLICATE_ID) {
+        one.enveloping(SOURCE, "one") {
+            widths++
+            3
+        }
+    }
+    check(widths == 1 && fixture.digestCount == 0)
+    val prepared =
+        one.enveloping(SOURCE, "obj") {
+            widths++
+            3
+        }
+    check(widths == 2 && fixture.digestCount == 1)
+    val xml = one.documents.serialize(prepared.place(byteArrayOf(1, 2, 3)))
+    check(xml.contains("""URI="#obj"""") && xml.contains("""Id="obj">$SOURCE"""))
+}
+
+private fun checkEnvelopePlacement() {
+    val fixture = Fixture(8192)
+    val preparation = fixture.envelope()
+    val signedInfo = checkNotNull(SignatureAlgorithms.canonicalization(SignatureAlgorithms.C14N10))
+    val prepared =
+        preparation.enveloped(
+            source = preparation.admitEnveloped(SOURCE),
+            placeholderWidth = 3,
+            methods = EnvelopedCanonicalization(signedInfo = signedInfo, reference = method),
+            target = EnvelopedCreationTarget(uri = "#two", insertion = 1),
+        )
+    val xml = preparation.documents.serialize(prepared.place(byteArrayOf(1, 2, 3)))
+    check(
+        xml.startsWith("<doc>$FIRST<kxsds:Signature") &&
+            xml.endsWith("</kxsds:Signature>$SECOND</doc>"),
+    )
+    check(xml.contains("""URI="#two"""") && fixture.digestCount == 1)
+    check(
+        prepared.input.method == signedInfo &&
+            prepared.input.referenceBytes == SECOND.length.toLong(),
+    )
+}
+
 public fun main() {
+    checkEnvelopeAdmission()
+    checkEnvelopePlacement()
     val single = checkBudgets(multiple = false)
     val multi = checkBudgets(multiple = true)
     checkReplay(single)

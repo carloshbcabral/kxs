@@ -168,6 +168,8 @@ for (layer in
                 "internal/creation/CreationSignatureElements.kt",
                 "internal/creation/CreationSignatureTree.kt",
                 "internal/creation/CreationSigningInput.kt",
+                "internal/creation/EnvelopePreparation.kt",
+                "internal/creation/EnvelopingSignatureTree.kt",
                 "internal/creation/SameDocumentSignatureTree.kt",
                 "internal/signature/CreationOperations.kt",
                 "kotlinxmlsigner/internal/creation/CreationCompletionContract.kt",
