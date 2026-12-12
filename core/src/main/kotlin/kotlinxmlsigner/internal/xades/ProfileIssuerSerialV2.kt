@@ -6,17 +6,25 @@ import at.asitplus.awesn1.Asn1Integer
 import at.asitplus.awesn1.TagClass
 import at.asitplus.awesn1.encoding.decodeToAsn1Integer
 import at.asitplus.awesn1.encoding.parse
-import kotlinxmlsigner.internal.signature.SigningCertificateIdentity
-import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
 
+private const val DIRECTORY_NAME = 4uL
+
+/** Keep issuer and serial extraction lazy and scoped to one certificate. */
+internal interface IssuerSerialIdentity {
+    val maximumCertificateBytes: Int
+
+    fun encodedIssuer(): ByteArray
+
+    fun serialNumberBytes(): ByteArray
+}
+
 /** ETSI EN 319 132-1 §5.2.2 and RFC 5035 §4, ordinary public-key certificates. */
-internal object ProfileIssuerSerialV2 {
-    private const val DIRECTORY_NAME = 4uL
+internal class ProfileIssuerSerialV2(private val issuerName: ProfileIssuerName) {
     private val directoryName =
         Asn1Element.Tag(DIRECTORY_NAME, constructed = true, tagClass = TagClass.CONTEXT_SPECIFIC)
 
-    fun check(encoded: ByteArray, certificate: SigningCertificateIdentity, checkpoint: () -> Unit) {
+    fun check(encoded: ByteArray, certificate: IssuerSerialIdentity, checkpoint: () -> Unit) {
         checkpoint()
         val isConsistent =
             try {
@@ -34,7 +42,7 @@ internal object ProfileIssuerSerialV2 {
 
     private fun matches(
         encoded: ByteArray,
-        certificate: SigningCertificateIdentity,
+        certificate: IssuerSerialIdentity,
         checkpoint: () -> Unit,
     ): Boolean {
         val fields = Asn1Element.parse(encoded, limit = encoded.size.toLong()).asSequence().children
@@ -44,16 +52,16 @@ internal object ProfileIssuerSerialV2 {
         val name = tagged.asStructure().children.singleOrNull() ?: invalid()
         val serial =
             fields.last().asPrimitive().decodeToAsn1Integer(assertTag = Asn1Element.Tag.INT)
-        val issuer = certificate.issuerX500Principal.encoded
+        val issuer = certificate.encodedIssuer()
         val certificateName =
-            Asn1Element.parse(issuer, limit = SigningCertificateInput.MAXIMUM_BYTES.toLong())
+            Asn1Element.parse(issuer, limit = certificate.maximumCertificateBytes.toLong())
         val isSameName =
-            ProfileIssuerName.matches(
+            issuerName.matches(
                 supplied = name,
                 expected = certificateName,
                 checkpoint = checkpoint,
             )
-        val expected = Asn1Integer.fromTwosComplement(certificate.serialNumber.toByteArray())
+        val expected = Asn1Integer.fromTwosComplement(certificate.serialNumberBytes())
         return isSameName && serial == expected
     }
 

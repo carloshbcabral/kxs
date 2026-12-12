@@ -1,16 +1,22 @@
 package kotlinxmlsigner.internal.xades
 
 import java.security.MessageDigest
+import java.text.Normalizer
 import javax.security.auth.x500.X500Principal
 import kotlinxmlsigner.internal.signature.SignatureCrypto
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
+
+private val issuerSerialV2 =
+    ProfileIssuerSerialV2(
+        ProfileIssuerName { text -> Normalizer.normalize(text, Normalizer.Form.NFC) },
+    )
 
 /** Uses the already parsed certificate and the exact DER owned by this operation. */
 internal class JcaProfileCertificate(
     private val certificate: XadesSigningCertificate,
     private val crypto: SignatureCrypto,
     private val checkpoint: () -> Unit,
-) : ProfileCertificateIdentity {
+) : ProfileCertificateIdentity, IssuerSerialIdentity {
     override val maximumCertificateBytes: Int
         get() = SigningCertificateInput.MAXIMUM_BYTES
 
@@ -33,7 +39,11 @@ internal class JcaProfileCertificate(
             serial == certificate.certificate.serialNumber
     }
 
+    override fun encodedIssuer(): ByteArray = certificate.certificate.issuerX500Principal.encoded
+
+    override fun serialNumberBytes(): ByteArray = certificate.certificate.serialNumber.toByteArray()
+
     override fun checkIssuerSerialV2(encoded: ByteArray) {
-        ProfileIssuerSerialV2.check(encoded, certificate.certificate, checkpoint)
+        issuerSerialV2.check(encoded, this, checkpoint)
     }
 }
