@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.as4
 
-import java.net.URI
-import java.net.URISyntaxException
 import kotlinxmlsigner.XmlAs4UserMessageVerification.Rejected
 import kotlinxmlsigner.XmlCanonicalComment
 import kotlinxmlsigner.XmlCanonicalInstruction
@@ -51,13 +49,6 @@ internal suspend fun XmlPayloadElement.simpleText(
     if (!allowEmpty && value.isBlank()) rejectAs4(reason)
     return value
 }
-
-internal fun parseAs4Uri(value: String, reason: Rejected): URI =
-    try {
-        URI(value)
-    } catch (_: URISyntaxException) {
-        rejectAs4(reason)
-    }
 
 private fun isXmlSpace(character: Char): Boolean =
     character == ' ' || character == '\t' || character == '\n' || character == '\r'

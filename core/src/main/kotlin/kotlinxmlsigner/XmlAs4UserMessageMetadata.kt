@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.time.Instant
+import kotlin.time.Instant
 import kotlinxmlsigner.internal.collections.snapshotList
 
 /** Selected routing and identity fields read from the verified direct ebMS UserMessage. */
@@ -23,7 +23,7 @@ public class XmlAs4MessageIdentity
 internal constructor(
     /** MessageId in its canonical value. */
     public val messageId: String,
-    /** The date-time claim interpreted in UTC. */
+    /** The UTC creation time claimed by the sender. An omitted time zone also denotes UTC. */
     public val timestamp: Instant,
     /** A related MessageId when declared. */
     public val refToMessageId: String?,

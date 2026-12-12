@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.as4
 
-import java.time.Instant
-import java.time.format.DateTimeParseException
 import kotlinxmlsigner.XmlAs4Collaboration
 import kotlinxmlsigner.XmlAs4MessageIdentity
 import kotlinxmlsigner.XmlAs4Party
@@ -64,7 +62,9 @@ internal suspend fun readAs4Message(messaging: XmlProtectedPayload): As4ReadMess
 private suspend fun readIdentity(element: XmlPayloadElement): XmlAs4MessageIdentity {
     val reason = Rejected.USER_MESSAGE_STRUCTURE
     val children = As4Children(element.directElements(reason), reason)
-    val timestamp = dateTime(children.required("Timestamp").simpleText())
+    val timestamp =
+        parseAs4Timestamp(children.required("Timestamp").simpleText())
+            ?: rejectAs4(Rejected.INVALID_METADATA)
     val id = messageId(children.required("MessageId").simpleText())
     val reply = children.optional("RefToMessageId")?.let { messageId(it.simpleText()) }
     children.end()
@@ -153,19 +153,4 @@ private fun messageId(value: String): String {
         rejectAs4(Rejected.INVALID_METADATA)
     }
     return value
-}
-
-private val utcTime =
-    Regex(
-        "[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9](?:\\.[0-9]{1,9})?(?<zone>Z|[+-]00:00)?",
-    )
-
-private fun dateTime(value: String): Instant {
-    val match = utcTime.matchEntire(value) ?: rejectAs4(Rejected.INVALID_METADATA)
-    val hasExplicitZone = match.groups["zone"] != null
-    return try {
-        Instant.parse(if (hasExplicitZone) value else "${value}Z")
-    } catch (_: DateTimeParseException) {
-        rejectAs4(Rejected.INVALID_METADATA)
-    }
 }
