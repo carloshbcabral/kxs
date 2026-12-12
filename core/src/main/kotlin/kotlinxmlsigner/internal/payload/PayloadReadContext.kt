@@ -1,9 +1,5 @@
 package kotlinxmlsigner.internal.payload
 
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withContext
 import kotlinxmlsigner.XmlCanonicalAttribute
 import kotlinxmlsigner.XmlCanonicalNamespace
 import kotlinxmlsigner.XmlCanonicalNamespaceBasis
@@ -32,15 +28,13 @@ private const val PAYLOAD_PATH_WORK_PER_PART: Long = 3L
  */
 internal class PayloadReadContext(
     private val snapshot: XmlSnapshot,
-    private val workerDispatcher: CoroutineDispatcher,
+    private val worker: PayloadReadWorker,
     private val receiptLimits: XmlSignatureReceiptLimits,
     internal val commentsPolicy: XmlPayloadComments,
 ) {
     internal suspend fun <T> read(operation: (PayloadQueryBudget) -> T): T =
-        withContext(workerDispatcher) {
-            val callerContext = currentCoroutineContext()
-            val work =
-                PayloadQueryBudget(receiptLimits.maxReceiptWork) { callerContext.ensureActive() }
+        worker.execute { checkpoint ->
+            val work = PayloadQueryBudget(receiptLimits.maxReceiptWork, checkpoint)
             work.step()
             val result =
                 try {
@@ -72,7 +66,7 @@ internal class PayloadReadContext(
             } else {
                 PayloadReadContext(
                     snapshot = snapshot.unmetered,
-                    workerDispatcher = workerDispatcher,
+                    worker = worker,
                     receiptLimits = receiptLimits,
                     commentsPolicy = commentsPolicy,
                 )

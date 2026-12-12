@@ -11,6 +11,7 @@ import kotlinxmlsigner.XmlSignatureAssessments
 import kotlinxmlsigner.XmlSignatureChecked
 import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.XmlSoapSignatureVerification
+import kotlinxmlsigner.internal.payload.CoroutinePayloadReadWorker
 import kotlinxmlsigner.internal.payload.PayloadReadContext
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
@@ -33,7 +34,7 @@ internal class SoapPayloadAdmission(
     private val locationReader =
         PayloadReadContext(
             snapshot = snapshot,
-            workerDispatcher = dispatcher,
+            worker = CoroutinePayloadReadWorker(dispatcher),
             receiptLimits = receipt,
             commentsPolicy = XmlPayloadComments.EXCLUDE,
         )

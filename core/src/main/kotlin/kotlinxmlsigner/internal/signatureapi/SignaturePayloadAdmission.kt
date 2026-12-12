@@ -14,6 +14,7 @@ import kotlinxmlsigner.XmlProtectedPayload
 import kotlinxmlsigner.XmlSignatureFailure
 import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionException
+import kotlinxmlsigner.internal.payload.CoroutinePayloadReadWorker
 import kotlinxmlsigner.internal.payload.PayloadReadContext
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
@@ -85,7 +86,7 @@ internal class SignaturePayloadAdmission(
         val reads =
             PayloadReadContext(
                 snapshot = snapshot,
-                workerDispatcher = workerDispatcher,
+                worker = CoroutinePayloadReadWorker(workerDispatcher),
                 receiptLimits = receiptLimits,
                 commentsPolicy = requirement.comments,
             )

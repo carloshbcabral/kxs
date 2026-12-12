@@ -3,6 +3,10 @@ package kotlinxmlsigner
 import java.time.Instant
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinxmlsigner.internal.c14n.CanonicalProjectedElement
+import kotlinxmlsigner.internal.payload.PayloadQueryBudget
+import kotlinxmlsigner.internal.payload.PayloadReadContext
+import kotlinxmlsigner.internal.saml.SamlMetadataEntitySelection
 
 /** Verification and admission of one directly signed SAML 2.0 metadata descriptor. */
 public class XmlSamlMetadataVerification
@@ -46,8 +50,22 @@ internal constructor(
                 ?: return XmlSamlMetadataEntitySelection.Rejected(
                     XmlSamlMetadataEntityRejection.NO_AUTHENTICATED_DESCRIPTOR,
                 )
-        return root.selectMetadataEntity(entityId, at)
+        return root.readProjection(MetadataEntityQuery(entityId, at))
     }
 }
 
 private const val MAXIMUM_METADATA_ENTITY_ID_LENGTH = 1_024
+
+private class MetadataEntityQuery(
+    private val entityId: String,
+    private val at: Instant,
+) : PayloadProjectionQuery<XmlSamlMetadataEntitySelection> {
+    override fun evaluate(
+        context: PayloadReadContext,
+        work: PayloadQueryBudget,
+        projection: CanonicalProjectedElement,
+        location: XmlElementLocation,
+    ): XmlSamlMetadataEntitySelection =
+        SamlMetadataEntitySelection(context, work)
+            .select(covering = projection, location = location, entityId = entityId, at = at)
+}

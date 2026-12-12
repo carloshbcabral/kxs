@@ -1,9 +1,8 @@
 package kotlinxmlsigner
 
-import java.time.Instant
 import kotlinxmlsigner.internal.c14n.CanonicalProjectedElement
+import kotlinxmlsigner.internal.payload.PayloadQueryBudget
 import kotlinxmlsigner.internal.payload.PayloadReadContext
-import kotlinxmlsigner.internal.saml.SamlMetadataEntitySelection
 
 /**
  * Owned immutable canonical projection; source position is observed metadata, not signed ancestry.
@@ -63,34 +62,24 @@ internal constructor(
         readContext.xmlContext(projection.enclosingXmlContext, work)
     }
 
-    internal suspend fun selectMetadataEntity(
-        entityId: String,
-        at: Instant,
-    ): XmlSamlMetadataEntitySelection = readContext.read { work ->
-        SamlMetadataEntitySelection(readContext, work)
-            .select(
-                covering = projection,
+    /** Only library-defined queries can inspect the retained projection under the read budget. */
+    internal suspend fun <T> readProjection(query: PayloadProjectionQuery<T>): T =
+        readContext.read { work ->
+            query.evaluate(
+                context = readContext,
+                work = work,
+                projection = projection,
                 location = observedLocation,
-                entityId = entityId,
-                at = at,
             )
-    }
+        }
 }
 
-/**
- * Admitted complete payload. Only the library factory may issue it after all verification, digest,
- * exact location, comment, namespace and owning-Signature coverage gates have passed.
- */
-public class XmlProtectedPayload
-internal constructor(
-    /** Root of the admitted canonical projection from the same snapshot and chosen Reference. */
-    public val root: XmlPayloadElement,
-    /** One direct Reference index; no union of partial or differently canonicalized witnesses. */
-    public val referenceIndex: Int,
-    /** Actual Reference canonicalization method, distinct from SignedInfo's method. */
-    public val canonicalization: XmlSignatureCanonicalization,
-) {
-    init {
-        require(referenceIndex >= 0) { "Payload witness index must be non-negative." }
-    }
+/** Closed set of domain queries. Callers cannot supply a callback or access the raw projection. */
+internal sealed interface PayloadProjectionQuery<out T> {
+    fun evaluate(
+        context: PayloadReadContext,
+        work: PayloadQueryBudget,
+        projection: CanonicalProjectedElement,
+        location: XmlElementLocation,
+    ): T
 }

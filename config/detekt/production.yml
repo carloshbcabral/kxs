@@ -873,7 +873,7 @@ style:
       - '**/kotlinxmlsigner/XmlSignatureRsaPolicy.kt'
       # Actual UseDataClass findings conflict with ForbiddenPublicDataClass for closed result ABI.
       - '**/kotlinxmlsigner/XmlCanonicalValues.kt'
-      - '**/kotlinxmlsigner/XmlPayloadElement.kt'
+      - '**/kotlinxmlsigner/XmlProtectedPayload.kt'
       - '**/kotlinxmlsigner/XmlSignatureFailure.kt'
       - '**/kotlinxmlsigner/XmlSignatureReferenceResult.kt'
       - '**/kotlinxmlsigner/XmlSignatureSelection.kt'
@@ -1060,6 +1060,7 @@ libraries:
       - '**/kotlinxmlsigner/XmlCanonicalValues.kt'
       - '**/kotlinxmlsigner/XmlCanonicalXmlContext.kt'
       - '**/kotlinxmlsigner/XmlPayloadElement.kt'
+      - '**/kotlinxmlsigner/XmlProtectedPayload.kt'
       - '**/kotlinxmlsigner/XmlPayloadReadException.kt'
       - '**/kotlinxmlsigner/XmlSignatureFailure.kt'
       - '**/kotlinxmlsigner/XmlSignatureReceiptRejection.kt'

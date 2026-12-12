@@ -169,7 +169,7 @@ internal class OutputViewFixture(
     ): PayloadReadContext =
         PayloadReadContext(
             snapshot = snapshot,
-            workerDispatcher = worker,
+            worker = CoroutinePayloadReadWorker(worker),
             receiptLimits = limits,
             commentsPolicy = comments,
         )
