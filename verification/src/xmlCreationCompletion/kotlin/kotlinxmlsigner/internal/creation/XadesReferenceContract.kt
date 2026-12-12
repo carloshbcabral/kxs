@@ -1,11 +1,21 @@
 package kotlinxmlsigner.internal.creation
 
+import kotlinxmlsigner.XmlElementLocation
+import kotlinxmlsigner.XmlExpandedName
+import kotlinxmlsigner.XmlPayloadCoverageRejection
+import kotlinxmlsigner.XmlPayloadRequirement
+import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.XmlXadesProfile
 import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
+import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
+import kotlinxmlsigner.internal.signature.SignatureOperationException
+import kotlinxmlsigner.internal.signature.SignatureRejection
+import kotlinxmlsigner.internal.signatureapi.PayloadAdmissionValidator
+import kotlinxmlsigner.internal.signatureapi.PayloadCoverageException
 import kotlinxmlsigner.internal.xades.ProfileSemanticBinding
 import kotlinxmlsigner.internal.xades.ProfileSemanticParts
 import kotlinxmlsigner.internal.xades.XadesUnsignedScope
@@ -20,6 +30,7 @@ internal fun ProfileSemanticBinding.checkReferenceBinding(
     snapshot: XmlSnapshot,
     work: XmlSelectionWork,
 ) {
+    result.checkAdmissionGuards(snapshot, work)
     check(parts.dataReference === result.references[0])
     check(parts.propertiesReference === result.references[1] && parts.unsigned == null)
     check(parts.propertiesIndex == 1)
@@ -85,5 +96,65 @@ private fun SignatureEngineResult.checkReferenceCount(
         requireFailure(rejected, "SIGNED_PROPERTIES_REFERENCE_CARDINALITY") {
             binding.locate(copy(references = checks), profile, XadesUnsignedScope.BASE_ONLY)
         }
+    }
+}
+
+// Admission cannot start a worker or open a public view in this isolated source set.
+private fun SignatureEngineResult.checkAdmissionGuards(
+    snapshot: XmlSnapshot,
+    work: XmlSelectionWork,
+) {
+    val validator = PayloadAdmissionValidator(snapshot, work, XmlSignatureReceiptLimits())
+    val root = snapshot.rootKey
+    val name = snapshot.element(root).name
+    val location =
+        XmlElementLocation(
+            emptyList(),
+            XmlExpandedName(namespaceUri = name.namespaceUri, localName = name.localName),
+            null,
+        )
+    val requirement = XmlPayloadRequirement(location, referenceIndex = references.size)
+    val invalidReference = references.last().copy(state = SignatureCheckState.NOT_EVALUATED)
+    val invalid =
+        listOf(
+            copy(signatureState = SignatureCheckState.INVALID),
+            copy(
+                references =
+                    references.dropLast(1) +
+                        invalidReference.copy(state = SignatureCheckState.INVALID),
+            ),
+            copy(references = references.dropLast(1) + invalidReference),
+        )
+    for (result in invalid) {
+        // A missing key must not mask a failed integrity prerequisite.
+        check(validator.validate(result, requirement, null) == null)
+        try {
+            validator.validateForPreservation(result, requirement, null)
+            error("Preserved an unverified payload")
+        } catch (failure: SignatureOperationException) {
+            check(failure.reason == SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
+        }
+    }
+    for (key in listOf(null, root)) {
+        val reason =
+            if (key == null) {
+                XmlPayloadCoverageRejection.LOCATION_MISMATCH
+            } else {
+                XmlPayloadCoverageRejection.REFERENCE_WITNESS_MISSING
+            }
+        expectCoverageFailure(reason) { validator.validate(this, requirement, key) }
+        expectCoverageFailure(reason) { validator.validateForPreservation(this, requirement, key) }
+    }
+}
+
+private inline fun expectCoverageFailure(
+    reason: XmlPayloadCoverageRejection,
+    operation: () -> Unit,
+) {
+    try {
+        operation()
+        error("Accepted an incomplete coverage witness")
+    } catch (failure: PayloadCoverageException) {
+        check(failure.reason == reason)
     }
 }
