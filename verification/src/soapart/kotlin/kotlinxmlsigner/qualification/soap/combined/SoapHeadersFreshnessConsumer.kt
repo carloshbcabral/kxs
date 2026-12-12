@@ -2,8 +2,9 @@ package kotlinxmlsigner.qualification.soap.combined
 
 import java.security.KeyFactory
 import java.security.spec.X509EncodedKeySpec
-import java.time.Duration
-import java.time.Instant
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Instant
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlSoapSignatureVerifier
 import kotlinxmlsigner.XmlSoapTimestampFreshness
@@ -24,7 +25,7 @@ internal object SoapHeadersFreshnessConsumer {
             )
         val policy =
             XmlSoapTimestampPolicy(
-                maximumAge = Duration.ofMinutes(5),
+                maximumAge = 5.minutes,
                 clockSkew = Duration.ZERO,
                 isExpirationRequired = true,
             )

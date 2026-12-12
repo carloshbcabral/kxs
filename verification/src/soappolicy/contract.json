@@ -3,8 +3,8 @@
   "matrix": "soap-public-policy-v1",
   "source": {
     "path": "verification/src/soappolicy/kotlin/kotlinxmlsigner/qualification/soap/policy/SoapPolicyConsumer.kt",
-    "bytes": 9434,
-    "sha256": "88ba903ae918f637227caf6069f8c86489123dc8d1f09126017ba46ea00f16c1"
+    "bytes": 9542,
+    "sha256": "27be7c06c1ddcc321ba0ddb42050154af4ee2f575652bf6a856fe7e5e9a93434"
   },
   "fixtureManifestSha256": "42099201ae70e610485e623a1f3d3639760848982f48c2c7f0d53e28e767d3a3",
   "arguments": [

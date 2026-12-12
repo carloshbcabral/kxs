@@ -2,9 +2,10 @@ package kotlinxmlsigner.qualification.soap.combined
 
 import java.security.cert.CertificateFactory
 import java.security.cert.X509Certificate
-import java.time.Duration
-import java.time.Instant
 import java.util.Base64
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Instant
 import kotlinxmlsigner.XmlCanonicalText
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlSignatureCheckState
@@ -154,7 +155,7 @@ private suspend fun checkCoveredParts(
 
     val policy =
         XmlSoapTimestampPolicy(
-            maximumAge = Duration.ofMinutes(3),
+            maximumAge = 3.minutes,
             clockSkew = Duration.ZERO,
             isExpirationRequired = true,
         )

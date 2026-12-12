@@ -3,8 +3,10 @@ package kotlinxmlsigner.qualification.soap.combined
 import java.security.KeyFactory
 import java.security.PublicKey
 import java.security.spec.X509EncodedKeySpec
-import java.time.Duration
-import java.time.Instant
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.nanoseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import kotlinxmlsigner.XmlSoapSignatureVerification
 import kotlinxmlsigner.XmlSoapSignatureVerifier
 import kotlinxmlsigner.XmlSoapTimestampFreshness
@@ -20,11 +22,11 @@ internal object FreshnessConsumer {
         val verifier = XmlSoapSignatureVerifier()
         val policy =
             XmlSoapTimestampPolicy(
-                maximumAge = Duration.ofMinutes(10),
-                clockSkew = Duration.ofSeconds(2),
+                maximumAge = 10.minutes,
+                clockSkew = 2.seconds,
                 isExpirationRequired = true,
             )
-        val receivedAt = creation.plusSeconds(240)
+        val receivedAt = creation + 240.seconds
         for (envelope in listOf("soap11", "soap12")) {
             val signedXml = assets.text("$envelope-body-timestamp.xml")
             val signed = verifier.verify(xml = signedXml, key = signer, requiresTimestamp = true)
@@ -38,17 +40,17 @@ internal object FreshnessConsumer {
 
             val shorter =
                 XmlSoapTimestampPolicy(
-                    maximumAge = Duration.ofMinutes(1),
-                    clockSkew = Duration.ofSeconds(2),
+                    maximumAge = 1.minutes,
+                    clockSkew = 2.seconds,
                     isExpirationRequired = true,
                 )
-            val ageBoundary = creation.plusSeconds(60)
+            val ageBoundary = creation + 60.seconds
             check(
                 shorter.evaluate(verification = signed, receivedAt = ageBoundary)
                     is XmlSoapTimestampFreshness.Fresh,
             )
             check(
-                shorter.evaluate(verification = signed, receivedAt = ageBoundary.plusNanos(1)) ==
+                shorter.evaluate(verification = signed, receivedAt = ageBoundary + 1.nanoseconds) ==
                     XmlSoapTimestampFreshness.Rejected.MAXIMUM_AGE_EXCEEDED,
             )
             observe("PASS $envelope maximum age stays within configured bound")
@@ -92,9 +94,9 @@ private suspend fun checkClockWindows(
     )
     observe("PASS $envelope binds exact authenticated Body")
 
-    val boundary = expiration.plusSeconds(2)
+    val boundary = expiration + 2.seconds
     check(
-        policy.evaluate(verification = signed, receivedAt = boundary.minusNanos(1))
+        policy.evaluate(verification = signed, receivedAt = boundary - 1.nanoseconds)
             is XmlSoapTimestampFreshness.Fresh,
     )
     check(
@@ -103,13 +105,13 @@ private suspend fun checkClockWindows(
     )
     observe("PASS $envelope rejects at expiration with skew")
 
-    val future = creation.minusSeconds(2)
+    val future = creation - 2.seconds
     check(
         policy.evaluate(verification = signed, receivedAt = future)
             is XmlSoapTimestampFreshness.Fresh,
     )
     check(
-        policy.evaluate(verification = signed, receivedAt = future.minusNanos(1)) ==
+        policy.evaluate(verification = signed, receivedAt = future - 1.nanoseconds) ==
             XmlSoapTimestampFreshness.Rejected.CREATED_IN_FUTURE,
     )
     observe("PASS $envelope checks future boundary")

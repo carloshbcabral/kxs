@@ -1,9 +1,6 @@
 package kotlinxmlsigner.internal.soap
 
-import java.time.Instant
-import java.time.LocalDateTime
-import java.time.ZoneOffset
-import java.time.format.DateTimeParseException
+import kotlin.time.Instant
 import kotlinxmlsigner.XmlCanonicalText
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlPayloadElement
@@ -77,12 +74,7 @@ internal object SoapTimestampReader {
         ) {
             return null
         }
-        val offsetLength = if (trimmed.endsWith('Z')) 1 else 6
-        return try {
-            LocalDateTime.parse(trimmed.dropLast(offsetLength)).toInstant(ZoneOffset.UTC)
-        } catch (_: DateTimeParseException) {
-            null
-        }
+        return Instant.parseOrNull(trimmed)
     }
 
     private fun xmlSpace(character: Char): Boolean =

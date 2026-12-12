@@ -7,8 +7,11 @@ import java.security.KeyPair
 import java.security.PublicKey
 import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
-import java.time.Duration
-import java.time.Instant
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.nanoseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import kotlinx.coroutines.runBlocking
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlSignatureCheckState
@@ -138,7 +141,7 @@ private suspend fun checkUtcLexicalForms(roundTrip: SoapRoundTrip) {
 }
 
 private fun checkCallerPolicyConstruction() {
-    for (age in listOf(Duration.ZERO, Duration.ofSeconds(-1))) {
+    for (age in listOf(Duration.ZERO, (-1).seconds)) {
         val options = runCatching {
             XmlSoapTimestampPolicy(
                 maximumAge = age,
@@ -152,8 +155,8 @@ private fun checkCallerPolicyConstruction() {
 
     val options = runCatching {
         XmlSoapTimestampPolicy(
-            maximumAge = Duration.ofMinutes(MAXIMUM_AGE_MINUTES),
-            clockSkew = Duration.ofNanos(-1),
+            maximumAge = MAXIMUM_AGE_MINUTES.minutes,
+            clockSkew = (-1).nanoseconds,
             isExpirationRequired = false,
         )
     }
@@ -198,7 +201,7 @@ private suspend fun checkTargetOptions(roundTrip: SoapRoundTrip, key: PublicKey)
 
 private fun freshness(requireExpiration: Boolean): XmlSoapTimestampPolicy =
     XmlSoapTimestampPolicy(
-        maximumAge = Duration.ofMinutes(MAXIMUM_AGE_MINUTES),
+        maximumAge = MAXIMUM_AGE_MINUTES.minutes,
         clockSkew = Duration.ZERO,
         isExpirationRequired = requireExpiration,
     )

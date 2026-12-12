@@ -1,13 +1,16 @@
 package kotlinxmlsigner
 
-import java.time.Duration
-import java.time.Instant
+import kotlin.time.Duration
+import kotlin.time.Instant
 import kotlinxmlsigner.internal.soap.SoapTimestampReader
+import kotlinxmlsigner.internal.soap.compareSoapElapsed
 
 /**
  * Receiver-selected limits for the signed SOAP Timestamp. Created is required to enforce maximum
  * age. Clock skew applies to future creation and to signed expiration, while maximum age remains an
- * independent upper bound. Timestamp ordering is checked before applying clock tolerance.
+ * independent upper bound. Both limits must be finite. Comparisons use the exact supplied limits,
+ * including when Duration stores a long limit with millisecond precision. Timestamp ordering is
+ * checked before applying clock tolerance.
  */
 public class XmlSoapTimestampPolicy(
     /** Inclusive upper bound on the elapsed time since signed creation. */
@@ -18,8 +21,12 @@ public class XmlSoapTimestampPolicy(
     public val isExpirationRequired: Boolean,
 ) {
     init {
-        require(!maximumAge.isNegative && !maximumAge.isZero) { "Maximum age must be positive." }
-        require(!clockSkew.isNegative) { "Clock skew must be non-negative." }
+        require(maximumAge.isFinite() && maximumAge.isPositive()) {
+            "Maximum age must be finite and positive."
+        }
+        require(clockSkew.isFinite() && !clockSkew.isNegative()) {
+            "Clock skew must be finite and non-negative."
+        }
     }
 
     /**
@@ -92,13 +99,14 @@ public class XmlSoapTimestampPolicy(
         when {
             expiresAt == null && isExpirationRequired ->
                 XmlSoapTimestampFreshness.Rejected.EXPIRATION_REQUIRED
-            expiresAt != null && !expiresAt.isAfter(createdAt) ->
+            expiresAt != null && expiresAt <= createdAt ->
                 XmlSoapTimestampFreshness.Rejected.INVALID_TIME_ORDER
-            Duration.between(receivedAt, createdAt) > clockSkew ->
+            compareSoapElapsed(start = receivedAt, end = createdAt, limit = clockSkew) > 0 ->
                 XmlSoapTimestampFreshness.Rejected.CREATED_IN_FUTURE
-            Duration.between(createdAt, receivedAt) > maximumAge ->
+            compareSoapElapsed(start = createdAt, end = receivedAt, limit = maximumAge) > 0 ->
                 XmlSoapTimestampFreshness.Rejected.MAXIMUM_AGE_EXCEEDED
-            expiresAt != null && Duration.between(expiresAt, receivedAt) >= clockSkew ->
+            expiresAt != null &&
+                compareSoapElapsed(start = expiresAt, end = receivedAt, limit = clockSkew) >= 0 ->
                 XmlSoapTimestampFreshness.Rejected.EXPIRED
             else -> null
         }

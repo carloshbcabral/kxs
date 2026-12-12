@@ -1,6 +1,6 @@
 package kotlinxmlsigner
 
-import java.time.Instant
+import kotlin.time.Instant
 
 /** Outcome of applying the receiver's clock policy to an authenticated SOAP Timestamp. */
 public sealed interface XmlSoapTimestampFreshness {
