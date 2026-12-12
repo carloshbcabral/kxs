@@ -95,8 +95,9 @@ function Assert-ReportCollection {
         core = @($runnerInputs.measuredClasses | Where-Object relativePath -CLike 'kotlinxmlsigner/*')
         vendor = @($runnerInputs.measuredClasses | Where-Object relativePath -CLike 'nl/adaptivity/xmlutil/core/*')
     }
-    $coreSources = Join-Path $runnerInputs.repositoryRoot 'core/src/main/kotlin'
-    $coreSourceFiles = @(if ($CollectionMode -ceq 'Normal') { Get-ChildItem -LiteralPath $coreSources -Recurse -File -Filter '*.kt' })
+    $coreSourceFiles = @(if ($CollectionMode -ceq 'Normal') {
+        Get-CoreKotlinSources (Join-Path $runnerInputs.repositoryRoot 'core/src')
+    })
     foreach ($kind in @('core', 'vendor')) {
         Assert-ReportRecord $runnerInputs.identities.$kind
         $fields = Properties $runnerInputs.identities.$kind.path
@@ -104,9 +105,10 @@ function Assert-ReportCollection {
             Require-Report ($fields['class.' + $class.relativePath] -ceq $class.sha256) 'Coverage class does not match the admitted runtime resource.'
         }
         if ($kind -ceq 'core') {
+            $sourceKeys = [Collections.Generic.HashSet[string]]::new([string[]]$fields.Keys, [StringComparer]::Ordinal)
             foreach ($source in $coreSourceFiles) {
-                $name = [IO.Path]::GetRelativePath($coreSources, $source.FullName).Replace('\', '/')
-                Require-Report ($fields['source.' + $name] -ceq (Hash $source.FullName)) 'Coverage source does not match the current product source.'
+                $key = 'source.' + $source.name
+                Require-Report ($sourceKeys.Contains($key) -and $fields[$key] -ceq (Hash $source.path)) 'Coverage source does not match the current product source.'
             }
         }
         foreach ($prefix in @('class.', 'source.')) {

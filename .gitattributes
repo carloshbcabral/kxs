@@ -20,14 +20,18 @@
 # Preserve fingerprinted source, fixtures and admission recipes across checkout.
 # Kotlin formatting and strict configuration checks remain separate build gates.
 /core/src/main/kotlin/** -text
+/core/src/xmlFoundation/kotlin/** -text
 /evidence-core/src/main/kotlin/** -text
 /verification/src/** -text
 /evidence-verification/src/main/kotlin/** -text
 /evidence-verification/test-inputs/** -text
 /verification/test-inputs/** -text
+/verification/test-inputs/curation-manifest.json whitespace=cr-at-eol
+/verification/test-inputs/source-manifest.json whitespace=cr-at-eol
 /vendor/xmlutil-core/** -text
 /config/detekt/** -text
 /tooling/verification-audit/** -text
+/tooling/verification-audit/package-files.json whitespace=cr-at-eol
 /tooling/verification-runner/** -text
 /tooling/verification-build/** -text
 /development/android-verification/** -text

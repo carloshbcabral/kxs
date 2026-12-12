@@ -4,17 +4,21 @@ These are development tools for the Android library. They do not add runtime dep
 
 `package-files.json` binds this source/policy package and its existing warning/process helpers. There are no downloaded tools or embedded binaries here. The original finite auditor uses the stable JDK Class-File API and reads application class bytes without loading or invoking the inspected classes. One Java source compiles to four auditor classes. The policy contains 84 exact method leaves, nine type leaves, two bootstrap leaves, seven exact checkpoint sites and five descriptor-specific seeds. Unknown capabilities, missing inputs, wrong hashes, unsafe bootstrap shapes, preview bytecode and incomplete closure fail.
 
-## Fresh R70 source and artifact binding
+## Historical R70 source and artifact binding
+
+The registered scopes cover at most 323 product sources. The 417-source checkout exceeds every scope. Source discovery can be checked independently. Full R70 and origin admission require a matching, qualified scope and will reject this checkout. The examples below document the invocation shape for matching inputs.
 
 First build/export the actual packaged Android artifacts and compile the internal caller pool using the checked-in PENDING declaration. The exporter must produce `kxs-android-consumer-artifacts-v1`; it identifies source bytes, the actual AAR/classes JAR and runtime implementation files. Never combine source-recompiled product classes with packaged product classes on the measured runtime classpath.
 
-Prepare the current local inputs; adjust the callback classes directory if the caller build layout differs:
+Pass the core source directory containing both `main/kotlin` and `xmlFoundation/kotlin` to the auditor. Each file keeps its path relative to its own Kotlin root. Both roots must contain sources and logical paths must be unique across them.
+
+For a matching scope, adjust the callback classes directory to the caller build layout.
 
 ```powershell
 $prepared = & ./tooling/verification-audit/Prepare-R70.ps1 `
     -ProductJar ./build/verification-artifacts/core/classes.jar `
     -ProductClassesDirectory ./verification/build/packaged-product-classes `
-    -ProductSourceDirectory ./core/src/main/kotlin `
+    -ProductSourceDirectory ./core/src `
     -CallbackClass ./verification/build/classes/kotlin/main/kotlinxmlsigner/verification/XmlReferenceProbeSessions.class `
     -CallbackSource ./verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeSession.kt `
     -OutputDirectory ./build/verification-audit/r70/attempt-001 | ConvertFrom-Json
@@ -50,9 +54,9 @@ Validate-R70Proof.ps1 is IO-only and shares the live guard used by declaration g
 
 This is a post-snapshot resolver/selection capability claim with one exact controlled checkpoint. It does not claim whole-creator, ASN.1, JCA, provider, dispatcher/Job, operating-system zero-I/O, dynamic security, Android ART execution, coverage or release qualification.
 
-## Origin, ownership and report admission
+## Historical origin, ownership and report admission
 
-`Prepare-Origin.ps1 -ArtifactManifest <current-export> -OutputDirectory <fresh-build-dir>` writes an IO-only 342-product/8-parser resource input list. The current product source identity contains 165 Kotlin files. `Build-Origin.ps1 -Inputs <inputs.json> -JdkHome <jdk> -ExecuteJvm` compiles the two existing origin tools, packages the premain guard, uses Java's own file-to-URL conversion and executes positive/wrong-hash controls. The workload must then run with the generated agent/manifest and a fresh receipt. Missing, duplicate, shadowed or changed raw resources fail before measured product execution. Construction controls do not substitute for the actual workload receipt.
+`Prepare-Origin.ps1 -ArtifactManifest <matching-export> -OutputDirectory <fresh-build-dir>` writes an IO-only resource input list. The default Full37 scope expects 167 product sources, 346 product classes and eight parser classes. `Build-Origin.ps1 -Inputs <inputs.json> -JdkHome <jdk> -ExecuteJvm` compiles the two existing origin tools, packages the premain guard, uses Java's own file-to-URL conversion and executes positive/wrong-hash controls. The workload must then run with the generated agent/manifest and a fresh receipt. Missing, duplicate, shadowed or changed raw resources fail before measured product execution. Construction controls do not substitute for the actual workload receipt.
 
 `Invoke-OwnershipAudit.ps1 -Bindings <local-context.json> -Identity <vendor.identity>` validates the current maintained-parser source hash, exact ownership map and ordered added lines. Native reports and counters are not rewritten.
 

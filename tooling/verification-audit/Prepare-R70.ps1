@@ -47,14 +47,7 @@ try{
     $names=[Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
     foreach($entry in $entries){Require-Audit ($names.Add($entry.FullName)) 'Duplicate product JAR class.';$path=Assert-ToolPath $core $entry.FullName;$stream=$entry.Open();try{$hash=[Convert]::ToHexStringLower([Security.Cryptography.SHA256]::HashData($stream))}finally{$stream.Dispose()};Require-Audit ((Get-ToolHash $path) -ceq $hash) 'Audit class bytes differ from packaged product.'}
 }finally{$jar.Dispose()}
-$sources=@(foreach($file in Get-ChildItem -LiteralPath $ProductSourceDirectory -File -Recurse -Filter '*.kt'){@{name=[IO.Path]::GetRelativePath($ProductSourceDirectory,$file.FullName).Replace('\','/');path=$file.FullName}})
-Require-Audit ($sources.Count -eq $scope.productSources -and $sources.Count -eq $producer.sourceIdentity.Count) 'Current source population differs from the producer export.'
-$sourceNames=[Collections.Generic.HashSet[string]]::new([string[]]$sources.name,[StringComparer]::Ordinal)
-foreach($entry in $producer.sourceIdentity){
-    Require-Audit ($sourceNames.Remove($entry.path)) 'Source membership differs from the current producer export.'
-    Require-Audit ((Get-ToolHash (Assert-ToolPath $ProductSourceDirectory $entry.path)) -ceq $entry.sha256) 'Source bytes differ from the current producer export.'
-}
-Require-Audit ($sourceNames.Count -eq 0) 'Current product sources are missing from the producer export.'
+$sources=@(Get-AuditProductSources $ProductSourceDirectory $producer $scope)
 [IO.Directory]::CreateDirectory($destination)|Out-Null
 $callbackResource='kotlinxmlsigner/verification/XmlReferenceProbeSessions.class'
 $callbackName='kotlinxmlsigner/verification/XmlReferenceProbeSession.kt'

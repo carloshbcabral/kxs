@@ -237,9 +237,11 @@ fun androidAnalysisBootClasspath(runtimeProject: String) = providers.provider {
         .get()
 }
 
+val coreKotlinRoots = listOf(file("core/src/main/kotlin"), file("core/src/xmlFoundation/kotlin"))
+
 fun registerAnalysis(
     name: String,
-    input: File,
+    analysisRoots: List<File>,
     config: File,
     isLibrary: Boolean,
     verificationProject: String = ":verification",
@@ -263,7 +265,8 @@ fun registerAnalysis(
         if (!stockProfile) dependsOn(verifyDerivedDetekt)
         val report = layout.buildDirectory.file("reports/detekt/$name.xml")
         val log = layout.buildDirectory.file("reports/detekt/$name.log")
-        inputs.files(fileTree(input) { include("**/*.kt") })
+        val sourceTrees = analysisRoots.map { dir -> fileTree(dir) { include("**/*.kt") } }
+        inputs.files(sourceTrees)
         inputs.file(effectiveConfig)
         inputs.files(androidBootClasspath).withPropertyName("androidBootClasspath")
         val additionalLibraries = libraryProjects.map { dependency ->
@@ -279,8 +282,9 @@ fun registerAnalysis(
         }
         if (!isLibrary) dependsOn("$runtimeProject:bundleLibCompileToJarRelease")
         doFirst {
-            val sources = fileTree(input) { include("**/*.kt") }.files
-            check(sources.isNotEmpty()) { "Analysis source scope is empty." }
+            check(sourceTrees.isNotEmpty() && sourceTrees.all { !it.isEmpty }) {
+                "Analysis source scope is empty."
+            }
             report.get().asFile.parentFile.mkdirs()
             check(!report.get().asFile.exists() || report.get().asFile.delete()) {
                 "Cannot remove stale analysis report."
@@ -289,7 +293,7 @@ fun registerAnalysis(
             if (providers.gradleProperty("analysisDebug").orNull == "true") args("--debug")
             args(
                 "--input",
-                input.absolutePath,
+                analysisRoots.joinToString(File.pathSeparator) { it.absolutePath },
                 "--config",
                 effectiveConfig.absolutePath,
                 "--analysis-mode",
@@ -383,21 +387,21 @@ fun registerAnalysis(
 
 registerAnalysis(
     "analyzeRuntime",
-    file("core/src/main/kotlin"),
+    coreKotlinRoots,
     file("config/detekt/production.yml"),
     true,
 )
 
 registerAnalysis(
     "analyzeVerification",
-    file("verification/src/main/kotlin"),
+    listOf(file("verification/src/main/kotlin")),
     file("config/detekt/harness.yml"),
     false,
 )
 
 registerAnalysis(
     name = "analyzeEvidenceRuntime",
-    input = file("evidence-core/src/main/kotlin"),
+    analysisRoots = listOf(file("evidence-core/src/main/kotlin")),
     config = file("config/detekt/production.yml"),
     isLibrary = true,
     verificationProject = ":evidence-verification",
@@ -406,7 +410,7 @@ registerAnalysis(
 
 registerAnalysis(
     name = "analyzeEvidenceVerification",
-    input = file("evidence-verification/src/main/kotlin"),
+    analysisRoots = listOf(file("evidence-verification/src/main/kotlin")),
     config = file("config/detekt/harness.yml"),
     isLibrary = false,
     verificationProject = ":evidence-verification",
@@ -415,7 +419,7 @@ registerAnalysis(
 
 registerAnalysis(
     name = "analyzeXadesTimestampRuntime",
-    input = file("xades-t/src/main/kotlin"),
+    analysisRoots = listOf(file("xades-t/src/main/kotlin")),
     config = file("config/detekt/production.yml"),
     isLibrary = true,
     runtimeProject = ":xades-t",
@@ -425,7 +429,7 @@ registerAnalysis(
 // The comparison tasks retain identical source scopes, runtime friends and strict warning gates.
 registerAnalysis(
     "analyzeRuntimeStock",
-    file("core/src/main/kotlin"),
+    coreKotlinRoots,
     file("config/detekt/production.yml"),
     true,
     stockProfile = true,
@@ -433,7 +437,7 @@ registerAnalysis(
 
 registerAnalysis(
     "analyzeVerificationStock",
-    file("verification/src/main/kotlin"),
+    listOf(file("verification/src/main/kotlin")),
     file("config/detekt/harness.yml"),
     false,
     stockProfile = true,
@@ -441,7 +445,7 @@ registerAnalysis(
 
 registerAnalysis(
     "analyzeEvidenceRuntimeStock",
-    file("evidence-core/src/main/kotlin"),
+    listOf(file("evidence-core/src/main/kotlin")),
     file("config/detekt/production.yml"),
     true,
     verificationProject = ":evidence-verification",
@@ -451,7 +455,7 @@ registerAnalysis(
 
 registerAnalysis(
     "analyzeEvidenceVerificationStock",
-    file("evidence-verification/src/main/kotlin"),
+    listOf(file("evidence-verification/src/main/kotlin")),
     file("config/detekt/harness.yml"),
     false,
     verificationProject = ":evidence-verification",
@@ -459,12 +463,21 @@ registerAnalysis(
     stockProfile = true,
 )
 
+// The locked analyzer comparison protocol accepts one package-relative tree per module.
+val stageCoreAnalysisSources =
+    tasks.register<Sync>("stageCoreAnalysisSources") {
+        from(coreKotlinRoots) { include("**/*.kt") }
+        into(layout.buildDirectory.dir("detekt-analysis-inputs/core"))
+        duplicatesStrategy = DuplicatesStrategy.FAIL
+    }
+
 // Captures actual resolved inputs for matched developer-tool requalification, without compiling
 // tools.
 tasks.register("exportDetektAnalysisInputs") {
     group = "verification"
     dependsOn(
         generateDerivedDetektConfigs,
+        stageCoreAnalysisSources,
         ":core:bundleLibCompileToJarRelease",
         ":core:exportVerificationArtifacts",
         ":evidence-core:bundleLibCompileToJarRelease",
@@ -493,7 +506,9 @@ tasks.register("exportDetektAnalysisInputs") {
                 .also { check(it.size == 1) { "Ambiguous analysis friend: $module" } }
         val groups =
             listOf("core", "verification", "evidence-core", "evidence-verification").map { module ->
-                val source = file("$module/src/main/kotlin")
+                val source =
+                    if (module == "core") stageCoreAnalysisSources.get().destinationDir
+                    else file("$module/src/main/kotlin")
                 val files =
                     fileTree(source) { include("**/*.kt") }
                         .files

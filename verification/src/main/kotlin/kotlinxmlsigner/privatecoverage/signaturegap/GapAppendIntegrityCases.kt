@@ -1,6 +1,5 @@
 package kotlinxmlsigner.privatecoverage.signaturegap
 
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinxmlsigner.XmlElementLocation
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlPayloadRequirement
@@ -17,16 +16,15 @@ import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureFailure
 import kotlinxmlsigner.internal.signature.SignatureRejection
-import kotlinxmlsigner.internal.signatureapi.SignaturePayloadAdmission
+import kotlinxmlsigner.internal.signatureapi.PayloadAdmissionValidator
 
 /** Contract probes supply engine states explicitly; none constitutes signature verification. */
 internal suspend fun GapSuite.appendIntegrityCases(
     inputs: GapInputs,
-    workerDispatcher: CoroutineDispatcher,
 ) {
     appendIntegrityRoutingCases(inputs)
     appendPreservationCases(inputs)
-    appendAdmissionOrderingCase(inputs, workerDispatcher)
+    appendAdmissionOrderingCase(inputs)
 }
 
 private suspend fun GapSuite.appendIntegrityRoutingCases(inputs: GapInputs) {
@@ -126,7 +124,6 @@ private suspend fun GapSuite.appendPreservationCases(inputs: GapInputs) {
 
 private suspend fun GapSuite.appendAdmissionOrderingCase(
     inputs: GapInputs,
-    workerDispatcher: CoroutineDispatcher,
 ) {
     case("SG072") {
         val fixture = GapAppendFixture(inputs, checkpoint)
@@ -140,41 +137,41 @@ private suspend fun GapSuite.appendAdmissionOrderingCase(
                         expectedParentName = null,
                     ),
             )
-        // A null payload and exhausted selection budget are sentinels, not relaxed coverage rules.
         for (state in listOf(SignatureCheckState.INVALID, SignatureCheckState.NOT_EVALUATED)) {
+            for (key in listOf(null, fixture.snapshot.rootKey)) {
+                var checkpoints = 0
+                val work =
+                    XmlSelectionWork(XmlReferenceLimits(maxSelectionVisits = 1)) { checkpoints++ }
+                val admission =
+                    PayloadAdmissionValidator(fixture.snapshot, work, XmlSignatureReceiptLimits())
+                expectShape(SignatureRejection.SIGNATURE_PROCESSING_FAILURE) {
+                    admission.validateForPreservation(
+                        fixture.result(signatureState = state),
+                        requirement,
+                        payloadKey = key,
+                    )
+                }
+                check(checkpoints == 1)
+            }
+        }
+        // The single reference consumes the first visit. The location lookup needs the next one.
+        val valid = fixture.result()
+        check(valid.references.size == 1)
+        for (visits in 0..1) {
             var checkpoints = 0
             val work =
-                XmlSelectionWork(XmlReferenceLimits(maxSelectionVisits = 0)) { checkpoints++ }
+                XmlSelectionWork(XmlReferenceLimits(maxSelectionVisits = visits)) { checkpoints++ }
             val admission =
-                SignaturePayloadAdmission(
-                    snapshot = fixture.snapshot,
-                    work = work,
-                    receiptLimits = XmlSignatureReceiptLimits(),
-                    workerDispatcher = workerDispatcher,
-                )
-            expectShape(SignatureRejection.SIGNATURE_PROCESSING_FAILURE) {
+                PayloadAdmissionValidator(fixture.snapshot, work, XmlSignatureReceiptLimits())
+            expectReference(XmlReferenceRejection.SELECTION_LIMIT) {
                 admission.validateForPreservation(
-                    fixture.result(signatureState = state),
+                    valid,
                     requirement,
-                    payloadKey = null,
+                    payloadKey = fixture.snapshot.rootKey,
                 )
             }
-            check(checkpoints == 1)
+            check(checkpoints == 2 + visits)
         }
-        var checkpoints = 0
-        val work = XmlSelectionWork(XmlReferenceLimits(maxSelectionVisits = 0)) { checkpoints++ }
-        val admission =
-            SignaturePayloadAdmission(
-                snapshot = fixture.snapshot,
-                work = work,
-                receiptLimits = XmlSignatureReceiptLimits(),
-                workerDispatcher = workerDispatcher,
-            )
-        // The same sentinel is reached when integrity permits reference/witness work.
-        expectReference(XmlReferenceRejection.SELECTION_LIMIT) {
-            admission.validateForPreservation(fixture.result(), requirement, payloadKey = null)
-        }
-        check(checkpoints == 2)
     }
 }
 

@@ -55,8 +55,8 @@ internal class CoverageIdentity(val file: File) {
                 "Non-runtime input entered the selected owned-module scope."
             }
         }
-        verifyTree(classRoot, classHashes, "class")
-        verifyTree(sourceRoot, sourceHashes, "kt")
+        verifyTree(listOf(classRoot), classHashes, "class")
+        verifyTree(listOf(sourceRoot), sourceHashes, "kt")
         verifyCoreRuntimeJar()
         fields["runtimeRoot"]?.let { runtime ->
             for ((relative, hash) in classHashes) {
@@ -65,14 +65,25 @@ internal class CoverageIdentity(val file: File) {
                 }
             }
         }
-        fields["runtimeSourceRoot"]?.let { runtime ->
+        verifyRuntimeSources()
+        if (kind == VENDOR_SCOPE) verifyVendor()
+    }
+
+    private fun verifyRuntimeSources() {
+        if (kind == CORE_SCOPE) {
+            val roots =
+                listOf("runtimeSourceRoot", "runtimeFoundationRoot").map { key ->
+                    File(checkNotNull(fields[key]) { "Missing core source root $key." })
+                }
+            verifyTree(roots, sourceHashes, "kt")
+        } else {
+            val runtime = checkNotNull(fields["runtimeSourceRoot"]) { "Missing source root." }
             for ((relative, hash) in sourceHashes) {
                 check(coverageHash(inside(File(runtime), relative)) == hash) {
                     "Current runtime source differs from the measured source."
                 }
             }
         }
-        if (kind == VENDOR_SCOPE) verifyVendor()
     }
 
     fun verifyReceipts(receipts: List<File>): List<File> {
@@ -210,13 +221,19 @@ internal class CoverageIdentity(val file: File) {
         }
     }
 
-    private fun verifyTree(root: File, expected: Map<String, String>, extension: String) {
-        check(root.isDirectory) { "Coverage scope directory is missing." }
-        val actual =
-            root
-                .walkTopDown()
-                .filter { it.isFile && it.extension == extension }
-                .associate { it.relativeTo(root).invariantSeparatorsPath to coverageHash(it) }
+    private fun verifyTree(roots: List<File>, expected: Map<String, String>, extension: String) {
+        val actual = mutableMapOf<String, String>()
+        for (root in roots) {
+            check(root.isDirectory) { "Coverage scope directory is missing." }
+            val files = root.walkTopDown().filter { it.isFile && it.extension == extension }
+            val previousSize = actual.size
+            for (file in files) {
+                val path = file.relativeTo(root).invariantSeparatorsPath
+                check(path !in actual) { "Duplicate coverage path $path." }
+                actual[path] = coverageHash(inside(root, path))
+            }
+            check(actual.size > previousSize) { "Coverage scope directory is empty." }
+        }
         check(actual == expected) { "Coverage class/source scope or content changed." }
     }
 

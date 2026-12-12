@@ -1,6 +1,5 @@
 package kotlinxmlsigner.privatecoverage.signaturegap
 
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlSignatureLimits
 import kotlinxmlsigner.XmlSignatureReceiptLimits
@@ -64,7 +63,6 @@ internal class GapAppendProfileFixture(
             )
 
     fun context(
-        workerDispatcher: CoroutineDispatcher,
         signatureLimits: XmlSignatureLimits = XmlSignatureLimits(),
     ): AppendCreationContext =
         AppendCreationContext(
@@ -79,7 +77,6 @@ internal class GapAppendProfileFixture(
             idPolicy = idPolicy,
             work = work,
             receiptLimits = XmlSignatureReceiptLimits(),
-            workerDispatcher = workerDispatcher,
         )
 }
 

@@ -41,7 +41,12 @@ val stageArtifactLicense =
         outputDirectory.set(layout.buildDirectory.dir("generated/artifact-license"))
     }
 
+val foundationPath = "src/xmlFoundation/kotlin"
+val productionPaths = listOf("src/main/kotlin", foundationPath)
+
 android {
+    sourceSets.named("main") { kotlin.directories += foundationPath }
+
     namespace = "io.github.carloshbcabral.kotlinxmlsigner"
     compileSdk = 37
 
@@ -162,7 +167,7 @@ abstract class ExportVerificationArtifacts : DefaultTask() {
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val sourceFiles: ConfigurableFileCollection
 
-    @get:Internal abstract val sourceRoot: DirectoryProperty
+    @get:Internal abstract val sourceRoots: ListProperty<Directory>
     @get:Internal abstract val repository: DirectoryProperty
     @get:OutputDirectory abstract val hostArtifacts: DirectoryProperty
     @get:OutputFile abstract val manifest: RegularFileProperty
@@ -241,16 +246,40 @@ abstract class ExportVerificationArtifacts : DefaultTask() {
         ) {
             "Unexpected old or unbound runtime implementation file."
         }
-        val sources =
-            sourceFiles.files.sortedBy {
-                it.relativeTo(sourceRoot.get().asFile).invariantSeparatorsPath
+        val roots = sourceRoots.get().map { it.asFile }
+        val sources = sortedMapOf<String, File>()
+        for (source in sourceFiles.files) {
+            val owner = roots.single { source.startsWith(it) }
+            val path = source.relativeTo(owner).invariantSeparatorsPath
+            check(sources.put(path, source) == null) { "Duplicate production source: $path" }
+        }
+        for (directory in roots) {
+            check(sources.values.any { it.startsWith(directory) }) {
+                "Empty production source root: $directory"
             }
-        check(sources.isNotEmpty())
-        val sourceRecords = sources.map {
-            mapOf(
-                "path" to it.relativeTo(sourceRoot.get().asFile).invariantSeparatorsPath,
-                "sha256" to sha(it),
-            )
+        }
+        val sourceHashes = sources.mapValues { (_, file) -> sha(file) }
+        val sourcesJar = productFiles.single { it.name.endsWith("-sources.jar") }
+        ZipFile(sourcesJar).use { archive ->
+            val entries = archive.entries().asSequence().filter { it.name.endsWith(".kt") }.toList()
+            check(entries.size == sources.size && entries.map { it.name }.toSet() == sources.keys) {
+                "Published Kotlin source inventory differs from production."
+            }
+            for (entry in entries) {
+                val hash =
+                    archive.getInputStream(entry).use {
+                        HexFormat.of()
+                            .formatHex(
+                                MessageDigest.getInstance("SHA-256").digest(it.readAllBytes()),
+                            )
+                    }
+                check(hash == sourceHashes.getValue(entry.name)) {
+                    "Published source differs from production: ${entry.name}"
+                }
+            }
+        }
+        val sourceRecords = sourceHashes.map { (path, hash) ->
+            mapOf("path" to path, "sha256" to hash)
         }
         val published =
             productFiles.map { record(it) + ("coordinate" to coordinate.get()) } +
@@ -261,7 +290,7 @@ abstract class ExportVerificationArtifacts : DefaultTask() {
                 "classesJar" to record(classes),
                 "module" to record(productFiles.single { it.extension == "module" }),
                 "pom" to record(productFiles.single { it.extension == "pom" }),
-                "sourcesJar" to record(productFiles.single { it.name.endsWith("-sources.jar") }),
+                "sourcesJar" to record(sourcesJar),
             )
         val result =
             mapOf(
@@ -330,8 +359,12 @@ val exportVerificationArtifacts =
         coordinate.set(coreCoordinate)
         parserCoordinate.set(maintainedParserCoordinate)
         repository.set(verificationRepository)
-        sourceRoot.set(layout.projectDirectory.dir("src/main/kotlin"))
-        sourceFiles.from(fileTree("src/main/kotlin") { include("**/*.kt") })
+        sourceRoots.set(productionPaths.map { layout.projectDirectory.dir(it) })
+        sourceFiles.from(
+            fileTree("src") {
+                productionPaths.forEach { include(it.removePrefix("src/") + "/**/*.kt") }
+            },
+        )
         for ((artifact, artifactVersion) in
             listOf(
                 "kotlinxmlsigner-core" to project.version.toString(),

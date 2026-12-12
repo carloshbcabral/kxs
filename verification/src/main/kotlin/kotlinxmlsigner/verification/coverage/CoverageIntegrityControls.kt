@@ -8,6 +8,8 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
+private const val FOUNDATION_ROOT = "runtimeFoundationRoot"
+
 private class ControlRun(
     val core: File,
     val vendor: File,
@@ -143,12 +145,14 @@ internal object CoverageIntegrityControls {
         for ((prefix, extension) in listOf("class" to "class", "source" to "kt")) {
             val keys =
                 if (prefix == "source") {
-                    listOf("sourceRoot", "runtimeSourceRoot")
+                    listOf("sourceRoot", "runtimeSourceRoot", FOUNDATION_ROOT).filter {
+                        it in run.identity.fields
+                    }
                 } else {
                     listOf("classRoot")
                 }
             for (key in keys) {
-                val original = File(run.identity.fields.getValue(prefix + "Root"))
+                val original = File(run.identity.fields.getValue(key))
                 val changedRoot = File(run.work, "$key-changed")
                 check(original.copyRecursively(changedRoot, overwrite = true))
                 val target =
@@ -223,16 +227,32 @@ internal object CoverageIntegrityControls {
             }
         }
     }
-
-    private fun writeRecord(work: File, name: String, fields: Map<String, String>): File =
-        File(work, name).apply {
-            writeText(
-                fields.toSortedMap().entries.joinToString("\n", postfix = "\n") {
-                    "${it.key}=${it.value}"
-                },
-            )
-        }
 }
+
+/** Exercise source identity checks without collecting or accepting any execution receipts. */
+internal object CoverageSourceCheck {
+    @JvmStatic
+    fun main(arguments: Array<String>) {
+        require(arguments.size == 2) { "Expected core identity and control directory." }
+        val identity = CoverageIdentity(File(arguments.first()))
+        check(identity.kind == "core") { "Expected core coverage identity." }
+        val work = File(arguments.last())
+        val fields = identity.fields
+        val missing = fields - FOUNDATION_ROOT
+        val duplicate = fields + (FOUNDATION_ROOT to identity.sourceRoot.path)
+        expectRejected { CoverageIdentity(writeRecord(work, "missing.identity", missing)) }
+        expectRejected { CoverageIdentity(writeRecord(work, "duplicate.identity", duplicate)) }
+    }
+}
+
+private fun writeRecord(work: File, name: String, fields: Map<String, String>): File =
+    File(work, name).apply {
+        writeText(
+            fields.toSortedMap().entries.joinToString("\n", postfix = "\n") {
+                "${it.key}=${it.value}"
+            },
+        )
+    }
 
 private fun mutateVendorPayload(original: File, changed: File, className: String) {
     ZipFile(original).use { archive ->

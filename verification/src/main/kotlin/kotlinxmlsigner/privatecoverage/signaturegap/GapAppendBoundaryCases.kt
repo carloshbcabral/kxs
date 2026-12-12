@@ -1,6 +1,5 @@
 package kotlinxmlsigner.privatecoverage.signaturegap
 
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinxmlsigner.XmlSameDocumentReferenceTarget
 import kotlinxmlsigner.XmlSameDocumentSignatureOptions
 import kotlinxmlsigner.XmlSignatureLimits
@@ -16,17 +15,17 @@ import kotlinxmlsigner.internal.xml.XmlElement
 private const val APPEND_LOCATION_PARTS = 256
 private const val APPEND_REPLACEMENT_LAST_BYTE: Byte = 3
 
-internal suspend fun GapSuite.appendBoundaryCases(workerDispatcher: CoroutineDispatcher) {
-    appendQuotaCases(workerDispatcher)
-    appendReplayCases(workerDispatcher)
-    appendReplacementCases(workerDispatcher)
+internal suspend fun GapSuite.appendBoundaryCases() {
+    appendQuotaCases()
+    appendReplayCases()
+    appendReplacementCases()
 }
 
-private suspend fun GapSuite.appendQuotaCases(workerDispatcher: CoroutineDispatcher) {
+private suspend fun GapSuite.appendQuotaCases() {
     case("SG085") {
         val fixture = GapAppendProfileFixture(checkpoint)
         expectShape(SignatureRejection.REFERENCE_COUNT_LIMIT) {
-            AppendReferencePreparation(fixture.context(workerDispatcher = workerDispatcher))
+            AppendReferencePreparation(fixture.context())
                 .requireLimits(XmlSameDocumentSignatureOptions(emptyList()))
         }
     }
@@ -42,7 +41,6 @@ private suspend fun GapSuite.appendQuotaCases(workerDispatcher: CoroutineDispatc
         expectShape(SignatureRejection.REFERENCE_COUNT_LIMIT) {
             AppendReferencePreparation(
                     fixture.context(
-                        workerDispatcher = workerDispatcher,
                         signatureLimits = XmlSignatureLimits(maxReferences = 1),
                     ),
                 )
@@ -54,7 +52,6 @@ private suspend fun GapSuite.appendQuotaCases(workerDispatcher: CoroutineDispatc
         expectShape(SignatureRejection.TRANSFORM_COUNT_LIMIT) {
             AppendReferencePreparation(
                     fixture.context(
-                        workerDispatcher = workerDispatcher,
                         signatureLimits = XmlSignatureLimits(maxTransformsPerReference = 0),
                     ),
                 )
@@ -66,7 +63,6 @@ private suspend fun GapSuite.appendQuotaCases(workerDispatcher: CoroutineDispatc
         expectShape(SignatureRejection.VALUE_LIMIT) {
             AppendReferencePreparation(
                     fixture.context(
-                        workerDispatcher = workerDispatcher,
                         signatureLimits = XmlSignatureLimits(maxDigestLexicalCharacters = 43),
                     ),
                 )
@@ -75,10 +71,10 @@ private suspend fun GapSuite.appendQuotaCases(workerDispatcher: CoroutineDispatc
     }
 }
 
-private suspend fun GapSuite.appendReplayCases(workerDispatcher: CoroutineDispatcher) {
+private suspend fun GapSuite.appendReplayCases() {
     case("SG089") {
         val fixture = GapAppendProfileFixture(checkpoint)
-        val context = fixture.context(workerDispatcher = workerDispatcher)
+        val context = fixture.context()
         expectShape(SignatureRejection.SIGNATURE_PROCESSING_FAILURE) {
             AppendReferencePreparation(context)
                 .replay(
@@ -99,7 +95,7 @@ private suspend fun GapSuite.appendReplayCases(workerDispatcher: CoroutineDispat
     }
 }
 
-private suspend fun GapSuite.appendReplacementCases(workerDispatcher: CoroutineDispatcher) {
+private suspend fun GapSuite.appendReplacementCases() {
     case("SG091") {
         val fixture = GapAppendProfileFixture(checkpoint, gapAppendProfileXml(metadata = true))
         val originalMetadata = fixture.snapshot.document.children.filterNot { it is XmlElement }
@@ -123,7 +119,6 @@ private suspend fun GapSuite.appendReplacementCases(workerDispatcher: CoroutineD
         val fixture = GapAppendProfileFixture(checkpoint)
         AppendReferencePreparation(
                 fixture.context(
-                    workerDispatcher = workerDispatcher,
                     signatureLimits = XmlSignatureLimits(maxDigestLexicalCharacters = 44),
                 ),
             )

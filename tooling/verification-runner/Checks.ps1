@@ -6,6 +6,21 @@ function Assert-FileRecord($Record) {
 }
 
 
+function Get-CoreKotlinSources([string]$SourceDirectory) {
+    # Both roots contribute to one artifact. Identities are relative to each Kotlin root.
+    $names = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
+    foreach ($relative in @('main/kotlin', 'xmlFoundation/kotlin')) {
+        $root = [IO.Path]::GetFullPath((Join-Path $SourceDirectory $relative))
+        $files = @(Get-ChildItem -LiteralPath $root -File -Recurse -Filter '*.kt' -ErrorAction Stop)
+        if (!$files.Count) { throw "Empty core source root: $relative" }
+        foreach ($file in $files) {
+            $name = [IO.Path]::GetRelativePath($root, $file.FullName).Replace('\', '/')
+            if (!$names.Add($name)) { throw "Duplicate core source path: $name" }
+            @{ name = $name; path = $file.FullName }
+        }
+    }
+}
+
 function Get-CoverageProductShape([string]$Name) {
     switch -CaseSensitive ($Name) {
         'Full37' { return @{ name = 'Full37'; productSources = 167; productClasses = 346; parserClasses = 8; resources = 354 } }

@@ -7,8 +7,8 @@
       "file": "Build-Origin.ps1"
     },
     {
-      "sha256": "ea583e9503ebbc436263976d5f7128e65ed51fda947effe0b41782d99cd5b3a1",
-      "bytes": 9857,
+      "sha256": "5297053aa0dd7ed4ab3768bcb718eb102d2758f45576de8ca94db7d51e0e83a5",
+      "bytes": 10206,
       "file": "Common.ps1"
     },
     {
@@ -252,13 +252,13 @@
       "file": "Prepare-Origin.ps1"
     },
     {
-      "sha256": "40d101b9d9563a2a23ac096fac382f8af6146027d50e926a4fbae15cd7197eb6",
-      "bytes": 9466,
+      "sha256": "3cb2ef74b8f45bf0635e0ef4592ca31a9e22af350a1ce614f4873066a2c94e75",
+      "bytes": 8607,
       "file": "Prepare-R70.ps1"
     },
     {
-      "sha256": "5bbfd5104c878a80704265caf2324bb8d53901ef463c4b7716cae7d9d7e17b9e",
-      "bytes": 8874,
+      "sha256": "386b62f5ac59545918053380994697a365ec04a6acb7d111d14bf14e906c5e4c",
+      "bytes": 9433,
       "file": "README.md"
     },
     {
@@ -325,8 +325,8 @@
     },
     {
       "file": "tooling/verification-runner/Checks.ps1",
-      "bytes": 129289,
-      "sha256": "684c700090a7fac6564cd616ebf4d079c0bed7cdee632f22dd31b7ebab7143ad"
+      "bytes": 130132,
+      "sha256": "20581858c47d24692bbb308ca8e7293813405f6c9973acb497b2bf77db0703a7"
     }
   ],
   "localReceiptsIncluded": false,

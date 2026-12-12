@@ -58,7 +58,30 @@ val xmlReferenceDigest = sourceSets.create("xmlReferenceDigest")
 val xmlManifest = sourceSets.create("xmlManifest")
 val xmlVerificationEngine = sourceSets.create("xmlVerificationEngine")
 val xmlCreationCompletion = sourceSets.create("xmlCreationCompletion")
-val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
+val coreMainKotlin = rootProject.file("core/src/main/kotlin")
+val coreFoundationKotlin = rootProject.file("core/src/xmlFoundation/kotlin")
+val coreKotlinRoots = listOf(coreMainKotlin, coreFoundationKotlin)
+val xmlSourceRoot = coreMainKotlin.resolve("kotlinxmlsigner")
+val xmlFoundationRoot = coreFoundationKotlin.resolve("kotlinxmlsigner")
+val xmlFoundationIncludes =
+    listOf(
+        "XmlLimits.kt",
+        "XmlProcessingException.kt",
+        "XmlTimestampBudgetException.kt",
+        "internal/xml/**/*.kt",
+        "internal/xmlwork/**/*.kt",
+    )
+
+fun coreSourceInventory(): Map<String, File> = buildMap {
+    for (root in coreKotlinRoots) {
+        val sources = rootProject.fileTree(root) { include("**/*.kt") }.files
+        check(sources.isNotEmpty()) { "Missing or empty production source root $root." }
+        for (source in sources) {
+            val path = source.relativeTo(root).invariantSeparatorsPath
+            check(put(path, source) == null) { "Duplicate production source path $path." }
+        }
+    }
+}
 
 for (layer in
     listOf(
@@ -78,14 +101,9 @@ for (layer in
     val validatesReferences = layer == xmlReferenceDigest || validatesManifests
     val parsesSignatures = layer == xmlSignatureGrammar || validatesReferences
     kotlin.sourceSets.named(layer.name) {
-        kotlin.setSrcDirs(listOf(xmlSourceRoot))
-        kotlin.include(
-            "XmlLimits.kt",
-            "XmlProcessingException.kt",
-            "XmlTimestampBudgetException.kt",
-            "internal/xml/**/*.kt",
-            "internal/xmlwork/**/*.kt",
-        )
+        kotlin.setSrcDirs(listOf(xmlFoundationRoot))
+        if (layer != xmlModel && layer != xmlFoundation) kotlin.srcDir(xmlSourceRoot)
+        kotlin.include(xmlFoundationIncludes)
         if (layer == xmlModel) {
             kotlin.exclude("internal/xml/SecureXmlReader.kt", "internal/xml/XmlOctetInput.kt")
             kotlin.srcDir("src/xmlModel/kotlin")
@@ -280,7 +298,7 @@ val checkXmlCreationLedgers =
 val xmlNamespace = sourceSets.create("xmlNamespace")
 
 kotlin.sourceSets.named(xmlNamespace.name) {
-    kotlin.srcDir(xmlSourceRoot)
+    kotlin.srcDir(xmlFoundationRoot)
     kotlin.include(
         "internal/xml/XmlNamespaceUri.kt",
         "internal/xml/XmlNamespaceAddress.kt",
@@ -309,6 +327,7 @@ val checkXmlModel =
         }
     }
 
+val xmlFoundationSources = kotlin.sourceSets.getByName(xmlFoundation.name).kotlin
 val checkXmlFoundation =
     tasks.register("checkXmlFoundation") {
         group = "verification"
@@ -317,7 +336,17 @@ val checkXmlFoundation =
         val classes = compilation.flatMap { it.destinationDirectory }
         dependsOn(compilation)
         inputs.dir(classes)
+        inputs.files(coreKotlinRoots)
         doLast {
+            val foundation =
+                coreSourceInventory().values.filter { it.startsWith(coreFoundationKotlin) }
+            val misplaced = rootProject.fileTree(xmlSourceRoot) { include(xmlFoundationIncludes) }
+            check(misplaced.isEmpty) {
+                "XML foundation sources must live under $coreFoundationKotlin: ${misplaced.files}"
+            }
+            check(xmlFoundationSources.files == foundation.toSet()) {
+                "The isolated XML compilation must cover exactly the XML foundation sources."
+            }
             val internalRoot = classes.get().dir("kotlinxmlsigner/internal")
             val xml = internalRoot.dir("xml")
             for (name in
@@ -2670,17 +2699,13 @@ val coverageReport =
         dependsOn(boundaryTasks)
         executionData(executionDataFile, boundaryExecutions)
         classDirectories.setFrom(productionClasses)
-        sourceDirectories.setFrom(rootProject.file("core/src/main/kotlin"))
+        sourceDirectories.setFrom(coreKotlinRoots)
         reports {
             xml.required.set(true)
             html.required.set(true)
         }
         doFirst {
-            val runtimeSources =
-                fileTree(rootProject.file("core/src/main/kotlin")) {
-                        include("**/*.kt")
-                    }
-                    .files
+            val runtimeSources = coreSourceInventory().values
             check(runtimeSources.isNotEmpty()) { "Production source scope is empty." }
             check(
                 runtimeSources.all { source ->
@@ -2710,7 +2735,7 @@ tasks.register<JacocoCoverageVerification>("runtimeCoverageVerify") {
     dependsOn(coverageReport)
     executionData(executionDataFile, boundaryExecutions)
     classDirectories.setFrom(productionClasses)
-    sourceDirectories.setFrom(rootProject.file("core/src/main/kotlin"))
+    sourceDirectories.setFrom(coreKotlinRoots)
     violationRules {
         rule {
             element = "BUNDLE"
@@ -2978,7 +3003,8 @@ val stageCoreClasses =
     }
 val stageCoreSources =
     tasks.register<Sync>("stageCoreCoverageSources") {
-        from(rootProject.file("core/src/main/kotlin")) { include("**/*.kt") }
+        duplicatesStrategy = DuplicatesStrategy.FAIL
+        from(coreKotlinRoots) { include("**/*.kt") }
         into(intellijInputRoot.map { it.dir("core/sources") })
     }
 val stageVendorClasses =
@@ -3002,6 +3028,8 @@ val prepareCoverageIdentities =
         dependsOn(stageCoreClasses, stageCoreSources, stageVendorClasses, stageVendorSources)
         inputs.dir(intellijInputRoot.map { it.dir("core/classes") })
         inputs.dir(intellijInputRoot.map { it.dir("core/sources") })
+        inputs.files(coreKotlinRoots)
+        inputs.file(packagedArtifactManifest)
         inputs.dir(intellijInputRoot.map { it.dir("vendor/classes") })
         inputs.dir(intellijInputRoot.map { it.dir("vendor/sources") })
         inputs.file(
@@ -3028,7 +3056,7 @@ val prepareCoverageIdentities =
                         "classRoot" to classes.invariantSeparatorsPath,
                         "sourceRoot" to sources.invariantSeparatorsPath,
                         "runtimeSourceRoot" to
-                            (if (kind == "core") rootProject.file("core/src/main/kotlin")
+                            (if (kind == "core") coreMainKotlin
                                 else
                                     vendorProject.layout.buildDirectory
                                         .dir("generated/patched-source")
@@ -3057,15 +3085,30 @@ val prepareCoverageIdentities =
                     entries.remove("runtimeRoot")
                     entries["runtimeJar"] = packagedCoreJar.get().asFile.invariantSeparatorsPath
                     entries["runtimeJarSha256"] = coverageSha(packagedCoreJar.get().asFile)
-                    val runtimeSources =
-                        rootProject.fileTree("core/src/main/kotlin") { include("**/*.kt") }.files
+                    entries["runtimeFoundationRoot"] = coreFoundationKotlin.invariantSeparatorsPath
+                    val runtimeSources = coreSourceInventory()
+                    val manifest =
+                        JsonSlurper().parse(packagedArtifactManifest.get().asFile) as Map<*, *>
+                    val packagedSources = manifest["sourceIdentity"] as List<*>
+                    check(
+                        packagedSources.size == runtimeSources.size &&
+                            packagedSources.map { (it as Map<*, *>)["path"] }.toSet() ==
+                                runtimeSources.keys &&
+                            packagedSources.all { row ->
+                                val record = row as Map<*, *>
+                                record["sha256"] == entries["source." + record["path"]]
+                            },
+                    ) {
+                        "Packaged source identity differs from the staged coverage sources."
+                    }
                     check(
                         runtimeSources.size == sourceFiles.size &&
-                            runtimeSources.all { source ->
-                                Regex(
-                                        "(?m)^package kotlinxmlsigner(?:\\.[A-Za-z][A-Za-z0-9_]*)*\\s*$",
-                                    )
-                                    .containsMatchIn(source.readText()) &&
+                            runtimeSources.all { (path, source) ->
+                                entries["source.$path"] == coverageSha(source) &&
+                                    Regex(
+                                            "(?m)^package kotlinxmlsigner(?:\\.[A-Za-z][A-Za-z0-9_]*)*\\s*$",
+                                        )
+                                        .containsMatchIn(source.readText()) &&
                                     !Regex("(?m)^package kotlinxmlsigner\\.verification(?:\\.|\\s)")
                                         .containsMatchIn(source.readText())
                             },
@@ -3595,6 +3638,23 @@ for (kind in listOf("core", "vendor")) {
     }
 }
 
+val checkCoverageSources =
+    tasks.register<JavaExec>("checkCoverageSources") {
+        group = "verification"
+        description =
+            "Validate core source identity and reject missing or overlapping source roots."
+        dependsOn(prepareCoverageIdentities)
+        inputs.file(coreCoverageIdentity)
+        inputs.files(coreKotlinRoots)
+        classpath = sourceSets.main.get().runtimeClasspath + intellijReporter
+        mainClass.set("kotlinxmlsigner.verification.coverage.CoverageSourceCheck")
+        doFirst {
+            setArgs(
+                listOf(coreCoverageIdentity.get().asFile.absolutePath, temporaryDir.absolutePath),
+            )
+        }
+    }
+
 val coverageIntegrityCheck =
     tasks.register<JavaExec>("coverageIntegrityCheck") {
         group = "verification"
@@ -3926,14 +3986,12 @@ fun referenceFileFingerprint(entries: List<Pair<String, File>>): String =
     referenceFingerprint(entries.map { (name, input) -> name to referenceFileHash(input) })
 
 fun currentReferenceAuditBinding(): ReferenceAuditBinding {
-    val sourceRoot = rootProject.file("core/src/main/kotlin")
-    val sourceFiles = fileTree(sourceRoot) { include("**/*.kt") }.files
     val checkpointSource =
         rootProject.file(
             "verification/src/main/kotlin/kotlinxmlsigner/verification/XmlReferenceProbeSession.kt",
         )
     val sources =
-        sourceFiles.map { it.relativeTo(sourceRoot).invariantSeparatorsPath to it } +
+        coreSourceInventory().toList() +
             ("kotlinxmlsigner/verification/XmlReferenceProbeSession.kt" to checkpointSource)
     val android =
         ZipFile(packagedCoreJar.get().asFile).use { archive ->
@@ -4176,7 +4234,7 @@ val unpackPackagedProduct =
     }
 
 tasks.withType<JavaExec>().configureEach {
-    if (name !in isolatedXmlCheckNames) {
+    if (name !in isolatedXmlCheckNames && name != checkCoverageSources.name) {
         dependsOn(compilePackagedCallers)
     }
 }

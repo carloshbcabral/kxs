@@ -15,6 +15,18 @@ function Assert-AuditJdk([string]$JdkRoot){$release=[IO.File]::ReadAllText((Join
 function Get-AuditProductScope([string]$Name) {
     return Get-CoverageProductShape $Name
 }
+function Get-AuditProductSources([string]$SourceDirectory, $Producer, $Scope) {
+    $sources = @(Get-CoreKotlinSources $SourceDirectory)
+    Require-Audit ($sources.Count -eq $Scope.productSources -and $sources.Count -eq $Producer.sourceIdentity.Count) 'Product source population differs from the selected scope or producer.'
+    $paths = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+    foreach ($source in $sources) { $paths.Add($source.name, $source.path) }
+    foreach ($entry in $Producer.sourceIdentity) {
+        $path = ''
+        Require-Audit ($paths.Remove($entry.path, [ref]$path)) 'Source membership differs from the current producer export.'
+        Require-Audit ((Get-ToolHash $path) -ceq $entry.sha256) 'Source bytes differ from the current producer export.'
+    }
+    return $sources
+}
 function Assert-AuditPackage {
     $path=Join-Path $script:AuditToolRoot 'package-files.json'
     $package=Read-AuditJson $path
@@ -60,9 +72,7 @@ function Assert-LiveR70Proof([string]$ProofPath,[string]$ExpectedProofSha256,[st
     $classes=@(Get-ChildItem -LiteralPath $core[0].root -File -Recurse -Filter '*.class'|ForEach-Object {@{name=[IO.Path]::GetRelativePath($core[0].root,$_.FullName).Replace('\','/');path=$_.FullName}})
     $jar=[IO.Compression.ZipFile]::OpenRead($producer.artifacts.classesJar.path)
     try{$entries=@($jar.Entries|Where-Object {$_.FullName.EndsWith('.class')});Require-Audit ($entries.Count -eq $classes.Count -and $classes.Count -eq $scope.productClasses) 'Live product class membership differs.';foreach($entry in $entries){$stream=$entry.Open();try{$hash=[Convert]::ToHexStringLower([Security.Cryptography.SHA256]::HashData($stream))}finally{$stream.Dispose()};Require-Audit ((Get-ToolHash (Assert-ToolPath $core[0].root $entry.FullName)) -ceq $hash) 'Live product class bytes differ.'}}finally{$jar.Dispose()}
-    $sources=@(Get-ChildItem -LiteralPath $inputs.productSourceRoot -File -Recurse -Filter '*.kt'|ForEach-Object {@{name=[IO.Path]::GetRelativePath($inputs.productSourceRoot,$_.FullName).Replace('\','/');path=$_.FullName}})
-    Require-Audit ($sources.Count -eq $producer.sourceIdentity.Count -and $sources.Count -eq $scope.productSources) 'Live product source membership differs.'
-    foreach($entry in $producer.sourceIdentity){Require-Audit ((Get-ToolHash (Assert-ToolPath $inputs.productSourceRoot $entry.path)) -ceq $entry.sha256) 'Live product source bytes differ.'}
+    $sources=@(Get-AuditProductSources $inputs.productSourceRoot $producer $scope)
     $sources+=@{name='kotlinxmlsigner/verification/XmlReferenceProbeSession.kt';path=$inputs.callbackSource.path}
     $runtimeClasses=@($classes)+@(@{name='verification/kotlinxmlsigner/verification/XmlReferenceProbeSessions.class';path=$inputs.callbackClass.path})
     $dependencies=@()
