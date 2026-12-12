@@ -1,7 +1,7 @@
 package kotlinxmlsigner.internal.xades
 
 import kotlin.io.encoding.Base64
-import kotlinxmlsigner.XmlXadesSignatureOptions
+import kotlinxmlsigner.XmlSameDocumentReferenceTarget
 import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureMethod
@@ -71,15 +71,24 @@ internal object XadesCreationElements {
         )
 }
 
+/** The target and generated identifiers shared by construction and verified readback. */
+internal data class XadesReferences(
+    val payload: XmlSameDocumentReferenceTarget,
+    val signature: String,
+    val signedProperties: String,
+    val dataReference: String,
+    val propertiesReference: String,
+)
+
 /**
  * One direct-incorporation topology shared by both XAdES creation operations. Reference Id/Type are
  * present before signing.
  */
 internal class XadesSignatureTree(
-    private val options: XmlXadesSignatureOptions,
+    val references: XadesReferences,
     private val objectRoot: XmlElement,
-    private val certificateValue: String,
-    private val method: SignatureMethod,
+    val certificateValue: String,
+    val method: SignatureMethod,
 ) {
     fun append(
         source: XmlSnapshot,
@@ -90,7 +99,7 @@ internal class XadesSignatureTree(
         val signature =
             signatureElement(
                     name = "Signature",
-                    attributes = listOf(attribute(name = "Id", value = options.ids.signature)),
+                    attributes = listOf(attribute(name = "Id", value = references.signature)),
                     children =
                         listOf(
                             signatureElement(
@@ -106,14 +115,14 @@ internal class XadesSignatureTree(
                                             uri = method.uri,
                                         ),
                                         reference(
-                                            uri = options.payload.referenceUri,
-                                            id = options.ids.dataReference,
+                                            uri = references.payload.referenceUri,
+                                            id = references.dataReference,
                                             type = null,
                                             hash = dataDigest,
                                         ),
                                         reference(
-                                            uri = "#${options.ids.signedProperties}",
-                                            id = options.ids.propertiesReference,
+                                            uri = "#${references.signedProperties}",
+                                            id = references.propertiesReference,
                                             type = XADES_SIGNED_PROPERTIES_TYPE,
                                             hash = objectDigest,
                                         ),

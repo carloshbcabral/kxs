@@ -1,7 +1,6 @@
 package kotlinxmlsigner.internal.xades
 
 import kotlinxmlsigner.XmlXadesSignatureCreation
-import kotlinxmlsigner.XmlXadesSignatureOptions
 import kotlinxmlsigner.internal.creation.CreationCanonicalBudget
 import kotlinxmlsigner.internal.creation.CreationDocumentSupport
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
@@ -31,20 +30,20 @@ internal class XadesCreationReadback(
         serialized: String,
         result: SignatureEngineResult,
         snapshot: XmlSnapshot,
-        signing: XadesSigningInputs,
+        signatureTree: XadesSignatureTree,
         crypto: CreationCanonicalBudget<*>,
     ): XmlXadesSignatureCreation.Created {
-        val options = signing.input.options
+        val references = signatureTree.references
         val tree = SignatureTree(snapshot, work)
-        val properties = readProperties(tree, result, signing)
+        val properties = readProperties(tree, result, signatureTree)
         val payload =
-            SignatureLocationLookup(snapshot, work).find(options.payload.location)
+            SignatureLocationLookup(snapshot, work).find(references.payload.location)
                 ?: rejectBinding()
         val selections =
             referenceSelections(
                 tree = tree,
                 result = result,
-                options = options,
+                references = references,
                 payload = payload,
                 properties = properties,
             )
@@ -69,20 +68,20 @@ internal class XadesCreationReadback(
     private fun readProperties(
         tree: SignatureTree,
         result: SignatureEngineResult,
-        signing: XadesSigningInputs,
+        signatureTree: XadesSignatureTree,
     ): XmlNodeKey {
         val signature = result.shape.signature
-        val ids = signing.input.options.ids
+        val ids = signatureTree.references
         if (
             tree.attributes(signature, setOf("Id"))["Id"] != ids.signature ||
                 result.shape.canonicalization != XADES_CANONICALIZATION ||
-                result.shape.method != signing.method
+                result.shape.method != signatureTree.method
         ) {
             rejectBinding()
         }
         val children = tree.elements(signature)
         if (children.size != SIGNATURE_CHILDREN) rejectBinding()
-        requireCertificate(tree, children[KEY_INFO_INDEX], signing.certificateValue)
+        requireCertificate(tree, children[KEY_INFO_INDEX], signatureTree.certificateValue)
         val objectNode = children[OBJECT_INDEX]
         tree.element(objectNode, "Object")
         val qualifying = singleChild(tree, objectNode)
@@ -112,7 +111,7 @@ internal class XadesCreationReadback(
     private fun referenceSelections(
         tree: SignatureTree,
         result: SignatureEngineResult,
-        options: XmlXadesSignatureOptions,
+        references: XadesReferences,
         payload: XmlNodeKey,
         properties: XmlNodeKey,
     ): Pair<XmlNodeSelection, XmlNodeSelection> {
@@ -123,13 +122,13 @@ internal class XadesCreationReadback(
         val dataReference = result.references[0]
         val propertiesReference = result.references[1]
         if (
-            dataReference.reference.uri != options.payload.referenceUri ||
+            dataReference.reference.uri != references.payload.referenceUri ||
                 dataReference.reference.type != null
         ) {
             rejectBinding()
         }
         if (
-            propertiesReference.reference.uri != "#${options.ids.signedProperties}" ||
+            propertiesReference.reference.uri != "#${references.signedProperties}" ||
                 propertiesReference.reference.type != XADES_SIGNED_PROPERTIES_TYPE
         ) {
             rejectBinding()
@@ -137,13 +136,13 @@ internal class XadesCreationReadback(
         return requireReference(
             tree = tree,
             reference = dataReference,
-            id = options.ids.dataReference,
+            id = references.dataReference,
             target = payload,
         ) to
             requireReference(
                 tree = tree,
                 reference = propertiesReference,
-                id = options.ids.propertiesReference,
+                id = references.propertiesReference,
                 target = properties,
             )
     }

@@ -1,9 +1,6 @@
 package kotlinxmlsigner.internal.xades
 
-import javax.security.auth.x500.X500Principal
-import kotlinxmlsigner.XmlXadesSignatureOptions
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
-import kotlinxmlsigner.internal.signature.SigningCertificateIdentity
 import kotlinxmlsigner.internal.xades.XadesCreationElements.attribute
 import kotlinxmlsigner.internal.xades.XadesCreationElements.signatureElement
 import kotlinxmlsigner.internal.xades.XadesCreationElements.text
@@ -16,29 +13,28 @@ internal enum class XadesCreationProfile(val certificateProperty: String) {
     BASELINE_B_B("SigningCertificateV2"),
 }
 
+internal data class XadesIssuerSerial(val name: String, val number: String)
+
 /** The exact, directly incorporated properties shared by the two bounded forms. */
 internal class XadesCreationProperties(
-    private val options: XmlXadesSignatureOptions,
+    private val references: XadesReferences,
     private val profile: XadesCreationProfile,
-    certificate: SigningCertificateIdentity,
     private val certificateDigest: ByteArray,
+    issuer: () -> XadesIssuerSerial,
 ) {
-    private val certificateBinding = certificateBinding(certificate)
+    private val certificateBinding = certificateBinding(issuer)
 
-    fun element(): XmlElement {
-        options.requireSupportedMimeType()
-        val time = options.checkedSigningTime()
-        return xades(
+    fun element(time: String, mimeType: String): XmlElement =
+        xades(
             name = "QualifyingProperties",
-            attributes = listOf(attribute(name = "Target", value = "#${options.ids.signature}")),
-            children = listOf(signedProperties(time)),
+            attributes = listOf(attribute(name = "Target", value = "#${references.signature}")),
+            children = listOf(signedProperties(time, mimeType)),
         )
-    }
 
-    private fun signedProperties(time: String): XmlElement =
+    private fun signedProperties(time: String, mimeType: String): XmlElement =
         xades(
             name = "SignedProperties",
-            attributes = listOf(attribute(name = "Id", value = options.ids.signedProperties)),
+            attributes = listOf(attribute(name = "Id", value = references.signedProperties)),
             children =
                 listOf(
                     xades(
@@ -46,11 +42,11 @@ internal class XadesCreationProperties(
                         children =
                             listOf(text(name = "SigningTime", value = time), certificateBinding),
                     ),
-                    dataObjectProperties(),
+                    dataObjectProperties(mimeType),
                 ),
         )
 
-    private fun dataObjectProperties(): XmlElement =
+    private fun dataObjectProperties(mimeType: String): XmlElement =
         xades(
             name = "SignedDataObjectProperties",
             children =
@@ -61,15 +57,15 @@ internal class XadesCreationProperties(
                             listOf(
                                 attribute(
                                     name = "ObjectReference",
-                                    value = "#${options.ids.dataReference}",
+                                    value = "#${references.dataReference}",
                                 ),
                             ),
-                        children = listOf(text(name = "MimeType", value = options.mimeType)),
+                        children = listOf(text(name = "MimeType", value = mimeType)),
                     ),
                 ),
         )
 
-    private fun certificateBinding(certificate: SigningCertificateIdentity): XmlElement {
+    private fun certificateBinding(issuer: () -> XadesIssuerSerial): XmlElement {
         val certDigest =
             xades(
                 name = "CertDigest",
@@ -84,7 +80,7 @@ internal class XadesCreationProperties(
             )
         val fields =
             if (profile == XadesCreationProfile.CLASSIC_BES) {
-                listOf(certDigest, issuerSerial(certificate))
+                listOf(certDigest, issuerSerial(issuer()))
             } else {
                 listOf(certDigest)
             }
@@ -94,7 +90,7 @@ internal class XadesCreationProperties(
         )
     }
 
-    private fun issuerSerial(certificate: SigningCertificateIdentity): XmlElement =
+    private fun issuerSerial(issuer: XadesIssuerSerial): XmlElement =
         xades(
             name = "IssuerSerial",
             children =
@@ -104,13 +100,13 @@ internal class XadesCreationProperties(
                         children =
                             listOf(
                                 XmlText(
-                                    certificate.issuerX500Principal.getName(X500Principal.RFC2253),
+                                    issuer.name,
                                 ),
                             ),
                     ),
                     signatureElement(
                         name = "X509SerialNumber",
-                        children = listOf(XmlText(certificate.serialNumber.toString())),
+                        children = listOf(XmlText(issuer.number)),
                     ),
                 ),
         )
