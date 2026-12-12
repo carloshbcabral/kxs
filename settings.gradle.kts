@@ -19,6 +19,10 @@ rootProject.name = "kxs"
 if (providers.gradleProperty("kxsKmp").isPresent) {
     rootProject.buildFileName = "kmp.gradle.kts"
     include(":core", ":xmlutil-core-native")
+    if (providers.gradleProperty("kxsKmpCoverage").isPresent) {
+        include(":verification")
+        project(":verification").buildFileName = "kmp.gradle.kts"
+    }
     project(":xmlutil-core-native").projectDir = file("vendor/xmlutil-core/native")
     project(":core").buildFileName = "kmp.gradle.kts"
     dependencyResolutionManagement.versionCatalogs.create("libs") {
@@ -26,10 +30,14 @@ if (providers.gradleProperty("kxsKmp").isPresent) {
         version("agp", "9.5.3")
     }
 } else {
+    check(!providers.gradleProperty("kxsKmpCoverage").isPresent) {
+        "KMP coverage requires the KMP build."
+    }
     include(":core", ":verification", ":evidence-core", ":evidence-verification", ":xades-t")
 }
 
 include(":xmlutil-core-jvm")
+
 project(":xmlutil-core-jvm").projectDir = file("vendor/xmlutil-core")
 
 // The KMP plugin supports a classpath without the SDK's legacy signing implementation.

@@ -31,7 +31,9 @@ internal fun coverageRecord(file: File, schema: String): Map<String, String> {
     return result
 }
 
-internal class CoverageIdentity(val file: File) {
+internal const val KMP_JVM_SCOPE: String = "kmpJvm"
+
+internal class CoverageIdentity(val file: File, kmpInventory: Map<String, String>? = null) {
     val fields: Map<String, String> = coverageRecord(file, "coverage-identity-v1")
     val kind: String = fields.getValue("kind")
     val classRoot: File = File(fields.getValue("classRoot"))
@@ -40,8 +42,14 @@ internal class CoverageIdentity(val file: File) {
     private val sourceHashes: Map<String, String> = entries("source.")
 
     init {
-        check(kind in setOf(CORE_SCOPE, "evidence", VENDOR_SCOPE)) {
-            "Unexpected measured runtime scope."
+        if (kmpInventory == null) {
+            check(kind in setOf(CORE_SCOPE, "evidence", VENDOR_SCOPE)) {
+                "Unexpected measured runtime scope."
+            }
+        } else {
+            check(kind == KMP_JVM_SCOPE && fields == kmpInventory) {
+                "KMP identity differs from the compiled product."
+            }
         }
         check(classHashes.isNotEmpty() && sourceHashes.isNotEmpty()) { "Empty measured scope." }
         check(classHashes.keys.all { it.endsWith(COVERAGE_CLASS_SUFFIX) }) {
@@ -65,7 +73,7 @@ internal class CoverageIdentity(val file: File) {
                 }
             }
         }
-        verifyRuntimeSources()
+        if (kind != KMP_JVM_SCOPE) verifyRuntimeSources()
         if (kind == VENDOR_SCOPE) verifyVendor()
     }
 
@@ -116,7 +124,7 @@ internal class CoverageIdentity(val file: File) {
     }
 
     private fun verifyCoreRuntimeJar() {
-        if (kind != CORE_SCOPE) return
+        if (kind !in setOf(CORE_SCOPE, KMP_JVM_SCOPE)) return
         check("runtimeRoot" !in fields) { "Core runtime must be the original product JAR." }
         val jar = File(fields.getValue("runtimeJar"))
         check(jar.isFile && coverageHash(jar) == fields.getValue("runtimeJarSha256")) {
@@ -172,7 +180,7 @@ internal class CoverageIdentity(val file: File) {
         } else {
             relative.startsWith("kotlinxmlsigner/") &&
                 !relative.startsWith("kotlinxmlsigner/verification/") &&
-                !relative.startsWith("kotlinxmlsigner/evidence/")
+                (kind == KMP_JVM_SCOPE || !relative.startsWith("kotlinxmlsigner/evidence/"))
         }
 
     private fun verifyVendor() {

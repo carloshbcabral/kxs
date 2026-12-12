@@ -27,7 +27,25 @@ internal object CoverageReportMain {
     }
 
     fun report(manifest: File, xml: File, summary: File, receipts: List<File>) {
-        val identity = CoverageIdentity(manifest)
+        val failure =
+            measure(
+                identity = CoverageIdentity(manifest),
+                xml = xml,
+                summary = summary,
+                receipts = receipts,
+            ) {
+                CoverageIdentity(manifest)
+            }
+        if (failure != null) error(failure)
+    }
+
+    fun measure(
+        identity: CoverageIdentity,
+        xml: File,
+        summary: File,
+        receipts: List<File>,
+        revalidate: () -> Unit,
+    ): String? {
         val data = identity.verifyReceipts(receipts)
         for (binary in data) {
             val loaded = checkedCoverageEngine { ProjectDataLoader.load(binary) }
@@ -53,7 +71,7 @@ internal object CoverageReportMain {
             sortedMapOf(
                 "schema" to "coverage-summary-v1",
                 "kind" to identity.kind,
-                "identitySha256" to coverageHash(manifest),
+                "identitySha256" to coverageHash(identity.file),
                 "xmlSha256" to coverageHash(xml),
                 "lineCovered" to counters.first.covered.toString(),
                 "lineTotal" to counters.first.total.toString(),
@@ -64,12 +82,14 @@ internal object CoverageReportMain {
                 "linePass" to isLinePass.toString(),
                 "branchPass" to isBranchPass.toString(),
             )
+        revalidate()
         summary.parentFile.mkdirs()
         summary.writeText(
             values.entries.joinToString("\n", postfix = "\n") { "${it.key}=${it.value}" },
         )
-        CoverageIdentity(manifest)
-        check(isLinePass && isBranchPass) {
+        return if (isLinePass && isBranchPass) {
+            null
+        } else {
             "Coverage failed: lines ${counters.first.covered}/${counters.first.total}, branches ${counters.second.covered}/${counters.second.total}; require95%/90%."
         }
     }
