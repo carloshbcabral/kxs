@@ -1,6 +1,8 @@
 package kotlinxmlsigner.internal.signature
 
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinxmlsigner.XmlSignatureManifestLimits
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionLimits
@@ -9,6 +11,7 @@ import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.soap.checkSoapVerification
+import kotlinxmlsigner.internal.soap.checkSwaVerification
 import kotlinxmlsigner.internal.xml.XmlIdRegistration
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -308,11 +311,15 @@ private fun checkRetryPolicy() {
     }
 }
 
+private suspend fun checkAttachments(dispatcher: CoroutineDispatcher = Dispatchers.Default) {
+    checkSwaVerification(dispatcher)
+}
+
 /**
  * Checks signature order, key selection, cancellation, Manifest projections and SAML and SOAP
  * verification.
  */
-public fun main() {
+public suspend fun main() {
     checkSingleVerification()
     checkKeySelection()
     checkCancellationAndLimits()
@@ -320,4 +327,5 @@ public fun main() {
     graphProjection()
     checkSamlVerification()
     checkSoapVerification()
+    checkAttachments()
 }

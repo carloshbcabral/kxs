@@ -10,14 +10,6 @@ import kotlinx.coroutines.withContext
 import kotlinxmlsigner.XmlCanonicalizer
 import kotlinxmlsigner.XmlLimits
 
-/** Canonicalization selected by the configured attachment media type and character encoding. */
-internal enum class SoapAttachmentMedia {
-    EXCLUSIVE_XML,
-    UTF8_TEXT,
-    ASCII_TEXT,
-    BINARY_OCTETS,
-}
-
 internal enum class SoapAttachmentContentFailure {
     INPUT_LIMIT,
     OUTPUT_LIMIT,

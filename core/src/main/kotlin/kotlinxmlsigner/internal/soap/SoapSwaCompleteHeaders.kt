@@ -20,10 +20,10 @@ private val dispositionParameters =
     setOf("filename", "creation-date", "modification-date", "read-date", "size")
 
 /** Exact owned unfolded values from the MIME parser, selected during signature validation. */
-internal class SoapSwaCompleteHeaders(values: Map<String, String>) {
+internal class SoapSwaCompleteHeaders(values: Map<String, String>) : SoapSwaHeaders {
     private val headers = values.toMap()
 
-    fun canonicalize(contentId: String, limit: Int): ByteArray {
+    override fun canonicalize(contentId: String, limit: Int): ByteArray {
         val receivedId = headers[CONTENT_ID]?.let(::structuredMimeValue)
         if (receivedId != contentId) unsupportedCompleteHeader()
         val result = buildString {

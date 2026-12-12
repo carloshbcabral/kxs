@@ -6,17 +6,6 @@ import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 internal const val MAXIMUM_TIMESTAMP_PROPERTIES: Int = 8
 
-internal class SignatureTimestampMaterial(
-    val method: SignatureCanonicalization,
-    private val input: ByteArray,
-    private val tokens: List<ByteArray>,
-    val validationData: TimestampValidationDataMaterial?,
-) {
-    fun copyCanonicalInput(): ByteArray = input.copyOf()
-
-    fun copyTokens(): List<ByteArray> = snapshotList(tokens.map { it.copyOf() })
-}
-
 internal data class SignatureXadesMaterial(
     val timestamps: List<SignatureTimestampMaterial>,
     val signatureValidationData: List<TimestampValidationDataMaterial>,
