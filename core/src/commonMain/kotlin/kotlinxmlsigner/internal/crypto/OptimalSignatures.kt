@@ -120,6 +120,28 @@ internal object OptimalSignatures : SignaturePrimitives {
         }
     }
 
+    /** Require a provider round trip for every certificate key, including the end entity. */
+    fun checkPublicKey(spki: ByteArray, shape: PublicKeyShape, checkpoint: () -> Unit) {
+        val curve = shape.curve
+        val encoded =
+            if (curve == null) {
+                val rsa = algorithm(RSA.PKCS1, checkpoint)
+                providerCall(SignatureRejection.KEY_UNUSABLE, checkpoint) {
+                    rsa.publicKeyDecoder(Sha2.SHA_256.algorithmId())
+                        .decodeFromByteArrayBlocking(RSA.PublicKey.Format.DER, spki)
+                        .encodeToByteArrayBlocking(RSA.PublicKey.Format.DER)
+                }
+            } else {
+                val ec = algorithm(ECDSA, checkpoint)
+                providerCall(SignatureRejection.KEY_UNUSABLE, checkpoint) {
+                    ec.publicKeyDecoder(curve.namedCurve())
+                        .decodeFromByteArrayBlocking(EC.PublicKey.Format.DER, spki)
+                        .encodeToByteArrayBlocking(EC.PublicKey.Format.DER)
+                }
+            }
+        requireKey(encoded.contentEquals(spki))
+    }
+
     private fun EcdsaSignatureCurve.namedCurve(): EC.Curve =
         when (this) {
             EcdsaSignatureCurve.P256 -> EC.Curve.P256

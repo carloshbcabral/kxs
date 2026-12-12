@@ -14,10 +14,14 @@ import kotlinxmlsigner.internal.crypto.checkDerBounds
  */
 internal class SignedCertificate
 private constructor(
-    val algorithm: CertificateAlgorithm,
+    private val identifier: Asn1Element,
+    val fields: List<Asn1Element>,
     private val tbs: Asn1Element,
     private val signature: Asn1Element,
 ) {
+    val algorithm: CertificateAlgorithm
+        get() = certificateDer { CertificateAlgorithm.read(inner = fields[1], outer = identifier) }
+
     fun signedBytes(): ByteArray = tbs.derEncoded
 
     fun signatureBytes(): ByteArray = certificateDer {
@@ -32,7 +36,11 @@ private constructor(
         private const val WIRE_NODES = 4_096
         private const val CERTIFICATE_FIELDS = 3
 
-        fun read(snapshot: ByteArray, checkpoint: () -> Unit): SignedCertificate {
+        fun read(
+            snapshot: ByteArray,
+            checkpoint: () -> Unit,
+            onLimit: () -> Nothing = { rejectCertificate() },
+        ): SignedCertificate {
             requireCertificate(snapshot.size in 1..MAX_BYTES)
             checkpoint()
             val root = certificateDer {
@@ -43,16 +51,25 @@ private constructor(
                 maxDepth = WIRE_DEPTH,
                 checkpoint = checkpoint,
             ) {
-                rejectCertificate()
+                onLimit()
             }
             return certificateDer {
                 requireCertificate(root.derEncoded.contentEquals(snapshot))
                 val envelope = root.asSequence().children
                 requireCertificate(envelope.size == CERTIFICATE_FIELDS)
                 val tbs = envelope.first()
-                val inner = TbsLayout.signatureAlgorithm(tbs.asSequence().children)
-                val algorithm = CertificateAlgorithm.read(inner = inner, outer = envelope[1])
-                SignedCertificate(algorithm, tbs, envelope.last())
+                val fields = TbsLayout.fields(tbs.asSequence().children)
+                val outer = envelope[1]
+                requireCertificate(fields[1].derEncoded.contentEquals(outer.derEncoded))
+                val identifier = outer.asSequence().children
+                requireCertificate(identifier.size in 1..2)
+                requireCertificate(certificateOid(identifier.first()).isNotEmpty())
+                SignedCertificate(
+                    identifier = outer,
+                    fields = fields,
+                    tbs = tbs,
+                    signature = envelope.last(),
+                )
             }
         }
     }
@@ -66,7 +83,7 @@ private object TbsLayout {
     private val versionTag =
         Asn1Element.Tag(0uL, constructed = true, tagClass = TagClass.CONTEXT_SPECIFIC)
 
-    fun signatureAlgorithm(tbs: List<Asn1Element>): Asn1Element {
+    fun fields(tbs: List<Asn1Element>): List<Asn1Element> {
         val hasVersion = tbs.firstOrNull()?.tag == versionTag
         val version = if (hasVersion) version(tbs.first()) else 0
         val fields = if (hasVersion) tbs.drop(1) else tbs
@@ -79,7 +96,7 @@ private object TbsLayout {
             requireCertificate(fields[index].tag == Asn1Element.Tag.SEQUENCE)
         }
         optionalFields(fields.drop(REQUIRED), version)
-        return fields[1]
+        return fields
     }
 
     private fun version(wrapper: Asn1Element): Int {

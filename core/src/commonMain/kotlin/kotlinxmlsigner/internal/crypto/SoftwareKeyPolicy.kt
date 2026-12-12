@@ -25,11 +25,13 @@ internal class SoftwareKeyPolicy(
 ) {
     private val reader = KeyDer(checkpoint)
 
-    fun publicKey(spki: ByteArray, isEcdsa: Boolean): PublicKeyShape {
+    fun publicKey(spki: ByteArray, isEcdsa: Boolean? = null): PublicKeyShape {
         requireKey(spki.size in 1..MAX_SPKI_BYTES)
         val fields = reader.sequence(input = spki, fieldCount = 2..2)
         val curve = algorithm(fields.first())
-        if (isEcdsa != (curve != null)) rejectSignature(SignatureRejection.KEY_TYPE)
+        if (isEcdsa != null && isEcdsa != (curve != null)) {
+            rejectSignature(SignatureRejection.KEY_TYPE)
+        }
         val bits = KeyDer.bits(fields.last())
         return if (curve == null) {
             RsaPublicShape.read(reader.sequence(input = bits, fieldCount = 2..2), rsa)

@@ -17,22 +17,14 @@ internal enum class CertificateAlgorithm(oid: String, val digest: Sha2, val isEc
     private val encoded = ObjectIdentifier(oid).encodeToTlv().derEncoded
 
     companion object {
-        private const val OID_LIMIT = 128
-
-        private fun unknown(element: Asn1Element): Nothing {
-            requireCertificate(element.contentLengthLong in 1L..OID_LIMIT.toLong())
-            val oid = ObjectIdentifier.decodeFromTlv(element.asPrimitive(), Asn1Element.Tag.OID)
-            requireCertificate(oid.toString().length <= OID_LIMIT)
-            rejectCertificate(CertificateSignatureRejection.UNSUPPORTED_ALGORITHM)
-        }
-
         fun read(inner: Asn1Element, outer: Asn1Element): CertificateAlgorithm {
             requireCertificate(inner.derEncoded.contentEquals(outer.derEncoded))
             val fields = inner.asSequence().children
             requireCertificate(fields.size in 1..2 && fields.first().tag == Asn1Element.Tag.OID)
             val oid = fields.first().derEncoded
             val algorithm =
-                entries.firstOrNull { it.encoded.contentEquals(oid) } ?: unknown(fields.first())
+                entries.firstOrNull { it.encoded.contentEquals(oid) }
+                    ?: rejectCertificate(CertificateSignatureRejection.UNSUPPORTED_ALGORITHM)
             if (fields.size == 2) {
                 val parameter = fields.last()
                 if (
@@ -47,4 +39,18 @@ internal enum class CertificateAlgorithm(oid: String, val digest: Sha2, val isEc
             return algorithm
         }
     }
+}
+
+private const val OID_LIMIT = 128
+
+internal fun certificateOid(element: Asn1Element): String {
+    requireCertificate(element.tag == Asn1Element.Tag.OID)
+    requireCertificate(element.contentLengthLong in 1L..OID_LIMIT.toLong())
+    val oid = ObjectIdentifier.decodeFromTlv(element.asPrimitive(), Asn1Element.Tag.OID)
+    val text = oid.toString()
+    requireCertificate(text.length <= OID_LIMIT)
+    requireCertificate(
+        ObjectIdentifier(text).encodeToTlv().derEncoded.contentEquals(element.derEncoded),
+    )
+    return text
 }

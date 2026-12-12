@@ -29,6 +29,11 @@ internal class CertificateSignatures(
         val snapshot = certificateDer.copyOf()
         val issuer = issuerSpki.copyOf()
         val certificate = SignedCertificate.read(snapshot, checkpoint)
+        return verifySigned(certificate, issuer)
+    }
+
+    /** Both certificate and key belong to an already captured operation. */
+    fun verifySigned(certificate: SignedCertificate, issuer: ByteArray): Boolean {
         val algorithm = certificate.algorithm
         val shape = issuerShape(issuer, algorithm)
         val signature = certificate.signatureBytes()
