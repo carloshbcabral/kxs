@@ -24,6 +24,11 @@ private const val DATA = """<Payload Id="p">value</Payload>"""
 internal const val FIXTURE_SIGNING_TIME = "2026-12-01T00:00:00Z"
 private const val ISSUER = "Issuer"
 
+internal data class ProfileClaims(
+    val signingTimes: List<String> = listOf(FIXTURE_SIGNING_TIME),
+    val mimeType: String? = "text/xml",
+)
+
 internal class SignedProfileFixture {
     val signer = PathFixture(ISSUER)
     val der = signer.issue(signer)
@@ -52,8 +57,12 @@ internal class SignedProfileFixture {
         return PreparedProfile(verifier, signature)
     }
 
-    fun signed(choice: XmlXadesProfile, policy: String = ""): String {
-        val properties = properties(choice, policy)
+    fun signed(
+        choice: XmlXadesProfile,
+        policy: String = "",
+        claims: ProfileClaims = ProfileClaims(),
+    ): String {
+        val properties = properties(choice, policy, claims)
         val data = reference(attributes = """Id="r" URI="#p"""", text = DATA)
         val props =
             reference(attributes = """Type="$PROPERTIES_TYPE" URI="#sp"""", text = properties)
@@ -73,7 +82,7 @@ internal class SignedProfileFixture {
             "</x:QualifyingProperties></ds:Object></ds:Signature></Envelope>"
     }
 
-    private fun properties(choice: XmlXadesProfile, policy: String): String {
+    private fun properties(choice: XmlXadesProfile, policy: String, claims: ProfileClaims): String {
         val isClassic = choice == XmlXadesProfile.CLASSIC_BES
         val element = if (isClassic) "SigningCertificate" else "SigningCertificateV2"
         val issuer =
@@ -83,11 +92,16 @@ internal class SignedProfileFixture {
             } else {
                 ""
             }
+        val times =
+            claims.signingTimes.joinToString(separator = "") {
+                "<x:SigningTime>$it</x:SigningTime>"
+            }
+        val mime = claims.mimeType?.let { "<x:MimeType>$it</x:MimeType>" }.orEmpty()
         return """<x:SignedProperties xmlns:ds="$DS" xmlns:x="$PROFILE_NS" Id="sp">""" +
-            "<x:SignedSignatureProperties><x:SigningTime>$FIXTURE_SIGNING_TIME</x:SigningTime>" +
+            "<x:SignedSignatureProperties>$times" +
             "<x:$element><x:Cert><x:CertDigest>${digest(der)}</x:CertDigest>$issuer</x:Cert></x:$element>$policy" +
             "</x:SignedSignatureProperties><x:SignedDataObjectProperties>" +
-            """<x:DataObjectFormat ObjectReference="#r"><x:MimeType>text/xml</x:MimeType></x:DataObjectFormat>""" +
+            """<x:DataObjectFormat ObjectReference="#r">$mime</x:DataObjectFormat>""" +
             "</x:SignedDataObjectProperties></x:SignedProperties>"
     }
 
