@@ -54,7 +54,7 @@ internal class SignedProfileFixture {
             )
         isReady = true
 
-        return PreparedProfile(verifier, signature)
+        return PreparedProfile(verifier, signature, tree)
     }
 
     fun signed(
@@ -66,23 +66,40 @@ internal class SignedProfileFixture {
         val data = reference(attributes = """Id="r" URI="#p"""", text = DATA)
         val props =
             reference(attributes = """Type="$PROPERTIES_TYPE" URI="#sp"""", text = properties)
+        return signedEnvelope(references = data + props, objects = qualifying(properties))
+    }
+
+    fun qualifying(properties: String, extra: String = ""): String =
+        """<ds:Object><x:QualifyingProperties xmlns:x="$PROFILE_NS" Target="#s">$properties$extra""" +
+            "</x:QualifyingProperties></ds:Object>"
+
+    fun signedEnvelope(
+        references: String,
+        objects: String,
+        keyInfo: String =
+            "<ds:KeyInfo><ds:X509Data><ds:X509Certificate>${Base64.encode(der)}</ds:X509Certificate></ds:X509Data></ds:KeyInfo>",
+        signatureId: String = """ Id="s"""",
+        method: String = SignatureAlgorithms.EXCLUSIVE,
+    ): String {
         val info =
-            """<ds:SignedInfo xmlns:ds="$DS"><ds:CanonicalizationMethod Algorithm="${SignatureAlgorithms.EXCLUSIVE}">""" +
+            """<ds:SignedInfo xmlns:ds="$DS"><ds:CanonicalizationMethod Algorithm="$method">""" +
                 """</ds:CanonicalizationMethod><ds:SignatureMethod Algorithm="${SignatureAlgorithms.ECDSA_SHA256}">""" +
-                "</ds:SignatureMethod>$data$props</ds:SignedInfo>"
+                "</ds:SignatureMethod>$references</ds:SignedInfo>"
         val signature =
             SignatureEcdsaFormat.forCreation(
                 signer.sign(info.encodeToByteArray()),
                 EcdsaSignatureCurve.P256,
             ) {}
-        return """<Envelope>$DATA<ds:Signature xmlns:ds="$DS" Id="s">$info""" +
+        return """<Envelope>$DATA<ds:Signature xmlns:ds="$DS"$signatureId>$info""" +
             "<ds:SignatureValue>${Base64.encode(signature)}</ds:SignatureValue>" +
-            "<ds:KeyInfo><ds:X509Data><ds:X509Certificate>${Base64.encode(der)}</ds:X509Certificate></ds:X509Data></ds:KeyInfo>" +
-            """<ds:Object><x:QualifyingProperties xmlns:x="$PROFILE_NS" Target="#s">$properties""" +
-            "</x:QualifyingProperties></ds:Object></ds:Signature></Envelope>"
+            "$keyInfo$objects</ds:Signature></Envelope>"
     }
 
-    private fun properties(choice: XmlXadesProfile, policy: String, claims: ProfileClaims): String {
+    fun properties(
+        choice: XmlXadesProfile,
+        policy: String = "",
+        claims: ProfileClaims = ProfileClaims(),
+    ): String {
         val isClassic = choice == XmlXadesProfile.CLASSIC_BES
         val element = if (isClassic) "SigningCertificate" else "SigningCertificateV2"
         val issuer =
@@ -105,8 +122,15 @@ internal class SignedProfileFixture {
             "</x:SignedDataObjectProperties></x:SignedProperties>"
     }
 
-    private fun reference(attributes: String, text: String): String =
-        "<ds:Reference $attributes>${digest(text.encodeToByteArray())}</ds:Reference>"
+    fun reference(attributes: String, text: String = DATA, transform: String? = null): String {
+        val steps =
+            transform
+                ?.let {
+                    """<ds:Transforms><ds:Transform Algorithm="$it"></ds:Transform></ds:Transforms>"""
+                }
+                .orEmpty()
+        return "<ds:Reference $attributes>$steps${digest(text.encodeToByteArray())}</ds:Reference>"
+    }
 
     fun digest(bytes: ByteArray): String {
         val value = CryptographyProvider.Default.get(SHA256).hasher().hashBlocking(bytes)
@@ -118,4 +142,5 @@ internal class SignedProfileFixture {
 internal data class PreparedProfile(
     val verifier: DerXadesProfileVerifier,
     val signature: XmlNodeKey,
+    val tree: SignatureTree,
 )
