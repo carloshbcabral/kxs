@@ -48,15 +48,9 @@ internal class ReferenceDigests(
 ) : ReferenceDigestMatcher {
     fun digest(algorithm: Sha2, input: ByteArray): ByteArray {
         checkpoint()
-        // Providers may throw arbitrary exceptions. Limit sanitization to the digest call
-        // and inspect nested cancellation and fatal causes before declining the operation.
-        @Suppress("TooGenericExceptionCaught")
         val result =
-            try {
+            primitiveResult(SignatureRejection.PROVIDER_FAILURE) {
                 primitives.digest(algorithm, input)
-            } catch (failure: Exception) {
-                rethrowProviderAbort(failure)
-                rejectSignature(SignatureRejection.PROVIDER_FAILURE)
             }
         checkpoint()
         if (result == null) rejectSignature(SignatureRejection.ALGORITHM_UNAVAILABLE)
@@ -74,3 +68,11 @@ internal class ReferenceDigests(
         return difference == 0
     }
 }
+
+/** Sanitize only the provider operation. Propagate aborts before translating ordinary failures. */
+internal inline fun <T> primitiveResult(reason: SignatureRejection, operation: () -> T): T =
+    runCatching(operation).getOrElse { failure ->
+        if (failure !is Exception) throw failure
+        rethrowProviderAbort(failure)
+        rejectSignature(reason)
+    }

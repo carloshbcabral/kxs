@@ -1,3 +1,6 @@
+import java.lang.classfile.ClassFile
+import java.nio.file.Files
+import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
@@ -29,6 +32,10 @@ val stagePortableSources =
                 "kotlinxmlsigner/internal/time/**/*.kt",
                 "kotlinxmlsigner/internal/transform/**/*.kt",
                 "kotlinxmlsigner/internal/mime/BoundedMimeLexical.kt",
+                "kotlinxmlsigner/internal/signature/CreationOperations.kt",
+                "kotlinxmlsigner/internal/signature/VerificationOperations.kt",
+                "kotlinxmlsigner/internal/signature/SignatureEcdsaFormat.kt",
+                "kotlinxmlsigner/internal/signature/SignatureOperationLimits.kt",
                 "kotlinxmlsigner/internal/signature/CauseHistory.kt",
                 "kotlinxmlsigner/internal/signature/Ecdsa*.kt",
                 "kotlinxmlsigner/internal/signature/ReferenceDigestMatcher.kt",
@@ -151,3 +158,91 @@ val verifyKmpRuntime =
     }
 
 tasks.named("check") { dependsOn(verifyKmpRuntime) }
+
+// Examine class definitions, including versioned entries. A constant-pool reference to an
+// optional type (for example in the JDK provider bridge) does not define that type.
+abstract class VerifyKmpBinaries : DefaultTask() {
+    @get:InputFiles abstract val runtimeArchives: ConfigurableFileCollection
+    @get:InputFile abstract val jvmArchive: RegularFileProperty
+    @get:InputFile abstract val androidArchive: RegularFileProperty
+
+    private val deniedPackages =
+        listOf(
+            "org/bouncycastle/",
+            "at/asitplus/signum/",
+            "dev/whyoleg/cryptography/providers/jdk/bc/",
+        )
+
+    @TaskAction
+    fun verify() {
+        val runtime = runtimeArchives.files
+        check(runtime.isNotEmpty()) { "Missing KMP runtime artifacts." }
+        for (file in runtime) {
+            check(file.extension in setOf("jar", "aar")) { "Unexpected runtime artifact: $file" }
+            inspect(file, file.name, file.extension == "aar")
+        }
+        val jvm = jvmArchive.get().asFile
+        val android = androidArchive.get().asFile
+        check(inspect(jvm, jvm.name, false)) { "Missing Core classes in $jvm" }
+        check(inspect(android, android.name, true)) { "Missing Core classes in $android" }
+        logger.lifecycle("Checked ${runtime.size} runtime archives and the Core JVM and Android binaries.")
+    }
+
+    private fun inspect(file: File, location: String, aar: Boolean): Boolean {
+        var core = false
+        val names = mutableSetOf<String>()
+        ZipFile(file).use { zip ->
+            for (entry in zip.entries().asSequence()) {
+                if (entry.isDirectory) continue
+                val name = entry.name
+                check(names.add(name)) { "Duplicate entry in $location: $name" }
+                if (name.endsWith(".class")) {
+                    val bytes = readBounded(zip, entry, 8 * 1024 * 1024)
+                    val owner = ClassFile.of().parse(bytes).thisClass().asInternalName()
+                    check(deniedPackages.none { owner.startsWith(it) }) {
+                        "Disallowed cryptography class in $location: $owner"
+                    }
+                    check(name == "$owner.class" || name.endsWith("/$owner.class")) {
+                        "Class name differs from its entry in $location: $name"
+                    }
+                    if (!aar && name == "kotlinxmlsigner/XmlCanonicalizer.class") core = true
+                } else if (aar && name.endsWith(".jar", ignoreCase = true)) {
+                    // Use the nested central directory so malformed JARs fail the same way as
+                    // top-level archives. Never use an archive entry name as a filesystem path.
+                    val nested = Files.createTempFile(temporaryDir.toPath(), "nested-", ".jar")
+                    try {
+                        Files.write(nested, readBounded(zip, entry, 32 * 1024 * 1024))
+                        val hasCore = inspect(nested.toFile(), "$location!/$name", false)
+                        if (name == "classes.jar") core = hasCore
+                    } finally {
+                        Files.deleteIfExists(nested)
+                    }
+                }
+            }
+        }
+        return core
+    }
+
+    private fun readBounded(zip: ZipFile, entry: ZipEntry, limit: Int): ByteArray {
+        check(entry.size in 1L..limit.toLong()) { "Invalid entry size: ${entry.name}" }
+        val bytes = zip.getInputStream(entry).use { it.readNBytes(limit + 1) }
+        check(bytes.size.toLong() == entry.size) { "Unexpected entry length: ${entry.name}" }
+        return bytes
+    }
+}
+
+val verifyKmpBinaries =
+    tasks.register<VerifyKmpBinaries>("verifyKmpBinaries") {
+        group = "verification"
+        dependsOn(verifyKmpRuntime, "bundleAndroidMainAar")
+        runtimeArchives.from(
+            configurations.named("jvmRuntimeClasspath"),
+            configurations.named("androidRuntimeClasspath"),
+        )
+        jvmArchive.set(tasks.named<Jar>("jvmJar").flatMap { it.archiveFile })
+        androidArchive.set(layout.buildDirectory.file("outputs/aar/${project.name}.aar"))
+    }
+
+tasks.matching { it.name == "check" || it.name.startsWith("publish") }.configureEach {
+    dependsOn(verifyKmpBinaries)
+}
