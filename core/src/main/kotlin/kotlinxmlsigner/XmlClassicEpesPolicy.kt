@@ -1,7 +1,6 @@
 package kotlinxmlsigner
 
-import java.security.MessageDigest
-import kotlinxmlsigner.internal.signature.SignatureCrypto
+import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
 import kotlinxmlsigner.internal.xades.isPolicyIdentifier
 import kotlinxmlsigner.internal.xades.isPolicyLocation
 
@@ -39,8 +38,9 @@ public class XmlClassicEpesPolicy(
         bytes = document.copyOf()
     }
 
-    internal fun matchesDigest(claimed: ByteArray, crypto: SignatureCrypto): Boolean =
-        MessageDigest.isEqual(claimed, crypto.digest(bytes))
+    // A policy without transforms is hashed exactly as supplied, including line endings.
+    internal fun matchesDigest(claimed: ByteArray, matcher: ReferenceDigestMatcher): Boolean =
+        matcher.matchesDigest(canonicalBytes = bytes, expected = claimed)
 }
 
 /** Result of comparing authenticated policy metadata and digest with the allowed local policy. */

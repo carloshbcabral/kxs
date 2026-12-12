@@ -4,8 +4,8 @@ import kotlinxmlsigner.XmlClassicEpesPolicy
 import kotlinxmlsigner.XmlClassicEpesPolicyStatus
 import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.internal.reference.XmlReferenceException
+import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
-import kotlinxmlsigner.internal.signature.SignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.xades.policy.PlatformPolicyUriParser
 import kotlinxmlsigner.internal.xades.policy.PolicyUriRules
@@ -27,7 +27,7 @@ internal data class ClassicEpesPolicyAssessment(
 /** Reads policy only within the authenticated SignedSignatureProperties selected by Classic. */
 internal class ClassicEpesPolicyInspection(
     private val tree: ProfileSemanticTree,
-    private val crypto: SignatureCrypto,
+    private val digestMatcher: ReferenceDigestMatcher,
 ) {
     fun inspect(signed: XmlNodeKey, expected: XmlClassicEpesPolicy): ClassicEpesPolicyAssessment =
         try {
@@ -79,7 +79,7 @@ internal class ClassicEpesPolicyInspection(
         val location = spuri(qualifiers)
         if (identifier != expected.identifier) semanticReject("POLICY_IDENTIFIER_MISMATCH")
         if (location != expected.permittedSpuri) semanticReject("POLICY_SPURI_MISMATCH")
-        if (!expected.matchesDigest(digest, crypto)) semanticReject("POLICY_DIGEST_MISMATCH")
+        if (!expected.matchesDigest(digest, digestMatcher)) semanticReject("POLICY_DIGEST_MISMATCH")
     }
 
     private fun explicitChoice(container: XmlNodeKey): XmlNodeKey {
