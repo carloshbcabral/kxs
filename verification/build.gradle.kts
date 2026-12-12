@@ -559,7 +559,7 @@ val signatureConsumer = sourceSets.create("signatureConsumer")
 signatureConsumer.compileClasspath = packagedRuntimeJars
 
 kotlin.sourceSets.named(signatureConsumer.name) {
-    kotlin.setSrcDirs(listOf(xmlFoundationRoot, xmlSourceRoot))
+    kotlin.setSrcDirs(listOf(xmlFoundationRoot, xmlSourceRoot, "src/signatureConsumer/kotlin"))
     kotlin.include(xmlFoundationIncludes)
     kotlin.include(
         "internal/c14n/**/*.kt",
@@ -615,6 +615,7 @@ kotlin.sourceSets.named(signatureConsumer.name) {
         "XmlSignatureStates.kt",
         "XmlSignatureVerification.kt",
         "XmlSignatureVerifier.kt",
+        "kotlinxmlsigner/verification/OpaqueKeyConsumer.kt",
     )
 }
 
@@ -654,6 +655,7 @@ val checkSignatureConsumer =
             for (name in
                 listOf(
                     "XmlSignatureVerifier",
+                    "verification/OpaqueKeyConsumer",
                     "internal/signatureapi/SignatureVerificationOperation",
                     "internal/signatureapi/SignatureVerificationInputs",
                     "internal/signatureapi/SignatureLocationLookup",

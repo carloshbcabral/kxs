@@ -16,9 +16,9 @@ import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SigningCertificateIdentity
 import kotlinxmlsigner.internal.signatureapi.SignaturePayloadAdmissionResult
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
-import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOperation
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.signatureapi.VerifiedSignatureSnapshot
+import kotlinxmlsigner.internal.signatureapi.jcaSignatureVerification
 import kotlinxmlsigner.internal.signatureapi.mismatchingPayload
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -28,7 +28,7 @@ internal class XadesVerificationOperation(
     workerDispatcher: CoroutineDispatcher,
     private val checkpoint: () -> Unit,
 ) {
-    private val signature = SignatureVerificationOperation(options, workerDispatcher, checkpoint)
+    private val signature = jcaSignatureVerification(options, workerDispatcher, checkpoint)
 
     suspend fun verify(
         request: XadesVerificationRequest,

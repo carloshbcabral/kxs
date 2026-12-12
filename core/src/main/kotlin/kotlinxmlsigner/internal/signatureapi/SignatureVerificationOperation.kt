@@ -1,6 +1,5 @@
 package kotlinxmlsigner.internal.signatureapi
 
-import java.security.PublicKey
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinxmlsigner.SignatureCheckedDetails
@@ -20,7 +19,6 @@ import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
-import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
@@ -31,18 +29,20 @@ import kotlinxmlsigner.internal.signature.SignatureTimestampParser
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureXadesMaterial
+import kotlinxmlsigner.internal.signature.VerificationOperations
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
 
 /** One worker-confined source, selection budget, crypto engine and authenticated output receipt. */
-internal class SignatureVerificationOperation(
+internal class SignatureVerificationOperation<K : Any>(
     private val options: SignatureVerificationOptions,
     private val workerDispatcher: CoroutineDispatcher,
     private val checkpoint: () -> Unit,
+    private val createCrypto: () -> VerificationOperations<K>,
 ) {
     suspend fun verify(
         xml: String,
-        key: PublicKey,
+        key: K,
         requirement: XmlPayloadRequirement,
         selection: SignatureVerificationSelection,
         timestampDiscovery: TimestampDiscovery,
@@ -62,7 +62,7 @@ internal class SignatureVerificationOperation(
 
     suspend fun verifySnapshot(
         xml: String,
-        key: PublicKey,
+        key: K,
         requirement: XmlPayloadRequirement,
         selection: SignatureVerificationSelection,
     ): VerifiedSignatureSnapshot {
@@ -93,7 +93,7 @@ internal class SignatureVerificationOperation(
                 tree = tree,
                 limits = options.signature,
                 xmlOutputLimit = options.xml.maxOutputBytes,
-                crypto = JcaSignatureCrypto(options.rsa, checkpoint),
+                crypto = createCrypto(),
                 projection = request,
                 manifestLimits = selection.manifestLimits,
             )

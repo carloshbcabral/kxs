@@ -239,6 +239,9 @@ fun androidAnalysisBootClasspath(runtimeProject: String) = providers.provider {
 
 val coreKotlinRoots = listOf(file("core/src/main/kotlin"), file("core/src/xmlFoundation/kotlin"))
 
+val verificationKotlinRoots =
+    listOf(file("verification/src/main/kotlin"), file("verification/src/signatureConsumer/kotlin"))
+
 fun registerAnalysis(
     name: String,
     analysisRoots: List<File>,
@@ -394,7 +397,7 @@ registerAnalysis(
 
 registerAnalysis(
     "analyzeVerification",
-    listOf(file("verification/src/main/kotlin")),
+    verificationKotlinRoots,
     file("config/detekt/harness.yml"),
     false,
 )
@@ -437,7 +440,7 @@ registerAnalysis(
 
 registerAnalysis(
     "analyzeVerificationStock",
-    listOf(file("verification/src/main/kotlin")),
+    verificationKotlinRoots,
     file("config/detekt/harness.yml"),
     false,
     stockProfile = true,

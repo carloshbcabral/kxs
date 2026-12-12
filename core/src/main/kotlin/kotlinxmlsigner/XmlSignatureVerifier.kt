@@ -17,10 +17,10 @@ import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.signatureapi.SamlPayloadVerificationOperation
 import kotlinxmlsigner.internal.signatureapi.SignaturePublicMapping
-import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOperation
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationSelection
 import kotlinxmlsigner.internal.signatureapi.TimestampDiscovery
+import kotlinxmlsigner.internal.signatureapi.jcaSignatureVerification
 
 /**
  * Bounded RSA or ECDSA XML signature integrity and required-payload verification on Android.
@@ -317,7 +317,7 @@ public class XmlSignatureVerifier(
             checkpoint()
             val result =
                 try {
-                    SignatureVerificationOperation(options, workerDispatcher, checkpoint)
+                    jcaSignatureVerification(options, workerDispatcher, checkpoint)
                         .verify(
                             xml = xml,
                             key = key(),
