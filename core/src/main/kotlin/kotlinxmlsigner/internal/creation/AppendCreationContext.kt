@@ -1,7 +1,6 @@
 package kotlinxmlsigner.internal.creation
 
 import java.security.PublicKey
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinxmlsigner.XmlPayloadRequirement
 import kotlinxmlsigner.XmlSignatureReceiptLimits
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
@@ -15,8 +14,8 @@ import kotlinxmlsigner.internal.signature.SignatureProjectionRequest
 import kotlinxmlsigner.internal.signature.SignatureShapeParser
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
+import kotlinxmlsigner.internal.signatureapi.PayloadAdmissionValidator
 import kotlinxmlsigner.internal.signatureapi.SignatureLocationLookup
-import kotlinxmlsigner.internal.signatureapi.SignaturePayloadAdmission
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationOptions
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -26,7 +25,6 @@ internal class AppendCreationContext(
     val idPolicy: XmlIdPolicy,
     val work: XmlSelectionWork,
     private val receiptLimits: XmlSignatureReceiptLimits,
-    private val workerDispatcher: CoroutineDispatcher,
 ) {
     val documents =
         CreationDocumentSupport(
@@ -87,11 +85,10 @@ internal class AppendCreationContext(
                 .verify(signature, key)
         requireAppendIntegrity(result)
         if (requirement != null) {
-            SignaturePayloadAdmission(
+            PayloadAdmissionValidator(
                     snapshot = snapshot,
                     work = work,
                     receiptLimits = receiptLimits,
-                    workerDispatcher = workerDispatcher,
                 )
                 .validateForPreservation(result, requirement, payload)
         }

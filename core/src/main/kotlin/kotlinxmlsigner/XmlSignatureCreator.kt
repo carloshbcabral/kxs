@@ -63,7 +63,7 @@ public class XmlSignatureCreator(
     referenceLimits: XmlSignatureReferenceLimits = XmlSignatureReferenceLimits(),
     signatureLimits: XmlSignatureLimits = XmlSignatureLimits(),
     rsaPolicy: XmlSignatureRsaPolicy = XmlSignatureRsaPolicy(),
-    private val workerDispatcher: CoroutineDispatcher = Dispatchers.Default,
+    workerDispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
     private val limits =
         SignatureVerificationOptions(
@@ -449,7 +449,6 @@ public class XmlSignatureCreator(
                         idPolicy = inputs.idPolicy(idPolicy),
                         work = work,
                         receiptLimits = options.preservationReceiptLimits,
-                        workerDispatcher = workerDispatcher,
                     )
                 AppendSameDocumentEngine(context, inputs)
                     .create(

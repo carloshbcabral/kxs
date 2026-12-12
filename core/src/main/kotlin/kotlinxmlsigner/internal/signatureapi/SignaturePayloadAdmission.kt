@@ -5,7 +5,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinxmlsigner.XmlPayloadCoverage
-import kotlinxmlsigner.XmlPayloadCoverageRejection
 import kotlinxmlsigner.XmlPayloadCoverageState
 import kotlinxmlsigner.XmlPayloadCoverageWitness
 import kotlinxmlsigner.XmlPayloadReadException
@@ -19,11 +18,8 @@ import kotlinxmlsigner.internal.payload.PayloadReadContext
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
-import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureFailure
-import kotlinxmlsigner.internal.signature.SignatureRejection
-import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** One operation's admission factory; all source/receipt work runs on the borrowed worker. */
@@ -48,28 +44,17 @@ internal class SignaturePayloadAdmission(
             checked
         }
 
-    private fun hasValidIntegrity(result: SignatureEngineResult): Boolean {
-        if (
-            result.signatureState != SignatureCheckState.VALID ||
-                result.integrityState != SignatureCheckState.VALID ||
-                result.manifest?.let { it.state != SignatureCheckState.VALID } == true
-        ) {
-            return false
-        }
-        return result.references.all { reference ->
-            work.selectionVisit()
-            reference.state == SignatureCheckState.VALID
-        }
-    }
-
     private suspend fun guarded(
         result: SignatureEngineResult,
         requirement: XmlPayloadRequirement,
         payloadKey: XmlNodeKey?,
     ): SignaturePayloadAdmissionResult =
         try {
-            if (hasValidIntegrity(result)) {
-                admit(result, requirement, payloadKey)
+            val admitted =
+                PayloadAdmissionValidator(snapshot, work, receiptLimits)
+                    .validate(result, requirement, payloadKey)
+            if (admitted != null) {
+                issue(admitted, requirement)
             } else {
                 SignaturePayloadAdmissionResult(
                     XmlPayloadCoverage(XmlPayloadCoverageState.NOT_EVALUATED, null, null),
@@ -92,79 +77,11 @@ internal class SignaturePayloadAdmission(
             mismatchingPayload(XmlSignatureFailure.Receipt(failure.reason))
         }
 
-    private suspend fun admit(
-        result: SignatureEngineResult,
-        requirement: XmlPayloadRequirement,
-        key: XmlNodeKey?,
-    ): SignaturePayloadAdmissionResult {
-        val admitted = validate(result, requirement, key)
-        return issue(admitted.witness, requirement, admitted.excluded)
-    }
-
-    /** Reuses every coverage guard without issuing a payload or starting another read budget. */
-    fun validateForPreservation(
-        result: SignatureEngineResult,
-        requirement: XmlPayloadRequirement,
-        payloadKey: XmlNodeKey?,
-    ) {
-        work.checkpoint()
-        if (!hasValidIntegrity(result)) {
-            rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
-        }
-        validate(result, requirement, payloadKey)
-        work.checkpoint()
-    }
-
-    private fun validate(
-        result: SignatureEngineResult,
-        requirement: XmlPayloadRequirement,
-        key: XmlNodeKey?,
-    ): PreservedPayloadAdmission {
-        val payloadKey = key ?: rejectPayloadCoverage(XmlPayloadCoverageRejection.LOCATION_MISMATCH)
-        if (SignatureLocationLookup(snapshot, work).find(requirement.location) != payloadKey) {
-            rejectPayloadCoverage(XmlPayloadCoverageRejection.LOCATION_MISMATCH)
-        }
-        val witness =
-            admissionWitness(
-                snapshot = snapshot,
-                result = result,
-                referenceIndex = requirement.referenceIndex,
-                payloadKey = payloadKey,
-                work = work,
-            )
-        val excluded =
-            AdmissionOwnedSignature(snapshot, work)
-                .excludedOwner(
-                    result = result,
-                    witness = witness,
-                    payloadKey = payloadKey,
-                    policy = requirement.owningSignatureExclusion,
-                )
-        AdmissionSourceCoverage(
-                snapshot = snapshot,
-                work = work,
-                witness = witness,
-                payloadKey = payloadKey,
-                excludedOwner = excluded,
-            )
-            .check(requirement.comments)
-        AdmissionProjectionGuard(snapshot, work, witness).check(payloadKey, excluded)
-        AdmissionNamespaceRequirements(
-                snapshot = snapshot,
-                work = work,
-                witness = witness,
-                payloadKey = payloadKey,
-                limits = receiptLimits,
-            )
-            .check(requirement)
-        return PreservedPayloadAdmission(witness, excluded)
-    }
-
     private suspend fun issue(
-        witness: AdmissionReceiptWitness,
+        admitted: ValidatedPayload,
         requirement: XmlPayloadRequirement,
-        excluded: XmlNodeKey?,
     ): SignaturePayloadAdmissionResult {
+        val witness = admitted.witness
         val reads =
             PayloadReadContext(
                 snapshot = snapshot,
@@ -174,7 +91,7 @@ internal class SignaturePayloadAdmission(
             )
         return reads.read { query ->
             val root = reads.element(witness.root, query)
-            val removed = excluded?.let { reads.location(it, query) }
+            val removed = admitted.excluded?.let { reads.location(it, query) }
             witness.canonicalization.inclusivePrefixes?.let { prefixes ->
                 query.step(prefixes.size.toLong())
                 for (prefix in prefixes) query.step(prefix.length.toLong())
@@ -194,8 +111,3 @@ internal class SignaturePayloadAdmission(
         }
     }
 }
-
-private data class PreservedPayloadAdmission(
-    val witness: AdmissionReceiptWitness,
-    val excluded: XmlNodeKey?,
-)
