@@ -8,7 +8,6 @@ import kotlinxmlsigner.internal.signature.SignatureOperationLimits
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 
-private const val MAX_SPKI_BYTES = 2_048
 private const val MAX_PKCS8_BYTES = 10_240
 
 /** A single operation owns its snapshots. Non-exportable keys stay behind XmlExternalSigner. */
@@ -50,7 +49,7 @@ internal class DerSignatureCrypto(
         val spki = key.copyOf()
         val input = signedInfo.copyOf()
         val value = signatureValue.copyOf()
-        val shape = keys.publicKey(spki, method)
+        val shape = keys.publicKey(spki, method.isEcdsa)
         val signature = verificationBytes(value, shape)
         val scheme = SignatureScheme(method, shape.curve)
         checkpoint()
@@ -81,7 +80,7 @@ internal class DerSignatureCrypto(
         val signature: ByteArray
         val scheme: SignatureScheme
         try {
-            shape = keys.publicKey(publicKey, method)
+            shape = keys.publicKey(publicKey, method.isEcdsa)
             if (shape.width > limits.maxSignatureBytes) {
                 rejectSignature(SignatureRejection.VALUE_LIMIT)
             }

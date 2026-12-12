@@ -6,9 +6,10 @@ import at.asitplus.awesn1.encoding.Asn1
 import at.asitplus.awesn1.encoding.readNull
 import kotlinxmlsigner.XmlSignatureRsaPolicy
 import kotlinxmlsigner.internal.signature.EcdsaSignatureCurve
-import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
+
+internal const val MAX_SPKI_BYTES = 2_048
 
 /** Operation-local metadata. Only independently supplied public values are retained. */
 internal sealed interface PublicKeyShape {
@@ -24,10 +25,11 @@ internal class SoftwareKeyPolicy(
 ) {
     private val reader = KeyDer(checkpoint)
 
-    fun publicKey(spki: ByteArray, method: SignatureMethod): PublicKeyShape {
+    fun publicKey(spki: ByteArray, isEcdsa: Boolean): PublicKeyShape {
+        requireKey(spki.size in 1..MAX_SPKI_BYTES)
         val fields = reader.sequence(input = spki, fieldCount = 2..2)
         val curve = algorithm(fields.first())
-        if (method.isEcdsa != (curve != null)) rejectSignature(SignatureRejection.KEY_TYPE)
+        if (isEcdsa != (curve != null)) rejectSignature(SignatureRejection.KEY_TYPE)
         val bits = KeyDer.bits(fields.last())
         return if (curve == null) {
             RsaPublicShape.read(reader.sequence(input = bits, fieldCount = 2..2), rsa)

@@ -1,11 +1,8 @@
 package kotlinxmlsigner.internal.crypto
 
 import at.asitplus.awesn1.Asn1Element
-import at.asitplus.awesn1.Asn1EncapsulatingOctetString
 import at.asitplus.awesn1.Asn1Exception
 import at.asitplus.awesn1.Asn1Integer
-import at.asitplus.awesn1.Asn1Primitive
-import at.asitplus.awesn1.Asn1Structure
 import at.asitplus.awesn1.encoding.asAsn1BitString
 import at.asitplus.awesn1.encoding.decodeToAsn1Integer
 import at.asitplus.awesn1.encoding.parse
@@ -20,39 +17,17 @@ internal fun requireKey(valid: Boolean) {
 
 /** All key inputs are small, owned snapshots. Never re-encode a tree before bounding it. */
 internal class KeyDer(private val checkpoint: () -> Unit) {
-    private data class Frame(val node: Asn1Element, val depth: Int)
-
     fun sequence(input: ByteArray, fieldCount: IntRange): List<Asn1Element> {
         checkpoint()
         val root = decode { Asn1Element.parse(input, limit = input.size.toLong()) }
-        boundTree(root)
+        root.checkDerBounds(maxNodes = MAX_NODES, maxDepth = MAX_DEPTH, checkpoint = checkpoint) {
+            rejectSignature(SignatureRejection.KEY_UNUSABLE)
+        }
         return decode {
             val fields = root.asSequence().children
             requireKey(fields.size in fieldCount)
             requireKey(root.derEncoded.contentEquals(input))
             fields
-        }
-    }
-
-    // Awesn1 may recognize DER inside a primitive OCTET STRING, even in an opaque EC scalar.
-    // Charge the children before scheduling them, including any automatically decoded layer.
-    private fun boundTree(root: Asn1Element) {
-        val pending = ArrayDeque<Frame>()
-        pending.addLast(Frame(root, depth = 1))
-        var remaining = MAX_NODES - 1
-        while (pending.isNotEmpty()) {
-            checkpoint()
-            val (node, depth) = pending.removeLast()
-            val children =
-                when (node) {
-                    is Asn1Structure -> node.children
-                    is Asn1EncapsulatingOctetString -> node.children
-                    is Asn1Primitive -> emptyList()
-                }
-            requireKey(children.size <= remaining)
-            requireKey(children.isEmpty() || depth < MAX_DEPTH)
-            remaining -= children.size
-            for (child in children) pending.addLast(Frame(child, depth + 1))
         }
     }
 

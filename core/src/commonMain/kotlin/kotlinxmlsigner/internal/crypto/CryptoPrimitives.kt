@@ -19,7 +19,14 @@ private const val SHA512_BYTES = 64
 internal enum class Sha2(val bytes: Int) {
     SHA_256(SHA256_BYTES),
     SHA_384(SHA384_BYTES),
-    SHA_512(SHA512_BYTES),
+    SHA_512(SHA512_BYTES);
+
+    fun algorithmId(): CryptographyAlgorithmId<Digest> =
+        when (this) {
+            SHA_256 -> SHA256
+            SHA_384 -> SHA384
+            SHA_512 -> SHA512
+        }
 }
 
 /** A missing algorithm and a failed provider operation are distinct failures. */
@@ -30,12 +37,7 @@ internal fun interface CryptoPrimitives {
 /** Stateless provider access. Each invocation creates its own hash operation. */
 internal object OptimalCryptoPrimitives : CryptoPrimitives {
     override fun digest(algorithm: Sha2, input: ByteArray): ByteArray? {
-        val id: CryptographyAlgorithmId<Digest> =
-            when (algorithm) {
-                Sha2.SHA_256 -> SHA256
-                Sha2.SHA_384 -> SHA384
-                Sha2.SHA_512 -> SHA512
-            }
+        val id = algorithm.algorithmId()
         val digest = CryptographyProvider.Default.getOrNull(id) ?: return null
         return digest.hasher().hashBlocking(input)
     }

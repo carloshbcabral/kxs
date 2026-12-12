@@ -3,21 +3,28 @@ package kotlinxmlsigner.internal.crypto
 import dev.whyoleg.cryptography.CryptographyAlgorithm
 import dev.whyoleg.cryptography.CryptographyAlgorithmId
 import dev.whyoleg.cryptography.CryptographyProvider
-import dev.whyoleg.cryptography.algorithms.Digest
 import dev.whyoleg.cryptography.algorithms.EC
 import dev.whyoleg.cryptography.algorithms.ECDSA
 import dev.whyoleg.cryptography.algorithms.RSA
-import dev.whyoleg.cryptography.algorithms.SHA256
-import dev.whyoleg.cryptography.algorithms.SHA384
-import dev.whyoleg.cryptography.algorithms.SHA512
 import kotlinxmlsigner.internal.signature.EcdsaSignatureCurve
 import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.rejectSignature
 
 /** The key determines the named curve independently of the signature method's digest. */
-internal data class SignatureScheme(val method: SignatureMethod, val curve: EcdsaSignatureCurve?) {
-    init {
+internal data class SignatureScheme(val digest: Sha2, val curve: EcdsaSignatureCurve?) {
+    constructor(
+        method: SignatureMethod,
+        curve: EcdsaSignatureCurve?,
+    ) : this(
+        when (method) {
+            SignatureMethod.RSA_SHA256,
+            SignatureMethod.ECDSA_SHA256 -> Sha2.SHA_256
+            SignatureMethod.ECDSA_SHA384 -> Sha2.SHA_384
+            SignatureMethod.ECDSA_SHA512 -> Sha2.SHA_512
+        },
+        curve,
+    ) {
         if (method.isEcdsa != (curve != null)) rejectSignature(SignatureRejection.KEY_TYPE)
     }
 }
@@ -48,7 +55,7 @@ internal object OptimalSignatures : SignaturePrimitives {
         input: ByteArray,
         checkpoint: () -> Unit,
     ): ByteArray {
-        val hash = scheme.method.digest()
+        val hash = scheme.digest.algorithmId()
         val curve = scheme.curve
         val generator =
             if (curve == null) {
@@ -84,7 +91,7 @@ internal object OptimalSignatures : SignaturePrimitives {
         signature: ByteArray,
         checkpoint: () -> Unit,
     ): Boolean {
-        val hash = scheme.method.digest()
+        val hash = scheme.digest.algorithmId()
         val curve = scheme.curve
         val verifier =
             if (curve == null) {
@@ -112,14 +119,6 @@ internal object OptimalSignatures : SignaturePrimitives {
             verifier.tryVerifySignatureBlocking(input, signature)
         }
     }
-
-    private fun SignatureMethod.digest(): CryptographyAlgorithmId<Digest> =
-        when (this) {
-            SignatureMethod.RSA_SHA256,
-            SignatureMethod.ECDSA_SHA256 -> SHA256
-            SignatureMethod.ECDSA_SHA384 -> SHA384
-            SignatureMethod.ECDSA_SHA512 -> SHA512
-        }
 
     private fun EcdsaSignatureCurve.namedCurve(): EC.Curve =
         when (this) {

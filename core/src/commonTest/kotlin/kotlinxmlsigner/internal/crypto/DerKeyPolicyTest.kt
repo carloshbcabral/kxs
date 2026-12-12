@@ -161,6 +161,19 @@ internal class DerKeyPolicyTest {
         val spki = ec.spki()
         val parameters = ec.parameters
         val point = ec.publicPoint
+        val unknown = Asn1.ExplicitlyTagged(0uL) { +ObjectIdentifier("1.3.132.0.10") }
+        val duplicate =
+            Asn1.ExplicitlyTagged(0uL) {
+                +ec.curve
+                +ec.curve
+            }
+        for (invalid in listOf(unknown, duplicate)) {
+            ecProbe.rejectPrivate(
+                pkcs8 = ec.pkcs8(optional = listOf(invalid)),
+                spki = spki,
+                reason = badKey,
+            )
+        }
         ecProbe.acceptPrivate(pkcs8 = ec.pkcs8(optional = listOf(parameters, point)), spki = spki)
         ecProbe.acceptPrivate(pkcs8 = ec.pkcs8(optional = listOf(point)), spki = spki)
         ecProbe.acceptPrivate(pkcs8 = ec.pkcs8(optional = listOf(parameters)), spki = spki)
@@ -244,8 +257,8 @@ internal class RsaFields {
     ): ByteArray = privateEnvelope(algorithm, Asn1Sequence(fields))
 }
 
-private class EcFields {
-    private val curve = ObjectIdentifier("1.2.840.10045.3.1.7").encodeToTlv()
+internal class EcFields {
+    val curve = ObjectIdentifier("1.2.840.10045.3.1.7").encodeToTlv()
     private val oid = ObjectIdentifier("1.2.840.10045.2.1").encodeToTlv()
     val algorithm = Asn1Sequence(listOf(oid, curve))
     val prime = "FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF".hexToByteArray()
@@ -288,7 +301,8 @@ private class PolicyProbe(private val method: SignatureMethod, private val wire:
         checkpoint: () -> Unit,
     ): ByteArray {
         signs++
-        assertEquals(expected = method, actual = scheme.method)
+        assertEquals(expected = Sha2.SHA_256, actual = scheme.digest)
+        assertEquals(expected = method.isEcdsa, actual = scheme.curve != null)
         return providerValue.copyOf()
     }
 
@@ -301,7 +315,8 @@ private class PolicyProbe(private val method: SignatureMethod, private val wire:
     ): Boolean {
         verifications++
         val expected = if (method.isEcdsa) EcdsaSignatureCurve.P256 else null
-        assertEquals(expected = method, actual = scheme.method)
+        assertEquals(expected = Sha2.SHA_256, actual = scheme.digest)
+        assertEquals(expected = method.isEcdsa, actual = scheme.curve != null)
         assertEquals(expected = expected, actual = scheme.curve)
         assertContentEquals(expected = providerValue, actual = signature)
         return true

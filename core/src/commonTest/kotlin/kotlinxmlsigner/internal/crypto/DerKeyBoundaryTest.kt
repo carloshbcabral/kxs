@@ -10,6 +10,7 @@ import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
@@ -179,6 +180,7 @@ internal class DerKeyOwnershipTest {
             data.fill(0)
             expected.fill(0)
         }
+        assertFalse(checked.matchesDigest(canonicalBytes = data, expected = expected + 0))
         assertTrue(checked.matchesDigest(canonicalBytes = data, expected = expected))
         original.copyInto(data)
         assertContentEquals(expected = reference, actual = checked.digest(data))
@@ -188,6 +190,22 @@ internal class DerKeyOwnershipTest {
         reject(SignatureRejection.CANONICAL_BYTES_LIMIT) {
             bounded.matchesDigest(canonicalBytes = original, expected = reference)
         }
+    }
+
+    @Test
+    fun checksWidthBeforeSigning() {
+        val limits = SignatureOperationLimits(maxSignatureBytes = rsa.width - 1)
+        val bounded = DerSignatureCrypto(primitives = provider, limits = limits) {}
+        reject(SignatureRejection.VALUE_LIMIT) {
+            bounded.sign(
+                pkcs8 = rsa.pkcs8(),
+                spki = rsa.spki(),
+                signedInfo = input,
+                method = method,
+            )
+        }
+        assertEquals(expected = 0, actual = provider.signed)
+        assertEquals(expected = 0, actual = provider.verified)
     }
 
     @Test
