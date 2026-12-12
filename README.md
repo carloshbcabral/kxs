@@ -757,6 +757,25 @@ Use `XmlAs4UserMessageVerifier.verify` with an independently authorized signer k
 
 The public API accepts a SOAP envelope. A `RequiresPayloadResolution` result identifies work still required for referenced payloads. Authenticate each required payload before use. The receiver owns signer authorization, freshness, replay and message correlation.
 
+**Time API change.** Recompile consumers of `XmlAs4MessageIdentity.timestamp`.
+Its getter now returns `kotlin.time.Instant`. Code that declares the old
+`java.time.Instant` type must also update that type or convert at the application
+boundary. Calling `timestamp.toString()` still compiles unchanged.
+
+The [ebMS MessageInfo timestamp](https://docs.oasis-open.org/ebxml-msg/ebms/v3.0/core/os/ebms_core-3.0-spec-os.html)
+is interpreted in UTC. Use `2026-11-24T13:00:00Z` or the equivalent value without
+a zone. Both `+00:00` and `-00:00` also denote UTC. Nonzero offsets are rejected.
+The reader accepts years 0001 through 9999 and up to nine fractional digits.
+It treats `24:00:00` with an optional all-zero fraction as the following midnight.
+For example, `9999-12-31T24:00:00Z` yields
+`+10000-01-01T00:00:00Z`, outside the four-digit input range.
+
+The previous Android API 30 reader rejected both numeric zero offsets, including
+at the end of a day. API 37 accepted them. Both accepted year 0000, which is
+now rejected under
+[XML Schema 1.0](https://www.w3.org/TR/xmlschema-2/#dateTime). A signed creation
+time alone does not establish freshness.
+
 ## National DPS 1.01 development API
 
 Use `NfseDps101FiscalSignatures.sign` for a standalone ordinary DPS issued by
