@@ -177,11 +177,11 @@ internal object OpcSignaturePartCreator {
                         unsigned = unsigned,
                         canonical = canonical,
                         method = method,
-                        referenceBytes = canonicalObject.size,
+                        referenceBytes = canonicalObject.size.toLong(),
                         crypto = budget,
                     ),
-                signer = signer,
-                keyPair = keyPair,
+                publicKey = keyPair.public,
+                sign = { signer.sign(keyPair.private, keyPair.public, it) },
                 finalDocument = { value -> signature.document(digest = digest, value = value) },
             )
         val serialized = compactEmptyOpcTags(expanded)

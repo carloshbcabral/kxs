@@ -73,7 +73,11 @@ internal class ManifestCreationEngine(
             publicKey = keyPair.public,
             crypto = crypto,
             manifestLimits = options.manifestLimits,
-            content = content,
+            expected =
+                ManifestReferenceOrder(
+                    directUris = content.expectedDirectUris,
+                    childUris = content.replay.childUris,
+                ),
         )
         work.checkpoint()
         return xmlResult

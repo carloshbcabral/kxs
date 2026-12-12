@@ -57,6 +57,7 @@ val xmlSignatureGrammar = sourceSets.create("xmlSignatureGrammar")
 val xmlReferenceDigest = sourceSets.create("xmlReferenceDigest")
 val xmlManifest = sourceSets.create("xmlManifest")
 val xmlVerificationEngine = sourceSets.create("xmlVerificationEngine")
+val xmlCreationCompletion = sourceSets.create("xmlCreationCompletion")
 val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
 
 for (layer in
@@ -70,8 +71,10 @@ for (layer in
         xmlReferenceDigest,
         xmlManifest,
         xmlVerificationEngine,
+        xmlCreationCompletion,
     )) {
-    val validatesManifests = layer == xmlManifest || layer == xmlVerificationEngine
+    val verifiesSignatures = layer == xmlVerificationEngine || layer == xmlCreationCompletion
+    val validatesManifests = layer == xmlManifest || verifiesSignatures
     val validatesReferences = layer == xmlReferenceDigest || validatesManifests
     val parsesSignatures = layer == xmlSignatureGrammar || validatesReferences
     kotlin.sourceSets.named(layer.name) {
@@ -150,12 +153,27 @@ for (layer in
             kotlin.srcDir("src/xmlManifest/kotlin")
             kotlin.include("kotlinxmlsigner/verification/manifest/ManifestGraphContract.kt")
         }
-        if (layer == xmlVerificationEngine) {
+        if (verifiesSignatures) {
             kotlin.include(
                 "internal/signature/VerificationOperations.kt",
                 "internal/signature/SignatureValueVerification.kt",
                 "internal/signature/SignatureVerificationEngine.kt",
             )
+        }
+        if (layer == xmlCreationCompletion) {
+            kotlin.srcDir("src/xmlCreationCompletion/kotlin")
+            kotlin.include(
+                "internal/creation/CreationCanonicalBudget.kt",
+                "internal/creation/CreationDocumentSupport.kt",
+                "internal/creation/CreationSignatureElements.kt",
+                "internal/creation/CreationSignatureTree.kt",
+                "internal/creation/CreationSigningInput.kt",
+                "internal/creation/SameDocumentSignatureTree.kt",
+                "internal/signature/CreationOperations.kt",
+                "kotlinxmlsigner/internal/creation/CreationCompletionContract.kt",
+            )
+        }
+        if (layer == xmlVerificationEngine) {
             kotlin.srcDir("src/xmlVerificationEngine/kotlin")
             kotlin.include("kotlinxmlsigner/internal/signature/VerificationEngineContract.kt")
         }
@@ -371,6 +389,14 @@ val checkXmlVerificationEngine =
         mainClass.set("kotlinxmlsigner.internal.signature.VerificationEngineContractKt")
     }
 
+val checkXmlCreationCompletion =
+    tasks.register<JavaExec>("checkXmlCreationCompletion") {
+        group = "verification"
+        description = "Check signing preflight, serialized verification and final XML admission."
+        classpath = xmlCreationCompletion.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.internal.creation.CreationCompletionContractKt")
+    }
+
 // Use one registry for lifecycle checks and their independence from packaged Android callers.
 val isolatedXmlChecks =
     listOf(
@@ -384,6 +410,7 @@ val isolatedXmlChecks =
         checkXmlManifest,
         checkXmlVerificationEngine,
         checkXmlCreationLedgers,
+        checkXmlCreationCompletion,
         checkNamespaceUris,
     )
 val isolatedXmlCheckNames = isolatedXmlChecks.mapTo(mutableSetOf()) { it.name }

@@ -18,8 +18,6 @@ import kotlinxmlsigner.internal.signature.newJcaSignature
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
 
-internal typealias JcaCreationBudget = CreationCanonicalBudget<PublicKey>
-
 /** Borrows an opaque private-key handle; JCA owns every cryptographic operation. */
 internal class CreationJca(
     private val policy: SignatureRsaPolicy,

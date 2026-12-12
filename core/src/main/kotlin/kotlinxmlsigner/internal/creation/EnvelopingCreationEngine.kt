@@ -89,11 +89,11 @@ internal class EnvelopingCreationEngine(
                     unsigned = unsigned,
                     canonical = canonical,
                     method = method,
-                    referenceBytes = bytes.size,
+                    referenceBytes = bytes.size.toLong(),
                     crypto = crypto,
                 ),
-            signer = signer,
-            keyPair = keyPair,
+            publicKey = keyPair.public,
+            sign = { signer.sign(keyPair.private, keyPair.public, it) },
             finalDocument = { signature -> builder.build(source, digest, signature) },
         )
     }

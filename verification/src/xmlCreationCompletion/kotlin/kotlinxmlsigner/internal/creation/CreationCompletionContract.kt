@@ -1,0 +1,320 @@
+package kotlinxmlsigner.internal.creation
+
+import kotlin.coroutines.cancellation.CancellationException
+import kotlinxmlsigner.XmlLimits
+import kotlinxmlsigner.XmlSignatureManifestLimits
+import kotlinxmlsigner.internal.c14n.CanonicalOutputLimitExceeded
+import kotlinxmlsigner.internal.reference.XmlIdPolicy
+import kotlinxmlsigner.internal.reference.XmlReferenceLimits
+import kotlinxmlsigner.internal.reference.XmlReferenceSelection
+import kotlinxmlsigner.internal.reference.XmlSelectionWork
+import kotlinxmlsigner.internal.reference.XmlSnapshot
+import kotlinxmlsigner.internal.signature.CreationOperations
+import kotlinxmlsigner.internal.signature.SignatureAlgorithms
+import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
+import kotlinxmlsigner.internal.signature.SignatureCheckState
+import kotlinxmlsigner.internal.signature.SignatureMethod
+import kotlinxmlsigner.internal.signature.SignatureOperationException
+import kotlinxmlsigner.internal.signature.SignatureOperationLimits
+import kotlinxmlsigner.internal.signature.SignatureRejection
+import kotlinxmlsigner.internal.signature.rejectSignature
+import kotlinxmlsigner.internal.xml.XmlDocument
+import kotlinxmlsigner.internal.xml.XmlIdRegistration
+
+private const val FIRST = """<a Id="one">first</a>"""
+private const val SECOND = """<b Id="two">next</b>"""
+private const val SOURCE = "<doc>$FIRST$SECOND</doc>"
+private val policy = XmlIdPolicy(listOf(XmlIdRegistration("", "Id")))
+private val method =
+    checkNotNull(SignatureAlgorithms.canonicalization(SignatureAlgorithms.EXCLUSIVE))
+private val failure = SignatureRejection.SIGNATURE_PROCESSING_FAILURE
+private val limit = SignatureRejection.CANONICAL_BYTES_LIMIT
+
+private object Key
+
+private enum class Fault {
+    NONE,
+    SIGN,
+    WRONG_SIGNATURE,
+    WRONG_DIGEST,
+    NO_SIGNATURE,
+    WRONG_COUNT,
+    PROFILE,
+    CANCEL_SIGN,
+    CANCEL_AFTER_PROFILE,
+}
+
+/** Observe bytes and operation order without supplying a cryptographic implementation. */
+private class Fixture(
+    maximum: Int,
+    private val fault: Fault = Fault.NONE,
+    output: Int = 8192,
+) : CreationOperations<Key> {
+    private val signal = CancellationException("Creation cancelled")
+    private var cancelled = false
+    private val work = XmlSelectionWork(XmlReferenceLimits()) { if (cancelled) throw signal }
+    private val limits = SignatureOperationLimits(maxCanonicalBytes = maximum)
+    private val documents =
+        CreationDocumentSupport(XmlLimits(maxOutputBytes = output), limits, policy, work)
+    private val budget = CreationCanonicalBudget(maximum, this, work.checkpoint)
+    private val source = XmlSnapshot.prepare(SOURCE, idPolicy = policy, work = work)
+    private val canonical = SignatureCanonicalWork(limits, output, work)
+    private val references = mutableListOf<ByteArray>()
+    private val signature = byteArrayOf(1, 2, 3)
+    private var signed = byteArrayOf()
+    private var matched = 0
+    val events = mutableListOf<String>()
+    val remaining: Int
+        get() = budget.remainingBytes
+
+    override fun digest(canonicalBytes: ByteArray): ByteArray {
+        references.add(canonicalBytes.copyOf())
+        return ByteArray(32) { references.size.toByte() }
+    }
+
+    override fun matchesDigest(canonicalBytes: ByteArray, expected: ByteArray): Boolean {
+        events.add("digest")
+        val index = matched++ % references.size
+        check(references[index].contentEquals(canonicalBytes))
+        check(expected.contentEquals(ByteArray(32) { (index + 1).toByte() }))
+        return fault != Fault.WRONG_DIGEST
+    }
+
+    override fun verify(
+        key: Key,
+        signedInfo: ByteArray,
+        signatureValue: ByteArray,
+        method: SignatureMethod,
+    ): Boolean {
+        events.add("verify")
+        check(key === Key && method == SignatureMethod.RSA_SHA256)
+        check(signature.contentEquals(signatureValue))
+        check(signedInfo.contentEquals(signed))
+        return fault != Fault.WRONG_SIGNATURE
+    }
+
+    private fun sign(bytes: ByteArray): ByteArray {
+        events.add("sign")
+        check(bytes.isNotEmpty())
+        signed = bytes.copyOf()
+        if (fault == Fault.SIGN) rejectSignature(SignatureRejection.PROVIDER_FAILURE)
+        if (fault == Fault.CANCEL_SIGN) throw signal
+        return signature
+    }
+
+    private fun reference(uri: String, expected: String): ByteArray {
+        val selected = XmlReferenceSelection.resolve(source, true, uri, work)
+        val bytes = canonical.write(selected, method, isSignedInfo = false)
+        check(bytes.decodeToString() == expected)
+        return budget.digest(bytes)
+    }
+
+    fun create(multiple: Boolean = false): String {
+        val place: (ByteArray) -> XmlDocument
+        if (multiple) {
+            val builder =
+                SameDocumentSignatureTree(method, SignatureMethod.RSA_SHA256, work.checkpoint)
+            val digests =
+                listOf(
+                    SameDocumentReferenceDigest("#one", reference("#one", FIRST)),
+                    SameDocumentReferenceDigest("#two", reference("#two", SECOND)),
+                )
+            place = { value -> builder.append(source, digests, value) }
+        } else {
+            val builder =
+                CreationSignatureTree(
+                    method,
+                    method,
+                    "",
+                    SignatureMethod.RSA_SHA256,
+                    work.checkpoint,
+                )
+            val digest = reference("", SOURCE)
+            place = { value -> builder.place(source, digest, value, null) }
+        }
+        val unsigned = documents.snapshot(place(ByteArray(signature.size)))
+        val input =
+            CreationSigningInput(
+                unsigned = unsigned,
+                canonical = canonical,
+                method = method,
+                referenceBytes = references.sumOf { it.size.toLong() },
+                crypto = budget,
+                referenceCount =
+                    if (fault == Fault.WRONG_COUNT) references.size + 1 else references.size,
+            )
+        return documents.complete(
+            input = input,
+            publicKey = Key,
+            sign = ::sign,
+            finalDocument = { value ->
+                events.add("place")
+                if (fault == Fault.NO_SIGNATURE) source.document else place(value)
+            },
+            validateFinal = { final, result ->
+                events.add("profile")
+                check(final !== unsigned && result.integrityState == SignatureCheckState.VALID)
+                check(result.references.size == references.size)
+                check(documents.serialize(final.document).contains(">AQID<"))
+                if (fault == Fault.PROFILE) rejectSignature(SignatureRejection.STRUCTURE)
+                if (fault == Fault.CANCEL_AFTER_PROFILE) cancelled = true
+            },
+        )
+    }
+
+    fun replay(xml: String) {
+        documents.verifyFinal(xml, Key, budget)
+    }
+
+    fun expectCancellation() {
+        try {
+            create()
+            error("Returned XML after cancellation")
+        } catch (caught: CancellationException) {
+            check(caught === signal)
+        }
+    }
+}
+
+private fun rejected(reason: SignatureRejection, run: () -> Unit) {
+    try {
+        run()
+        error("Missing rejection $reason")
+    } catch (caught: SignatureOperationException) {
+        check(caught.reason == reason)
+    }
+}
+
+private fun checkBudgets(multiple: Boolean): Int {
+    val sample = Fixture(8192)
+    val xml = sample.create(multiple)
+    val bytes = 8192 - sample.remaining
+    val exact = Fixture(bytes, output = xml.encodeToByteArray().size)
+    check(exact.create(multiple) == xml && exact.remaining == 0)
+    val digests = if (multiple) 2 else 1
+    check(
+        exact.events == listOf("sign", "place", "verify") + List(digests) { "digest" } + "profile",
+    )
+    check(bytes % 2 == 0)
+    val short = Fixture(bytes - 1)
+    rejected(limit) { short.create(multiple) }
+    check(short.events.isEmpty() && short.remaining == bytes / 2 - 1)
+    val narrow = Fixture(bytes, output = xml.encodeToByteArray().size - 1)
+    try {
+        narrow.create(multiple)
+        error("Output limit ignored")
+    } catch (_: CanonicalOutputLimitExceeded) {
+        check(narrow.events.isEmpty())
+    }
+    return bytes
+}
+
+private fun checkReplay(bytes: Int) {
+    val exact = Fixture(bytes + bytes / 2)
+    val xml = exact.create()
+    val compact = xml.replace("></kxsds:DigestMethod>", "/>")
+    check(compact != xml)
+    exact.replay(compact)
+    check(exact.remaining == 0 && exact.events.takeLast(2) == listOf("verify", "digest"))
+    val short = Fixture(bytes + bytes / 2 - 1)
+    check(short.create() == xml)
+    rejected(failure) { short.replay(compact) }
+    check(short.events.last() == "verify")
+}
+
+private fun checkFaults() {
+    val signed = listOf("sign")
+    val placed = signed + "place"
+    val verified = placed + "verify"
+    val checked = verified + "digest"
+    val validated = checked + "profile"
+    fun expect(fault: Fault, reason: SignatureRejection, trace: List<String>) {
+        val fixture = Fixture(8192, fault)
+        rejected(reason) { fixture.create() }
+        check(fixture.events == trace)
+    }
+    expect(Fault.SIGN, SignatureRejection.PROVIDER_FAILURE, signed)
+    expect(Fault.NO_SIGNATURE, SignatureRejection.SIGNATURE_SELECTION, placed)
+    expect(Fault.WRONG_SIGNATURE, failure, verified)
+    expect(Fault.WRONG_DIGEST, failure, checked)
+    expect(Fault.WRONG_COUNT, failure, checked)
+    expect(Fault.PROFILE, SignatureRejection.STRUCTURE, validated)
+    for (fault in listOf(Fault.CANCEL_SIGN, Fault.CANCEL_AFTER_PROFILE)) {
+        val fixture = Fixture(8192, fault)
+        fixture.expectCancellation()
+        check(fixture.events == if (fault == Fault.CANCEL_SIGN) signed else validated)
+    }
+}
+
+private fun checkManifest() {
+    val ds = SignatureAlgorithms.NAMESPACE
+    val digest = "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+    fun ref(id: String): String =
+        """<Reference URI="#$id"><DigestMethod Algorithm="${SignatureAlgorithms.SHA256}"/><DigestValue>$digest</DigestValue></Reference>"""
+    val info =
+        """<CanonicalizationMethod Algorithm="${SignatureAlgorithms.C14N10}"/><SignatureMethod Algorithm="${SignatureAlgorithms.RSA_SHA256}"/>"""
+    val roots = listOf("#one", "#left", "#right")
+    val children = listOf("#inner", "#two", "#inner", "#two")
+    val visits = roots + children
+    val declarations =
+        listOf("left", "right").joinToString("") { id ->
+            """<Manifest Id="$id">${ref("inner")}</Manifest>"""
+        } + """<Manifest Id="inner">${ref("two")}</Manifest>"""
+    val xml =
+        """<Signature xmlns="$ds"><SignedInfo>$info${ref("one")}${ref("left")}${ref("right")}</SignedInfo><SignatureValue>AQID</SignatureValue><Object Id="one">a</Object><Object Id="two">b</Object><Object>$declarations</Object></Signature>"""
+    fun read(
+        direct: List<String> = roots,
+        nested: List<String> = children,
+        rejectChild: Boolean = false,
+    ) {
+        val work = XmlSelectionWork(XmlReferenceLimits()) {}
+        val limits = SignatureOperationLimits()
+        var seen = 0
+        val operations =
+            object : CreationOperations<Key> {
+                override fun digest(canonicalBytes: ByteArray): ByteArray =
+                    error("Unexpected generation")
+
+                override fun verify(
+                    key: Key,
+                    signedInfo: ByteArray,
+                    signatureValue: ByteArray,
+                    method: SignatureMethod,
+                ): Boolean = key === Key && method == SignatureMethod.RSA_SHA256
+
+                override fun matchesDigest(
+                    canonicalBytes: ByteArray,
+                    expected: ByteArray,
+                ): Boolean {
+                    val id = visits[seen++].removePrefix("#")
+                    check(canonicalBytes.decodeToString().contains("Id=\"$id\""))
+                    check(expected.contentEquals(ByteArray(32) { it.toByte() }))
+                    return !(rejectChild && seen == visits.size)
+                }
+            }
+        CreationDocumentSupport(XmlLimits(), limits, policy, work)
+            .verifyManifestFinal(
+                serialized = xml,
+                publicKey = Key,
+                crypto =
+                    CreationCanonicalBudget(limits.maxCanonicalBytes, operations, work.checkpoint),
+                manifestLimits =
+                    XmlSignatureManifestLimits(maxDepth = 2, maxReferences = children.size),
+                expected = ManifestReferenceOrder(directUris = direct, childUris = nested),
+            )
+        check(seen == visits.size)
+    }
+    read()
+    rejected(failure) { read(direct = roots.reversed()) }
+    rejected(failure) { read(nested = children.sorted()) }
+    rejected(failure) { read(rejectChild = true) }
+}
+
+public fun main() {
+    val single = checkBudgets(multiple = false)
+    val multi = checkBudgets(multiple = true)
+    checkReplay(single)
+    checkFaults()
+    checkManifest()
+    println("Checked creation and readback with synthetic keys, single=$single, multi=$multi.")
+}

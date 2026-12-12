@@ -4,6 +4,7 @@ import java.security.KeyPair
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlSameDocumentSignatureOptions
 import kotlinxmlsigner.XmlSignatureAlgorithm
+import kotlinxmlsigner.internal.detached.DetachedPrivateKeyPolicy
 import kotlinxmlsigner.internal.reference.XmlIdPolicy
 import kotlinxmlsigner.internal.reference.XmlReferenceSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
@@ -108,21 +109,23 @@ internal class SameDocumentCreationEngine(
             }
         }
         val unsigned = documents.snapshot(finalDocument(placeholder))
-        return SameDocumentCreationCompletion(documents, work, signatureMethod)
-            .complete(
-                input =
-                    SameDocumentSigningInput(
-                        unsigned = unsigned,
-                        canonical = canonical,
-                        method = method,
-                        referenceBytes = referenceBytes,
-                        referenceCount = plan.targets.size,
-                        crypto = crypto,
-                    ),
-                signer = signer,
-                keyPair = keyPair,
-                finalDocument = finalDocument,
-            )
+        return documents.complete(
+            input =
+                CreationSigningInput(
+                    unsigned = unsigned,
+                    canonical = canonical,
+                    method = method,
+                    referenceBytes = referenceBytes,
+                    crypto = crypto,
+                    referenceCount = plan.targets.size,
+                ),
+            publicKey = keyPair.public,
+            sign = { signedInfo ->
+                DetachedPrivateKeyPolicy.require(keyPair.private, signatureMethod, work.checkpoint)
+                signer.sign(keyPair.private, keyPair.public, signedInfo)
+            },
+            finalDocument = finalDocument,
+        )
     }
 
     private fun requireLimits(count: Int) {

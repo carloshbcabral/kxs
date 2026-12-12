@@ -143,8 +143,8 @@ internal class EnvelopedCreationEngine(
             )
         return documents.complete(
             input = prepared.input,
-            signer = signer,
-            keyPair = keyPair,
+            publicKey = keyPair.public,
+            sign = { signer.sign(keyPair.private, keyPair.public, it) },
             finalDocument = prepared.place,
             validateFinal = target.validateFinal,
         )
@@ -202,7 +202,7 @@ internal class EnvelopedCreationEngine(
                     unsigned = unsigned,
                     canonical = canonical,
                     method = methods.signedInfo,
-                    referenceBytes = referenceBytes.size,
+                    referenceBytes = referenceBytes.size.toLong(),
                     crypto = crypto,
                 ),
             place = place,
@@ -248,7 +248,7 @@ internal data class EnvelopedCreationTarget(
 )
 
 private data class PreparedEnvelopedCreation(
-    val input: CreationSigningInput,
+    val input: CreationSigningInput<PublicKey>,
     val place: (ByteArray) -> XmlDocument,
 )
 

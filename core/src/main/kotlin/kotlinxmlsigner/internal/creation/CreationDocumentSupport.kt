@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.creation
 
-import java.security.KeyPair
-import java.security.PublicKey
 import kotlinxmlsigner.XmlLimits
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
@@ -32,40 +30,21 @@ internal class CreationDocumentSupport(
     private val idPolicy: XmlIdPolicy,
     private val work: XmlSelectionWork,
 ) {
-    fun complete(
-        input: CreationSigningInput,
-        signer: CreationJca,
-        keyPair: KeyPair,
+    fun <K : Any> complete(
+        input: CreationSigningInput<K>,
+        publicKey: K,
+        sign: (ByteArray) -> ByteArray,
         finalDocument: (ByteArray) -> XmlDocument,
-    ): String =
-        complete(
-            input = input,
-            signer = signer,
-            keyPair = keyPair,
-            finalDocument = finalDocument,
-            validateFinal = null,
-        )
-
-    fun complete(
-        input: CreationSigningInput,
-        signer: CreationJca,
-        keyPair: KeyPair,
-        finalDocument: (ByteArray) -> XmlDocument,
-        validateFinal: ((XmlSnapshot, SignatureEngineResult) -> Unit)?,
+        validateFinal: ((XmlSnapshot, SignatureEngineResult) -> Unit)? = null,
     ): String {
-        val signedInfoBytes = prepareSigning(input)
-        val signature =
-            signer.sign(
-                privateKey = keyPair.private,
-                publicKey = keyPair.public,
-                canonical = signedInfoBytes,
-            )
+        val signedInfo = prepareSigning(input)
+        val signature = sign(signedInfo)
         val serialized = serialize(finalDocument(signature))
-        verifyFinalDocument(
+        verifyFinal(
             serialized = serialized,
-            publicKey = keyPair.public,
+            publicKey = publicKey,
             crypto = input.crypto,
-            expectedReferenceCount = 1,
+            expectedReferenceCount = input.referenceCount,
             validateFinal = validateFinal,
         )
         work.checkpoint()
@@ -84,59 +63,56 @@ internal class CreationDocumentSupport(
         return canonical.write(selection, method, isSignedInfo = true)
     }
 
-    fun verifyFinal(
+    fun <K : Any> verifyFinal(
         serialized: String,
-        publicKey: PublicKey,
-        crypto: JcaCreationBudget,
+        publicKey: K,
+        crypto: CreationCanonicalBudget<K>,
         expectedReferenceCount: Int = 1,
         validateFinal: ((XmlSnapshot, SignatureEngineResult) -> Unit)? = null,
     ) {
-        verifyFinalDocument(
+        verifySerialized(
             serialized = serialized,
             publicKey = publicKey,
             crypto = crypto,
-            expectedReferenceCount = expectedReferenceCount,
-            validateFinal = validateFinal,
-        )
-    }
-
-    private fun verifyFinalDocument(
-        serialized: String,
-        publicKey: PublicKey,
-        crypto: JcaCreationBudget,
-        expectedReferenceCount: Int,
-        validateFinal: ((XmlSnapshot, SignatureEngineResult) -> Unit)?,
-    ) {
-        val final =
-            XmlSnapshot.prepare(
-                xml = serialized,
-                idPolicy = idPolicy,
-                limits = generatedXmlLimits(),
-                work = work,
-            )
-        val result =
-            SignatureVerificationEngine(
-                    tree = SignatureTree(final, work),
-                    limits = operationLimits.copy(maxCanonicalBytes = crypto.remainingBytes),
-                    xmlOutputLimit = xmlLimits.maxOutputBytes,
-                    crypto = crypto,
-                )
-                .verify(onlySignature(final), publicKey)
-        if (
-            result.integrityState != SignatureCheckState.VALID ||
-                result.references.size != expectedReferenceCount
-        ) {
-            rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
+            manifestLimits = null,
+        ) { final, result ->
+            if (result.references.size != expectedReferenceCount) {
+                rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
+            }
+            validateFinal?.invoke(final, result)
         }
-        validateFinal?.invoke(final, result)
     }
 
-    fun verifyManifestFinal(
+    fun <K : Any> verifyManifestFinal(
         serialized: String,
-        publicKey: PublicKey,
-        crypto: JcaCreationBudget,
+        publicKey: K,
+        crypto: CreationCanonicalBudget<K>,
         manifestLimits: XmlSignatureManifestLimits,
-        content: ManifestPreparedContent,
+        expected: ManifestReferenceOrder,
+    ) {
+        verifySerialized(
+            serialized = serialized,
+            publicKey = publicKey,
+            crypto = crypto,
+            manifestLimits = manifestLimits,
+        ) { _, result ->
+            val manifest = checkNotNull(result.manifest)
+            if (
+                manifest.state != SignatureCheckState.VALID ||
+                    result.references.map { it.reference.uri } != expected.directUris ||
+                    manifest.references.map { it.uri } != expected.childUris
+            ) {
+                rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
+            }
+        }
+    }
+
+    private fun <K : Any> verifySerialized(
+        serialized: String,
+        publicKey: K,
+        crypto: CreationCanonicalBudget<K>,
+        manifestLimits: XmlSignatureManifestLimits?,
+        validate: (XmlSnapshot, SignatureEngineResult) -> Unit,
     ) {
         val final =
             XmlSnapshot.prepare(
@@ -154,19 +130,10 @@ internal class CreationDocumentSupport(
                     manifestLimits = manifestLimits,
                 )
                 .verify(onlySignature(final), publicKey)
-        val manifest = checkNotNull(result.manifest)
-        if (
-            result.integrityState != SignatureCheckState.VALID ||
-                manifest.state != SignatureCheckState.VALID
-        ) {
+        if (result.integrityState != SignatureCheckState.VALID) {
             rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
         }
-        if (
-            result.references.map { it.reference.uri } != content.expectedDirectUris ||
-                manifest.references.map { it.uri } != content.replay.childUris
-        ) {
-            rejectSignature(SignatureRejection.SIGNATURE_PROCESSING_FAILURE)
-        }
+        validate(final, result)
     }
 
     fun snapshot(document: XmlDocument): XmlSnapshot =
@@ -235,14 +202,20 @@ private fun isSignature(element: XmlElement): Boolean =
     element.name.namespaceUri == SignatureAlgorithms.NAMESPACE &&
         element.name.localName == "Signature"
 
-internal fun CreationDocumentSupport.prepareSigning(input: CreationSigningInput): ByteArray {
+internal fun CreationDocumentSupport.prepareSigning(input: CreationSigningInput<*>): ByteArray {
     // Reserve the full serialized width and final verification budget before signing.
     serialize(input.unsigned.document)
     val signedInfo = canonicalSignedInfo(input.unsigned, input.canonical, input.method)
     input.crypto.charge(signedInfo)
-    val verificationBytes = input.referenceBytes.toLong() + signedInfo.size.toLong()
-    if (verificationBytes > input.crypto.remainingBytes.toLong()) {
+    val replayAllowance = input.crypto.remainingBytes.toLong() - signedInfo.size
+    if (input.referenceBytes > replayAllowance) {
         rejectSignature(SignatureRejection.CANONICAL_BYTES_LIMIT)
     }
     return signedInfo
 }
+
+/** Replay order includes every shared child once per path through the Manifest graph. */
+internal data class ManifestReferenceOrder(
+    val directUris: List<String>,
+    val childUris: List<String>,
+)

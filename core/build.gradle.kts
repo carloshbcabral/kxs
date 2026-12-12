@@ -209,16 +209,26 @@ abstract class ExportVerificationArtifacts : DefaultTask() {
         val libraries =
             runtime.zip(coordinates).map { (input, identity) ->
                 val output = root.resolve("runtime/${identity.replace(':', '-')}.jar")
+                val original = record(input)
                 if (input.extension == "aar") embeddedClasses(input, output)
                 else {
                     check(input.extension == "jar") { "Unexpected runtime artifact format." }
-                    output.parentFile.mkdirs()
-                    input.copyTo(output, overwrite = true)
+                    // Parallel consumers can hold an identical runtime JAR open on Windows.
+                    if (!output.isFile || sha(output) != original.getValue("sha256")) {
+                        output.parentFile.mkdirs()
+                        input.copyTo(output, overwrite = true)
+                    }
+                }
+                val implementation = record(output)
+                if (input.extension == "jar") {
+                    check(implementation.getValue("sha256") == original.getValue("sha256")) {
+                        "Exported runtime JAR differs from its input."
+                    }
                 }
                 mapOf(
                     "coordinate" to identity,
-                    "original" to record(input),
-                    "implementation" to record(output),
+                    "original" to original,
+                    "implementation" to implementation,
                 )
             }
         check(
