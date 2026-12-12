@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.fiscal
 
-import java.time.OffsetDateTime
-import java.time.format.DateTimeParseException
 import kotlinxmlsigner.XmlElementLocation
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlLimits
@@ -23,10 +21,6 @@ private const val NUMERIC_CODE_WIDTH = 8
 private const val CNPJ_BODY_LENGTH = 12
 private const val CNPJ_FIRST_DIGIT_END = 13
 private const val CNPJ_LENGTH = 14
-private const val YEAR_SUFFIX_MODULUS = 100
-private const val MAXIMUM_EMISSION_YEAR = 9_999
-private const val UTC_TIMESTAMP_LENGTH = 20
-private const val OFFSET_TIMESTAMP_LENGTH = 25
 
 /** Admits the numerical, ordinary own-cargo road variant before shared signing. */
 internal object MdfeDocumentReader {
@@ -136,7 +130,7 @@ internal object MdfeDocumentReader {
 
     private fun assembleAccessKey(ide: XmlElement, cnpj: String, checkpoint: () -> Unit): String {
         val state = ide.fixedDecimal("cUF", STATE_CODE_WIDTH, checkpoint)
-        val yearMonth = emissionYearMonth(ide.field("dhEmi", checkpoint))
+        val yearMonth = fiscalEmissionYearMonth(ide.field("dhEmi", checkpoint)) ?: invalidIdentity()
         val series = ide.unpaddedNumber("serie", SERIES_WIDTH, checkpoint)
         val number = ide.unpaddedNumber("nMDF", MANIFEST_WIDTH, checkpoint)
         if (number == "0") invalidIdentity()
@@ -151,21 +145,6 @@ internal object MdfeDocumentReader {
             '1' +
             code +
             digit
-    }
-
-    private fun emissionYearMonth(value: String): String {
-        if (value.length != UTC_TIMESTAMP_LENGTH && value.length != OFFSET_TIMESTAMP_LENGTH) {
-            invalidIdentity()
-        }
-        val date =
-            try {
-                OffsetDateTime.parse(value)
-            } catch (_: DateTimeParseException) {
-                invalidIdentity()
-            }
-        if (date.year !in 1..MAXIMUM_EMISSION_YEAR) invalidIdentity()
-        return (date.year % YEAR_SUFFIX_MODULUS).toString().padStart(2, '0') +
-            date.monthValue.toString().padStart(2, '0')
     }
 
     private fun isCorporateIdentity(value: String): Boolean =

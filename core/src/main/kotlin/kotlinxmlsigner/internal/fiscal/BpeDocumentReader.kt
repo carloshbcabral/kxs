@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.fiscal
 
-import java.time.OffsetDateTime
-import java.time.format.DateTimeParseException
 import kotlinxmlsigner.XmlElementLocation
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlLimits
@@ -21,13 +19,6 @@ private const val STATE_CODE_WIDTH = 2
 private const val SERIES_WIDTH = 3
 private const val TICKET_WIDTH = 9
 private const val NUMERIC_CODE_WIDTH = 8
-private const val YEAR_SUFFIX_MODULUS = 100
-private const val MINIMUM_EMISSION_YEAR = 2_000
-private const val MAXIMUM_EMISSION_YEAR = 2_099
-private const val SECONDS_PER_HOUR = 3_600
-private const val MINIMUM_OFFSET_SECONDS = -11 * SECONDS_PER_HOUR
-private const val MAXIMUM_OFFSET_SECONDS = 12 * SECONDS_PER_HOUR
-private const val OFFSET_TIMESTAMP_LENGTH = 25
 
 /** Admits an ordinary standalone corporate road ticket before shared signing. */
 internal object BpeDocumentReader {
@@ -124,7 +115,7 @@ internal object BpeDocumentReader {
 
     private fun assembleAccessKey(ide: XmlElement, cnpj: String, checkpoint: () -> Unit): String {
         val state = ide.fixedDecimal("cUF", STATE_CODE_WIDTH, checkpoint)
-        val yearMonth = emissionYearMonth(ide.field("dhEmi", checkpoint))
+        val yearMonth = fiscalEmissionYearMonth(ide.field("dhEmi", checkpoint)) ?: invalidIdentity()
         val series = ide.unpaddedNumber("serie", SERIES_WIDTH, checkpoint)
         val number = ide.unpaddedNumber("nBP", TICKET_WIDTH, checkpoint)
         if (number == "0") invalidIdentity()
@@ -139,26 +130,6 @@ internal object BpeDocumentReader {
             '1' +
             code +
             digit
-    }
-
-    private fun emissionYearMonth(value: String): String {
-        if (value.length != OFFSET_TIMESTAMP_LENGTH || !value.endsWith(":00")) {
-            invalidIdentity()
-        }
-        val date =
-            try {
-                OffsetDateTime.parse(value)
-            } catch (_: DateTimeParseException) {
-                invalidIdentity()
-            }
-        if (
-            date.year !in MINIMUM_EMISSION_YEAR..MAXIMUM_EMISSION_YEAR ||
-                date.offset.totalSeconds !in MINIMUM_OFFSET_SECONDS..MAXIMUM_OFFSET_SECONDS
-        ) {
-            invalidIdentity()
-        }
-        return (date.year % YEAR_SUFFIX_MODULUS).toString().padStart(2, '0') +
-            date.monthValue.toString().padStart(2, '0')
     }
 
     private fun invalidLayout(): Nothing =

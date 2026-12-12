@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.fiscal
 
-import java.time.OffsetDateTime
-import java.time.format.DateTimeParseException
 import kotlinxmlsigner.XmlElementLocation
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlLimits
@@ -60,13 +58,6 @@ private const val STATE_CODE_WIDTH = 2
 private const val SERIES_WIDTH = 3
 private const val INVOICE_WIDTH = 9
 private const val NUMERIC_CODE_WIDTH = 7
-private const val YEAR_SUFFIX_MODULUS = 100
-private const val MINIMUM_EMISSION_YEAR = 2_000
-private const val MAXIMUM_EMISSION_YEAR = 2_099
-private const val SECONDS_PER_HOUR = 3_600
-private const val MINIMUM_OFFSET_SECONDS = -11 * SECONDS_PER_HOUR
-private const val MAXIMUM_OFFSET_SECONDS = 12 * SECONDS_PER_HOUR
-private const val OFFSET_TIMESTAMP_LENGTH = 25
 
 /** Admits the shared NF3e and NFCom standalone shape and exact fiscal signature target. */
 internal class SingleSiteFiscalDocumentReader(private val profile: SingleSiteFiscalProfile) {
@@ -206,7 +197,8 @@ private class SingleSiteFiscalIdentity(private val profile: SingleSiteFiscalProf
 
     private fun assembleAccessKey(ide: XmlElement, cnpj: String, checkpoint: () -> Unit): String {
         val state = ide.fixedDecimal("cUF", STATE_CODE_WIDTH, checkpoint)
-        val yearMonth = emissionYearMonth(ide.field("dhEmi", checkpoint))
+        val yearMonth =
+            fiscalEmissionYearMonth(ide.field("dhEmi", checkpoint)) ?: profile.invalidIdentity()
         val series = ide.unpaddedNumber("serie", SERIES_WIDTH, checkpoint)
         val number = ide.unpaddedNumber("nNF", INVOICE_WIDTH, checkpoint)
         if (number == "0") profile.invalidIdentity()
@@ -222,26 +214,6 @@ private class SingleSiteFiscalIdentity(private val profile: SingleSiteFiscalProf
             SINGLE_SITE +
             code +
             digit
-    }
-
-    private fun emissionYearMonth(value: String): String {
-        if (value.length != OFFSET_TIMESTAMP_LENGTH || !value.endsWith(":00")) {
-            profile.invalidIdentity()
-        }
-        val date =
-            try {
-                OffsetDateTime.parse(value)
-            } catch (_: DateTimeParseException) {
-                profile.invalidIdentity()
-            }
-        if (
-            date.year !in MINIMUM_EMISSION_YEAR..MAXIMUM_EMISSION_YEAR ||
-                date.offset.totalSeconds !in MINIMUM_OFFSET_SECONDS..MAXIMUM_OFFSET_SECONDS
-        ) {
-            profile.invalidIdentity()
-        }
-        return (date.year % YEAR_SUFFIX_MODULUS).toString().padStart(2, '0') +
-            date.monthValue.toString().padStart(2, '0')
     }
 
     private fun XmlElement.directChild(localName: String, checkpoint: () -> Unit): XmlElement? {

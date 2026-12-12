@@ -1,7 +1,5 @@
 package kotlinxmlsigner.internal.fiscal
 
-import java.time.OffsetDateTime
-import java.time.format.DateTimeParseException
 import kotlinxmlsigner.XmlElementLocation
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.XmlLimits
@@ -17,10 +15,6 @@ internal const val CTE_NAMESPACE = "http://www.portalfiscal.inf.br/cte"
 private const val CORPORATE_BODY_DIGITS = 12
 private const val CORPORATE_FIRST_DIGIT_END = 13
 private const val CORPORATE_TOTAL_LENGTH = 14
-private const val ISSUER_YEAR_SUFFIX_MODULUS = 100
-private const val MAXIMUM_EMISSION_YEAR = 9_999
-private const val UTC_EMISSION_TIMESTAMP_LENGTH = 20
-private const val OFFSET_EMISSION_TIMESTAMP_LENGTH = 25
 private const val TRANSPORT_CODE_LENGTH = 8
 private val unsupportedInformationForms = setOf("infPAA", "infSolicNFF", "infCteComp")
 
@@ -86,14 +80,7 @@ internal object CteDocumentReader {
         )
     }
 
-    private fun checkIdentity(information: XmlElement, accessKey: String, checkpoint: () -> Unit) {
-        val ide = information.requiredChild("ide", checkpoint)
-        if (ide.field("mod", checkpoint) != MODEL || ide.field("tpCTe", checkpoint) != "0") {
-            invalidIdentity()
-        }
-        if (ide.field("tpEmis", checkpoint) != "1" || ide.field("modal", checkpoint) != "01") {
-            invalidIdentity()
-        }
+    private fun checkRoadTransport(information: XmlElement, checkpoint: () -> Unit) {
         val modal =
             information
                 .requiredChild("infCTeNorm", checkpoint)
@@ -104,6 +91,17 @@ internal object CteDocumentReader {
         ) {
             invalidIdentity()
         }
+    }
+
+    private fun checkIdentity(information: XmlElement, accessKey: String, checkpoint: () -> Unit) {
+        val ide = information.requiredChild("ide", checkpoint)
+        if (ide.field("mod", checkpoint) != MODEL || ide.field("tpCTe", checkpoint) != "0") {
+            invalidIdentity()
+        }
+        if (ide.field("tpEmis", checkpoint) != "1" || ide.field("modal", checkpoint) != "01") {
+            invalidIdentity()
+        }
+        checkRoadTransport(information, checkpoint)
         if (information.hasAlternativeInformation(checkpoint)) invalidIdentity()
         val issuer = information.requiredChild("emit", checkpoint)
         val cnpj = issuer.field("CNPJ", checkpoint)
@@ -113,7 +111,7 @@ internal object CteDocumentReader {
             invalidIdentity()
         }
         val state = ide.decimal("cUF", 2, checkpoint)
-        val yearMonth = emissionYearMonth(ide.field("dhEmi", checkpoint))
+        val yearMonth = fiscalEmissionYearMonth(ide.field("dhEmi", checkpoint)) ?: invalidIdentity()
         val series = ide.decimal("serie", 3, checkpoint)
         val number = ide.decimal("nCT", 9, checkpoint)
         val code = ide.field("cCT", checkpoint)
@@ -124,24 +122,6 @@ internal object CteDocumentReader {
         if (accessKey != "$state$yearMonth$cnpj$MODEL$series${number}1$code$digit") {
             invalidIdentity()
         }
-    }
-
-    private fun emissionYearMonth(value: String): String {
-        if (
-            value.length != UTC_EMISSION_TIMESTAMP_LENGTH &&
-                value.length != OFFSET_EMISSION_TIMESTAMP_LENGTH
-        ) {
-            invalidIdentity()
-        }
-        val date =
-            try {
-                OffsetDateTime.parse(value)
-            } catch (_: DateTimeParseException) {
-                invalidIdentity()
-            }
-        if (date.year !in 1..MAXIMUM_EMISSION_YEAR) invalidIdentity()
-        return (date.year % ISSUER_YEAR_SUFFIX_MODULUS).toString().padStart(2, '0') +
-            date.monthValue.toString().padStart(2, '0')
     }
 
     private fun XmlElement.named(localName: String): Boolean =
