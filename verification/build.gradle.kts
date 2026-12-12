@@ -46,7 +46,8 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-// Compile XML, signature grammar and reference validation without platform cryptography.
+// Compile XML, signature grammar, reference validation and Manifest traversal without platform
+// cryptography.
 // These checks supply no classes to the packaged Android consumer tests.
 val xmlModel = sourceSets.create("xmlModel")
 val xmlFoundation = sourceSets.create("xmlFoundation")
@@ -55,6 +56,7 @@ val xmlTransforms = sourceSets.create("xmlTransforms")
 val xmlCanonicalization = sourceSets.create("xmlCanonicalization")
 val xmlSignatureGrammar = sourceSets.create("xmlSignatureGrammar")
 val xmlReferenceDigest = sourceSets.create("xmlReferenceDigest")
+val xmlManifest = sourceSets.create("xmlManifest")
 val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
 
 for (layer in
@@ -66,8 +68,10 @@ for (layer in
         xmlCanonicalization,
         xmlSignatureGrammar,
         xmlReferenceDigest,
+        xmlManifest,
     )) {
-    val parsesSignatures = layer == xmlSignatureGrammar || layer == xmlReferenceDigest
+    val validatesReferences = layer == xmlReferenceDigest || layer == xmlManifest
+    val parsesSignatures = layer == xmlSignatureGrammar || validatesReferences
     kotlin.sourceSets.named(layer.name) {
         kotlin.setSrcDirs(listOf(xmlSourceRoot))
         kotlin.include(
@@ -120,7 +124,7 @@ for (layer in
             kotlin.srcDir("src/xmlSignatureGrammar/kotlin")
             kotlin.include("kotlinxmlsigner/verification/SignatureGrammarContract.kt")
         }
-        if (layer == xmlReferenceDigest) {
+        if (validatesReferences) {
             kotlin.include(
                 "internal/signature/ReferenceDigestMatcher.kt",
                 "internal/signature/SignatureCanonicalWork.kt",
@@ -128,10 +132,21 @@ for (layer in
                 "internal/signature/SignatureReferenceCheck.kt",
                 "internal/signature/SignatureReferenceValidator.kt",
             )
+        }
+        if (layer == xmlReferenceDigest) {
             kotlin.srcDir("src/xmlReferenceDigest/kotlin")
             kotlin.include("kotlinxmlsigner/verification/digest/ReferenceDigestContract.kt")
         }
-        if (layer == xmlCanonicalization || layer == xmlReferenceDigest) {
+        if (layer == xmlManifest) {
+            kotlin.include(
+                "XmlSignatureManifestPolicy.kt",
+                "internal/signature/SignatureEngineResult.kt",
+                "internal/signature/SignatureManifestVerification.kt",
+            )
+            kotlin.srcDir("src/xmlManifest/kotlin")
+            kotlin.include("kotlinxmlsigner/verification/manifest/ManifestGraphContract.kt")
+        }
+        if (layer == xmlCanonicalization || validatesReferences) {
             kotlin.include("CanonicalXmlVersion.kt", "XmlCanonicalizer.kt", "internal/c14n/**/*.kt")
         }
         if (layer == xmlCanonicalization) {
@@ -298,6 +313,14 @@ val checkXmlReferenceDigest =
         mainClass.set("kotlinxmlsigner.verification.digest.ReferenceDigestContractKt")
     }
 
+val checkXmlManifest =
+    tasks.register<JavaExec>("checkXmlManifest") {
+        group = "verification"
+        description = "Check Manifest ownership, traversal limits and typed rejection paths."
+        classpath = xmlManifest.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.verification.manifest.ManifestGraphContractKt")
+    }
+
 tasks.named("check") {
     dependsOn(
         checkXmlModel,
@@ -307,6 +330,7 @@ tasks.named("check") {
         checkXmlCanonicalization,
         checkXmlSignatureGrammar,
         checkXmlReferenceDigest,
+        checkXmlManifest,
         checkNamespaceUris,
     )
 }
@@ -4025,6 +4049,7 @@ tasks.withType<JavaExec>().configureEach {
                 checkXmlCanonicalization.name,
                 checkXmlSignatureGrammar.name,
                 checkXmlReferenceDigest.name,
+                checkXmlManifest.name,
             )
     ) {
         dependsOn(compilePackagedCallers)
