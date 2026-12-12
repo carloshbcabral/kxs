@@ -1,24 +1,24 @@
 package kotlinxmlsigner.internal.c14n
 
 import kotlinxmlsigner.CanonicalXmlVersion
-import kotlinxmlsigner.internal.reference.XmlNodeSelection
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
-import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
 import kotlinxmlsigner.internal.xml.XmlElement
+import kotlinxmlsigner.internal.xml.XmlMembershipWork
 import kotlinxmlsigner.internal.xml.XmlName
 import kotlinxmlsigner.internal.xml.XmlNodeKey
+import kotlinxmlsigner.internal.xml.XmlSelectionView
 import kotlinxmlsigner.internal.xml.XmlSnapshotNode
+import kotlinxmlsigner.internal.xml.XmlSnapshotView
 
 /** Physical membership and serialization-only inherited/fixed attributes remain distinct. */
 internal class CanonicalSelectionAttributes(
-    private val selection: XmlNodeSelection,
+    private val selection: XmlSelectionView,
     private val options: CanonicalSelectionOptions,
-    private val work: XmlSelectionWork,
+    private val work: XmlMembershipWork,
 ) {
-    private val snapshot: XmlSnapshot = selection.snapshot
+    private val snapshot: XmlSnapshotView = selection.snapshot
 
     fun selected(record: XmlSnapshotNode): MutableList<XmlAttribute> {
         val result = ArrayList<XmlAttribute>()

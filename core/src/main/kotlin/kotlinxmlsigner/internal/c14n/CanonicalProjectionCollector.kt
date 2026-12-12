@@ -1,7 +1,6 @@
 package kotlinxmlsigner.internal.c14n
 
 import kotlinxmlsigner.internal.collections.snapshotList
-import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.xml.SNAPSHOT_XML_URI
 import kotlinxmlsigner.internal.xml.XmlAttribute
 import kotlinxmlsigner.internal.xml.XmlComment
@@ -10,6 +9,7 @@ import kotlinxmlsigner.internal.xml.XmlInstruction
 import kotlinxmlsigner.internal.xml.XmlNamespace
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshotNode
+import kotlinxmlsigner.internal.xml.XmlSnapshotView
 import kotlinxmlsigner.internal.xml.XmlText
 
 /**
@@ -17,7 +17,7 @@ import kotlinxmlsigner.internal.xml.XmlText
  * Results are provisional until the caller validates the completed digest and admission policy.
  */
 internal class CanonicalProjectionCollector(
-    private val snapshot: XmlSnapshot,
+    private val snapshot: XmlSnapshotView,
     private val target: XmlNodeKey,
     private val budget: CanonicalProjectionBudget,
 ) {

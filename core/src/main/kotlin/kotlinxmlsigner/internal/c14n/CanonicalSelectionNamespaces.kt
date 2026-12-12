@@ -1,16 +1,16 @@
 package kotlinxmlsigner.internal.c14n
 
-import kotlinxmlsigner.internal.reference.XmlNodeSelection
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.xml.XmlAttribute
+import kotlinxmlsigner.internal.xml.XmlMembershipWork
 import kotlinxmlsigner.internal.xml.XmlNamespace
+import kotlinxmlsigner.internal.xml.XmlSelectionView
 import kotlinxmlsigner.internal.xml.XmlSnapshotNode
 
 /** Keeps source axes, selected ancestor axes, visibility and rendered bindings independent. */
 internal class CanonicalSelectionNamespaces(
-    private val selection: XmlNodeSelection,
+    private val selection: XmlSelectionView,
     private val options: CanonicalSelectionOptions,
-    private val work: XmlSelectionWork,
+    private val work: XmlMembershipWork,
 ) {
     fun axis(record: XmlSnapshotNode): Map<String, String> {
         val selected = LinkedHashMap<String, String>()

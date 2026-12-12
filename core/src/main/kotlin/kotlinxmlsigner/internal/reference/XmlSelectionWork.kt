@@ -2,7 +2,7 @@ package kotlinxmlsigner.internal.reference
 
 import kotlinxmlsigner.XmlProcessingException
 import kotlinxmlsigner.XmlRejection
-import kotlinxmlsigner.internal.xml.XmlNamespaceWork
+import kotlinxmlsigner.internal.xml.XmlMembershipWork
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlSnapshotWork
 import kotlinxmlsigner.internal.xmlwork.XmlWorkFrame
@@ -12,7 +12,7 @@ internal class XmlSelectionWork(
     override val limits: XmlReferenceLimits,
     override val checkpoint: () -> Unit,
     override val frame: XmlWorkFrame?,
-) : XmlSnapshotWork, XmlNamespaceWork {
+) : XmlSnapshotWork, XmlMembershipWork {
     private var namespaceVisits: Int = 0
     private var selectionVisits: Int = 0
     private val contexts: MutableMap<XmlNodeKey, Map<String, String>> = HashMap()
@@ -27,7 +27,7 @@ internal class XmlSelectionWork(
 
     constructor(limits: XmlReferenceLimits, checkpoint: () -> Unit) : this(limits, checkpoint, null)
 
-    fun completedMembershipCheck() {
+    override fun completedMembershipCheck() {
         if (completedMembershipChecks >= limits.maxSelectionVisits) {
             rejectReference(XmlReferenceRejection.SELECTION_LIMIT)
         }
@@ -76,7 +76,7 @@ internal class XmlSelectionWork(
         selectionVisits(1)
     }
 
-    fun selectionVisits(count: Int) {
+    override fun selectionVisits(count: Int) {
         checkpoint()
         require(count >= 0) { "Selection work must be non-negative." }
         if (count > limits.maxSelectionVisits - selectionVisits) {

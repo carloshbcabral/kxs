@@ -109,12 +109,7 @@ for (layer in
             kotlin.srcDir("src/xmlModel/kotlin")
             kotlin.include("kotlinxmlsigner/internal/xml/XmlDocumentBuilderContract.kt")
         }
-        if (
-            layer == xmlReferences ||
-                layer == xmlTransforms ||
-                layer == xmlCanonicalization ||
-                parsesSignatures
-        ) {
+        if (layer == xmlReferences || layer == xmlTransforms || parsesSignatures) {
             kotlin.include("internal/collections/**/*.kt", "internal/reference/**/*.kt")
         }
         if (layer == xmlTransforms || parsesSignatures) {
@@ -254,6 +249,7 @@ for (layer in
             kotlin.include("CanonicalXmlVersion.kt", "XmlCanonicalizer.kt", "internal/c14n/**/*.kt")
         }
         if (layer == xmlCanonicalization) {
+            kotlin.include("internal/collections/**/*.kt")
             kotlin.srcDir("src/xmlCanonicalization/kotlin")
             kotlin.include("kotlinxmlsigner/verification/CanonicalOrderingContract.kt")
         }
@@ -380,6 +376,7 @@ val checkXmlFoundation =
         }
     }
 
+val referenceSources = kotlin.sourceSets.getByName(xmlReferences.name).kotlin
 val checkXmlReferences =
     tasks.register("checkXmlReferences") {
         group = "verification"
@@ -389,7 +386,18 @@ val checkXmlReferences =
         dependsOn(compilation)
         inputs.dir(classes)
         doLast {
-            val reference = classes.get().dir("kotlinxmlsigner/internal/reference")
+            val internalRoot = classes.get().dir("kotlinxmlsigner/internal")
+            val reference = internalRoot.dir("reference")
+            check(
+                referenceSources.files.none {
+                    it.startsWith(xmlSourceRoot.resolve("internal/c14n"))
+                },
+            ) {
+                "The reference source set must exclude canonicalization sources."
+            }
+            check(internalRoot.dir("c14n").asFileTree.isEmpty) {
+                "Canonicalization must remain outside the reference compilation."
+            }
             for (name in
                 listOf("XmlSnapshot", "XmlIdPolicy", "XmlReferenceUri", "XmlReferenceSelection")) {
                 check(reference.file("$name.class").asFile.isFile) {
@@ -432,10 +440,29 @@ val checkXmlTransforms =
         }
     }
 
+val canonicalSources = kotlin.sourceSets.getByName(xmlCanonicalization.name).kotlin
 val checkXmlCanonicalization =
     tasks.register<JavaExec>("checkXmlCanonicalization") {
         group = "verification"
-        description = "Verify canonical XML ordering independently of signatures and profiles."
+        description = "Verify canonical XML without references, signatures or profiles."
+        val compilation =
+            tasks.named<KotlinJvmCompile>(xmlCanonicalization.getCompileTaskName("kotlin"))
+        val classes = compilation.flatMap { it.destinationDirectory }
+        doFirst {
+            val internalRoot = classes.get().dir("kotlinxmlsigner/internal")
+            check(
+                canonicalSources.files.none {
+                    it.startsWith(xmlSourceRoot.resolve("internal/reference"))
+                },
+            ) {
+                "The canonical XML source set must exclude reference sources."
+            }
+            check(internalRoot.file("c14n/CanonicalSelectionWriter.class").asFile.isFile)
+            check(internalRoot.file("c14n/CanonicalProjectionCollector.class").asFile.isFile)
+            check(internalRoot.dir("reference").asFileTree.isEmpty) {
+                "Reference resolution must remain outside the canonical XML compilation."
+            }
+        }
         classpath = xmlCanonicalization.runtimeClasspath
         mainClass.set("kotlinxmlsigner.verification.CanonicalOrderingContractKt")
     }

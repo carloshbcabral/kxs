@@ -1,19 +1,19 @@
 package kotlinxmlsigner.internal.c14n
 
-import kotlinxmlsigner.internal.reference.XmlNodeSelection
-import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.xml.XmlComment
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlInstruction
+import kotlinxmlsigner.internal.xml.XmlMembershipWork
+import kotlinxmlsigner.internal.xml.XmlSelectionView
 import kotlinxmlsigner.internal.xml.XmlSnapshotNode
 import kotlinxmlsigner.internal.xml.XmlText
 
 /** Serializes exact owned source atoms without reparsing, cloning, or widening membership. */
 internal object CanonicalSelectionWriter {
     fun write(
-        selection: XmlNodeSelection,
+        selection: XmlSelectionView,
         options: CanonicalSelectionOptions,
-        work: XmlSelectionWork,
+        work: XmlMembershipWork,
         projection: CanonicalProjectionCollector? = null,
     ): ByteArray {
         work.selectionVisit()
@@ -37,9 +37,9 @@ internal object CanonicalSelectionWriter {
 }
 
 private class CanonicalSelectionTraversal(
-    private val selection: XmlNodeSelection,
+    private val selection: XmlSelectionView,
     private val options: CanonicalSelectionOptions,
-    private val work: XmlSelectionWork,
+    private val work: XmlMembershipWork,
     private val projection: CanonicalProjectionCollector?,
 ) {
     val output: CanonicalByteOutput =

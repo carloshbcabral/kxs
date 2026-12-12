@@ -14,6 +14,23 @@ internal interface XmlNamespaceWork : XmlVisitWork {
     fun retainContext(key: XmlNodeKey, value: Map<String, String>)
 }
 
+/** Selection and rendering charge the same operation and share its namespace cache. */
+internal interface XmlMembershipWork : XmlNamespaceWork {
+    val checkpoint: () -> Unit
+    val frame: XmlWorkFrame?
+
+    fun selectionVisits(count: Int)
+
+    fun completedMembershipCheck()
+}
+
+/** Read-only membership over the original source, without reference parsing or mutation. */
+internal interface XmlSelectionView {
+    val snapshot: XmlSnapshotView
+
+    fun contains(atom: XmlAtomKey, work: XmlMembershipWork): Boolean
+}
+
 internal interface XmlKeyRejections {
     fun rejectForeignSnapshot(): Nothing
 

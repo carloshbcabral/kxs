@@ -3,7 +3,9 @@ package kotlinxmlsigner.internal.reference
 import kotlinxmlsigner.internal.collections.snapshotSet
 import kotlinxmlsigner.internal.xml.XmlAtomKey
 import kotlinxmlsigner.internal.xml.XmlAttributeKey
+import kotlinxmlsigner.internal.xml.XmlMembershipWork
 import kotlinxmlsigner.internal.xml.XmlNodeKey
+import kotlinxmlsigner.internal.xml.XmlSelectionView
 import kotlinxmlsigner.internal.xml.XmlSnapshotNodeKind
 import kotlinxmlsigner.internal.xml.path
 
@@ -26,13 +28,13 @@ internal enum class XmlReferenceForm {
 /** Owned membership over source identities; no selected apex or parser tree is reconstructed. */
 internal class XmlNodeSelection
 private constructor(
-    val snapshot: XmlSnapshot,
+    override val snapshot: XmlSnapshot,
     val targetKey: XmlNodeKey?,
     val referenceForm: XmlReferenceForm,
     val areCommentsEligible: Boolean,
     private val members: XmlSelectionMembers,
-) {
-    fun contains(atom: XmlAtomKey, work: XmlSelectionWork): Boolean {
+) : XmlSelectionView {
+    override fun contains(atom: XmlAtomKey, work: XmlMembershipWork): Boolean {
         work.selectionVisit()
         val owner = snapshot.ownerNode(atom, work)
         val isMember = containsValidated(atom, owner, work)
@@ -43,7 +45,7 @@ private constructor(
     private fun containsValidated(
         atom: XmlAtomKey,
         owner: XmlNodeKey,
-        work: XmlSelectionWork,
+        work: XmlMembershipWork,
     ): Boolean {
         return when {
             !areCommentsEligible && owner.kind == XmlSnapshotNodeKind.COMMENT -> false
