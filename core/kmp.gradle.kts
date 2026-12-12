@@ -46,6 +46,17 @@ val stagePortableSources =
                 "kotlinxmlsigner/internal/signature/SignatureProviderFailure.kt",
             )
         }
+        // Share the portable CMS schemas without including the legacy Android build.
+        from("../evidence-core/src/main/kotlin") {
+            include(
+                "kotlinxmlsigner/evidence/timestamp/response/CmsEnvelopeSchema.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/CmsOptionalAttributes.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/EssBindingSchema.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/ResponseWireGuard.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/ResponseStrings.kt",
+                "kotlinxmlsigner/evidence/timestamp/response/ResponseDer.kt",
+            )
+        }
         into(layout.buildDirectory.dir("generated/portable/kotlin"))
     }
 

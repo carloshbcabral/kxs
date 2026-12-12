@@ -1,0 +1,84 @@
+package kotlinxmlsigner.evidence.timestamp.response
+
+internal const val TOKEN_BYTES: Int = 65_536
+internal const val TST_INFO_BYTES: Int = 8192
+internal const val CERTIFICATE_BYTES: Int = 16_384
+internal const val CERTIFICATE_COUNT: Int = 8
+internal const val CERTIFICATES_BYTES: Int = 65_536
+internal const val RESPONSE_DEPTH: Int = 32
+internal const val RESPONSE_NODES: Int = 4096
+internal const val SIGNED_ATTRIBUTES: Int = 64
+internal const val ATTRIBUTE_VALUES: Int = 16
+internal const val POLICY_CHARACTERS: Int = 128
+internal const val FRACTION_DIGITS: Int = 128
+
+/** Actual constructed-wire budgets, checked after byte-bounded native materialization. */
+internal class TimestampStructureLimits(
+    /** Maximum depth, including primitive fields. The root has depth 1. */
+    val maxDepth: Int = RESPONSE_DEPTH,
+    /** Maximum actual wire nodes; guessed children of primitive octets are excluded. */
+    val maxNodes: Int = RESPONSE_NODES,
+) {
+    init {
+        require(maxDepth in 0..RESPONSE_DEPTH) { "maxDepth exceeds the response profile." }
+        require(maxNodes in 0..RESPONSE_NODES) { "maxNodes exceeds the response profile." }
+    }
+}
+
+/** Aggregate budgets for embedded and caller-supplied untrusted certificate candidates. */
+internal class TimestampCertificateLimits(
+    /** Maximum complete DER bytes in one certificate. */
+    val maxCertificateBytes: Int = CERTIFICATE_BYTES,
+    /** Maximum combined certificate candidates, including duplicate supplied encodings. */
+    val maxCertificates: Int = CERTIFICATE_COUNT,
+    /** Maximum combined certificate DER bytes. */
+    val maxTotalCertificateBytes: Int = CERTIFICATES_BYTES,
+) {
+    init {
+        require(maxCertificateBytes in 0..CERTIFICATE_BYTES) {
+            "Certificate byte limit exceeds the profile."
+        }
+        require(maxCertificates in 0..CERTIFICATE_COUNT) {
+            "Certificate count exceeds the profile."
+        }
+        require(maxTotalCertificateBytes in 0..CERTIFICATES_BYTES) {
+            "Certificate total exceeds the profile."
+        }
+    }
+}
+
+/** Finite signed-attribute collection budgets, independent of their semantic cardinality rules. */
+internal class TimestampAttributeLimits(
+    /** Maximum signed attributes before semantic interpretation. */
+    val maxSignedAttributes: Int = SIGNED_ATTRIBUTES,
+    /** Maximum values in any signed attribute before its stricter schema is applied. */
+    val maxAttributeValues: Int = ATTRIBUTE_VALUES,
+) {
+    init {
+        require(maxSignedAttributes in 0..SIGNED_ATTRIBUTES) {
+            "Attribute count exceeds the profile."
+        }
+        require(maxAttributeValues in 0..ATTRIBUTE_VALUES) {
+            "Attribute value count exceeds the profile."
+        }
+    }
+}
+
+/** Token-only limits. Callers can tighten each ceiling. */
+internal class TimestampResponseLimits(
+    /** Maximum embedded complete CMS token bytes. */
+    val maxTokenBytes: Int = TOKEN_BYTES,
+    /** Maximum embedded TSTInfo DER content bytes. */
+    val maxTstInfoBytes: Int = TST_INFO_BYTES,
+    /** Per-native-tree constructed depth and node limits. */
+    val structure: TimestampStructureLimits = TimestampStructureLimits(),
+    /** Combined embedded and supplied certificate budgets. */
+    val certificates: TimestampCertificateLimits = TimestampCertificateLimits(),
+    /** Signed-attribute collection budgets. */
+    val attributes: TimestampAttributeLimits = TimestampAttributeLimits(),
+) {
+    init {
+        require(maxTokenBytes in 0..TOKEN_BYTES) { "Token byte limit exceeds the profile." }
+        require(maxTstInfoBytes in 0..TST_INFO_BYTES) { "TSTInfo byte limit exceeds the profile." }
+    }
+}
