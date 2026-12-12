@@ -9,19 +9,14 @@ import at.asitplus.awesn1.encoding.parse
 import kotlinxmlsigner.internal.signature.SigningCertificateIdentity
 import kotlinxmlsigner.internal.signature.SigningCertificateInput
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
-import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** ETSI EN 319 132-1 §5.2.2 and RFC 5035 §4, ordinary public-key certificates. */
 internal object ProfileIssuerSerialV2 {
-    private const val MAXIMUM_HINT_BYTES = 4_096
     private const val DIRECTORY_NAME = 4uL
     private val directoryName =
         Asn1Element.Tag(DIRECTORY_NAME, constructed = true, tagClass = TagClass.CONTEXT_SPECIFIC)
 
-    fun check(tree: ProfileSemanticTree, key: XmlNodeKey, certificate: SigningCertificateIdentity) {
-        tree.attributes(key, emptySet())
-        val encoded = tree.binary(key, MAXIMUM_HINT_BYTES)
-        val checkpoint = tree.core.work.checkpoint
+    fun check(encoded: ByteArray, certificate: SigningCertificateIdentity, checkpoint: () -> Unit) {
         checkpoint()
         val isConsistent =
             try {

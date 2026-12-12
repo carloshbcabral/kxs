@@ -199,6 +199,7 @@ for (layer in
                 "internal/signatureapi/SignatureVerificationOptions.kt",
                 "internal/signatureinput/SignatureInputCopies.kt",
                 "internal/xades/ProfileSemanticBinding.kt",
+                "internal/xades/ProfileSemanticCertificate.kt",
                 "internal/xades/ProfileSemanticDescription.kt",
                 "internal/xades/ProfileSemanticProperties.kt",
                 "internal/xades/ProfileSemanticTree.kt",
@@ -207,6 +208,7 @@ for (layer in
                 "internal/xades/XadesCreationProperties.kt",
                 "internal/xades/XadesCreationReadback.kt",
                 "kotlinxmlsigner/internal/creation/CreationCompletionContract.kt",
+                "kotlinxmlsigner/internal/creation/XadesCertificateContract.kt",
                 "kotlinxmlsigner/internal/creation/XadesCreationContract.kt",
                 "kotlinxmlsigner/internal/creation/XadesSemanticContract.kt",
             )

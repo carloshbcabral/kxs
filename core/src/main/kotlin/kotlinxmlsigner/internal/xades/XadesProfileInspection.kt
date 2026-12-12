@@ -107,11 +107,11 @@ internal class XadesProfileInspection(
                         profile,
                         expectedPolicy != null,
                     )
-                val identity = ProfileSemanticCertificate(tree, crypto)
-                val baselineCert = identity.check(signed, certificate, profile)
-                identity.checkKeyInfo(verified.shape.signature, certificate, profile)
+                val identity = certificateChecks(certificate)
+                val baselineCert = identity.check(signed, profile)
+                identity.checkKeyInfo(verified.shape.signature, profile)
                 binding = XmlXadesCertificateBinding.MATCH
-                baselineCert?.let { identity.checkBaselineHint(it, certificate) }
+                baselineCert?.let(identity::checkBaselineHint)
                 time = properties.signingTime(signed, profile, ::validateSigningTime)
                 properties.dataObjects(parts, profile)
                 policy = inspectExplicitPolicy(signed, expectedPolicy)
@@ -144,6 +144,14 @@ internal class XadesProfileInspection(
             policy = policy,
         )
     }
+
+    private fun certificateChecks(
+        certificate: XadesSigningCertificate,
+    ): ProfileSemanticCertificate =
+        ProfileSemanticCertificate(
+            tree,
+            JcaProfileCertificate(certificate, crypto, tree.core.work.checkpoint),
+        )
 
     private fun inspectExplicitPolicy(
         signed: XmlNodeKey,

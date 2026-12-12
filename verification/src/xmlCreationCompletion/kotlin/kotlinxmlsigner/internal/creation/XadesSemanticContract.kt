@@ -173,6 +173,7 @@ internal fun checkVerifiedProperties(
     check(parts.propertiesReference === result.references[1] && parts.unsigned == null)
     val fields = ProfileSemanticProperties(tree)
     val signed = fields.signatureProperties(parts.properties, profile, hasExplicitPolicy = false)
+    checkVerifiedCertificate(tree, profile, signed, result.shape.signature)
     var calls = 0
     val time =
         fields.signingTime(signed, profile) { lexical, selected ->
@@ -217,6 +218,7 @@ internal fun checkVerifiedProperties(
 internal fun checkSemanticFields() {
     binaryContract()
     fieldContract()
+    checkCertificateFields()
     println("Checked scoped XAdES property grammar and binary limits.")
 }
 
