@@ -216,6 +216,7 @@ for (layer in
                 "kotlinxmlsigner/internal/creation/PolicyUriContract.kt",
                 "kotlinxmlsigner/internal/creation/XadesCertificateContract.kt",
                 "kotlinxmlsigner/internal/creation/XadesCreationContract.kt",
+                "kotlinxmlsigner/internal/creation/XadesReferenceContract.kt",
                 "kotlinxmlsigner/internal/creation/XadesSemanticContract.kt",
             )
         }

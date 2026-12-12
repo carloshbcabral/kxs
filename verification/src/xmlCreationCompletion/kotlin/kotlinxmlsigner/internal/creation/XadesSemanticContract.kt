@@ -6,7 +6,6 @@ import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.internal.mime.BoundedMimeDisposition
 import kotlinxmlsigner.internal.mime.BoundedMimeLexical
 import kotlinxmlsigner.internal.reference.XmlIdPolicy
-import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlReferenceLimits
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
@@ -38,7 +37,7 @@ private const val UNKNOWN = "PROPERTY_OUTSIDE_MINIMAL_CONTRACT"
 private val rejected = XmlXadesProfileStatus.REJECTED
 private val unsupported = XmlXadesProfileStatus.UNSUPPORTED
 
-private fun requireFailure(status: XmlXadesProfileStatus, code: String, action: () -> Unit) {
+internal fun requireFailure(status: XmlXadesProfileStatus, code: String, action: () -> Unit) {
     try {
         action()
         error("Expected $code")
@@ -247,16 +246,13 @@ internal fun SignatureEngineResult.checkVerifiedProperties(
     val tree = ProfileSemanticTree(SignatureTree(snapshot, work))
     val binding = ProfileSemanticBinding(tree)
     val parts = binding.locate(result, profile, XadesUnsignedScope.BASE_ONLY)
-    check(parts.dataReference === result.references[0])
-    check(parts.propertiesReference === result.references[1] && parts.unsigned == null)
-    check(parts.propertiesIndex == 1)
-    val witness = parts.payloadReference()
-    check(witness.index == 0 && witness.target == parts.dataReference.selection?.targetKey)
-    val reversed = result.copy(references = result.references.reversed())
-    val swapped = binding.locate(reversed, profile, XadesUnsignedScope.BASE_ONLY)
-    check(swapped.propertiesIndex == 0 && swapped.propertiesReference === parts.propertiesReference)
-    check(swapped.dataReference === parts.dataReference)
-    check(swapped.payloadReference() == witness.copy(index = 1))
+    binding.checkReferenceBinding(
+        result = result,
+        profile = profile,
+        parts = parts,
+        snapshot = snapshot,
+        work = work,
+    )
     val fields = ProfileSemanticProperties(tree)
     val signed = fields.signatureProperties(parts.properties, profile, hasExplicitPolicy = false)
     checkVerifiedCertificate(
@@ -275,39 +271,6 @@ internal fun SignatureEngineResult.checkVerifiedProperties(
     } else {
         fields.dataObjects(parts, profile)
     }
-    fun mismatch(selection: XmlNodeSelection?, reason: String) {
-        val check = parts.propertiesReference.copy(selection = selection)
-        val altered = result.copy(references = listOf(parts.dataReference, check))
-        requireFailure(rejected, reason) {
-            binding.locate(altered, profile, XadesUnsignedScope.BASE_ONLY)
-        }
-    }
-    mismatch(null, "PROPERTIES_SELECTION_MISSING")
-    mismatch(parts.dataReference.selection, "PROPERTIES_SELECTION_OWNER_OR_TARGET")
-    // A second view retains the exact keys but cannot supply the selection.
-    val other = snapshot.unmetered
-    check(other !== snapshot)
-    val foreignData =
-        XmlNodeSelection.Builder(other, work).includeSubtree(witness.target).build(witness.target)
-    val changedOwner = parts.dataReference.copy(selection = foreignData)
-    requireFailure(rejected, "DATA_SELECTION_OWNER") {
-        binding.locate(
-            result.copy(references = listOf(changedOwner, parts.propertiesReference)),
-            profile,
-            XadesUnsignedScope.BASE_ONLY,
-        )
-    }
-    val foreign =
-        XmlNodeSelection.Builder(other, work)
-            .includeSubtree(parts.properties)
-            .build(parts.properties)
-    check(foreign.targetKey == parts.properties)
-    mismatch(foreign, "PROPERTIES_SELECTION_OWNER_OR_TARGET")
-    val partial =
-        XmlNodeSelection.Builder(snapshot, work)
-            .includeElementShell(parts.properties)
-            .build(parts.properties)
-    mismatch(partial, "PROPERTIES_SUBSET_SELECTION")
 }
 
 internal fun checkSemanticFields() {
