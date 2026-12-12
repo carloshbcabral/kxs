@@ -51,6 +51,8 @@ val stagePortableSources =
             include(
                 "kotlinxmlsigner/evidence/certificate/DirectCrlIssuerUsage.kt",
                 "kotlinxmlsigner/evidence/certificate/OcspStatusData.kt",
+                "kotlinxmlsigner/evidence/timestamp/RequestFieldValues.kt",
+                "kotlinxmlsigner/evidence/timestamp/RequestOptionalFields.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/CmsEnvelopeSchema.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/CmsOptionalAttributes.kt",
                 "kotlinxmlsigner/evidence/timestamp/response/EssBindingSchema.kt",
