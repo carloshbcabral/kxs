@@ -1,22 +1,21 @@
 package kotlinxmlsigner.internal.signature
 
-import java.security.PublicKey
 import kotlinxmlsigner.internal.reference.XmlNodeSelection
 
 /** Canonicalizes SignedInfo once and verifies it with a single key or an ordered configured set. */
-internal class SignatureValueVerification(
+internal class SignatureValueVerification<K : Any>(
     private val tree: SignatureTree,
-    private val crypto: SignatureCrypto,
+    private val crypto: VerificationOperations<K>,
 ) {
     fun verify(
         shape: SignatureShape,
-        key: PublicKey,
+        key: K,
         work: SignatureCanonicalWork,
     ): Boolean = verifyValue(shape, key, canonicalSignedInfo(shape, work))
 
     fun select(
         shape: SignatureShape,
-        keys: List<PublicKey>,
+        keys: List<K>,
         work: SignatureCanonicalWork,
     ): Int? {
         val canonical = canonicalSignedInfo(shape, work)
@@ -44,7 +43,7 @@ internal class SignatureValueVerification(
 
     private fun verifyCompatibleKey(
         shape: SignatureShape,
-        key: PublicKey,
+        key: K,
         canonical: ByteArray,
     ): Boolean =
         try {
@@ -53,7 +52,7 @@ internal class SignatureValueVerification(
             if (failure.reason in incompatibleKeyReasons) false else throw failure
         }
 
-    private fun verifyValue(shape: SignatureShape, key: PublicKey, canonical: ByteArray): Boolean {
+    private fun verifyValue(shape: SignatureShape, key: K, canonical: ByteArray): Boolean {
         val isValid =
             crypto.verify(
                 key = key,

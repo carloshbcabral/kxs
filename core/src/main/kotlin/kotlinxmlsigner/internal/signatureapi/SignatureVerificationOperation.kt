@@ -27,14 +27,17 @@ import kotlinxmlsigner.XmlXadesCertificateAdmission
 import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.captureClassicValidationRefs
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
+import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.reference.XmlSelectionWork
 import kotlinxmlsigner.internal.reference.XmlSnapshot
 import kotlinxmlsigner.internal.signature.JcaSignatureCrypto
 import kotlinxmlsigner.internal.signature.SignatureCanonicalWork
+import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureManifestResult
 import kotlinxmlsigner.internal.signature.SignatureManifestStop
 import kotlinxmlsigner.internal.signature.SignatureProjectionRequest
+import kotlinxmlsigner.internal.signature.SignatureTimestampParser
 import kotlinxmlsigner.internal.signature.SignatureTree
 import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureXadesMaterial
@@ -75,9 +78,7 @@ internal class SignatureVerificationOperation(
         val xades =
             verified.admission.payload?.let {
                 inspectEvidence(
-                    engine = verified.engine,
-                    result = verified.result,
-                    canonicalWork = verified.canonicalWork,
+                    snapshot = verified,
                     discovery = timestampDiscovery,
                     certificateDer = selection.signingCertificateDer,
                 )
@@ -281,7 +282,6 @@ internal class SignatureVerificationOperation(
                 .check(result, requirement, payloadKey)
         return VerifiedSignatureSnapshot(
             tree = tree,
-            engine = engine,
             canonicalWork = canonicalWork,
             result = result,
             admission = admission,
@@ -302,17 +302,13 @@ internal class SignatureVerificationOperation(
         )
 
     private fun inspectEvidence(
-        engine: SignatureVerificationEngine,
-        result: SignatureEngineResult,
-        canonicalWork: SignatureCanonicalWork,
+        snapshot: VerifiedSignatureSnapshot,
         discovery: TimestampDiscovery,
         certificateDer: ByteArray?,
     ): SignatureXadesMaterial? {
-        if (certificateDer != null) engine.checkSigningCertificate(result, certificateDer)
+        if (certificateDer != null) snapshot.checkSigningCertificate(certificateDer)
         if (discovery == TimestampDiscovery.NONE) return null
-        return engine.xadesProperties(
-            verified = result,
-            work = canonicalWork,
+        return snapshot.xadesProperties(
             capturesValidationData = discovery != TimestampDiscovery.INPUTS,
             capturesSignatureData = discovery.isSignatureDataEnabled,
             capturesDirectValues = discovery.isDirectValuesEnabled,
@@ -378,9 +374,7 @@ private fun captureDirectTimestamp(
     val isBaselineEvidenceScope =
         request.unsignedScope == XadesUnsignedScope.BASELINE_EVIDENCE_VALUES
     return DirectTimeCapture(tree, request).inspect(properties) {
-        snapshot.engine.xadesProperties(
-            verified = snapshot.result,
-            work = snapshot.canonicalWork,
+        snapshot.xadesProperties(
             capturesValidationData = isBaselineEvidenceScope,
             capturesSignatureData = false,
             capturesDirectValues = isBaselineEvidenceScope,
@@ -389,14 +383,46 @@ private fun captureDirectTimestamp(
 }
 
 /** All mutable processing remains confined to the call that created this snapshot. */
-private data class VerifiedSignatureSnapshot(
+private class VerifiedSignatureSnapshot(
     val tree: SignatureTree,
-    val engine: SignatureVerificationEngine,
     val canonicalWork: SignatureCanonicalWork,
     val result: SignatureEngineResult,
     val admission: SignaturePayloadAdmissionResult,
     val payloadKey: XmlNodeKey?,
-)
+) {
+    fun xadesProperties(
+        capturesValidationData: Boolean,
+        capturesSignatureData: Boolean,
+        capturesDirectValues: Boolean,
+    ): SignatureXadesMaterial {
+        check(result.integrityState == SignatureCheckState.VALID)
+        return SignatureTimestampParser(
+                tree = tree,
+                capturesValidationData = capturesValidationData,
+                isSignatureDataEnabled = capturesSignatureData,
+                isDirectValuesEnabled = capturesDirectValues,
+            )
+            .read(result) { method ->
+                val node = tree.elements(result.shape.signature)[1]
+                val selection =
+                    XmlNodeSelection.Builder(tree.snapshot, tree.work)
+                        .includeSubtree(node)
+                        .build(node)
+                canonicalWork.write(selection = selection, method = method, isSignedInfo = false)
+            }
+    }
+
+    fun checkSigningCertificate(certificateDer: ByteArray) {
+        check(result.integrityState == SignatureCheckState.VALID)
+        SignatureTimestampParser(
+                tree = tree,
+                capturesValidationData = false,
+                isSignatureDataEnabled = false,
+                isDirectValuesEnabled = false,
+            )
+            .checkSigningCertificate(result, certificateDer)
+    }
+}
 
 internal data class SignatureVerificationSelection(
     val signature: XmlSignatureSelection,

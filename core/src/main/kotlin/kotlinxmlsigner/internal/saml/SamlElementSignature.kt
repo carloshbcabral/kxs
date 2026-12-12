@@ -1,12 +1,12 @@
 package kotlinxmlsigner.internal.saml
 
+import kotlinxmlsigner.internal.signature.JcaVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureShape
 import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlNodeKey
@@ -25,7 +25,7 @@ internal enum class SamlSignatureElement(val localName: String, val namespace: S
 /** Checks a direct profile signature and binds its only Reference to the same-snapshot owner. */
 internal class SamlElementSignature(
     private val tree: SignatureTree,
-    private val engine: SignatureVerificationEngine,
+    private val engine: JcaVerificationEngine,
 ) {
     fun verify(
         owner: XmlNodeKey,

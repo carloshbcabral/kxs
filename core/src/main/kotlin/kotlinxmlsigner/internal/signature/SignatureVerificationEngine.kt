@@ -1,28 +1,26 @@
 package kotlinxmlsigner.internal.signature
 
-import java.security.PublicKey
 import kotlinxmlsigner.XmlSignatureManifestLimits
 import kotlinxmlsigner.internal.collections.snapshotList
-import kotlinxmlsigner.internal.reference.XmlNodeSelection
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** Operation-confined signature-first validation; cancellation never produces a partial result. */
-internal class SignatureVerificationEngine(
+internal class SignatureVerificationEngine<K : Any>(
     private val tree: SignatureTree,
     private val limits: SignatureOperationLimits,
     private val xmlOutputLimit: Int,
-    private val crypto: SignatureCrypto,
+    private val crypto: VerificationOperations<K>,
     private val projection: SignatureProjectionRequest? = null,
     private val manifestLimits: XmlSignatureManifestLimits? = null,
 ) {
     private val signatureValue = SignatureValueVerification(tree, crypto)
 
-    fun verify(signature: XmlNodeKey, key: PublicKey): SignatureEngineResult =
+    fun verify(signature: XmlNodeKey, key: K): SignatureEngineResult =
         verify(signature, key, allowExtendedTransforms = false)
 
     fun verify(
         signature: XmlNodeKey,
-        key: PublicKey,
+        key: K,
         allowExtendedTransforms: Boolean,
         canonicalWork: SignatureCanonicalWork = canonicalWork(),
     ): SignatureEngineResult {
@@ -39,7 +37,7 @@ internal class SignatureVerificationEngine(
     /** Profile constraints run on the same parsed shape before any cryptographic provider call. */
     fun verifyProfile(
         signature: XmlNodeKey,
-        trustedKeys: List<PublicKey>,
+        trustedKeys: List<K>,
         validateShape: (SignatureShape) -> Unit,
     ): SignatureProfileVerification =
         verifyProjectedProfile(signature, trustedKeys) { shape ->
@@ -50,7 +48,7 @@ internal class SignatureVerificationEngine(
     /** Projects several required parts during their original verified digest passes. */
     fun verifyProjectedProfile(
         signature: XmlNodeKey,
-        trustedKeys: List<PublicKey>,
+        trustedKeys: List<K>,
         prepare: (SignatureShape) -> Map<Int, SignatureProjectionRequest>,
     ): SignatureProfileVerification {
         val shape = parse(signature, allowExtendedTransforms = false)
@@ -110,41 +108,6 @@ internal class SignatureVerificationEngine(
             xmlOutputLimit = xmlOutputLimit,
             work = tree.work,
         )
-
-    fun xadesProperties(
-        verified: SignatureEngineResult,
-        work: SignatureCanonicalWork,
-        capturesValidationData: Boolean,
-        capturesSignatureData: Boolean,
-        capturesDirectValues: Boolean,
-    ): SignatureXadesMaterial {
-        check(verified.integrityState == SignatureCheckState.VALID)
-        return SignatureTimestampParser(
-                tree = tree,
-                capturesValidationData = capturesValidationData,
-                isSignatureDataEnabled = capturesSignatureData,
-                isDirectValuesEnabled = capturesDirectValues,
-            )
-            .read(verified) { method ->
-                val node = tree.elements(verified.shape.signature)[1]
-                val selection =
-                    XmlNodeSelection.Builder(tree.snapshot, tree.work)
-                        .includeSubtree(node)
-                        .build(node)
-                work.write(selection = selection, method = method, isSignedInfo = false)
-            }
-    }
-
-    fun checkSigningCertificate(verified: SignatureEngineResult, certificateDer: ByteArray) {
-        check(verified.integrityState == SignatureCheckState.VALID)
-        SignatureTimestampParser(
-                tree = tree,
-                capturesValidationData = false,
-                isSignatureDataEnabled = false,
-                isDirectValuesEnabled = false,
-            )
-            .checkSigningCertificate(verified, certificateDer)
-    }
 
     private fun verifyReferences(
         shape: SignatureShape,

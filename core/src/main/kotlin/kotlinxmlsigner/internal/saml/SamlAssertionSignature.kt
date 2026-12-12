@@ -1,16 +1,16 @@
 package kotlinxmlsigner.internal.saml
 
 import java.security.PublicKey
+import kotlinxmlsigner.internal.signature.JcaVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signatureinput.signatureInputCopy
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
 /** Verification of one caller-selected SAML 2.0 Assertion on the existing verification snapshot. */
 internal class SamlAssertionSignature(
     tree: SignatureTree,
-    engine: SignatureVerificationEngine,
+    engine: JcaVerificationEngine,
 ) {
     private val verifier = SamlElementSignature(tree, engine)
 

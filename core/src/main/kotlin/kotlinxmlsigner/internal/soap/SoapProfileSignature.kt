@@ -2,6 +2,7 @@ package kotlinxmlsigner.internal.soap
 
 import kotlinxmlsigner.XmlExpandedName
 import kotlinxmlsigner.internal.c14n.CanonicalProjectionBudget
+import kotlinxmlsigner.internal.signature.JcaVerificationEngine
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
@@ -9,7 +10,6 @@ import kotlinxmlsigner.internal.signature.SignatureProjectionRequest
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureShape
 import kotlinxmlsigner.internal.signature.SignatureTree
-import kotlinxmlsigner.internal.signature.SignatureVerificationEngine
 import kotlinxmlsigner.internal.signature.rejectSignature
 
 internal data class SoapSignatureCheck(
@@ -21,7 +21,7 @@ internal data class SoapSignatureCheck(
 /** Binds the selected SOAP parts to the verified same-document XMLDSig references. */
 internal class SoapProfileSignature(
     private val tree: SignatureTree,
-    private val engine: SignatureVerificationEngine,
+    private val engine: JcaVerificationEngine,
 ) {
     fun verify(
         expectedTarget: String?,
