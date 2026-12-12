@@ -5,7 +5,6 @@ import java.security.NoSuchAlgorithmException
 import java.security.PrivateKey
 import java.security.ProviderException
 import java.security.PublicKey
-import java.security.Signature
 import java.security.SignatureException
 import java.security.spec.InvalidParameterSpecException
 import kotlin.coroutines.cancellation.CancellationException
@@ -15,6 +14,7 @@ import kotlinxmlsigner.internal.signature.SignatureMethod
 import kotlinxmlsigner.internal.signature.SignatureOperationException
 import kotlinxmlsigner.internal.signature.SignatureRejection
 import kotlinxmlsigner.internal.signature.SignatureRsaPolicy
+import kotlinxmlsigner.internal.signature.newJcaSignature
 import kotlinxmlsigner.internal.signature.rejectSignature
 import kotlinxmlsigner.internal.signature.rethrowProviderAbort
 
@@ -31,7 +31,7 @@ internal class CreationJca(
         val expectedWidth = signatureWidth(publicKey)
         val shape = providerCall { SignatureKeyParameters.read(publicKey, method, policy) }
         return providerCall {
-            val signer = Signature.getInstance(method.jcaName)
+            val signer = method.newJcaSignature()
             checkpoint()
             signer.initSign(privateKey)
             checkpoint()

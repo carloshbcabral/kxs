@@ -10,6 +10,18 @@ import java.security.SignatureException
 import java.security.spec.InvalidParameterSpecException
 import kotlin.coroutines.cancellation.CancellationException
 
+/** Creates fresh provider state for either signing or verification. */
+internal fun SignatureMethod.newJcaSignature(): Signature {
+    val algorithm =
+        when (this) {
+            SignatureMethod.RSA_SHA256 -> "SHA256withRSA"
+            SignatureMethod.ECDSA_SHA256 -> "SHA256withECDSA"
+            SignatureMethod.ECDSA_SHA384 -> "SHA384withECDSA"
+            SignatureMethod.ECDSA_SHA512 -> "SHA512withECDSA"
+        }
+    return Signature.getInstance(algorithm)
+}
+
 /** Public Android JCA services with fresh state, default providers and cancellation boundaries. */
 internal class JcaSignatureCrypto(
     private val rsaPolicy: SignatureRsaPolicy,
@@ -26,7 +38,7 @@ internal class JcaSignatureCrypto(
         val providerValue = providerSignature(signatureValue, shape)
         checkpoint()
         return providerCall {
-            val signature = Signature.getInstance(method.jcaName)
+            val signature = method.newJcaSignature()
             checkpoint()
             signature.initVerify(key)
             checkpoint()

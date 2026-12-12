@@ -46,16 +46,25 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-// Compile XML layers independently of signature and profile code.
+// Compile XML layers and signature grammar without platform cryptography or profile code.
 // These checks supply no classes to the packaged Android consumer tests.
 val xmlModel = sourceSets.create("xmlModel")
 val xmlFoundation = sourceSets.create("xmlFoundation")
 val xmlReferences = sourceSets.create("xmlReferences")
 val xmlTransforms = sourceSets.create("xmlTransforms")
 val xmlCanonicalization = sourceSets.create("xmlCanonicalization")
+val xmlSignatureGrammar = sourceSets.create("xmlSignatureGrammar")
 val xmlSourceRoot = rootProject.layout.projectDirectory.dir("core/src/main/kotlin/kotlinxmlsigner")
 
-for (layer in listOf(xmlModel, xmlFoundation, xmlReferences, xmlTransforms, xmlCanonicalization)) {
+for (layer in
+    listOf(
+        xmlModel,
+        xmlFoundation,
+        xmlReferences,
+        xmlTransforms,
+        xmlCanonicalization,
+        xmlSignatureGrammar,
+    )) {
     kotlin.sourceSets.named(layer.name) {
         kotlin.setSrcDirs(listOf(xmlSourceRoot))
         kotlin.include(
@@ -70,13 +79,41 @@ for (layer in listOf(xmlModel, xmlFoundation, xmlReferences, xmlTransforms, xmlC
             kotlin.srcDir("src/xmlModel/kotlin")
             kotlin.include("kotlinxmlsigner/internal/xml/XmlDocumentBuilderContract.kt")
         }
-        if (layer == xmlReferences || layer == xmlTransforms || layer == xmlCanonicalization) {
+        if (
+            layer == xmlReferences ||
+                layer == xmlTransforms ||
+                layer == xmlCanonicalization ||
+                layer == xmlSignatureGrammar
+        ) {
             kotlin.include("internal/collections/**/*.kt", "internal/reference/**/*.kt")
         }
-        if (layer == xmlTransforms) {
+        if (layer == xmlTransforms || layer == xmlSignatureGrammar) {
             kotlin.include("internal/transform/**/*.kt")
+        }
+        if (layer == xmlTransforms) {
             kotlin.srcDir("src/xmlTransforms/kotlin")
             kotlin.include("kotlinxmlsigner/verification/XPathAncestorContract.kt")
+        }
+        if (layer == xmlSignatureGrammar) {
+            kotlin.include(
+                "CanonicalXmlVersion.kt",
+                "internal/c14n/CanonicalSelectionOptions.kt",
+                "internal/signature/BooleanXPathParameters.kt",
+                "internal/signature/SignatureAlgorithms.kt",
+                "internal/signature/SignatureBase64.kt",
+                "internal/signature/SignatureCanonicalizationParser.kt",
+                "internal/signature/SignatureMethod.kt",
+                "internal/signature/SignatureOperationLimits.kt",
+                "internal/signature/SignatureReferenceParser.kt",
+                "internal/signature/SignatureRejection.kt",
+                "internal/signature/SignatureShape.kt",
+                "internal/signature/SignatureShapeParser.kt",
+                "internal/signature/SignatureTransformParser.kt",
+                "internal/signature/SignatureTree.kt",
+                "internal/signature/XPathFilter2Parameters.kt",
+            )
+            kotlin.srcDir("src/xmlSignatureGrammar/kotlin")
+            kotlin.include("kotlinxmlsigner/verification/SignatureGrammarContract.kt")
         }
         if (layer == xmlCanonicalization) {
             kotlin.include("CanonicalXmlVersion.kt", "XmlCanonicalizer.kt", "internal/c14n/**/*.kt")
@@ -227,6 +264,14 @@ val checkXmlCanonicalization =
         mainClass.set("kotlinxmlsigner.verification.CanonicalOrderingContractKt")
     }
 
+val checkXmlSignatureGrammar =
+    tasks.register<JavaExec>("checkXmlSignatureGrammar") {
+        group = "verification"
+        description = "Check XML signature descriptors and rejection order without provider code."
+        classpath = xmlSignatureGrammar.runtimeClasspath
+        mainClass.set("kotlinxmlsigner.verification.SignatureGrammarContractKt")
+    }
+
 tasks.named("check") {
     dependsOn(
         checkXmlModel,
@@ -234,6 +279,7 @@ tasks.named("check") {
         checkXmlReferences,
         checkXmlTransforms,
         checkXmlCanonicalization,
+        checkXmlSignatureGrammar,
         checkNamespaceUris,
     )
 }
@@ -3950,6 +3996,7 @@ tasks.withType<JavaExec>().configureEach {
                 checkXmlModel.name,
                 checkXmlTransforms.name,
                 checkXmlCanonicalization.name,
+                checkXmlSignatureGrammar.name,
             )
     ) {
         dependsOn(compilePackagedCallers)
