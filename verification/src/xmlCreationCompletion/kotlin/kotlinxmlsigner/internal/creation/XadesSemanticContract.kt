@@ -249,6 +249,14 @@ internal fun SignatureEngineResult.checkVerifiedProperties(
     val parts = binding.locate(result, profile, XadesUnsignedScope.BASE_ONLY)
     check(parts.dataReference === result.references[0])
     check(parts.propertiesReference === result.references[1] && parts.unsigned == null)
+    check(parts.propertiesIndex == 1)
+    val witness = parts.payloadReference()
+    check(witness.index == 0 && witness.target == parts.dataReference.selection?.targetKey)
+    val reversed = result.copy(references = result.references.reversed())
+    val swapped = binding.locate(reversed, profile, XadesUnsignedScope.BASE_ONLY)
+    check(swapped.propertiesIndex == 0 && swapped.propertiesReference === parts.propertiesReference)
+    check(swapped.dataReference === parts.dataReference)
+    check(swapped.payloadReference() == witness.copy(index = 1))
     val fields = ProfileSemanticProperties(tree)
     val signed = fields.signatureProperties(parts.properties, profile, hasExplicitPolicy = false)
     checkVerifiedCertificate(
@@ -279,6 +287,16 @@ internal fun SignatureEngineResult.checkVerifiedProperties(
     // A second view retains the exact keys but cannot supply the selection.
     val other = snapshot.unmetered
     check(other !== snapshot)
+    val foreignData =
+        XmlNodeSelection.Builder(other, work).includeSubtree(witness.target).build(witness.target)
+    val changedOwner = parts.dataReference.copy(selection = foreignData)
+    requireFailure(rejected, "DATA_SELECTION_OWNER") {
+        binding.locate(
+            result.copy(references = listOf(changedOwner, parts.propertiesReference)),
+            profile,
+            XadesUnsignedScope.BASE_ONLY,
+        )
+    }
     val foreign =
         XmlNodeSelection.Builder(other, work)
             .includeSubtree(parts.properties)

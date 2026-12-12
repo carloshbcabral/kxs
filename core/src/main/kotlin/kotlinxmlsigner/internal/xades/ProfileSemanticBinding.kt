@@ -4,7 +4,6 @@ import kotlinxmlsigner.XmlXadesProfile
 import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureReferenceCheck
-import kotlinxmlsigner.internal.signature.SignatureTransform
 import kotlinxmlsigner.internal.xml.XmlElement
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 import kotlinxmlsigner.internal.xml.XmlText
@@ -30,7 +29,7 @@ internal class ProfileSemanticBinding(private val tree: ProfileSemanticTree) {
         profile: XmlXadesProfile,
         unsignedScope: XadesUnsignedScope,
     ): ProfileSemanticParts {
-        val signature = result.shape.signature
+        requireProfileAlgorithms(result)
         val qualifying = requireQualifying(result, profile, unsignedScope)
         val children =
             tree.sequence(qualifying, listOf(SIGNED_PROPERTIES_ELEMENT, "UnsignedProperties"))
@@ -49,28 +48,19 @@ internal class ProfileSemanticBinding(private val tree: ProfileSemanticTree) {
         val propertyId =
             tree.attributes(properties, setOf("Id"))["Id"]
                 ?: semanticReject("SIGNED_PROPERTIES_ID_MISSING")
-        val propertyReferences = result.references.filter { it.reference.type == PROPERTIES_TYPE }
-        if (propertyReferences.size != 1) {
-            semanticReject("SIGNED_PROPERTIES_REFERENCE_CARDINALITY")
-        }
-        val reference = propertyReferences.single()
+        val propertiesIndex = propertiesReferenceIndex(result.references)
+        val reference = result.references[propertiesIndex]
         if (reference.reference.uri != "#$propertyId") {
             semanticReject("SIGNED_PROPERTIES_REFERENCE_URI")
         }
         requireWholeProperties(reference, properties)
-        val data = result.references.filter { it !== reference }
-        if (data.size != 1) {
-            semanticUnsupported("ONE_ORDINARY_DATA_REFERENCE_ONLY")
-        }
-        val parts =
-            ProfileSemanticParts(
-                properties = properties,
-                unsigned = unsigned,
-                propertiesReference = reference,
-                dataReference = data.single(),
-            )
-        parts.requireOrdinaryData(tree, signature)
-        return parts
+        return ProfileSemanticParts(
+            properties = properties,
+            unsigned = unsigned,
+            propertiesIndex = propertiesIndex,
+            result = result,
+            tree = tree,
+        )
     }
 
     private fun requireQualifying(
@@ -161,31 +151,3 @@ internal fun hasQualifyingProperty(tree: ProfileSemanticTree, owner: XmlNodeKey)
     }
     return hasQualifying
 }
-
-internal class ProfileSemanticParts(
-    val properties: XmlNodeKey,
-    val unsigned: XmlNodeKey?,
-    val propertiesReference: SignatureReferenceCheck,
-    val dataReference: SignatureReferenceCheck,
-) {
-    fun requireOrdinaryData(tree: ProfileSemanticTree, signature: XmlNodeKey) {
-        val dataTarget =
-            dataReference.selection?.targetKey ?: semanticReject("DATA_SELECTION_MISSING")
-        if (
-            tree.core.snapshot.containsInSubtree(
-                root = signature,
-                atom = dataTarget,
-                work = tree.core.work,
-            )
-        ) {
-            semanticUnsupported("COUNTERSIGNATURE_OR_INTERNAL_DATA")
-        }
-    }
-}
-
-/**
- * Implicit inclusive canonicalization and single non-filtering canonical steps preserve membership.
- */
-internal fun isPlainCanonicalization(transforms: List<SignatureTransform>): Boolean =
-    transforms.isEmpty() ||
-        transforms.singleOrNull()?.canonicalization?.isIncludingComments == false

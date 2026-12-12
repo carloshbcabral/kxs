@@ -200,6 +200,7 @@ for (layer in
                 "internal/signatureinput/SignatureInputCopies.kt",
                 "internal/xades/IssuerNameRules.kt",
                 "internal/xades/policy/PolicyUriRules.kt",
+                "internal/xades/ProfileReferences.kt",
                 "internal/xades/ProfileSemanticBinding.kt",
                 "internal/xades/ProfileSemanticCertificate.kt",
                 "internal/xades/ProfileSemanticDescription.kt",

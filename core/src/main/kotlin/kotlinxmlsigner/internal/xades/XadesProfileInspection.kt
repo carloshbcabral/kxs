@@ -8,11 +8,9 @@ import kotlinxmlsigner.XmlXadesProfileAssessment
 import kotlinxmlsigner.XmlXadesProfileStatus
 import kotlinxmlsigner.internal.reference.XmlReferenceException
 import kotlinxmlsigner.internal.signature.ReferenceDigestMatcher
-import kotlinxmlsigner.internal.signature.SignatureAlgorithms
 import kotlinxmlsigner.internal.signature.SignatureCheckState
 import kotlinxmlsigner.internal.signature.SignatureEngineResult
 import kotlinxmlsigner.internal.signature.SignatureOperationException
-import kotlinxmlsigner.internal.signature.SignatureReferenceCheck
 import kotlinxmlsigner.internal.signatureapi.SignatureVerificationSelection
 import kotlinxmlsigner.internal.xml.XmlNodeKey
 
@@ -50,8 +48,6 @@ internal data class XadesProfileInspectionResult(
     val policy: ClassicEpesPolicyAssessment = ClassicEpesPolicyAssessment.NotAssessed,
 )
 
-internal data class XadesDataReference(val index: Int, val target: XmlNodeKey)
-
 /** Interprets properties and the data reference checked by the same engine and snapshot. */
 internal class XadesProfileInspection(
     private val tree: ProfileSemanticTree,
@@ -86,11 +82,10 @@ internal class XadesProfileInspection(
         var propertyIndex: Int? = null
         val assessment =
             try {
-                requireSignatureAlgorithms(verified)
                 val parts = ProfileSemanticBinding(tree).locate(verified, profile, unsignedScope)
                 unsigned = parts.unsigned
-                propertyIndex = referenceIndex(verified, parts.propertiesReference)
-                data = dataReference(verified, parts)
+                propertyIndex = parts.propertiesIndex
+                data = parts.payloadReference()
                 val properties = ProfileSemanticProperties(tree)
                 val expectedPolicy = signedProfile.explicitPolicy
                 val signed =
@@ -144,18 +139,6 @@ internal class XadesProfileInspection(
         expected?.let { ClassicEpesPolicyInspection(tree, digestMatcher).inspect(signed, it) }
             ?: ClassicEpesPolicyAssessment.NotAssessed
 
-    private fun requireSignatureAlgorithms(result: SignatureEngineResult) {
-        if (
-            result.shape.method.uri != SignatureAlgorithms.RSA_SHA256 &&
-                result.shape.method.uri != SignatureAlgorithms.ECDSA_SHA256
-        ) {
-            semanticUnsupported("SIGNATURE_ALGORITHM")
-        }
-        if (result.shape.canonicalization.isIncludingComments) {
-            semanticUnsupported("SIGNED_INFO_CANONICALIZATION")
-        }
-    }
-
     private fun unassessed(profile: XmlXadesProfile, reason: String, index: Int?) =
         XmlXadesProfileAssessment(
             selected = profile,
@@ -163,33 +146,4 @@ internal class XadesProfileInspection(
             reasonCode = reason,
             signedPropertiesReferenceIndex = index,
         )
-
-    private fun dataReference(
-        verified: SignatureEngineResult,
-        parts: ProfileSemanticParts,
-    ): XadesDataReference {
-        val transforms = parts.dataReference.reference.transforms
-        val leading = transforms.firstOrNull()
-        val canonical =
-            if (leading?.algorithm == SignatureAlgorithms.ENVELOPED) {
-                transforms.drop(1)
-            } else {
-                transforms
-            }
-        if (!isPlainCanonicalization(canonical)) {
-            semanticUnsupported("DATA_REFERENCE_TRANSFORMS")
-        }
-        val target =
-            parts.dataReference.selection?.targetKey ?: semanticReject("DATA_TARGET_MISSING")
-        val snapshot = tree.core.snapshot
-        return XadesDataReference(
-            index = referenceIndex(verified, parts.dataReference),
-            target = if (target == snapshot.documentKey) snapshot.rootKey else target,
-        )
-    }
-
-    private fun referenceIndex(
-        verified: SignatureEngineResult,
-        reference: SignatureReferenceCheck,
-    ): Int = verified.references.indexOfFirst { it === reference }.also { check(it >= 0) }
 }
